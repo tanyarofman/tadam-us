@@ -23,3 +23,4 @@ Tanya approved a product page for people searching for a tool, a comparison with
 ## Open
 - After merge: Request indexing for both URLs in Search Console.
 - Re-check competitor facts if either product changes.
+- Homepage FAQ "How is Tadam different from Kahoot or Jackbox?" links to the comparison (Tanya, 2026-11-28). Merged at Tanya's request.

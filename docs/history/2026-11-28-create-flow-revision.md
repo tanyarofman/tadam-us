@@ -51,3 +51,10 @@ horizontal center of the footer. Compact mobile button sizing keeps Back, Skip,
 the save message and Continue separate even at 320px. Renamed the preview caption
 to “Your Game's Name”, increased it to 1.3rem bold, and shortened the edit button
 to “Edit”. Build passes; first and story steps visually checked at 320px.
+
+Follow-up: matched every numbered step's title to the first event-details heading.
+Story, photo, host and order headings now use the same responsive font size and
+line height, with shared top padding instead of per-screen vertical centering.
+Removed the order heading's negative top margin. Production build passes;
+desktop and 390px mobile browser measurements confirm matching title positions
+and font sizes across the first, story, photo, host and review layouts.

@@ -827,10 +827,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     margin: 0;
   }
   .in-checkout__game {
-    margin: -8px 0 0;
+    margin: 0;
     color: var(--game-yellow);
-    font-size: clamp(1.6rem, 4.4vw, 2.4rem);
-    line-height: 1.1;
+    font-size: var(--fs-h3);
+    line-height: 1.02;
   }
   .in-checkout__game:focus {
     outline: none;
@@ -2142,7 +2142,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     .in-one {
       padding-top: 6px;
     }
-    .intake .h-card {
+    .intake .h-card,
+    .intake .in-checkout__game {
       font-size: 2rem;
       margin: 0;
     }
@@ -2326,8 +2327,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   }
   .in-step[data-step="3"] .h-card {
     margin: 0;
-    font-size: clamp(2.2rem, 6vw, 3.2rem);
-    line-height: 1.05;
   }
   .in-step[data-step="3"] > .lead {
     margin: 0 0 8px;
@@ -2464,7 +2463,11 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-top__meta { margin-inline-start: auto; text-align: right; display: grid; gap: 2px; }
   .in-step-count { text-align: right; margin: 0; color: var(--text-muted); }
   .intake .in-progress { margin-top: 0; }
-  .intake .in-who { row-gap: 24px; align-content: start; padding-top: clamp(24px, 7vh, 56px); }
+  .intake .in-who { row-gap: 24px; }
+  /* Keep every numbered step's title anchored at the first step's height. */
+  .intake .in-who,
+  .intake .in-step.in-one:not(.in-hero) { align-content: start; padding-top: clamp(24px, 7vh, 56px); }
+  .intake .in-one > h2 { margin: 0; }
   .intake .in-who__name { gap: 12px; }
   .intake .in-who__name h2 { margin: 0; }
   .intake .in-who__name h2 label { font: inherit; }

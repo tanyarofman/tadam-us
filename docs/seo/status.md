@@ -127,6 +127,9 @@ when the image height is capped. Details:
     - [ ] https://tadamevents.com/blog/70th-birthday-party-ideas/ (new)
     - [ ] https://tadamevents.com/blog/stag-do-ideas/ (new, UK)
     - [ ] https://tadamevents.com/blog/family-reunion-games/ (inspected 2026-11-28: not on Google)
+  - **Landing pages (PR #93, live 2026-11-28):**
+    - [ ] https://tadamevents.com/party-trivia-game/
+    - [ ] https://tadamevents.com/compare/jackbox-kahoot/
     - Add new articles here as their PRs merge.
   - Never request deploy-preview addresses (`deploy-preview-<n>--tadam-us.netlify.app`): they are outside the Search Console property and Netlify serves them with `noindex`.
   - Optional, after the list above: request the 6 already-requested articles again, since their Tadam paragraph changed in PR #17 and PR #24 removed Israel references. Google recrawls on its own, so this can wait.

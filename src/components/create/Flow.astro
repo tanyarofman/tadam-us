@@ -12,7 +12,6 @@ import Base from "../../layouts/Base.astro";
 import { EVENTS, SHAPES, HOSTS, MATERIAL, CREATE as c, fill } from "../../content/create";
 import { PACKAGES, money } from "../../config/pricing";
 import { CHECKOUT } from "../../config/checkout";
-import { demoMedia } from "../../config/site";
 
 const packages = PACKAGES.map((p) => ({
   id: p.id,
@@ -20,9 +19,7 @@ const packages = PACKAGES.map((p) => ({
   price: money(p.price),
   specs: fill(c.order.packageSpecs, { questions: p.questions, participants: p.participants, edits: p.edits, linkDays: p.linkDays }),
 }));
-const from = money(Math.min(...PACKAGES.map((p) => p.price)));
 const logo = { src: "/brand/tadam-logo-en.webp", w: 1000, h: 394 };
-const media = demoMedia();
 const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL, copy: c, packages, checkout: CHECKOUT };
 ---
 
@@ -56,17 +53,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <i data-progress-bar></i>
     </div>
 
-    <!-- 0: start -->
-    <section class="in-step in-hero" data-step="0" aria-labelledby="h0">
-      <h1 class="display h-scene" id="h0" tabindex="-1">{c.start.title}</h1>
-      <p class="lead">{c.start.lead}</p>
-      <button class="btn btn-buzzer" type="button" data-go="1"><span class="btn-dot" aria-hidden="true"></span>{c.start.cta}</button>
-      <p class="in-hero__price">{c.start.from} <strong>{from}</strong> {c.start.priceNote}</p>
-      <figure class="in-tv" aria-hidden="true">
-        <video src={media.heroScreen} poster={media.heroScreenPoster} width="960" height="540" muted playsinline autoplay loop disablepictureinpicture></video>
-      </figure>
-    </section>
-
+    <p class="in-step-count" data-step-count aria-live="polite" hidden></p>
     <!-- 1: event -->
     <section class="in-step" data-step="1" aria-labelledby="h1" hidden>
       <h2 class="display h-card" id="h1" tabindex="-1">{c.event.title}</h2>
@@ -102,10 +89,18 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
 
     <!-- 3: stories, one question per screen; the last one is "anything else?" -->
     <section class="in-step in-one" data-step="3" aria-labelledby="h3" hidden>
-      <p class="in-count" data-story-count></p>
+      <p class="in-count" data-story-count hidden></p>
       <h2 class="display h-card" id="h3" tabindex="-1" data-story-title></h2>
       <p class="lead" data-story-lead></p>
       <div class="in-prompts" data-prompts></div>
+      <div data-media-step hidden>
+        <label class="in-drop">Add photos (up to 5)<input type="file" accept="image/*" multiple data-gallery-input /></label>
+        <div class="in-gallery" data-gallery></div>
+        <p role="alert" data-media-error></p>
+        <label for="question-count">How many questions should the game have?</label>
+        <div class="in-question-count"><button type="button" data-count-change="-1" aria-label="Fewer questions">−</button><input id="question-count" class="in-input" type="number" min="1" max="12" value="8" /><button type="button" data-count-change="1" aria-label="More questions">+</button></div>
+        <p class="in-help">Up to 8 questions with Basic, or up to 12 with VIP.</p>
+      </div>
       <p class="in-tip" data-story-tip hidden></p>
 
       <p class="in-err in-need" data-more-need hidden>
@@ -120,6 +115,13 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <p class="lead">{c.details.hostLead}</p>
       <div class="in-hostwrap">
         <div class="in-hosts" role="radiogroup" aria-labelledby="h4" data-hosts></div>
+        <div data-custom-host hidden>
+          <label class="in-drop">Upload host photo<input type="file" accept="image/*" data-host-photo /></label>
+          <div data-host-preview></div>
+          <label data-voice-wrap hidden>Upload voice sample (optional, MP3, MP4 or WAV, up to 2 MB)<input type="file" accept=".mp3,.mp4,.wav,audio/mpeg,audio/wav,video/mp4" data-host-voice /></label>
+          <p data-voice-name></p><button type="button" data-remove-voice hidden>Remove voice sample</button>
+          <p role="alert" data-host-error></p>
+        </div>
         <p class="in-hostline" data-host-line aria-live="polite"></p>
       </div>
     </section>
@@ -129,9 +131,9 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <section class="in-step in-one in-pay" data-step="5" aria-labelledby="h5" hidden>
       <form class="in-checkout" data-order-form novalidate>
         <div class="in-checkout__main">
-          <p class="in-count">{c.order.kicker}</p>
+
           <h2 class="in-checkout__game display" id="h5" tabindex="-1" data-ticket-title></h2>
-          <p class="in-recap"><span data-ticket-meta></span><button class="in-recap__edit" type="button" data-go="3">{c.order.edit}</button></p>
+          <span data-ticket-meta hidden></span>
           <p class="in-err" data-photos-missing hidden>{c.order.photosMissing}</p>
           <fieldset class="in-pkgs">
             <legend class="in-pkgs__legend">{c.order.packageLegend}</legend>
@@ -162,7 +164,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
             <p class="in-help" id="o-email-hint">{c.order.emailHint}</p>
             <p class="in-err" id="o-email-err" hidden>{c.order.errEmail}</p>
           </div>
-          <label class="in-agree" data-agree>
+          <label class="in-agree" data-agree hidden>
             <input type="checkbox" data-order-consent />
             <span class="in-agree__box" aria-hidden="true" />
             <span data-consent-text>{c.order.consent}</span>
@@ -209,6 +211,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <input name="event" /><input name="about" /><input name="game-title" /><input name="host" />
     <input name="event-date" /><input name="guests" />
     <textarea name="brief"></textarea><textarea name="brief-json"></textarea>
+    <input type="file" name="host-photo" /><input type="file" name="host-voice" />
     {[1, 2, 3, 4, 5].map((i) => <input type="file" name={`photo-${i}`} />)}
   </form>
 
@@ -2445,4 +2448,24 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     cursor: default;
     transform: none;
   }
+</style>
+
+<style is:global>
+  .intake .in-bar { padding-block: 20px calc(20px + env(safe-area-inset-bottom)); }
+  .intake .in-bar__row { align-items: center; min-height: 56px; }
+  .intake .in-bar__back:disabled { opacity: .4; cursor: default; }
+  .intake .in-input, .intake .in-textarea, .intake .in-answer .in-textarea { font-size: 1.3rem; }
+  .intake .in-answer__tools { justify-content: flex-end; }
+  .in-step-count { text-align: center; margin: -10px 0 0; color: var(--text-muted); }
+  .intake .in-hosts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+  .intake .in-host__info span span { display: block; }
+  .intake .in-host__info { padding: 12px; }
+  .intake .in-host img, .intake .in-host__ph { aspect-ratio: 4/3; object-fit: cover; object-position: top; }
+  .in-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 12px; margin-block: 16px; }
+  .in-gallery img, [data-host-preview] img { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; }
+  [data-host-preview] { max-width: 220px; margin-block: 12px; }
+  .in-question-count { display: flex; align-items: center; gap: 16px; margin-block: 12px; }
+  .in-question-count input { width: 90px; text-align: center; }
+  .in-question-count button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.6rem; }
+  @media(max-width: 600px) { .intake .in-hosts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 </style>

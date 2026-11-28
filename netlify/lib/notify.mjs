@@ -9,7 +9,7 @@
 //                        tadamevents.com is verified in Resend > Domains. Before that, use
 //                        "Tadam! orders <onboarding@resend.dev>" with ORDER_EMAIL_TO set to the Resend account's own email.
 
-const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+const EXT = { "audio/mpeg": "mp3", "audio/wav": "wav", "video/mp4": "mp4", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
 
 const LABELS = {
   "order-id": "Order",

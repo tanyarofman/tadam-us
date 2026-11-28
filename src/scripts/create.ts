@@ -6,8 +6,8 @@
  * with the order id in its custom data, and Paddle returns the customer to /create/thanks/.
  */
 import { track } from "../lib/analytics";
-import { fill, MATERIAL } from "../content/create";
-import type { EventTile, Shape, ShapeConfig, Prompt, Host, CREATE } from "../content/create";
+import { fill, MATERIAL, gameTitle } from "../content/create";
+import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
 
 interface Pkg {
   id: string;
@@ -31,6 +31,9 @@ declare global {
 }
 interface State {
   v: 1;
+  questionCount: number;
+  customPhoto: string;
+  customVoice: string;
   step: number;
   /** Screen inside a step: the story question in step 3, date or host in step 4. */
   sub: number;
@@ -69,7 +72,8 @@ function init(root: HTMLElement, data: Data) {
 
   const blank = (): State => ({
     v: 1,
-    step: 0,
+    questionCount: 8, customPhoto: "", customVoice: "",
+    step: 1,
     sub: 0,
     eventId: "",
     name: "",
@@ -81,7 +85,7 @@ function init(root: HTMLElement, data: Data) {
     choices: {},
     photos: {},
     details: { date: "", guests: "" },
-    host: "auto",
+    host: "ido",
     pkg: "basic",
     email: "",
     consent: false,
@@ -112,6 +116,18 @@ function init(root: HTMLElement, data: Data) {
         const s = JSON.parse(raw) as State;
         if (s && s.v === 1) {
           const st = { ...blank(), ...s };
+          if (!s.questionCount) {
+            for (const [id, choice] of Object.entries(st.choices || {})) {
+              if (st.modes[id] === "choice") st.answers[id] = [choice.q, ...choice.answers.map((answer, index) => `${index === choice.correct ? "Correct: " : ""}${answer}`)].filter(Boolean).join("\n");
+            }
+            st.modes = {};
+            const selected = data.events.find(e => e.id === st.eventId);
+            const current = selected?.override?.prompts || data.shapes[selected?.shape || "person"].prompts;
+            const ids = new Set([...current.map(p => p.id), "extra"]);
+            const earlier = Object.entries(st.answers).filter(([id,text]) => !ids.has(id) && text.trim()).map(([,text]) => text);
+            if (earlier.length) st.answers.extra = [st.answers.extra, "Earlier draft notes:", ...earlier].filter(Boolean).join("\n\n");
+          }
+          if (st.host === "auto") st.host = "ido";
           if (Array.isArray(st.photos)) st.photos = {}; // drafts from the older photo screens
           return st;
         }
@@ -143,7 +159,7 @@ function init(root: HTMLElement, data: Data) {
     return { ...sc, prompts: [...sc.prompts, c.more.extra] };
   };
   const subjectName = () => state.name.trim() || c.ui.someone;
-  const target = () => event()?.target ?? 9;
+  const target = () => state.questionCount;
 
   // ---------- material meter ----------
   const modeOf = (id: string) => state.modes[id] || "free";
@@ -154,9 +170,6 @@ function init(root: HTMLElement, data: Data) {
   /** A story is usable when it has text (free mode) or a complete question with four answers (choice mode). */
   const isDone = (id: string) =>
     modeOf(id) === "choice" ? choiceDone(id) : (state.answers[id] || "").trim().length >= data.material.minChars;
-  function answeredPrompts(): Prompt[] {
-    return shape().prompts.filter((p) => isDone(p.id));
-  }
   function questionsReady(): number {
     const m = data.material;
     let n = 0;
@@ -174,10 +187,10 @@ function init(root: HTMLElement, data: Data) {
 
   // ---------- navigation ----------
   /** Step 3: one screen per story question (the last one is "anything else?"). Every other step is one screen. */
-  const subCount = (step: number) => (step === 3 ? shape().prompts.length : 1);
-  const need = () => Math.max(0, data.material.minPrompts - answeredPrompts().length);
+  const subCount = (step: number) => (step === 3 ? shape().prompts.length + 1 : 1);
   function show(step: number, sub = 0, push = true) {
-    step = Math.max(0, Math.min(MAX_STEP, step));
+    activeRec?.stop();
+    step = Math.max(1, Math.min(MAX_STEP, step));
     if (step >= 2 && !state.eventId) step = 1;
     if (step === 6 && !state.orderId) step = 5;
     sub = Math.max(0, Math.min(subCount(step) - 1, sub));
@@ -197,11 +210,6 @@ function init(root: HTMLElement, data: Data) {
   }
   function forward() {
     if (state.sub < subCount(state.step) - 1) return show(state.step, state.sub + 1);
-    if (state.step === 3 && need() > 0) {
-      $("[data-more-need-text]")!.textContent = fill(c.stories.needMore, { n: need() });
-      $<HTMLElement>("[data-more-need]")!.hidden = false;
-      return;
-    }
     show(state.step + 1);
   }
   const backward = () => (state.sub > 0 ? show(state.step, state.sub - 1) : show(state.step - 1, subCount(state.step - 1) - 1));
@@ -215,14 +223,17 @@ function init(root: HTMLElement, data: Data) {
     bar.hidden = step === 0 || step === 6;
     // on wide screens step 5 pays from the order summary, so the bar hides its button there (CSS reads this)
     bar.dataset.step = String(step);
-    $<HTMLElement>("[data-bar-meter]")!.hidden = step !== 3;
+    $<HTMLElement>("[data-bar-meter]")!.hidden = true;
+    const back = $<HTMLButtonElement>("[data-bar-back]")!;
+    back.textContent = step === 1 ? "Reset" : c.back;
+    back.disabled = step === 1 && !hasDraft();
     barNext.dataset.next = String(step);
     barNext.setAttribute("aria-disabled", "false");
     barSkip.hidden = true;
     barNext.hidden = step === 1 && !state.eventId;
     barNext.textContent = step === 4 ? c.details.cta : step === 5 ? orderLabel() : c.next;
   }
-  $<HTMLElement>("[data-bar-back]")!.addEventListener("click", backward);
+  $<HTMLElement>("[data-bar-back]")!.addEventListener("click", () => state.step === 1 ? resetDraft() : backward());
   const barSkip = $<HTMLButtonElement>("[data-bar-skip]")!;
   barSkip.addEventListener("click", forward);
 
@@ -233,11 +244,14 @@ function init(root: HTMLElement, data: Data) {
     // every screen counts the same, so the line moves on each "next"
     let done = 0;
     let total = 0;
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 2; i <= 5; i++) {
       if (i < step) done += subCount(i);
       total += subCount(i);
     }
-    const pct = Math.round(((done + state.sub + 1) / total) * 100);
+    const count = $<HTMLElement>("[data-step-count]")!;
+    count.hidden = step < 2 || step > 5;
+    count.textContent = `Step ${done + state.sub + 1} of ${total}`;
+    const pct = step === 1 ? 0 : Math.round(((done + state.sub + 1) / total) * 100);
     nav.setAttribute("aria-valuenow", String(pct));
     $<HTMLElement>("[data-progress-bar]")!.style.width = `${pct}%`;
   }
@@ -261,6 +275,7 @@ function init(root: HTMLElement, data: Data) {
 
   // ---------- 1: events ----------
   function renderEvents() {
+    if (state.step === 1) $<HTMLButtonElement>("[data-bar-back]")!.disabled = !hasDraft();
     $$<HTMLButtonElement>("[data-event]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.event === state.eventId)));
   }
 
@@ -276,7 +291,7 @@ function init(root: HTMLElement, data: Data) {
   }
   /** The default title is only a placeholder (grey, behind the field). The field holds text only if the creator typed one. */
   function defaultTitle() {
-    return fill(shape().title, { name: state.name.trim() || "..." });
+    return gameTitle(state.eventId, state.name, state.extra);
   }
   function syncTitle() {
     if (!state.titleEdited) state.title = defaultTitle();
@@ -322,6 +337,7 @@ function init(root: HTMLElement, data: Data) {
   });
   extraIn.addEventListener("input", () => {
     state.extra = extraIn.value;
+    syncTitle();
     save();
   });
 
@@ -358,6 +374,16 @@ function init(root: HTMLElement, data: Data) {
       committedInit = true;
     }
     const all = shape().prompts;
+    const media = state.sub === all.length;
+    $<HTMLElement>("[data-media-step]")!.hidden = !media;
+    promptsEl.hidden = media;
+    if (media) {
+      $("[data-story-title]")!.textContent = event()?.shape === "group" ? `Add a few pictures of ${subjectName()}` : `Add a few pictures from ${subjectName()}'s past`;
+      $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize. Optional.";
+      $<HTMLElement>("[data-story-tip]")!.hidden = true;
+      renderGallery();
+      return;
+    }
     const cur = all[state.sub];
     const isExtra = cur.id === c.more.extra.id;
     const hub = false;
@@ -380,7 +406,7 @@ function init(root: HTMLElement, data: Data) {
       box.dataset.answered = String(answered);
       box.dataset.prompt = p.id;
       const label = fill(p.label, { name: subjectName() });
-      const choice = modeOf(p.id) === "choice";
+      const choice = false;
       const cv = state.choices[p.id] || { q: "", answers: ["", "", "", ""], correct: -1 };
       // the suggested question is only a grey hint: an older draft that stored it as text shows it as a hint too
       const typedQ = cv.q.trim() === label ? "" : cv.q;
@@ -412,15 +438,14 @@ function init(root: HTMLElement, data: Data) {
             <textarea class="in-textarea" id="pt-${p.id}" placeholder="${esc(p.placeholder)}" aria-label="${esc(label)}">${esc(state.answers[p.id] || "")}</textarea>
             <div class="in-answer__tools">
               <button type="button" class="in-tool in-mic" aria-pressed="false" data-mic="${p.id}" hidden></button>
-              ${attach}
-              <span class="in-answer__hint">${SR ? c.stories.toolsHint : c.stories.photoAttach}</span>
+
             </div>
           </div>`
           }
           <p class="in-err" role="alert" data-attach-err hidden></p>
           ${choice ? "" : `<p class="in-rec__heard" data-mic-heard="${p.id}" aria-live="polite"></p>
           <p class="in-err" role="alert" data-mic-err="${p.id}" hidden></p>`}
-          <button type="button" class="in-switch" data-pswitch="${p.id}" data-to="${choice ? "free" : "choice"}">${choice ? c.stories.toFree : c.stories.toChoice}</button>
+
         </div>`;
       promptsEl.append(box);
       if (!choice) setupMic(box, p.id);
@@ -545,22 +570,10 @@ function init(root: HTMLElement, data: Data) {
   });
 
   function renderMeter() {
-    const ready = questionsReady();
-    const t = target();
-    const text = $("[data-meter-text]");
-    if (text) text.textContent = fill(c.stories.counter, { n: ready, total: t });
-    const meterBar = $<HTMLElement>("[data-meter-bar]");
-    if (meterBar) meterBar.style.width = `${(ready / t) * 100}%`;
+    $<HTMLElement>("[data-bar-meter]")!.hidden = true;
     if (state.step !== 3) return;
-    // the meter shows once there is something to count; "continue" lights up once this screen has an answer
-    $<HTMLElement>("[data-bar-meter]")!.hidden = ready === 0;
-    const id = shape().prompts[state.sub].id;
-    const has = isDone(id) || !!state.photos[id];
-    barNext.textContent = c.next;
-    barNext.setAttribute("aria-disabled", String(!has));
-    barSkip.hidden = has;
-    if (id === c.more.extra.id) $("[data-story-count]")!.textContent = fill(c.more.unlocked, { n: ready, name: subjectName() });
-    if (need() === 0) $<HTMLElement>("[data-more-need]")!.hidden = true;
+    barNext.setAttribute("aria-disabled", "false");
+    barSkip.hidden = state.sub === shape().prompts.length;
   }
 
   // voice input (Web Speech API). Hidden where the browser does not support it.
@@ -654,21 +667,25 @@ function init(root: HTMLElement, data: Data) {
     hostsEl.innerHTML = data.hosts
       .map(
         (h) => `<button type="button" class="in-host" role="radio" aria-checked="${state.host === h.id}" data-host="${h.id}">
-          ${h.image ? `<img src="${h.image}" alt="" width="520" height="650" loading="lazy" />` : `<span class="in-host__ph" aria-hidden="true">🎲</span>`}
+          ${h.image ? `<img src="${h.image}" alt="" width="520" height="650" loading="lazy" />` : `<span class="in-host__ph" aria-hidden="true">＋</span>`}
           <span class="in-host__info"><span class="in-host__tick" aria-hidden="true"></span><span><strong>${esc(h.name)}</strong><span>${esc(h.line)}</span></span></span>
         </button>`,
       )
       .join("");
     showHostLine();
+    renderCustomHost();
   }
   function showHostLine() {
+    if (state.host === "auto") state.host = "ido";
     const h = data.hosts.find((x) => x.id === state.host);
     $("[data-host-line]")!.textContent = h ? `${h.name}: ${h.line}` : "";
   }
   root.addEventListener("click", (e) => {
     const h = (e.target as HTMLElement).closest<HTMLElement>("[data-host]");
     if (!h) return;
-    state.host = h.dataset.host || "auto";
+    state.host = h.dataset.host || "ido";
+    renderCustomHost();
+    autoPackage();
     $$<HTMLElement>("[data-host]").forEach((b) => b.setAttribute("aria-checked", String(b === h)));
     showHostLine();
     save();
@@ -717,10 +734,11 @@ function init(root: HTMLElement, data: Data) {
     orderErr.hidden = true;
     setEmailErr(false);
     setConsentErr(false);
+    autoPackage();
     renderPkg();
   }
   function renderPkg() {
-    $$<HTMLInputElement>("[data-pkg]").forEach((r) => (r.checked = r.value === pkg().id));
+    $$<HTMLInputElement>("[data-pkg]").forEach((r) => { r.checked = r.value === pkg().id; r.disabled = requiresVip(); });
     $("[data-price]")!.textContent = pkg().price;
     $("[data-order-item]")!.textContent = fill(c.order.item, { name: pkg().name });
     $("[data-order-item-price]")!.textContent = pkg().price;
@@ -747,9 +765,7 @@ function init(root: HTMLElement, data: Data) {
 
   /** Attached photos in question order; `field` is the form field the file travels in (photo-1 … photo-5). */
   function photoList() {
-    return shape()
-      .prompts.filter((p) => photoFiles.has(p.id))
-      .map((p, i) => ({ id: p.id, field: `photo-${i + 1}`, label: fill(p.label, { name: subjectName() }), name: state.photos[p.id], file: photoFiles.get(p.id)!.file }));
+    return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event photo ${i+1}`, name: photo.file.name, file: photo.file}));
   }
   function brief() {
     const d = state.details;
@@ -771,9 +787,10 @@ function init(root: HTMLElement, data: Data) {
       logistics: { date: d.date || null, guests: d.guests ? Number(d.guests) : null },
       contact: { email: state.email.trim() },
       host: state.host,
+      customHost: state.host === "custom" ? { photo: state.customPhoto, voice: state.customVoice } : null,
       questionCount: target(),
       materialReady: questionsReady(),
-      consent: { factsAndPhotos: state.consent },
+
     };
   }
   function briefText(): string {
@@ -811,8 +828,9 @@ function init(root: HTMLElement, data: Data) {
   orderForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (sending) return;
+    if (state.host === "custom" && !customPhotoFile) { orderErr.textContent = "Please choose your host photo again before paying."; orderErr.hidden = false; return; }
     const badEmail = !emailIn.value.trim() || !emailIn.validity.valid;
-    const noConsent = !consentIn.checked;
+    const noConsent = false;
     setEmailErr(badEmail);
     setConsentErr(noConsent);
     if (badEmail || noConsent) {
@@ -849,6 +867,13 @@ function init(root: HTMLElement, data: Data) {
         const blob = await shrink(x.file);
         fd.append(x.field, blob, blob === x.file ? x.file.name : x.file.name.replace(/\.[^.]*$/, "") + ".jpg");
       }
+      if (state.host === "custom" && customPhotoFile) {
+        const blob = await shrink(customPhotoFile);
+        fd.append("host-photo", blob, "host.jpg");
+        if (customVoiceFile) fd.append("host-voice", customVoiceFile);
+      }
+      const totalBytes = [...fd.values()].reduce((n, v) => n + (v instanceof Blob ? v.size : new Blob([v]).size), 0);
+      if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use smaller photos or a shorter voice sample.");
       const res = await fetch("/api/order", { method: "POST", body: fd });
       if (!res.ok) throw new Error(String(res.status));
       try {
@@ -869,7 +894,7 @@ function init(root: HTMLElement, data: Data) {
       } else show(6);
     } catch (x) {
       track("create_order_error", { error: String(x) });
-      orderErr.textContent = c.order.errSend;
+      orderErr.textContent = String(x).includes("uploads are too large") ? String(x).replace(/^Error: /, "") : c.order.errSend;
       orderErr.hidden = false;
     } finally {
       sending = false;
@@ -955,13 +980,17 @@ function init(root: HTMLElement, data: Data) {
       }
       if (nx.getAttribute("aria-disabled") === "true") return;
       if (from === 3) {
-        const id = shape().prompts[state.sub].id;
-        if (isDone(id)) commit(id);
+        const id = shape().prompts[state.sub]?.id;
+        if (id && isDone(id)) commit(id);
       }
       if (from === 2 && !state.name.trim()) {
         nameIn.setAttribute("aria-invalid", "true");
         $("#f-name-err")!.hidden = false;
         nameIn.focus();
+        return;
+      }
+      if (from === 4 && state.host === "custom" && !customPhotoFile) {
+        $("[data-host-error]")!.textContent = "Upload a host photo to continue, or choose a character.";
         return;
       }
       forward();
@@ -977,7 +1006,7 @@ function init(root: HTMLElement, data: Data) {
       state = blank();
       photoFiles.clear();
       save();
-      show(0);
+      show(1);
       return;
     }
   });
@@ -992,6 +1021,114 @@ function init(root: HTMLElement, data: Data) {
     return m ? [Number(m[1]), Number(m[2] || 0)] : [state.step, state.sub];
   }
 
+
+  let customPhotoFile: File | null = null;
+  let customVoiceFile: File | null = null;
+  let customPhotoUrl = "";
+  let mediaGeneration = 0;
+  const requiresVip = () => target() > 8 || (state.host === "custom" && !!state.customPhoto);
+  function autoPackage() { state.pkg = requiresVip() ? "vip" : "basic"; }
+  function hasDraft() { return !!(state.eventId || state.name || state.extra || state.email || Object.keys(state.answers).length || Object.keys(state.photos).length || state.customPhoto || state.customVoice); }
+  function resetDraft() {
+    if (!hasDraft() || !window.confirm("Reset your game? All entered details and uploads will be removed.")) return;
+    activeRec?.stop(); mediaGeneration++;
+    for (const photo of photoFiles.values()) URL.revokeObjectURL(photo.url);
+    photoFiles.clear(); URL.revokeObjectURL(customPhotoUrl); customPhotoUrl = "";
+    customPhotoFile = customVoiceFile = null;
+    committed.clear(); tracked.clear(); committedInit = false;
+    state = blank();
+    orderForm.reset();
+    root.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach(el => el.value = "");
+    try { localStorage.removeItem(ORDER_KEY); } catch {}
+    void persistMedia();
+    show(1);
+  }
+  function renderGallery() {
+    $("[data-gallery]")!.innerHTML = Object.entries(state.photos).map(([id, name]) => `<div>${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}">Remove</button></div>`).join("");
+    $<HTMLInputElement>("#question-count")!.value = String(target());
+  }
+  function renderCustomHost() {
+    $<HTMLElement>("[data-custom-host]")!.hidden = state.host !== "custom";
+    $<HTMLElement>("[data-voice-wrap]")!.hidden = !customPhotoFile;
+    $("[data-host-preview]")!.innerHTML = customPhotoUrl ? `<img src="${customPhotoUrl}" alt="Your custom host" /><button type="button" data-remove-host>Remove photo</button>` : "";
+    $("[data-voice-name]")!.textContent = state.customVoice;
+    $<HTMLElement>("[data-remove-voice]")!.hidden = !state.customVoice;
+  }
+  const countInput = $<HTMLInputElement>("#question-count")!;
+  function setCount(n: number) { state.questionCount = Math.max(1, Math.min(12, Math.round(n) || 8)); countInput.value = String(target()); autoPackage(); save(); }
+  countInput.addEventListener("change", () => setCount(Number(countInput.value)));
+  root.addEventListener("click", e => {
+    const t = e.target as HTMLElement;
+    const count = t.closest<HTMLElement>("[data-count-change]");
+    if (count) setCount(target() + Number(count.dataset.countChange));
+    const remove = t.closest<HTMLElement>("[data-gallery-remove]");
+    if (remove) { const id = remove.dataset.galleryRemove!; URL.revokeObjectURL(photoFiles.get(id)?.url || ""); photoFiles.delete(id); delete state.photos[id]; renderGallery(); save(); void persistMedia(); }
+    if (t.closest("[data-remove-host]")) { mediaGeneration++; customPhotoFile = customVoiceFile = null; state.customPhoto = state.customVoice = ""; URL.revokeObjectURL(customPhotoUrl); customPhotoUrl = ""; renderCustomHost(); autoPackage(); save(); void persistMedia(); }
+    if (t.closest("[data-remove-voice]")) { customVoiceFile = null; state.customVoice = ""; renderCustomHost(); save(); void persistMedia(); }
+  });
+  $<HTMLInputElement>("[data-gallery-input]")!.addEventListener("change", async e => {
+    const input = e.target as HTMLInputElement, generation = mediaGeneration;
+    const files = [...(input.files || [])]; input.value = "";
+    const error = $("[data-media-error]")!; error.textContent = "";
+    if (files.length + Object.keys(state.photos).length > 5) { error.textContent = "Choose up to 5 photos in total."; return; }
+    for (const file of files) try {
+      const readable = await readablePhoto(file, () => error.textContent = c.stories.photoConverting);
+      if (generation !== mediaGeneration) return;
+      if (photoFiles.size >= 5) break;
+      const id = crypto.randomUUID(); photoFiles.set(id, {file: readable, url: URL.createObjectURL(readable)}); state.photos[id] = readable.name;
+      error.textContent = ""; renderGallery(); save(); await persistMedia();
+    } catch { error.textContent = c.stories.photosBad; }
+  });
+  $<HTMLInputElement>("[data-host-photo]")!.addEventListener("change", async e => {
+    const input = e.target as HTMLInputElement, file = input.files?.[0], generation = ++mediaGeneration; input.value = "";
+    if (!file) return;
+    try {
+      const readable = await readablePhoto(file, () => {});
+      if (generation !== mediaGeneration) return;
+      URL.revokeObjectURL(customPhotoUrl); customPhotoFile = readable; customPhotoUrl = URL.createObjectURL(readable); state.customPhoto = readable.name;
+      $("[data-host-error]")!.textContent = ""; renderCustomHost(); autoPackage(); save(); await persistMedia();
+    } catch { $("[data-host-error]")!.textContent = c.stories.photosBad; }
+  });
+  $<HTMLInputElement>("[data-host-voice]")!.addEventListener("change", e => {
+    const input = e.target as HTMLInputElement, file = input.files?.[0]; input.value = "";
+    if (!file) return;
+    if (!/\.(mp3|mp4|wav)$/i.test(file.name) || file.size > 2 * 1024 * 1024) { $("[data-host-error]")!.textContent = "Choose an MP3, MP4 or WAV file up to 2 MB."; return; }
+    customVoiceFile = file; state.customVoice = file.name; $("[data-host-error]")!.textContent = ""; renderCustomHost(); save(); void persistMedia();
+  });
+  // Keep selected files with the local draft, rather than silently dropping them on reload.
+  const dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open("tadam-create-media", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("draft");
+    request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
+  });
+  let mediaWrites = Promise.resolve();
+  function persistMedia() {
+    const photos = [...photoFiles].map(([id,p]) => [id,p.file] as const), host = customPhotoFile, voice = customVoiceFile;
+    mediaWrites = mediaWrites.then(async () => {
+      const pack = async (file: File | null) => file ? {name:file.name,type:file.type,bytes:await file.arrayBuffer()} : null;
+      const media = {photos: await Promise.all(photos.map(async ([id,file]) => [id,await pack(file)])), host:await pack(host),voice:await pack(voice)};
+      const db = await dbPromise;
+      await new Promise<void>((resolve,reject) => {
+        const tx = db.transaction("draft", "readwrite");
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+        tx.objectStore("draft").put(media,"media");
+      });
+    }).catch(() => { $("[data-save]")!.textContent = "Uploads could not be saved in this browser. Keep this tab open."; });
+    return mediaWrites;
+  }
+  async function restoreMedia() {
+    try {
+      const generation = mediaGeneration, db = await dbPromise;
+      const media: any = await new Promise((resolve,reject) => { const r = db.transaction("draft").objectStore("draft").get("media"); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+      if (generation !== mediaGeneration) return;
+      const unpack = (p: any): File => p instanceof File ? p : new File([p.bytes],p.name,{type:p.type});
+      for (const [id,p] of media?.photos || []) if (state.photos[id] && !photoFiles.has(id)) { const file = unpack(p); photoFiles.set(id,{file,url:URL.createObjectURL(file)}); }
+      if (state.customPhoto && media?.host) { customPhotoFile = unpack(media.host); customPhotoUrl = URL.createObjectURL(customPhotoFile); }
+      if (state.customVoice && media?.voice) customVoiceFile = unpack(media.voice);
+      if (state.step === 3) renderStories(); if (state.step === 4) renderHosts();
+    } catch {}
+  }
+  void restoreMedia();
   show(state.step, state.sub, false);
 }
 

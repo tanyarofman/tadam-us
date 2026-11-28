@@ -95,15 +95,11 @@ const NICKNAMES = (pre: string) =>
 
 /** Birthday (any age): also the default for a person. About this birthday, past birthdays and this year. */
 const BIRTHDAY: Prompt[] = [
-  p("b-age", "How old is {name} turning?", "And one thing that is new at this age.", "For example: 9, and finally allowed to ride a bike to school"),
-  NICKNAMES("b"),
-  p("b-cake", "What is {name}'s dream birthday cake or meal?", "The flavor, the dish or the place they ask for every year.", "For example: chocolate cake with sprinkles, and pancakes in bed"),
-  p("b-past", "Which past birthday does everyone remember?", "A party, a surprise, a gift, something that went wrong.", "For example: the 6th birthday, when the bounce house deflated with all the kids inside"),
-  p("b-gift", "What is the best gift {name} ever got?", "A toy, a trip, something homemade, and who gave it.", "For example: a telescope from Grandpa, still on the windowsill"),
-  p("b-favs", "What is {name} into right now?", "Pick two or three: a food, a show, a song, a game, a team. Not sure? Skip and come back.", "For example: mac and cheese, a racing show, and the same playlist on repeat"),
-  p("b-year", "What happened in {name}'s life since the last birthday?", "Something new, a win, a change, a first time.", "For example: started a new school, joined a league, and learned to make pancakes"),
-  p("b-wish", "What would {name} wish for when blowing out the candles?", "A dream, a trip, something they keep asking for. A good guess is fine.", "For example: a puppy, for the fifth year in a row"),
-  p("b-people", "Who will be at the party, and how do they know {name}?", "Family, friends, classmates. First names are enough, and only people who will be happy to be in the game.", "For example: cousins Mia and Leo, and his best friend from soccer, Sam"),
+  p("b-about", "Tell us a little about {name}", "What do they like? Their hobbies, talents (including what they think they're good at), job, studies or collections.", "For example: Emma studies design, collects vinyl records and thinks she makes the world's best pancakes."),
+  p("b-favorites", "What are {name}'s favorite things?", "Favorite movie, team, book, TV show, song, player, food, person, PlayStation game or places.", "For example: Friends, Taylor Swift, the Lakers, sushi and weekends at the beach."),
+  p("b-people", "Who will be at the party, and how do they know {name}?", "Names of brothers, sisters, mom, dad and friends. First names are enough, and only people who will be happy to be in the game.", "For example: Mom Sarah, Dad Mark, sister Lily and college friends Ben and Mia."),
+  p("b-year", "What happened in {name}'s life since the last birthday?", "A new friend or partner, a new job or home, a big change, an unusual win or a memorable trip.", "For example: Emma moved to Boston, adopted Milo the cat and finally finished her first half marathon."),
+  p("b-now", "What is {name} into right now?", "What might they wish for when they blow out the candles? What do they spend their time on, keep asking for or talk about most?", "For example: Learning guitar, planning a trip to Japan and asking everyone for a puppy."),
 ];
 
 /** Milestone birthday (30, 40, 50 and up): the decades of a life. */
@@ -158,7 +154,7 @@ const BACHELOR: Prompt[] = [
   p("h-future", "What is {name} looking forward to after the wedding?", "The honeymoon, a dog, who will do the cooking.", "For example: two weeks in Greece, and Sam doing all the cooking"),
 ];
 
-/** Bridal or baby shower: the news, the partner and what is coming. */
+/** Baby shower: the news, the partner and what is coming. */
 const SHOWER: Prompt[] = [
   p("s-occasion", "What are we celebrating for {name}?", "The wedding or the baby, and roughly when.", "For example: a baby girl, due in March"),
   p("s-partner", "Who is {name}'s partner, and how did they meet?", "First name and the short version of the story.", "For example: Chris. They met at a friend's barbecue and argued about the music"),
@@ -261,7 +257,7 @@ export const EVENTS: EventTile[] = [
   { id: "bar-bat", label: "Bar or bat mitzvah", shape: "person", icon: "✡️", target: 12, override: { prompts: MITZVAH } },
   { id: "farewell", label: "Farewell or retirement", shape: "person", icon: "👋", target: 12, override: { prompts: FAREWELL } },
   { id: "bachelor", label: "Bachelor or bachelorette party", shape: "person", icon: "🥂", target: 12, override: { prompts: BACHELOR } },
-  { id: "shower", label: "Bridal or baby shower", shape: "person", icon: "🎁", target: 12, override: { prompts: SHOWER } },
+  { id: "shower", label: "Baby shower", shape: "person", icon: "🎁", target: 12, override: { prompts: SHOWER } },
   { id: "wedding", label: "Wedding", shape: "couple", icon: "💍", target: 12 },
   { id: "anniversary", label: "Anniversary", shape: "couple", icon: "💞", target: 12, override: { prompts: ANNIVERSARY } },
   { id: "family", label: "Family gathering", shape: "group", icon: "👨‍👩‍👧‍👦", target: 12 },
@@ -270,7 +266,7 @@ export const EVENTS: EventTile[] = [
   { id: "toast", label: "Office party", shape: "group", icon: "🍾", target: 12, override: COMPANY },
 ];
 
-const LEAD = "One question at a time. Short answers are fine. Not sure? Skip it: everything saves, so you can come back later.";
+const LEAD = "Not sure? Skip it. Everything is saved and you can come back to it later.";
 
 /** The wording for a person, a couple and a group; the questions are the default event's (birthday, wedding, family). */
 export const SHAPES: Record<Shape, ShapeConfig> = {
@@ -289,7 +285,7 @@ export const SHAPES: Record<Shape, ShapeConfig> = {
     prompts: BIRTHDAY,
   },
   couple: {
-    nameLabel: "What are the two of them called?",
+    nameLabel: "What is the couple's name?",
     namePlaceholder: "For example: Dana and Ben",
     nameHelp: "Both names, the way the guests know them.",
     extraLabel: "How long together? (optional)",
@@ -324,11 +320,11 @@ export const SHAPES: Record<Shape, ShapeConfig> = {
  * VIP can also have a custom host, set up by email (CLAUDE.md, "Hosts and demo artwork").
  */
 export const HOSTS: Host[] = [
-  { id: "auto", name: "Pick for me", line: "We match a host to the event", image: "" },
   { id: "ido", name: "Ethan", line: "The classic host, in the blue studio", image: "/create/hosts/ido.webp" },
   { id: "cartoon", name: "Goldie", line: "A cartoon character with a lot of personality", image: "/create/hosts/cartoon.webp" },
   { id: "noa", name: "Nora", line: "Young, light and at your pace", image: "/create/hosts/noa.webp" },
   { id: "lian", name: "Lily", line: "Creator style, in the orange studio", image: "/create/hosts/lian.webp" },
+  { id: "custom", name: "Create Your Own", line: "Upload a photo of someone you want to host the game. You must get their approval first!", image: "" },
   { id: "football", name: "Ray", line: "Finals energy, in the green studio", image: "/create/hosts/football.webp" },
 ];
 
@@ -409,15 +405,15 @@ export const CREATE = {
     extra: {
       id: "extra",
       label: "Anything else you have not told us?",
-      hint: "A story, a question of your own, or anything you want in the game. Optional.",
-      placeholder: "For example: every Thanksgiving he bakes the same pie, and nobody dares to tell him",
+      hint: "A funny story, a question of your own, or something you think should be asked about or mentioned in the game.",
+      placeholder: "For example: At the last party, the guest of honor sang every song with the wrong lyrics. Everyone still talks about it.",
     },
     extraQuestion: "Write your question here",
   },
 
   details: {
-    hostTitle: "Who hosts the game?",
-    hostLead: "Every host is included. You can also let us choose.",
+    hostTitle: "Select a host for the game",
+    hostLead: "Choose a character or create your own host.",
     cta: "Review the order",
   },
 
@@ -431,7 +427,7 @@ export const CREATE = {
     /** One line per package; {questions}, {participants}, {edits}, {linkDays} come from PACKAGES in pricing.ts. */
     packageSpecs: "{questions} questions · {participants} players · {edits} rounds of edits · link works {linkDays} days",
     vipBadge: "Your own host",
-    vipExtra: "We set up your own host with you by email.",
+    vipExtra: "More questions, more guests and the option to create your own host.",
     summaryTitle: "Your order",
     item: "{name} game",
     priceLabel: "Total",
@@ -473,3 +469,42 @@ export const CREATE = {
     contact: "Questions? Email us",
   },
 };
+
+const eventDetails: Record<string, Partial<ShapeConfig>> = {
+  birthday: { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: BIRTHDAY },
+  "round-birthday": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 60", prompts: BIRTHDAY },
+  "bar-bat": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: [MITZVAH[5], MITZVAH[6], MITZVAH[1], MITZVAH[7], MITZVAH[3]] },
+  farewell: { extraLabel: "Role or position (optional)", extraPlaceholder: "For example: Head of finance", prompts: [FAREWELL[2], FAREWELL[3], FAREWELL[4], FAREWELL[5], FAREWELL[8]] },
+  bachelor: { extraLabel: "Future spouse name (optional)", extraPlaceholder: "For example: Sam", prompts: [BACHELOR[1], BACHELOR[6], BACHELOR[3], BACHELOR[2], BACHELOR[8]] },
+  shower: { extraLabel: "Parents name (optional)", extraPlaceholder: "For example: Emma and Sam", prompts: [
+    p("baby-about", "Tell us about {name} and the baby on the way", "Due date, what the parents enjoy and anything they are happy to share.", "For example: Emma and Sam are expecting their first baby in March and love hiking."),
+    p("baby-favorites", "What are their favorite things right now?", "Cravings, comfort shows, songs or favorite places.", "For example: Pickles, nature documentaries and Sunday walks."),
+    SHOWER[3],
+    p("baby-news", "How did they share the baby news?", "Who heard first, reactions and memorable moments from the pregnancy.", "For example: They surprised Grandma with a tiny pair of shoes at dinner."),
+    p("baby-plans", "What are they looking forward to?", "Nursery plans, family traditions and hopes for parenthood. Only share what they are comfortable sharing.", "For example: A jungle-themed nursery and reading bedtime stories together.") ] },
+  wedding: { prompts: [WEDDING[0], WEDDING[5], WEDDING[4], WEDDING[2], WEDDING[8]] },
+  anniversary: { prompts: [ANNIVERSARY[0], ANNIVERSARY[5], ANNIVERSARY[3], ANNIVERSARY[6], ANNIVERSARY[7]] },
+  family: { namePlaceholder: "For example: The Miller family", extraPlaceholder: "For example: Thanksgiving", prompts: [FAMILY[1], FAMILY[3], FAMILY[0], FAMILY[5], FAMILY[2]] },
+  reunion: { namePlaceholder: "For example: Class of 04'", extraPlaceholder: "For example: 20 years reunion!", prompts: REUNION.slice(0,5) },
+  teambuilding: { nameLabel: "What is the company or team called?", namePlaceholder: "For example: Apple", extraPlaceholder: "For example: Team building", prompts: [TEAM[0], TEAM[4], TEAM[1], TEAM[2], TEAM[8]] },
+  toast: { namePlaceholder: "For example: Apple", extraPlaceholder: "For example: End-of-year party", prompts: [COMPANY.prompts![3], COMPANY.prompts![5], COMPANY.prompts![2], COMPANY.prompts![1], COMPANY.prompts![8]] },
+};
+for (const event of EVENTS) event.override = { ...event.override, ...eventDetails[event.id] };
+HOSTS.sort((a, b) => Number(a.id === "custom") - Number(b.id === "custom"));
+
+export function ordinal(age: string): string {
+  if (!/^\d+$/.test(age.trim())) return age.trim();
+  const n = Number(age), last = n % 100;
+  return `${n}${last >= 11 && last <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th")}`;
+}
+export function gameTitle(event: string, name: string, extra: string): string {
+  const x = name.trim() || "...", y = extra.trim();
+  if (["birthday", "round-birthday"].includes(event)) return y ? `${x}'s ${ordinal(y)} Birthday Party Quiz!` : `${x} Birthday Party Quiz!`;
+  if (event === "bar-bat") return `${x}'s ${y === "12" ? "Bat Mitzvah Party Quiz!" : y === "13" ? "Bar Mitzvah Party" : "Mitzvah Party Quiz!"}`;
+  if (event === "farewell") return `${x}'s Retirement Party Quiz!`;
+  if (event === "bachelor") return y ? `${x} and ${y} Are Getting Married Party Quiz!` : `${x} Is Getting Married Party Quiz!`;
+  if (event === "shower") return `${x}'s Baby Shower Quiz!`;
+  if (event === "wedding") return `${x} Wedding Party Quiz!`;
+  if (event === "anniversary") return `${x} Anniversary Quiz!`;
+  return y ? `${x}'s ${y} Quiz!` : `${x} Quiz!`;
+}

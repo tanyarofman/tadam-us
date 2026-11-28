@@ -38,3 +38,10 @@ Production build and Astro check pass (one existing Person.astro hint).
 All 12 unit checks and 13 browser checks pass: the full flow across desktop
 Chrome/Firefox and mobile Chrome/WebKit, plus saved-draft migration in Chrome.
 Older answers from removed questions are retained in the editable final notes.
+
+Follow-up spacing review: moved the step counter into the header opposite the
+logo, retained the save status beneath it, increased top padding to 24px and
+reduced the progress-area gaps. Grouped the first field's heading and input with
+a 12px gap so the adjacent optional-field label cannot push the input away from
+its title. The first step now starts closer to the progress bar. Build passes;
+desktop and 390px mobile layouts visually checked. Updated the same PR #87 preview.

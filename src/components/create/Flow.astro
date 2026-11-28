@@ -46,14 +46,16 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <a href="/" class="in-logo" aria-label={c.ui.home}>
         <img src={logo.src} alt={c.ui.brand} width={logo.w} height={logo.h} />
       </a>
-      <span class="in-save" data-save role="status" aria-live="polite"></span>
+      <div class="in-top__meta">
+        <p class="in-step-count" data-step-count aria-live="polite" hidden></p>
+        <span class="in-save" data-save role="status" aria-live="polite"></span>
+      </div>
     </header>
 
     <div class="in-progress" data-progress role="progressbar" aria-label={c.ui.progress} aria-valuemin="0" aria-valuemax="100" hidden>
       <i data-progress-bar></i>
     </div>
 
-    <p class="in-step-count" data-step-count aria-live="polite" hidden></p>
     <!-- 1: event -->
     <section class="in-step" data-step="1" aria-labelledby="h1" hidden>
       <h2 class="display h-card" id="h1" tabindex="-1">{c.event.title}</h2>
@@ -71,8 +73,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
 
     <!-- 2: who -->
     <section class="in-step in-who" data-step="2" aria-labelledby="h2" hidden>
-      <h2 class="display h-card" id="h2" tabindex="-1"><label for="f-name" data-t="nameLabel"></label></h2>
       <div class="in-field in-who__name">
+        <h2 class="display h-card" id="h2" tabindex="-1"><label for="f-name" data-t="nameLabel"></label></h2>
         <input id="f-name" class="in-input in-input--big" type="text" autocomplete="off" maxlength="48" aria-describedby="f-name-err" />
         <p class="in-err" id="f-name-err" role="alert" hidden>{c.who.required}</p>
       </div>
@@ -2456,7 +2458,16 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .intake .in-bar__back:disabled { opacity: .4; cursor: default; }
   .intake .in-input, .intake .in-textarea, .intake .in-answer .in-textarea { font-size: 1.3rem; }
   .intake .in-answer__tools { justify-content: flex-end; }
-  .in-step-count { text-align: center; margin: -10px 0 0; color: var(--text-muted); }
+  .intake { padding-top: 24px; row-gap: 14px; }
+  .in-top { justify-content: space-between; }
+  .in-top__meta { margin-inline-start: auto; text-align: right; display: grid; gap: 2px; }
+  .in-top__meta .in-save { font-size: .85rem; }
+  .in-step-count { text-align: right; margin: 0; color: var(--text-muted); }
+  .intake .in-progress { margin-top: 0; }
+  .intake .in-who { row-gap: 24px; align-content: start; padding-top: clamp(24px, 7vh, 56px); }
+  .intake .in-who__name { gap: 12px; }
+  .intake .in-who__name h2 { margin: 0; }
+  .intake .in-who__name h2 label { font: inherit; }
   .intake .in-hosts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
   .intake .in-host__info span span { display: block; }
   .intake .in-host__info { padding: 12px; }

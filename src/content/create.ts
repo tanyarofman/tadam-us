@@ -363,8 +363,8 @@ export const CREATE = {
 
   who: {
     titleLabel: "Game title",
-    titleEdit: "Change the game title",
-    screenNote: "This is how the game opens on the big screen",
+    titleEdit: "Edit",
+    screenNote: "Your Game's Name",
     required: "Write a name to continue",
   },
 

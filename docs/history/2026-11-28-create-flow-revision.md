@@ -45,3 +45,9 @@ reduced the progress-area gaps. Grouped the first field's heading and input with
 a 12px gap so the adjacent optional-field label cannot push the input away from
 its title. The first step now starts closer to the progress bar. Build passes;
 desktop and 390px mobile layouts visually checked. Updated the same PR #87 preview.
+
+Follow-up: moved the existing automatic-save status from the header to the
+horizontal center of the footer. Compact mobile button sizing keeps Back, Skip,
+the save message and Continue separate even at 320px. Renamed the preview caption
+to “Your Game's Name”, increased it to 1.3rem bold, and shortened the edit button
+to “Edit”. Build passes; first and story steps visually checked at 320px.

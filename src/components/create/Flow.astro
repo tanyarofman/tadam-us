@@ -48,7 +48,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       </a>
       <div class="in-top__meta">
         <p class="in-step-count" data-step-count aria-live="polite" hidden></p>
-        <span class="in-save" data-save role="status" aria-live="polite"></span>
       </div>
     </header>
 
@@ -195,6 +194,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
         <div class="in-meter__bar" aria-hidden="true"><i data-meter-bar></i></div>
       </div>
       <div class="in-bar__row">
+        <span class="in-save in-bar__save" data-save role="status" aria-live="polite"></span>
         <button class="in-bar__back" type="button" data-bar-back>{c.back}</button>
         <button class="in-bar__skip" type="button" data-bar-skip hidden>{c.more.skip}</button>
         <button class="btn btn-buzzer in-bar__next" type="button" data-bar-next>{c.next}</button>
@@ -2454,20 +2454,21 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
 
 <style is:global>
   .intake .in-bar { padding-block: 20px calc(20px + env(safe-area-inset-bottom)); }
-  .intake .in-bar__row { align-items: center; min-height: 56px; }
+  .intake .in-bar__row { align-items: center; min-height: 56px; position: relative; }
+  .in-bar__save { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; text-align: center; font-size: .85rem; pointer-events: none; }
   .intake .in-bar__back:disabled { opacity: .4; cursor: default; }
   .intake .in-input, .intake .in-textarea, .intake .in-answer .in-textarea { font-size: 1.3rem; }
   .intake .in-answer__tools { justify-content: flex-end; }
   .intake { padding-top: 24px; row-gap: 14px; }
   .in-top { justify-content: space-between; }
   .in-top__meta { margin-inline-start: auto; text-align: right; display: grid; gap: 2px; }
-  .in-top__meta .in-save { font-size: .85rem; }
   .in-step-count { text-align: right; margin: 0; color: var(--text-muted); }
   .intake .in-progress { margin-top: 0; }
   .intake .in-who { row-gap: 24px; align-content: start; padding-top: clamp(24px, 7vh, 56px); }
   .intake .in-who__name { gap: 12px; }
   .intake .in-who__name h2 { margin: 0; }
   .intake .in-who__name h2 label { font: inherit; }
+  .intake .in-screen figcaption { font-size: 1.3rem; font-weight: 700; }
   .intake .in-hosts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
   .intake .in-host__info span span { display: block; }
   .intake .in-host__info { padding: 12px; }
@@ -2479,4 +2480,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-question-count input { width: 90px; text-align: center; }
   .in-question-count button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.6rem; }
   @media(max-width: 600px) { .intake .in-hosts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width: 600px) {
+    .intake .in-bar__row { gap: 8px; }
+    .intake .in-bar__next { min-width: 110px; padding-inline: 12px; font-size: 1.2rem; margin-inline-start: auto; }
+    .intake .in-bar__skip { margin-inline-start: 0; padding-inline: 4px; }
+    .in-bar__save { width: 64px; font-size: .8rem; line-height: 1.2; }
+  }
 </style>

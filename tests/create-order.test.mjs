@@ -11,7 +11,7 @@ const request = (brief, pkg='basic', attachments={}) => {
 test('titles use event details and English age endings',()=>{
   assert.equal(ordinal('11'),'11th'); assert.equal(ordinal('22'),'22nd'); assert.equal(ordinal('113'),'113th');
   assert.equal(gameTitle('bar-bat','Alex','12'),"Alex's Bat Mitzvah Party Quiz!");
-  assert.equal(gameTitle('bar-bat','Alex','13'),"Alex's Bar Mitzvah Party");
+  assert.equal(gameTitle('bar-bat','Alex','13'),"Alex's Bar Mitzvah Party Quiz!");
   assert.equal(gameTitle('bachelor','Alex','Sam'),'Alex and Sam Are Getting Married Party Quiz!');
   assert.equal(gameTitle('family','The Miller family','Thanksgiving'),"The Miller family's Thanksgiving Quiz!");
   for(const event of EVENTS) {

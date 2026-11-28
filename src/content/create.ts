@@ -500,7 +500,7 @@ export function ordinal(age: string): string {
 export function gameTitle(event: string, name: string, extra: string): string {
   const x = name.trim() || "...", y = extra.trim();
   if (["birthday", "round-birthday"].includes(event)) return y ? `${x}'s ${ordinal(y)} Birthday Party Quiz!` : `${x} Birthday Party Quiz!`;
-  if (event === "bar-bat") return `${x}'s ${y === "12" ? "Bat Mitzvah Party Quiz!" : y === "13" ? "Bar Mitzvah Party" : "Mitzvah Party Quiz!"}`;
+  if (event === "bar-bat") return `${x}'s ${y === "12" ? "Bat Mitzvah Party Quiz!" : y === "13" ? "Bar Mitzvah Party Quiz!" : "Mitzvah Party Quiz!"}`;
   if (event === "farewell") return `${x}'s Retirement Party Quiz!`;
   if (event === "bachelor") return y ? `${x} and ${y} Are Getting Married Party Quiz!` : `${x} Is Getting Married Party Quiz!`;
   if (event === "shower") return `${x}'s Baby Shower Quiz!`;

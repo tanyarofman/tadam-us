@@ -9,7 +9,7 @@ optional and no material threshold blocks checkout.
 Event labels, secondary fields, examples and generated titles follow the brief.
 Birthday ages use ordinal endings, including 11th/12th/13th. The bachelor title
 uses grammatical “Alex Is Getting Married” instead of the supplied “Alex's is”.
-The age-13 mitzvah title follows the supplied wording without “Quiz!”. Baby shower
+The age-13 mitzvah title is “X's Bar Mitzvah Party Quiz!” following Ilan's correction. Baby shower
 has its own pregnancy/parenthood prompts. Other events reuse relevant existing
 questions in the new shorter sequence. Historical question IDs remain stable.
 

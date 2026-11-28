@@ -19,8 +19,6 @@ faq:
 
 The rehearsal dinner is the calmest party of the wedding weekend: a smaller crowd, no schedule to keep, and time to actually talk. It's also where the funniest stories about the couple usually come out. Here are 25 ideas, from a backyard barbecue to a dinner cruise, and what to do besides eat.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is the purpose of a rehearsal dinner?
 
 A rehearsal dinner thanks the people who are part of the wedding and lets the two families get to know each other before the big day. It usually follows the ceremony rehearsal, the night before the wedding.

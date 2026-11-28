@@ -19,8 +19,6 @@ faq:
 
 Thirty is the first birthday that feels like a milestone and still feels like a party. Some people want a house full of friends, others want a quiet dinner and no fuss. Here are 30 ideas for both, from a dirty 30 party to a weekend away, and how to put their story at the center of the night.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is a good 30th birthday idea?
 
 A good 30th birthday idea matches the person: a big party for the social one, a dinner or a trip for the lowkey one. Choose the format first, then add one theme and one moment that's about them, like a toast or a game.

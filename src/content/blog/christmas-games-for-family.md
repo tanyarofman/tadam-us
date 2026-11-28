@@ -19,8 +19,6 @@ faq:
 
 Christmas is one of the few days when three generations sit in one room for hours. A few good games turn that time into the part everyone remembers: kids running for candy canes, grandparents beating teenagers at charades, and the gift everyone fights over in the swap. Here are 25 Christmas games for family, with the ages and supplies for each.
 
-[//]: # "Replace with a real story from a family Christmas, then delete the example scenario."
-
 ## What are some fun Christmas games to play with family?
 
 Choose games that mix ages and need little setup: a gift swap, a relay, a guessing game and a quick challenge or two. The table below lists 25 games with ages and supplies, and the sections after it explain how to play them.

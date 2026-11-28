@@ -20,8 +20,6 @@ faq:
 
 Not every New Year's Eve needs a ticket to a party. A night at home with the people you spent the year with can be the one you remember, as long as there's more to it than the TV and a countdown. Here are 15 New Year's Eve games, 20 questions about your year (not the year in the news), and a plan for the whole evening.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## When is New Year's Eve 2026?
 
 New Year's Eve 2026 falls on Thursday, December 31, and 2027 begins at midnight. New Year's Day, Friday, January 1, is a federal holiday, so most guests can stay up late.

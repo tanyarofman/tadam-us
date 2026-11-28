@@ -19,8 +19,6 @@ faq:
 
 Family trivia is one of the few games a grandmother, a teenager and a seven-year-old can play together. The secret is the mix: easy questions for kids, harder ones for adults and a round about the family that nobody else could answer. Here are 100 family trivia questions with answers, sorted into rounds.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is family trivia, and how do you play it?
 
 Family trivia is a quiz game for players of all ages, usually in teams that mix kids and adults. One person reads the questions, teams agree on an answer, and the team with the most points wins.

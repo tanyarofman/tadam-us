@@ -19,8 +19,6 @@ faq:
 
 Friendsgiving is Thanksgiving with the family you chose: a potluck, a long table and friends who already know each other's stories. That makes the best games the ones about the people at the table. Here are 20 Friendsgiving games, with the number of players and the supplies for each.
 
-[//]: # "Replace with a real story from a Friendsgiving, then delete the example scenario."
-
 ## What are some good games to play at a Friendsgiving party?
 
 The best Friendsgiving games use the potluck and the friendships: guess who brought each dish, hand out potluck awards, play most likely to and end with trivia about the group. Mix table games, team games and one game about the friends.

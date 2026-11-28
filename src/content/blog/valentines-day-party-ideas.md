@@ -19,8 +19,6 @@ faq:
 
 Valentine's Day isn't only a dinner for two. A party with friends, couples and singles is a warm way to spend a cold February night, and it takes less planning than you'd think. Here are 25 ideas, from games and food to a party at work and an anti-Valentine's night.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What do you do at a Valentine's Day party?
 
 You eat, play a game or two, and celebrate the people in the room, couples and friends alike. Most good parties have one shared moment, like a game, a toast or a quiz about the couples, that everyone talks about later.

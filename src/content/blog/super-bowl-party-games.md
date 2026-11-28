@@ -19,8 +19,6 @@ faq:
 
 Half the room at a Super Bowl party is watching every play, and the other half is there for the food, the commercials and each other. Good party games work for both. Here are 20 games for every stage of the night, a football trivia round about the rules, and no-money bets that keep everyone invested until the last whistle.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are fun games for a Super Bowl party?
 
 Choose one game for each part of the night: predictions before kickoff, squares or bingo during the quarters, and trivia at halftime. Make every game playable for people who don't follow football.

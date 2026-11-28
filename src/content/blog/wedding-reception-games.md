@@ -19,8 +19,6 @@ faq:
 
 Wedding receptions are long, and most of the time guests are eating, waiting or dancing. A good game fills the gap in between: ten minutes in which the whole room laughs at the same thing and learns something new about the couple. Here are 20 reception games, when to play each one, and how to keep them short.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are fun games to play at a wedding?
 
 The most fun wedding games are short, about the couple and easy to join: the shoe game, a trivia round about how they met, and table games guests can play between courses. Choose one main game for the whole room and two or three table games.

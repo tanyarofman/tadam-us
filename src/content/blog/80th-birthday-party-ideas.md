@@ -19,8 +19,6 @@ faq:
 
 Eighty is a birthday that gathers four generations: children, grandchildren, maybe great-grandchildren, and the friends who have been there for decades. The best 80th parties are comfortable and personal, built around their stories rather than a busy program. Here are 25 ideas, how to make the day easy for older guests, and how to celebrate eight decades of their life.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What do you do for an 80 year old's birthday party?
 
 Host a relaxed lunch or afternoon party with their family and oldest friends, their favorite food and a moment that tells their story. Keep it short and comfortable, with good seats, clear sound and an easy way to talk to everyone.

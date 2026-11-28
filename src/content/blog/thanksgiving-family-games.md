@@ -19,8 +19,6 @@ faq:
 
 Thanksgiving gives a family a whole day together: hours before the turkey is ready, a long meal, and the slow stretch before pie. A few good games fill those hours without anyone reaching for their phone. Here are 25 Thanksgiving family games for every age and every part of the day, plus 12 trivia questions about the holiday.
 
-[//]: # "Replace with a real story from a family Thanksgiving, then delete the example scenario."
-
 ## What are some fun games to play with family on Thanksgiving?
 
 Match the game to the time of day: active games before dinner, gratitude and question games at the table, and team games after the meal. The table lists 25 games with the ages and the best time for each.

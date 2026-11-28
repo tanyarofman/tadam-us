@@ -19,8 +19,6 @@ faq:
 
 Seventy is a birthday that brings everyone together: children and grandchildren, brothers and sisters, old friends from school, work and the neighborhood. The best 70th parties feel like the person, full of their stories, their music and their people. Here are 25 ideas, from a small family lunch to a big party, and how to tell the story of their seven decades.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What can you do for a 70th birthday?
 
 You can host a family lunch, a garden party, a dinner in a private room or a trip to somewhere they love. Pick what fits their energy and their circle, then add one personal moment, like toasts, a slideshow or a trivia game about their life.

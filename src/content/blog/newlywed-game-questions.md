@@ -19,8 +19,6 @@ faq:
 
 The newlywed game is simple: one partner answers a question about the other, and the room finds out whether they agree. It works because every question is really a small story about the couple. Here are 100 questions to choose from, sorted by crowd and occasion, and everything you need to host the game.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is the newlywed game and how do you play it?
 
 The newlywed game is a couples quiz: each partner answers questions about the other, and you count how many answers match. It is named after [the American TV game show The Newlywed Game](https://en.wikipedia.org/wiki/The_Newlywed_Game), which first aired in 1966.

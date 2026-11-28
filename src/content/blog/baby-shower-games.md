@@ -19,8 +19,6 @@ faq:
 
 Baby shower games have a reputation: diapers, melted chocolate and a lot of polite laughing. They don't have to be like that. The games guests remember are quick, a little funny and about the people having the baby. Here are 30 games, from the classics to the ones that work at a coed shower, and how many to actually play.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are the most popular baby shower games?
 
 The most popular baby shower games are baby photo match, guess the baby food, baby shower bingo, a which-parent quiz and the price is right with baby items. They're easy to set up, work for any size of group and need only printed cards or a few props.

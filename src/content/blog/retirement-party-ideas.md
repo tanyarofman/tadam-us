@@ -19,8 +19,6 @@ faq:
 
 A retirement party marks the end of decades of work and the start of something new. The best ones feel less like a farewell and more like a celebration: stories from the people who worked alongside the retiree, a few laughs and a look at what comes next. Here are 25 ideas, games for coworkers and family, and what to say.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What usually happens at a retirement party?
 
 Most retirement parties have food and drinks, a few speeches from colleagues and the boss, a gift, and a short speech from the retiree. Many add a slideshow of their career or a game about their years at work.

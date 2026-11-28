@@ -19,8 +19,6 @@ faq:
 
 Galentine's Day is a day to celebrate your friends, and it has grown from a TV joke into a real tradition. A Galentine's party can be a long brunch, a cozy night in or a night out, as long as it's about the women who've been there for you. Here are 25 ideas, from games and menus to favors and what to bring.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is a Galentine's party?
 
 A Galentine's party is a celebration of female friendship, held around Valentine's Day. Women get together, usually for brunch or a night in, to eat, laugh and tell each other what their friendship means.

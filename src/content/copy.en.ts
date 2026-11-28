@@ -263,6 +263,8 @@ export const COPY = {
       { label: "Our hosts", href: "/#hosts" },
       { label: "Pricing", href: "/#pricing" },
       { label: "FAQ", href: "/#faq" },
+      { label: "Party trivia game", href: "/party-trivia-game/" },
+      { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
       { label: "Blog", href: "/blog/" },
     ],
     legalLabel: "Legal",

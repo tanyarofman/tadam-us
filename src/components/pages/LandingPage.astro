@@ -1,0 +1,154 @@
+---
+/**
+ * Frame for the search landing pages (/party-trivia-game/, /compare/jackbox-kahoot/):
+ * header, H1, short answer box, the page body (slot), demo cards, the Create yours call to action,
+ * the FAQ (with FAQPage schema) and the footer. Article-like typography, like BlogArticle.astro.
+ */
+import Base from "../../layouts/Base.astro";
+import BlogHeader from "../blog/BlogHeader.astro";
+import Footer from "../Footer.astro";
+import { useCopy } from "../../content/copy";
+
+interface Props {
+  /** <title>, max 60 characters. */
+  seoTitle: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  /** The quotable 1 to 2 sentence answer shown under the H1. */
+  answer: string;
+  faq: { q: string; a: string }[];
+  /** Short id for analytics, e.g. "party-trivia-game". */
+  source: string;
+}
+const { seoTitle, description, eyebrow, h1, answer, faq, source } = Astro.props;
+const { copy, home } = useCopy(Astro.url);
+const demos = copy.demos;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: h1,
+    description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: copy.brand, url: new URL(home, Astro.site).href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: copy.brand, item: new URL(home, Astro.site).href },
+      { "@type": "ListItem", position: 2, name: h1, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+
+<Base title={seoTitle} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <BlogHeader />
+  <main class="container landing">
+    <header class="landing-head">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 class="display landing-title">{h1}</h1>
+      <p class="landing-answer">{answer}</p>
+      <div class="landing-actions">
+        <a class="btn btn-buzzer" href="/create" data-track="cta_create_click" data-source={`${source}:hero`}>
+          <span class="btn-dot" aria-hidden="true"></span>Create yours
+        </a>
+        <a class="landing-link" href="#try-demo">Play a demo first ↓</a>
+      </div>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <section class="landing-demos" id="try-demo" aria-labelledby="try-demo-title">
+      <h2 id="try-demo-title" class="display">Try a demo game</h2>
+      <p>{demos.sub} Open one on a computer or TV and join from your phone.</p>
+      <ul role="list">
+        {demos.items.map((d, i) => (
+          <li>
+            <a href={d.href} target="_blank" rel="noopener noreferrer" data-track="demo_open_big_screen" data-source={`${source}:demo-${i + 1}`}>
+              <img src={d.image} alt={d.alt} width="856" height="534" loading="lazy" decoding="async" />
+              <span class="demo-tag">{d.event}</span>
+              <span class="demo-name">{d.title}</span>
+              <span class="sr-only">{demos.newTab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <aside class="landing-cta">
+      <p class="display landing-cta-title">Make the game about your guest of honor</p>
+      <p>Add your stories and photos, pick a host, and play it on the big screen while everyone answers from their phone.</p>
+      <a class="btn btn-buzzer" href="/create" data-track="cta_create_click" data-source={`${source}:closing`}>
+        <span class="btn-dot" aria-hidden="true"></span>Create yours
+      </a>
+    </aside>
+
+    <section class="landing-faq" aria-labelledby="landing-faq-title">
+      <h2 id="landing-faq-title" class="display">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .landing { max-width: 860px; padding-block: 40px 72px; }
+  .landing-head { display: grid; gap: 18px; justify-items: start; margin-bottom: 40px; }
+  .landing-title { font-size: clamp(2.3rem, 6.4vw, 3.8rem); color: var(--game-yellow); text-shadow: 0 4px 0 var(--purple-ink); text-wrap: balance; line-height: 1.05; }
+  .landing-answer { margin: 0; padding: 20px 24px; border-radius: var(--radius-m); background: var(--pill-white); color: var(--ink); font-size: var(--fs-lead); line-height: 1.45; }
+  .landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .landing-link { color: var(--text); text-underline-offset: 5px; }
+
+  .prose { font-size: 1.25rem; line-height: 1.7; }
+  .prose :global(h2), .landing h2 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.15; color: var(--game-yellow); margin: 48px 0 14px; scroll-margin-top: 24px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; }
+  .prose :global(ul), .prose :global(ol) { padding-inline-start: 26px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(a) { color: var(--sky-cyan); text-underline-offset: 4px; }
+  .prose :global(strong) { color: var(--white); }
+  .prose :global(.steps) { list-style: none; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+  .prose :global(.steps li) { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; padding: 18px 22px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--surface-border); margin: 0; }
+  .prose :global(.steps li::before) { content: counter(step, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--game-yellow); }
+  .prose :global(.steps strong) { font-size: 1.3rem; }
+  .prose :global(.compare) { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 1.05rem; display: block; overflow-x: auto; }
+  .prose :global(.compare th), .prose :global(.compare td) { padding: 12px 14px; border-bottom: 1px solid var(--surface-border); text-align: start; vertical-align: top; min-width: 150px; }
+  .prose :global(.compare thead th) { color: var(--game-yellow); }
+  .prose :global(.compare .ours) { background: color-mix(in srgb, var(--game-yellow) 14%, transparent); }
+  .prose :global(.compare thead .ours) { background: var(--game-yellow); color: var(--ink); border-radius: 12px 12px 0 0; }
+
+  .landing-demos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .landing-demos p { color: var(--text-muted); margin-bottom: 20px; }
+  .landing-demos a { position: relative; display: grid; text-decoration: none; border-radius: 12px 28px 12px 28px; overflow: hidden; border: 2px solid var(--surface-border); background: linear-gradient(145deg, #173b92, #0b205f); }
+  .landing-demos a:hover { border-color: var(--game-yellow); }
+  .landing-demos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .demo-tag { position: absolute; top: 12px; left: 12px; padding: 3px 12px; background: var(--game-yellow); border-radius: 99px; color: var(--ink); font-weight: 700; font-size: var(--fs-small); }
+  .demo-name { padding: 14px 18px; font-weight: 700; font-size: 1.2rem; }
+  @media (max-width: 720px) { .landing-demos ul { grid-template-columns: 1fr; } }
+
+  .landing-cta { margin-block: 48px; padding: 28px; border-radius: var(--radius-l); background: var(--surface-solid); border: 2px solid var(--game-yellow); display: grid; gap: 14px; justify-items: start; }
+  .landing-cta-title { font-size: var(--fs-h3); color: var(--game-yellow); line-height: 1.1; }
+  .landing-cta p { margin: 0; }
+
+  .landing-faq details { border-bottom: 1px solid var(--surface-border); padding-block: 14px; }
+  .landing-faq summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; }
+  .landing-faq details p { margin-top: 10px; color: var(--text-muted); }
+</style>

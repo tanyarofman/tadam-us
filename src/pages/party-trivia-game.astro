@@ -1,0 +1,63 @@
+---
+/** /party-trivia-game/: search landing page for "party trivia game" and "how to make a trivia game" (research: docs/seo/data/*-trivia-maker-2026-11-28.*). No prices on this page. */
+import LandingPage from "../components/pages/LandingPage.astro";
+
+const faq = [
+  {
+    q: "How do I make a trivia game about someone?",
+    a: "Collect stories, photos and inside jokes about the person, then turn each one into a question with a few answer choices. With Tadam you add them in the game creator, review the drafted questions, pick a host, and get a private game link by email.",
+  },
+  {
+    q: "Do guests need an app to play?",
+    a: "No. Guests scan the code on the big screen and answer in their phone's browser, with nothing to download. Guests on a video call can join the same way.",
+  },
+  {
+    q: "How long does a party trivia game take?",
+    a: "About 10 to 15 minutes. That's long enough to get everyone competing and short enough to keep the party moving.",
+  },
+  {
+    q: "Is Tadam a free trivia maker?",
+    a: "No. Tadam is a one-time purchase for one event, not a free quiz builder. You get a finished game with a host on the screen, built around your guest of honor, and a full refund if you ask within the refund period.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Party Trivia Game Made From Your Guests' Stories | Tadam!"
+  description="A personalized party trivia game built from your stories and photos. A host runs it on the big screen and every guest plays from their phone. No app needed."
+  eyebrow="Party trivia game"
+  h1="A Party Trivia Game Made From Your Guests' Stories"
+  answer="Tadam! is a personalized party trivia game: you add stories and photos about your guest of honor, a host runs the game on the big screen, and every guest answers from their phone, with no app to download."
+  faq={faq}
+  source="party-trivia-game"
+>
+  <h2 id="what-is-it">What is a personalized party trivia game?</h2>
+  <p><strong>It's a trivia game where every question is about the people in the room.</strong> Instead of general knowledge, guests answer questions about the guest of honor's life, habits and stories, and a leaderboard shows who knows them best.</p>
+  <p>That's the same idea behind the classic <a href="/blog/how-well-do-you-know-me-questions/">how well do you know me questions</a> and the <a href="/blog/newlywed-game-questions/">newlywed game</a>, turned into a game show on the big screen. The laughs come from the answers nobody expected, like the moment someone who "knows everything" gets the first question wrong.</p>
+
+  <h2 id="how-to-make">How do you make a trivia game about someone?</h2>
+  <p><strong>Gather stories about the person, turn them into multiple-choice questions, and choose who will host.</strong> With Tadam, you do it online in three steps and the host on the screen runs the game for you.</p>
+  <ol class="steps">
+    <li><strong>Add your stories and photos</strong><span>Tell the game creator about your guest of honor and the event. Friends and family can help with questions too.</span></li>
+    <li><strong>Pick a host and review the questions</strong><span>Choose a ready-made host, or create a custom host with VIP. Read the drafted questions and edit anything before you play.</span></li>
+    <li><strong>Play at the party</strong><span>Open your private game link on a TV or projector. Guests scan the code and answer from their phones while the host tells the story behind each answer.</span></li>
+  </ol>
+  <p>Prefer to build it by hand? Our guides to <a href="/blog/family-trivia-questions/">family trivia questions</a> and <a href="/blog/team-trivia-for-work/">team trivia for work</a> include ready-to-use questions.</p>
+
+  <h2 id="events">What events is a party trivia game good for?</h2>
+  <p><strong>Any event where the guests know the guest of honor.</strong> It works best when people have shared stories, from a milestone birthday to a farewell at work.</p>
+  <ul>
+    <li>Birthdays and milestone birthdays, like a <a href="/blog/40th-birthday-party-ideas/">40th birthday party</a></li>
+    <li>Bridal showers, with <a href="/blog/bridal-shower-trivia-questions/">bridal shower trivia</a> about the bride</li>
+    <li>Rehearsal dinners, weddings and <a href="/blog/wedding-reception-games/">wedding receptions</a></li>
+    <li><a href="/blog/retirement-party-ideas/">Retirement</a> and farewell parties, office holiday parties and team building</li>
+    <li>Anniversaries, family reunions and holiday gatherings</li>
+  </ul>
+
+  <h2 id="app">Do guests need an app to play?</h2>
+  <p><strong>No. Guests scan the code on the screen and play in their phone's browser.</strong> You need a TV or projector connected to a computer and an internet connection, and guests on a video call can join from home.</p>
+
+  <h2 id="how-long">How long does a party trivia game take?</h2>
+  <p><strong>About 10 to 15 minutes.</strong> That fits between dinner and the toasts without stopping the party, and the winner is revealed at the end.</p>
+  <p>Wondering how it compares with other party games? See <a href="/compare/jackbox-kahoot/">Tadam vs Jackbox vs Kahoot</a>.</p>
+</LandingPage>

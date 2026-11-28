@@ -19,8 +19,6 @@ faq:
 
 Sixteen is a turning point: a learner's permit or a driver's license, a first job, and friends who matter more than ever. A sweet 16 party can be as big as a small wedding or as small as five friends and a movie. Here are 35 sweet 16 party ideas, at home, out and for small groups, plus themes and games.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How do you plan a sweet 16 party?
 
 Start with the birthday teen: ask whether they want a big party, a small group or a day out. Then set the guest list, the place and the date, and send invitations four to six weeks ahead.

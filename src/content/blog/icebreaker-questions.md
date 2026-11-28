@@ -20,8 +20,6 @@ faq:
 
 Every team has met in a room where nobody wants to speak first. One good question changes that. Here are 80 icebreaker questions for work, sorted by type and occasion, plus 7 quick games for meetings and team days.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What makes a good icebreaker question for work?
 
 A good icebreaker question for work is quick to answer, safe for everyone and a little personal. It should take under a minute and leave people knowing one new thing about a colleague.

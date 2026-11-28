@@ -19,8 +19,6 @@ faq:
 
 A stag do brings together the groom's school mates, his uni friends, his colleagues, his brothers and maybe his dad and future father-in-law. Some of them have never met, and they don't all want the same weekend. Here are 25 stag do ideas for every kind of groom and group, with a budget band for each, plus how to make the day about him.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are good stag do ideas in the UK?
 
 Good stag do ideas pair one main activity with a meal and an evening out: go-karting and a curry, a brewery tour and a pub quiz, or a lake day and a barbecue. Choose what the groom actually enjoys, and plan one moment that's about him.

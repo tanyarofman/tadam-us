@@ -19,8 +19,6 @@ faq:
 
 Every shower has a few people who are sure they know the bride better than anyone: the childhood friend, the college roommate, her mom. Bridal shower trivia settles it. Here are 75 questions about the bride, the couple and the funny side of both, and how to run the quiz so everyone in the room plays.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How does "who knows the bride best" work?
 
 The host reads questions about the bride, every guest answers on a card or a phone, and the bride reveals the right answer. Each right answer is a point, and the guest with the most points knows the bride best.

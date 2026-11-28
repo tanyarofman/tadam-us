@@ -19,8 +19,6 @@ faq:
 
 A pub quiz is the great British night out where you can be clever and loud at the same time. All you need is a host, a few teams, pens, answer sheets and good questions. Here are 100 pub quiz questions and answers in ten rounds, every one with an answer that won't change next year, plus how to run the night yourself.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are good pub quiz questions?
 
 Good pub quiz questions have one clear answer that most teams half know, so the table has to argue it out. Mix easy, medium and hard questions in every round, and avoid anything whose answer changes over time, like current champions or record holders.

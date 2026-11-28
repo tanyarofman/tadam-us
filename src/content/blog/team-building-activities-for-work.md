@@ -20,8 +20,6 @@ faq:
 
 Most people roll their eyes at the words "team building". Then a good activity starts, someone tells a story nobody knew, and the team talks about it for weeks. Here are 30 team building activities for work, from 5-minute ideas for a meeting to a full afternoon out, with what each one needs.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are team building activities, and do they actually work?
 
 Team building activities are short games, challenges or outings that help coworkers get to know each other and work better together. Research says they do work, mostly on how people feel about the team and how they cooperate.

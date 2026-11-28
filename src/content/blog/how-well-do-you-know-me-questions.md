@@ -19,8 +19,6 @@ faq:
 
 "How well do you know me?" is the quiz that turns a group of guests into a competition about one person. It works with two best friends on a couch, with a family at a holiday table and with 80 guests at a 40th birthday. Here are 100 questions in five sets, and how to run the quiz so it ends with a clear winner.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is a "how well do you know me" quiz?
 
 It's a quiz about one person: their tastes, habits and stories. Friends or family answer, and whoever gets the most answers right knows them best.

@@ -19,8 +19,6 @@ faq:
 
 A remote team can work together for years without knowing who has a dog, who grew up on a farm or who bakes bread on weekends. Those small facts are what make a team feel like people instead of square video tiles. Here are 25 virtual team building activities that fit into a video call, from 5-minute warm-ups to a full trivia game.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What are virtual team building activities, and do they work?
 
 Virtual team building activities are games, challenges and conversations that help remote coworkers get to know each other over video, chat or a shared screen. They work best when they are short, regular and optional.

@@ -19,8 +19,6 @@ faq:
 
 Fifty years of marriage means a wedding in the 1970s, homes in more than one place, children, maybe grandchildren, and more stories than anyone can count. A 50th anniversary party brings together the people who were there for all of it. Here are 30 ideas, from a dinner at home to a family weekend away.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What do most couples do for their 50th wedding anniversary?
 
 Most couples celebrate a 50th with a party or dinner planned by their children, a trip, or both. The party usually looks back on their life together, with wedding photos, family stories and a toast.

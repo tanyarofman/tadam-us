@@ -19,8 +19,6 @@ faq:
 
 Forty is the birthday people actually want to celebrate: old enough to have stories, young enough to stay up for them. The party works best when it feels like the person turning 40, not like a generic "over the hill" banner. Here are 30 ideas, from a backyard dinner to a weekend away, and how to make the night about their story.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How do you throw a great 40th birthday party?
 
 Start from the person: who they want there, what they love to eat, and whether they enjoy the spotlight. Then choose one format, one theme and one moment that tells their story.

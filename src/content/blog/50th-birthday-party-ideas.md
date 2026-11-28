@@ -19,8 +19,6 @@ faq:
 
 Fifty is half a century of stories: the house they grew up in, the friends from every decade, the kids, the jobs, the trips. A 50th party is the rare night when all those people are in one room. Here are 30 ideas, from a dinner at home to a weekend away, plus decade themes, what to bring and what to say.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What do people usually do for their 50th birthday?
 
 Most people celebrate a 50th with a party or a dinner for family and friends, a trip, or both. The party usually looks back on their life, with photos, toasts and the people from every decade.

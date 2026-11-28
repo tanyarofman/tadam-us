@@ -20,8 +20,6 @@ faq:
 
 Most office holiday parties look the same: a speech, a drink, some snacks, and within half an hour people drift back to their desks or out the door. One good game changes that. Here are 15 office Christmas party games, for large groups and small teams, and how to make the party work for everyone on the team.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## What are fun games to play at an office Christmas party?
 
 The best office party games need no special talent, no standing up alone in front of everyone, and only a few minutes to explain. The table compares 15 of them by group size, time and prep.

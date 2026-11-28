@@ -20,8 +20,6 @@ faq:
 
 The candles burn for half an hour, the latkes disappear in ten minutes, and the night is still young. A good game is what keeps everyone at the table after the menorah is lit. Here's how to play dreidel properly, plus 12 more Hanukkah games for every age.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## When is Hanukkah 2026?
 
 Hanukkah 2026 begins at sundown on Friday, December 4, and ends at nightfall on Saturday, December 12. That gives you eight nights of candles, gelt and games.

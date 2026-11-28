@@ -118,43 +118,39 @@ when the image height is capped. Details:
 - **Request indexing in Search Console** (URL inspection, then Request indexing). Google allows about 10 a day, and the quota ran out on 2026-11-24 and again on 2026-11-25, so continue on the next days in this order. Since the sitemap was resubmitted on 2026-11-25, Google also finds these pages on its own; the requests only move them up the line. Bing has all 43 already (2026-11-25), so this list is for Google only. Tick each one off here when done. The session "Tadam US: Search Console indexing" keeps this list.
   - **Already requested on 2026-11-24:** the home page, /blog/, `40th-birthday-party-ideas`, `50th-birthday-party-ideas`, `bachelorette-party-games`, `bridal-shower-games`, `bridal-shower-trivia-questions`, `general-knowledge-trivia-questions` (per `docs/history/2026-11-24-parallel-sessions.md`).
   - **2026-11-26:** Tanya requested 10 URLs (Day 1 except `hanukkah-trivia`, plus `how-well-do-you-know-me-questions`); quota ran out after that. Next: `hanukkah-trivia` first, then the rest of Day 2. Always list the remaining pages as full https://tadamevents.com links.
-  - **Day 1 (seasonal, December first):**
-    - [x] `/blog/hanukkah-games/` (requested 2026-11-26) (Hanukkah starts Dec 4)
-    - [ ] `/blog/hanukkah-trivia/`
-    - [x] `/blog/christmas-trivia-questions/` (requested 2026-11-26)
-    - [x] `/blog/christmas-games-for-family/` (requested 2026-11-26)
-    - [x] `/blog/office-christmas-party-games/` (requested 2026-11-26)
-    - [x] `/blog/new-years-eve-games/` (requested 2026-11-26)
-    - [x] `/blog/super-bowl-party-games/` (requested 2026-11-26) (should be indexed by mid-December)
-    - [x] `/blog/30th-birthday-ideas/` (requested 2026-11-26) (peaks in January)
-    - [x] `/blog/60th-birthday-party-ideas/` (requested 2026-11-26) (peaks in January)
-    - [x] `/blog/pass-the-parcel-tasks/` (requested 2026-11-26)
-  - **Day 2 (year-round US articles):**
-    - [x] `/blog/how-well-do-you-know-me-questions/` (requested 2026-11-26)
-    - [ ] `/blog/icebreaker-questions/`
-    - [ ] `/blog/team-building-activities-for-work/`
-    - [ ] `/blog/newlywed-game-questions/`
-    - [ ] `/blog/wedding-shoe-game-questions/`
-    - [ ] `/blog/baby-shower-games/`
-    - [ ] `/blog/engagement-party-games/`
-    - [ ] `/blog/retirement-party-ideas/`
-    - [ ] `/blog/couples-shower-games/`
-    - [ ] `/blog/rehearsal-dinner-ideas/`
-  - **Day 3:**
-    - [ ] `/blog/wedding-reception-games/`
-    - [ ] `/blog/christmas-quiz-questions/` (UK set, #26; seasonal, can move up)
-    - [ ] `/blog/team-trivia-for-work/` (wave 3, #20)
-    - [ ] `/blog/virtual-team-building-activities/` (wave 3, #20)
-    - [ ] `/blog/mr-and-mrs-quiz-questions/` (UK set, #29)
-    - [ ] `/blog/hen-party-games/` (UK set, #29)
-  - **Day 4:**
-    - [ ] `/blog/graduation-party-games/` (wave 3, #25, live 2026-11-24 at Tanya's request, earlier than the March plan)
-    - [ ] `/blog/50th-anniversary-party-ideas/` (wave 3, #25)
-    - [ ] `/blog/sweet-16-party-ideas/` (wave 3, #25)
-    - [ ] `/blog/family-reunion-games/` (wave 3, #31)
-    - [ ] `/blog/family-trivia-questions/` (wave 3, #31)
-    - [ ] `/blog/thanksgiving-family-games/` (wave 4, #28; for next season, so last)
-    - [ ] `/blog/friendsgiving-games/` (wave 4, #28; for next season, so last)
+  - **Reprioritized 2026-11-28** (29 left, about 3 days of quota). Already requested before: home, /blog/, 40th, 50th, bachelorette, bridal shower games and trivia, trivia for adults, and the 10 from 2026-11-26.
+  - **Day 1 (do first: closest season peaks and biggest volume):**
+    - [ ] https://tadamevents.com/blog/hanukkah-trivia/ (Hanukkah starts Dec 4)
+    - [ ] https://tadamevents.com/blog/christmas-quiz-questions/ (UK, Christmas peak in December)
+    - [ ] https://tadamevents.com/blog/valentines-day-party-ideas/ (new 2026-11-28, January and February peak)
+    - [ ] https://tadamevents.com/blog/galentines-party-ideas/ (new, 27,100 searches in January)
+    - [ ] https://tadamevents.com/blog/pub-quiz-questions/ (new, UK 14,800 a month)
+    - [ ] https://tadamevents.com/blog/80th-birthday-party-ideas/ (new, US 3,600, January peak)
+    - [ ] https://tadamevents.com/blog/70th-birthday-party-ideas/ (new, US 2,400, January peak)
+    - [ ] https://tadamevents.com/blog/stag-do-ideas/ (new, UK, January peak)
+    - [ ] https://tadamevents.com/blog/icebreaker-questions/ (year-round, January back-to-work)
+    - [ ] https://tadamevents.com/blog/team-building-activities-for-work/ (year-round, January planning)
+  - **Day 2 (weddings and showers, spring season):**
+    - [ ] https://tadamevents.com/blog/newlywed-game-questions/
+    - [ ] https://tadamevents.com/blog/wedding-reception-games/
+    - [ ] https://tadamevents.com/blog/engagement-party-games/ (engagement season peaks Dec to Feb)
+    - [ ] https://tadamevents.com/blog/mr-and-mrs-quiz-questions/ (UK)
+    - [ ] https://tadamevents.com/blog/hen-party-games/ (UK)
+    - [ ] https://tadamevents.com/blog/wedding-shoe-game-questions/
+    - [ ] https://tadamevents.com/blog/baby-shower-games/
+    - [ ] https://tadamevents.com/blog/couples-shower-games/
+    - [ ] https://tadamevents.com/blog/rehearsal-dinner-ideas/
+    - [ ] https://tadamevents.com/blog/retirement-party-ideas/
+  - **Day 3 (later seasons, then next autumn):**
+    - [ ] https://tadamevents.com/blog/team-trivia-for-work/
+    - [ ] https://tadamevents.com/blog/virtual-team-building-activities/
+    - [ ] https://tadamevents.com/blog/sweet-16-party-ideas/ (peaks in March)
+    - [ ] https://tadamevents.com/blog/graduation-party-games/ (peaks in May)
+    - [ ] https://tadamevents.com/blog/50th-anniversary-party-ideas/ (peaks in May)
+    - [ ] https://tadamevents.com/blog/family-trivia-questions/
+    - [ ] https://tadamevents.com/blog/family-reunion-games/ (peaks in July)
+    - [ ] https://tadamevents.com/blog/thanksgiving-family-games/ (next season, last)
+    - [ ] https://tadamevents.com/blog/friendsgiving-games/ (next season, last)
     - Add new articles here as their PRs merge.
   - Never request deploy-preview addresses (`deploy-preview-<n>--tadam-us.netlify.app`): they are outside the Search Console property and Netlify serves them with `noindex`.
   - Optional, after the list above: request the 6 already-requested articles again, since their Tadam paragraph changed in PR #17 and PR #24 removed Israel references. Google recrawls on its own, so this can wait.

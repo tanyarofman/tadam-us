@@ -19,8 +19,6 @@ faq:
 
 Mr and Mrs is the quiz every hen do seems to include: the bride guesses how the groom answered questions about her, and the room finds out how well she really knows him. It works just as well at a stag do, at the wedding itself or at a ruby or golden anniversary. Here are 100 Mr and Mrs quiz questions, sorted by occasion, and everything you need to run the game.
 
-[//]: # "Replace with a real story from a hen do or wedding, then delete the example scenario."
-
 ## What is the Mr and Mrs quiz and how does it work?
 
 Mr and Mrs is a couples quiz: one partner answers questions about the other in advance, and the other guesses what they said. Every matching answer scores a point, and every mismatch gets a laugh.

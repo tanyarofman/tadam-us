@@ -19,8 +19,6 @@ faq:
 
 Sixty is a birthday that brings the whole family together: children, grandchildren, siblings, old friends and the people they worked with for decades. The best 60th parties feel like the person, not like a generic "over the hill" banner. Here are 30 ideas, from a family dinner to a trip, and how to tell the story of their 60 years.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How do you throw a great 60th birthday party?
 
 Start from the person: who they want there, what they love to eat, and how they feel about the spotlight. Then choose one format, one theme and one moment that tells their story, like a toast, a slideshow or a game.

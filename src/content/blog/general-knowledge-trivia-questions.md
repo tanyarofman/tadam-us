@@ -20,8 +20,6 @@ faq:
 
 A good trivia question is one where half the room is sure of the answer and the other half is sure of a different one. Here are 100 trivia questions for adults with answers, sorted into rounds from easy to hard, so you can build a whole trivia night in ten minutes.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How do you run a trivia night with these questions?
 
 Pick four or five rounds, eight to ten questions each, and split players into teams of four to six. Read each question twice, give 30 seconds to answer, and score after every round.

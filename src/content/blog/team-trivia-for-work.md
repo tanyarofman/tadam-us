@@ -19,8 +19,6 @@ faq:
 
 Team trivia is the easiest group activity to run at work: everyone knows the rules, it fits in a lunch hour, and it works for five people or fifty. The trick is in the setup. Here is how to run it step by step, a plan for a 45-minute game and 40 questions with answers, ready to read out.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is team trivia, and how does it work?
 
 Team trivia is a quiz in which players answer as teams, not as individuals. A quizmaster reads the questions, each team agrees on one answer, and the team with the most points at the end wins.

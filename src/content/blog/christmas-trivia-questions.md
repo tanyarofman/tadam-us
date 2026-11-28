@@ -19,8 +19,6 @@ faq:
 
 Christmas trivia works at any December gathering: a family dinner, a party with friends or an office lunch. These 60 questions cover the history of the holiday, traditions, carols, food and customs around the world, with a hard round for the know-it-alls and easy questions for kids. Every answer was checked against a reliable source, and the questions stay right year after year. (In the UK, the same game is called a Christmas quiz.)
 
-[//]: # "Replace with a real story from a Christmas trivia game, then delete the example scenario."
-
 ## What are good Christmas trivia questions?
 
 Good Christmas trivia questions have one clear answer, teach the room something and mix easy with hard. Plan rounds of about 8 to 10 questions on different topics, so every guest has a round they're good at.

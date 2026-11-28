@@ -110,7 +110,7 @@ when the image height is capped. Details:
 4. ~~**Wave 2**~~ All 8 merged 2026-11-24 (#19, #22, #27). Cross-links added (#35). Next: Request indexing for the 8 new URLs.
 5. ~~**UK set**~~ All 3 merged 2026-11-24: `christmas-quiz-questions` (#26), `mr-and-mrs-quiz-questions` and `hen-party-games` (#29), with link swaps in `newlywed-game-questions` and `bachelorette-party-games`. Next: Request indexing for the 3 URLs.
 
-- 2026-11-28: **Canada added as a market** (Tanya). Search Console showed Canada second after the US in the first days (62 of 371 impressions). Plan and Canadian topics (stag and doe, Canadian Thanksgiving, Canada Day): `canada-plan-2026-11.md`. `research.py --market ca` (2124) added; the volume run (about $0.20) is still to do.
+- 2026-11-28: **Canada added as a market** (Tanya). Search Console showed Canada second after the US in the first days (62 of 371 impressions). Plan and Canadian topics (stag and doe, Canadian Thanksgiving, Canada Day): `canada-plan-2026-11.md`. `research.py --market ca` (2124) added; volume run done 2026-11-28: $0.09 (balance $37.05 to $36.96); shortlist: Stag and Doe Games (by mid-December) and Canada Trivia Questions (by late May 2027).
 
 ## Waiting for Tanya
 (Settled on 2026-11-24 and removed from this list: the contact route, now "Create yours" to /create and hey@tadamevents.com (PR #13); prices, $99 per game (PR #13); the privacy, terms and refund pages (PR #12); the test email.)

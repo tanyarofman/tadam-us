@@ -16,14 +16,44 @@ Tanya decided on 2026-11-28 to target Canada as well. Search Console showed Cana
 | Grey Cup (late November) | Canada's football final; the Super Bowl is watched too. | Line in `super-bowl-party-games`, or later |
 | Cottage weekends | "Cottage games" is a Canadian summer search. | Later, if the volume is there |
 
-## Next step: data (DataForSEO, about $0.20)
-The seed list is `data/seeds-ca.txt` (40 keywords: the main US topics plus the Canadian ones above). Run, from a machine with the DataForSEO login:
+## Data (2026-11-28, DataForSEO, Canada 2124, $0.09)
+Raw data: `data/volume-ca-2026-11-28.csv`. Canada is about a tenth of the US, like Ireland to the UK.
 
-```bash
-python3 tools/seo/research.py volume --market ca --file docs/seo/data/seeds-ca.txt --out docs/seo/data/volume-ca-2026-11-28.csv
-```
+| Keyword | Canada / month | US / month | Peak (CA) |
+|---|---|---|---|
+| baby shower games | 8,100 | 90,500 | October |
+| bridal shower games | 4,400 | 40,500 | June |
+| icebreaker questions | 4,400 | 74,000 | September |
+| christmas games for family | 2,900 | 4,400 | December |
+| christmas trivia questions | 1,900 | 27,100 (christmas trivia) | December |
+| 30th birthday ideas | 1,000 | 9,900 | January |
+| bachelorette party games | 880 | 6,600 | July |
+| canada / canadian trivia questions | 720 + 720 | | July |
+| wedding shoe game questions | 720 | 3,600 | August |
+| newlywed game / how well do you know me | 590 each | 8,100 / 5,400 | |
+| stag and doe games | 480 | | January |
+| 40th / 50th birthday party ideas | 480 each | 12,100 / 8,100 | |
+| hockey trivia questions | 210 | | December |
+| canada day trivia | 140 | | June |
+| cottage games | 140 | | July |
+| buck and doe party | 110 | | May |
 
-Check the balance before and after and log the spend in `status.md`. Then pick the Canadian articles by volume, show Tanya the headings, and write them like the others (US spelling, labeled example scenarios, no prices).
+Negligible (under 100): Canadian Thanksgiving games (10), Grey Cup party ideas (10), Victoria Day (10), Jack and Jill party games/ideas (30/20), stag and doe ideas (50), cottage party games (10). Canadians search "thanksgiving family games" (140) instead.
+
+## Findings
+1. **The existing US articles already cover Canada's biggest searches** (baby and bridal shower, icebreakers, Christmas). No rewrites needed.
+2. **Christmas family games is relatively big in Canada** (2,900, two thirds of the US number). It is live; worth a Canadian example line.
+3. **Canada trivia is the best Canada-only topic:** "canada trivia questions" and "canadian trivia questions" (1,440 together, peak July, around Canada Day).
+4. **Stag and doe games** (480, plus buck and doe 110) is real, small, and the exact Tadam fit (a party about the couple). Peak January.
+5. Hockey trivia (210) could be a round inside the Canada trivia article. Grey Cup, Victoria Day and Canadian Thanksgiving articles are not worth writing.
+
+## Article shortlist
+| # | Article | Keywords | Go live |
+|---|---|---|---|
+| 1 | Stag and Doe Games | stag and doe games 480, buck and doe party 110 | by mid-December 2026 (peak January) |
+| 2 | Canada Trivia Questions (with a Canada Day and hockey round) | canada/canadian trivia questions 1,440, canada day trivia 140, hockey trivia 210 | by late May 2027 (peak late June to July) |
+
+Next: show Tanya the headings for article 1, then write it (US spelling, labeled example scenario, no prices).
 
 ## Small changes that need no data
 - The homepage and the event lists already speak to North America. No change needed.

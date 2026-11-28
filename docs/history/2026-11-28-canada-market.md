@@ -4,4 +4,4 @@ Decision (Tanya): target Canada too. Search Console for Nov 23 to 26 showed 371 
 
 What changed: Canada is the second market in CLAUDE.md, `research.py` takes `--market ca` (location 2124), a seed list (`docs/seo/data/seeds-ca.txt`) and the plan (`docs/seo/canada-plan-2026-11.md`). No site pages changed: the US articles serve Canada, in American English, without hreflang or a `/ca/` section.
 
-Open: the DataForSEO volume run for Canada (DataForSEO login not available on this Mac), then choose Canadian articles (stag and doe, Canada Day trivia, Canadian Thanksgiving) and show Tanya the headings.
+Data: volume run done locally ($0.09, balance $37.05 to $36.96), results in the plan. Open: headings for Stag and Doe Games, then Canadian articles (stag and doe, Canada Day trivia, Canadian Thanksgiving) and show Tanya the headings.

@@ -164,6 +164,7 @@ Rule: link only a source that was checked (by search or by reading it) and that 
 | [Bridebook: Wedding speech order](https://bridebook.com/uk/article/wedding-speech-order) | Speeches traditionally take place after the wedding breakfast (more couples now hold them before the meal or between courses) | mr-and-mrs-quiz-questions |
 | [Bridebook: Introduction to the hen do](https://bridebook.com/uk/article/introduction-hen-do) | Guide written for the chief bridesmaid, whose job is to organise the hen party | hen-party-games |
 | [Wikipedia: Bachelorette party (hen do)](https://en.wikipedia.org/wiki/Bachelorette_party) | In most English-speaking countries, participants share the costs of the event; practice on the bride's share varies, so the article gives no rule for it | hen-party-games |
+| [Wikipedia: Galentine's Day (observance)](https://en.wikipedia.org/wiki/Galentine%27s_Day_(observance)) | Traditionally February 13, can be any day; originated in NBC's Parks and Recreation, first in the season 2 episode "Galentine's Day" (aired February 11, 2010), "ladies celebrating ladies" | galentines-party-ideas |
 
 ## Removed for lack of a source
 - "Cold sparklers are safe indoors" (bar-mitzvah-attractions): replaced with "check with the venue first".

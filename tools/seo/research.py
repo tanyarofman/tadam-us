@@ -12,7 +12,7 @@ Usage (keywords: one per line in a text file, or given with --kw):
   python3 tools/seo/research.py suggestions --kw "בר מצווה" --out sug.csv
   python3 tools/seo/research.py serp        --kw "אטרקציות לבר מצווה" --out serp.csv
   python3 tools/seo/research.py questions   --kw "יום גיבוש לעובדים" --out q.csv
-  add --market us|uk|ie|de|nl for an English-language market instead of Israel (--us = --market us).
+  add --market us|ca|uk|ie|de|nl for an English-language market instead of Israel (--us = --market us).
   volume also returns the peak month and the last 12 months (seasonality).
 
 Rough costs (2026-11): volume $0.09 per call of up to 1,000 keywords; suggestions about $0.05
@@ -33,7 +33,7 @@ API = "https://api.dataforseo.com/v3/"
 ISRAEL, USA = 2376, 2840
 # Markets: (location_code, language_code). Everything but Israel searches in English.
 MARKETS = {"il": (2376, "he"), "us": (2840, "en"), "uk": (2826, "en"), "ie": (2372, "en"),
-           "de": (2276, "en"), "nl": (2528, "en")}
+           "de": (2276, "en"), "nl": (2528, "en"), "ca": (2124, "en")}
 QUESTION_WORDS_HE = ["איך", "מה", "כמה", "למה", "מתי", "איפה", "האם", "אילו"]
 
 

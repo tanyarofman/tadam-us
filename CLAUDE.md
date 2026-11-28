@@ -29,7 +29,7 @@ This repository started as a copy of the Israeli site. The plan, in order:
 
 - **Language:** American English (US spelling; UK and European readers accept it). Address readers as "you". Plain and warm, like the current `src/content/copy.en.ts`. No em-dashes or en-dashes in copy.
 - **UK articles** (decided by Tanya 2026-11-24): articles written for the UK and Ireland (`mr-and-mrs-quiz-questions`, `hen-party-games`, `christmas-quiz-questions`, `pass-the-parcel-tasks`) use British spelling throughout (colour, organise, favourite) and UK terms (quiz, hen do, Mr and Mrs, wedding breakfast). Titles stay in Title Case like the rest of the blog.
-- **Markets:** the US first, then the UK, Ireland and English-speaking Europe. Events, holidays, dates and examples come from these markets (birthdays and milestones, weddings and showers, companies and teams, holidays and family), not from Israel.
+- **Markets:** the US first, then Canada (added by Tanya 2026-11-28; it uses the US articles and American spelling), then the UK, Ireland and English-speaking Europe. Events, holidays, dates and examples come from these markets (birthdays and milestones, weddings and showers, companies and teams, holidays and family), not from Israel.
 - **Packages (Ilan, 2026-11-26):** Basic $99 (8 questions, 100 participants, 2 edits, 30-day link); VIP $149 (custom host, 12 questions, 600 participants, 4 edits, 120-day link). One-time purchases, shared `/create` link; final price follows creation-flow settings. Numbers live in `src/config/pricing.ts`. Paddle converts other currencies at checkout. Never put prices in blog articles.
 - **Paddle (payments):** the site must pass Paddle's website review: current product wording (the 2026-11-25 homepage brief supersedes the earlier invented-host-only and pre-payment-edit copy), the legal pages `/terms`, `/privacy`, `/refunds` and the footer line "© <year> Tanya Rofman. Payments processed by Paddle.com." Plan and drafts: `docs/paddle/` (start with `HANDOFF.md`). Never put the business number on the site.
 - **No connection to Israel anywhere on the site** (Tanya, 2026-11-24): no country, street address or business number on the legal pages or footer, no Israeli law or courts, no Hebrew words, no .il links, no Israeli examples. Contact is email only.
@@ -57,7 +57,7 @@ This repository started as a copy of the Israeli site. The plan, in order:
 ## Keyword research
 
 - DataForSEO through `tools/seo/research.py` (the API login is a network secret for `api.dataforseo.com` in the cloud environment). See `docs/seo/how-to-research.md`.
-- Markets: US `location_code 2840` (main), UK 2826, Ireland 2372, Germany 2276, Netherlands 2528, all with `language_code "en"`.
+- Markets: US `location_code 2840` (main), Canada 2124, UK 2826, Ireland 2372, Germany 2276, Netherlands 2528, all with `language_code "en"`.
 - Check the balance before and after (free call: `GET /v3/appendix/user_data`) and log the spend. Ask Tanya before spending more than $10 in one round.
 - Save raw data under `docs/seo/data/` with the date in the file name.
 

@@ -10,7 +10,8 @@ export const json = (status, body) => new Response(JSON.stringify(body), {status
 export const fail = (status, message) => Object.assign(new Error(message), {status});
 export function gameId(value) { if (!ORDER_ID.test(String(value || ''))) throw fail(400, 'Invalid game link.'); return value; }
 export function owner(game, token) { if (!token || !sameSecret(hash(token), game.ownerHash)) throw fail(403, 'This private game link is not valid.'); }
-export function active(game) { if (Date.parse(game.expiresAt) <= Date.now()) throw fail(410, 'This game link has expired.'); }
+// Retirement/deletion is a manual operation; the advertised date is metadata only.
+export function active(game) { if (game.retiredAt) throw fail(410, 'This game is no longer available.'); }
 export function publicGame(game) {
   return {id:game.id, package:game.package, script:game.script, revision:game.revision, updatesUsed:game.updatesUsed, extraQuestionSlots:game.extraQuestionSlots, expiresAt:game.expiresAt, hostToken:game.hostToken,
     pending:game.pending ? {id:game.pending.id, state:game.pending.state, quote:game.pending.quote, script:game.pending.script, createdAt:game.pending.createdAt} : null};
@@ -23,14 +24,6 @@ export async function readGame(store, id) {
 async function writeGame(store, game, etag) {
   const result = await store.setJSON(gameKey(game.id), game, etag ? {onlyIfMatch:etag} : {onlyIfNew:true});
   if (!result.modified) throw fail(409, 'This game changed in another window. Reload and try again.');
-}
-
-async function expireOrderMediaWithGame(store, order, game) {
-  for (const file of order.photos || []) {
-    if (!/^[a-f0-9]{64}$/.test(file.asset || '')) continue;
-    const key = `media/${file.asset}/meta.json`, snapshot = await store.getWithMetadata(key, {type:'json'});
-    if (snapshot?.data?.id === game.id) await store.setJSON(key, {...snapshot.data, expiresAt:game.expiresAt}, {onlyIfMatch:snapshot.etag});
-  }
 }
 
 // A submitted revision is durable before email is attempted. A retry uses the same
@@ -46,16 +39,26 @@ export async function notifyRevision(store, game, send) {
   await writeGame(store, fresh.data, fresh.etag);
 }
 
-export function createGameService({store, orders, send, checkout, cancelCheckout, adminKey, siteOrigin = 'https://tadamevents.com'}) {
+export function createGameService({store, orders, send, checkout, cancelCheckout, adminKey, verifyPublished, siteOrigin = 'https://tadamevents.com'}) {
   return async (body, authorization = '') => {
     const id = gameId(body.id);
-    if (body.action === 'publish') {
+    if (body.action === 'publish' || body.action === 'publication-info') {
       if (!adminKey || adminKey.length < 32 || !sameSecret(authorization, `Bearer ${adminKey}`)) throw fail(403, 'Admin access required.');
       const order = await orders.get(`${id}/order.json`, {type:'json'});
       if (order?.status !== 'paid' || !GAME_PLANS[order.package]) throw fail(409, 'Only a confirmed paid order can be published.');
-      if (!/^H[A-Za-z0-9]{13}$/.test(body.hostCode || '') || !/^P[A-Za-z0-9]{8}$/.test(body.guestCode || '')) throw fail(400, 'Provide the existing game’s private host code and public participant code.');
       const script = validateScript(body.script);
       const old = await store.getWithMetadata(gameKey(id), {type:'json'});
+      const existing = old?.data;
+      const entitlement = {orderId:id, package:existing?.package || order.package, questionSlots:GAME_PLANS[existing?.package || order.package].questions + (existing?.extraQuestionSlots || 0), scriptHash:hash(JSON.stringify(script))};
+      if (script.questions.length > entitlement.questionSlots) throw fail(400, 'The published script exceeds the paid question allowance.');
+      if (body.action === 'publication-info') {
+        if (existing && (existing.pending?.state !== 'submitted' || body.requestId !== existing.pending.id)) throw fail(409, 'A submitted revision request is required.');
+        return {entitlement, script};
+      }
+      if (!/^H[A-Za-z0-9]{13}$/.test(body.hostCode || '') || !/^P[A-Za-z0-9]{8}$/.test(body.guestCode || '')) throw fail(400, 'Provide the existing game’s private host code and public participant code.');
+      // The backend must agree with the paid order before customer links switch.
+      if (!verifyPublished) throw fail(503, 'Game backend verification is not configured.');
+      await verifyPublished({hostCode:body.hostCode, guestCode:body.guestCode, entitlement, script});
       if (old?.data) {
         const game = old.data;
         if (body.requestId && game.lastPublishedRequest === body.requestId) return {ok:true, id, revision:game.revision};
@@ -72,7 +75,6 @@ export function createGameService({store, orders, send, checkout, cancelCheckout
       if (body.deliveryToken && !/^[a-f0-9]{64}$/.test(body.deliveryToken)) throw fail(400, 'Invalid delivery key.');
       const token = body.deliveryToken || secret(), now = new Date();
       const game = {id, siteOrigin, package:order.package, email:order.email, script, hostCode:body.hostCode, guestCode:body.guestCode, hostToken:secret(), ownerHash:hash(token), updatesUsed:0, extraQuestionSlots:0, revision:1, pending:null, publishedAt:now.toISOString(), expiresAt:new Date(+now + GAME_PLANS[order.package].days * 86400000).toISOString()};
-      await expireOrderMediaWithGame(store, order, game);
       await writeGame(store, game);
       // No customer email here. Sending delivery is a separate, explicitly requested action.
       return {ok:true, id, deliveryLink:`${siteOrigin}/game/${id}#${token}`};

@@ -11,7 +11,7 @@ export function createMediaHandler(store) {
       if (req.method === 'GET' || req.method === 'HEAD') {
         if (!valid) throw fail(404,'Not found.');
         const meta = await store.get(`media/${asset}/meta.json`, {type:'json'});
-        if (!meta?.complete || Date.parse(meta.expiresAt) < Date.now()) throw fail(404,'This file is no longer available.');
+        if (!meta?.complete || meta.retiredAt) throw fail(404,'This file is no longer available.');
         let start=0, end=meta.size-1;
         const range=req.headers.get('range');
         if (range) {
@@ -54,7 +54,7 @@ export function createMediaHandler(store) {
       }
       if(!valid) throw fail(400,'Invalid upload.');
       const snapshot=await store.getWithMetadata(`media/${asset}/meta.json`,{type:'json'}),meta=snapshot?.data;
-      if(!meta || meta.tokenHash!==tokenHash || Date.parse(meta.expiresAt)<Date.now()) throw fail(403,'Invalid upload key.');
+      if(!meta || meta.tokenHash!==tokenHash || meta.retiredAt) throw fail(403,'Invalid upload key.');
       if(action==='chunk') {
         if(meta.complete) throw fail(409,'This upload is complete.');
         const part=Number(url.searchParams.get('part')), bytes=new Uint8Array(await req.arrayBuffer());

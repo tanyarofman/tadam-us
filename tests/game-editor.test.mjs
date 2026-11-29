@@ -12,7 +12,7 @@ async function setup(pkg='basic',options={}){
  const store=memoryStore(),calls={send:0,checkouts:0,cancel:0};
  await store.setJSON(`${id}/order.json`,{status:'paid',package:pkg,email:'customer@example.com'});
  const send=async()=>{calls.send++;return{ok:!options.failEmail}};
- const service=createGameService({store,orders:store,adminKey,send,checkout:async()=>{calls.checkouts++;return txId},cancelCheckout:async()=>{calls.cancel++}});
+ const service=createGameService({store,orders:store,adminKey,verifyPublished:async()=>{},send,checkout:async()=>{calls.checkouts++;return txId},cancelCheckout:async()=>{calls.cancel++}});
  const publish=await service({id,action:'publish',script:script(pkg==='basic'?8:12),hostCode,guestCode},`Bearer ${adminKey}`);
  const token=publish.deliveryLink.split('#')[1];
  const call=(action,body={})=>service({id,token,action,...body});
@@ -70,11 +70,11 @@ test('concurrent submissions cannot spend twice; pending requests freeze the quo
  const g=await setup(),pending=await g.call('quote',{script:script(9),revision:1});await g.call('submit',{request:pending.request});
  await assert.rejects(g.call('quote',{script:script(11),revision:1}),e=>e.status===409);await g.call('cancel',{request:pending.request});assert.equal(g.calls.cancel,1);assert.equal((await g.call('get')).updatesUsed,0);
 });
-test('publishing requires admin and a paid order; expired games reject access',async()=>{
+test('publishing requires admin and a paid order; manually retired games reject access',async()=>{
  const f=await setup();await assert.rejects(f.service({id,action:'publish',script:script(),hostCode,guestCode},'Bearer wrong'),e=>e.status===403);
  await f.store.setJSON(`${id}/order.json`,{status:'awaiting-payment',package:'basic'});
  await assert.rejects(f.service({id,action:'publish',script:script(),hostCode,guestCode},`Bearer ${adminKey}`),e=>e.status===409);
- const game=await f.store.get(gameKey(id));game.expiresAt='2000-01-01';await f.store.setJSON(gameKey(id),game);
+ const game=await f.store.get(gameKey(id));game.retiredAt='2026-11-29';await f.store.setJSON(gameKey(id),game);
  await assert.rejects(f.call('get'),e=>e.status===410);await assert.rejects(f.service({id,action:'play'}),e=>e.status===410);
 });
 test('scripts validate four choices, media, song URLs and measured character limits',()=>{
@@ -94,9 +94,19 @@ test('revision emails require configured delivery and never send a customer-read
 });
 test('manual registration retries preserve the saved key and preview origin',async()=>{
  const store=memoryStore();await store.setJSON(`${id}/order.json`,{status:'paid',package:'basic',email:'customer@example.com'});
- const service=createGameService({store,orders:store,adminKey,siteOrigin:'https://preview.example.com'});
+ const service=createGameService({store,orders:store,adminKey,verifyPublished:async()=>{},siteOrigin:'https://preview.example.com'});
  const body={id,action:'publish',script:script(),hostCode,guestCode,deliveryToken:'b'.repeat(64)};
  const first=await service(body,`Bearer ${adminKey}`),retry=await service(body,`Bearer ${adminKey}`);
  assert.equal(first.deliveryLink,`https://preview.example.com/game/${id}#${body.deliveryToken}`);assert.deepEqual(retry,first);assert.equal((await store.get(gameKey(id))).revision,1);
  await assert.rejects(service({...body,deliveryToken:'c'.repeat(64)},`Bearer ${adminKey}`),e=>e.status===409);
+});
+test('publication authorization derives package and slots from the paid record, not the caller',async()=>{
+ const f=await setup();const game=await f.store.get(gameKey(id));game.extraQuestionSlots=2;await f.store.setJSON(gameKey(id),game);
+ const changed=script(10);changed.title='Review this';const q=await f.call('quote',{script:changed,revision:1});await f.call('submit',{request:q.request});
+ const info=await f.service({id,action:'publication-info',requestId:q.request,script:changed,package:'vip',questionSlots:100},`Bearer ${adminKey}`);
+ assert.equal(info.entitlement.package,'basic');assert.equal(info.entitlement.questionSlots,10);
+ await assert.rejects(f.service({id,action:'publication-info',requestId:q.request,script:script(11)},`Bearer ${adminKey}`),e=>e.status===400);
+});
+test('passing the date does not retire a game; retirement remains manual',async()=>{
+ const f=await setup(),game=await f.store.get(gameKey(id));game.expiresAt='2000-01-01';await f.store.setJSON(gameKey(id),game);assert.equal((await f.call('get')).id,id);
 });

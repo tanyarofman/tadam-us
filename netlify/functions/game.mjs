@@ -1,3 +1,4 @@
+import { verifyPublishedGame } from '../lib/game-publication.mjs';
 import { getStore } from '@netlify/blobs';
 import { ordersStore } from '../lib/orders.mjs';
 import { createGameService, json } from '../lib/games.mjs';
@@ -12,7 +13,7 @@ export default async (req, context) => {
     if (raw.length > 300000) return json(413, {error:'This script is too large.'});
     const body = JSON.parse(raw);
     const store = getStore({name:ordersStore(context), consistency:'strong'}), payments = gameCheckout();
-    const service = createGameService({store, orders:store, send:sendRevisionEmail, checkout:payments.create, cancelCheckout:payments.cancel, adminKey:process.env.GAME_ADMIN_KEY, siteOrigin:new URL(req.url).origin});
+    const service = createGameService({store, orders:store, send:sendRevisionEmail, checkout:payments.create, cancelCheckout:payments.cancel, adminKey:process.env.GAME_ADMIN_KEY, verifyPublished:verifyPublishedGame, siteOrigin:new URL(req.url).origin});
     return json(200, await service(body, req.headers.get('authorization') || ''));
   } catch (error) { return json(error.status || 400, {error:error.status || error instanceof SyntaxError ? (error instanceof SyntaxError ? 'Invalid request.' : error.message) : error.message || 'Please try again.'}); }
 };

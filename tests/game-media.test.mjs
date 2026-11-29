@@ -18,13 +18,13 @@ test('video uploads are authenticated, chunked, immutable and playable with rang
  assert.equal(file.status,206);assert.equal(file.headers.get('content-type'),'video/mp4');assert.equal((await file.arrayBuffer()).byteLength,8);
  const full=await handler(new Request(`https://example.com/api/game-media?asset=${asset}`));assert.deepEqual(new Uint8Array(await full.arrayBuffer()),mp4);
 });
-test('unsupported files, false MIME, over-limit size, expired assets and another order owner are rejected',async()=>{
+test('unsupported files, false MIME, over-limit size, manually retired assets and another order owner are rejected',async()=>{
  const store=memoryStore(),handler=createMediaHandler(store);
  for(const input of [{type:'text/html',size:40},{type:'video/mp4',size:MEDIA_MAX+1}])assert.equal((await handler(req('start',JSON.stringify({id,scope:'order',...input})))).status,400);
  const {asset}=await (await handler(req('start',JSON.stringify({id,scope:'order',type:'video/mp4',size:10})))).json();
  assert.equal((await handler(req('chunk',Buffer.alloc(10),`&asset=${asset}&part=0`))).status,400);
  assert.equal((await handler(req('start',JSON.stringify({id,scope:'order',type:'video/mp4',size:10}),'','another-token-123456789'))).status,403);
- const meta=await store.get(`media/${asset}/meta.json`);meta.expiresAt='2000-01-01';meta.complete=true;await store.setJSON(`media/${asset}/meta.json`,meta);
+ const meta=await store.get(`media/${asset}/meta.json`);meta.retiredAt='2026-11-29';meta.complete=true;await store.setJSON(`media/${asset}/meta.json`,meta);
  assert.equal((await handler(new Request(`https://example.com/api/game-media?asset=${asset}`))).status,404);
  assert.equal(sniffMedia(Buffer.from('fake image')),'');
 });

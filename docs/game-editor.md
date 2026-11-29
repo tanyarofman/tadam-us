@@ -146,11 +146,37 @@ transition 26. A 100-question technical safety ceiling is separate from the
 package’s paid allowance. The initial script cannot exceed the purchased package;
 extra slots are purchased through subsequent editor updates.
 
-New delivery/host/editor access expires 30/120 days after initial publication.
-Editor uploads share that expiration. Initial order gallery assets are updated
-to the delivery expiration at registration; otherwise they expire after 120 days.
-Expired uploaded media is removed by a daily scheduled function. External HTTPS
-assets and the existing Base44 game’s own stored content still follow that
-backend’s lifecycle: manually retire the game and remove its source/production
-assets there too. This wrapper does not claim to delete external media or revoke
-an already-shared underlying Base44 short code.
+Game expiration and deletion are manual. The advertised 30/120-day date is
+metadata only; neither access nor media are automatically expired or deleted.
+There is no scheduled deletion function. Retiring a record uses `retiredAt`;
+remove the underlying Base44 game and source/production media manually as well.
+
+## Produce and register a finished English game
+
+The `GAME_ADMIN_KEY` is configured separately for Production and Deploy previews,
+Functions scope only. Local values are kept outside Git in the owner's private
+configuration directory. Do not expose them in terminal output or client code.
+
+`node scripts/produce-game.mjs <reviewed-game.json> <private-output.json>` accepts
+`id`, optional `requestId`, `script`, and finished player `content`. Set
+`GAME_BACKEND_DIR` to the shared game checkout, `GAME_API_ORIGIN` to the target
+site, and `GAME_ADMIN_KEY` for that environment. Base44 CLI must already be logged
+in with admin access. The command does not generate media or send customer email.
+
+Before writing the backend, the server checks the paid order, submitted revision,
+and purchased question slots. The resulting entitlement is stored with the game.
+The backend enforces 100 concurrent participants for Basic and 600 for VIP;
+reconnecting the same identity does not consume another slot. Extra question slots
+do not increase participant capacity. Legacy games/demos retain their prior limits.
+Registration verifies the actual backend content, package, script hash, question
+count, question types/options, and participant link before switching delivery links.
+
+A video question uses `kind: "video-choice"` and `questionVideoClip` (unique id,
+HTTPS URL, measured durationMs, empty cues). Narration plays first, then the video
+in the question-media area without mirroring/cropping, then the answer countdown.
+Pause, reconnect and replay use the existing synchronized player. Guests answer
+from their phones; only the host receives the video asset URL.
+
+The CLI persists its private credentials and project identity before registration,
+so retries use the same output file. Each revision creates a separate backend
+project; the prior playable game remains unchanged until registration succeeds.

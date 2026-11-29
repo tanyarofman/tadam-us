@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createMediaHandler} from '../netlify/functions/game-media.mjs';
+import {MEDIA_CHUNK,MEDIA_MAX,sniffMedia} from '../netlify/lib/media.mjs';
+import {memoryStore} from './helpers/memory-store.mjs';
+const token='a-valid-upload-token-123456789',id='TD-MEDIATEST';
+const req=(action,body,query='',key=token)=>new Request(`https://example.com/api/game-media?action=${action}${query}`,{method:'POST',headers:{Authorization:`Bearer ${key}`},body});
+const mp4=new Uint8Array(MEDIA_CHUNK+32);mp4.set([0,0,0,24,...Buffer.from('ftypisom')]);
+test('video uploads are authenticated, chunked, immutable and playable with range requests',async()=>{
+ const store=memoryStore(),handler=createMediaHandler(store);
+ const response=await handler(req('start',JSON.stringify({id,scope:'order',type:'video/mp4',size:mp4.length})));assert.equal(response.status,200);const {asset}=await response.json();
+ assert.equal((await handler(req('complete','',`&asset=${asset}`))).status,409);
+ for(let i=0;i<2;i++)assert.equal((await handler(req('chunk',mp4.slice(i*MEDIA_CHUNK,(i+1)*MEDIA_CHUNK),`&asset=${asset}&part=${i}`))).status,200);
+ assert.equal((await handler(req('complete','',`&asset=${asset}`,'wrong-token-1234567890'))).status,403);
+ assert.equal((await handler(req('complete','',`&asset=${asset}`))).status,200);
+ assert.equal((await handler(req('chunk',mp4.slice(0,MEDIA_CHUNK),`&asset=${asset}&part=0`))).status,409);
+ const get=new Request(`https://example.com/api/game-media?asset=${asset}`,{headers:{Range:`bytes=${MEDIA_CHUNK-2}-${MEDIA_CHUNK+5}`}}),file=await handler(get);
+ assert.equal(file.status,206);assert.equal(file.headers.get('content-type'),'video/mp4');assert.equal((await file.arrayBuffer()).byteLength,8);
+ const full=await handler(new Request(`https://example.com/api/game-media?asset=${asset}`));assert.deepEqual(new Uint8Array(await full.arrayBuffer()),mp4);
+});
+test('unsupported files, false MIME, over-limit size, manually retired assets and another order owner are rejected',async()=>{
+ const store=memoryStore(),handler=createMediaHandler(store);
+ for(const input of [{type:'text/html',size:40},{type:'video/mp4',size:MEDIA_MAX+1}])assert.equal((await handler(req('start',JSON.stringify({id,scope:'order',...input})))).status,400);
+ const {asset}=await (await handler(req('start',JSON.stringify({id,scope:'order',type:'video/mp4',size:10})))).json();
+ assert.equal((await handler(req('chunk',Buffer.alloc(10),`&asset=${asset}&part=0`))).status,400);
+ assert.equal((await handler(req('start',JSON.stringify({id,scope:'order',type:'video/mp4',size:10}),'','another-token-123456789'))).status,403);
+ const meta=await store.get(`media/${asset}/meta.json`);meta.retiredAt='2026-11-29';meta.complete=true;await store.setJSON(`media/${asset}/meta.json`,meta);
+ assert.equal((await handler(new Request(`https://example.com/api/game-media?asset=${asset}`))).status,404);
+ assert.equal(sniffMedia(Buffer.from('fake image')),'');
+});

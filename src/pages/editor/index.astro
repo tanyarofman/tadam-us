@@ -1,0 +1,25 @@
+---
+import Game from '../../layouts/Game.astro';
+import {CHECKOUT} from '../../config/checkout';
+---
+<Game title="Your Game Show Script!">
+  <main class="game-main" data-game-editor>
+    <h1 class="display">Your Game Show Script!</h1>
+    <p class="game-lead">You can edit anything and click on "Update Game" once you're done</p>
+    <p class="game-summary" data-summary></p><p class="game-error" data-error role="alert"></p>
+    <aside class="game-card game-pending" data-pending hidden aria-live="polite"></aside>
+    <form data-editor-form hidden><fieldset data-fields><div data-script></div></fieldset></form>
+  </main>
+  <footer class="game-footer" hidden data-footer><div>
+    <div class="game-add"><button type="button" class="game-button game-secondary" data-add aria-expanded="false" aria-controls="question-menu">＋ Add a question</button>
+      <div id="question-menu" class="game-menu" hidden></div></div>
+    <span class="game-save" data-saved role="status">Saved in this browser</span>
+    <button type="button" class="game-button" data-update>Update Game</button>
+  </div></footer>
+  <dialog class="game-dialog" data-quote aria-labelledby="quote-title"><h2 id="quote-title">Update your game</h2><div data-quote-details></div>
+    <p class="game-error" data-checkout-error role="alert"></p>
+    <div class="game-actions"><button class="game-button game-secondary" data-cancel-quote>Keep editing</button><button class="game-button" data-confirm>Send update</button></div>
+  </dialog>
+  <script type="application/json" id="game-checkout" set:html={JSON.stringify(CHECKOUT).replace(/</g,'\\u003c')}></script>
+  <script>import '../../scripts/game-editor';</script>
+</Game>

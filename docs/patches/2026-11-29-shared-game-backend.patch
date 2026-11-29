@@ -1,0 +1,352 @@
+--- a/scripts/creator-bundle.mjs
++++ b/scripts/creator-bundle.mjs
+@@ -2,3 +2,4 @@
+ await build({ entryPoints: ['server/game-links-api.ts'], outfile: 'base44/functions/tadamGameLinks/entry.js', bundle: true, platform: 'browser', format: 'esm', target: 'es2022', external: ['npm:@base44/sdk@0.8.60'] });
+ await build({ entryPoints: ['server/creator-api.ts'], outfile: 'base44/functions/tadamCreator/entry.js', bundle: true, platform: 'browser', format: 'esm', target: 'es2022', external: ['npm:@base44/sdk@0.8.60'] });
+ await build({ entryPoints: ['server/creator-worker.ts'], outfile: 'base44/actors/CreatorWorker/entry.js', bundle: true, platform: 'neutral', format: 'esm', target: 'es2022', external: ['base44:runtime/actors'] });
++await build({ entryPoints: ['server/manual-publish-api.ts'], outfile: 'base44/functions/tadamManualPublish/entry.js', bundle: true, platform: 'browser', format: 'esm', target: 'es2022', external: ['npm:@base44/sdk@0.8.60'] });
+--- /dev/null
++++ b/server/manual-publish-api.ts
+@@ -0,0 +1,28 @@
++// @ts-nocheck -- Base44's Deno runtime; never callable by a customer capability.
++import {createClientFromRequest} from 'npm:@base44/sdk@0.8.60';
++import {assertGameEntitlement} from '../shared/game-entitlements';
++import {gameLinkRequest,linkHash} from './game-links';
++Deno.serve(async req=>{
++ const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'};
++ try{
++  if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405,headers});
++  const client=createClientFromRequest(req),user=await client.auth.me().catch(()=>null);
++  if(user?.role!=='admin')return Response.json({error:'Administrator access required'},{status:403,headers});
++  const raw=await req.text();if(raw.length>500000)return Response.json({error:'Game too large'},{status:413,headers});
++  const {ownerToken,content}=JSON.parse(raw);
++  if(!/^[a-f0-9]{64}$/.test(ownerToken||'') || !content?.entitlement || content.locale!=='en' || !Array.isArray(content.rounds) || content.rounds.length<1)throw new Error('Invalid publication');
++  assertGameEntitlement(content);
++  const projects=client.asServiceRole.entities.CreatorProject,ownerHash=await linkHash(ownerToken);
++  let project=(await projects.filter({owner_hash:ownerHash},undefined,1))[0];
++  // A retry can recover this publication but may never rewrite an already published game.
++  if(project?.published_json){
++   const stored=JSON.parse(project.published_json);
++   if(stored.entitlement?.scriptHash!==content.entitlement.scriptHash)throw new Error('Use a new publication key for a different script');
++  }else{
++   if(!project)project=await projects.create({owner_hash:ownerHash,status:'manual',draft_json:'{}',revision:0});
++   await projects.update(project.id,{published_json:JSON.stringify({...content,id:project.id,rehearsal:false}),status:'ready'});
++  }
++  const links=await gameLinkRequest({action:'create',id:project.id,token:ownerToken},projects);
++  return Response.json({projectId:project.id,...links},{headers});
++ }catch(error){return Response.json({error:'Manual publication failed. Check the reviewed game and retry with the same publication key.'},{status:400,headers});}
++});
+--- a/server/room-engine.ts
++++ b/server/room-engine.ts
+@@ -1,3 +1,4 @@
++import { assertGameEntitlement } from '../shared/game-entitlements';
+ import { hostThemeForImage } from '../shared/host-theme';
+ import { demoContent } from './content';
+ import { demoIdForContent, isDemoId, type DemoId } from '../shared/demos';
+@@ -41,6 +42,7 @@
+ 
+ export class RoomEngine {
+   constructor(private ctx: RoomContext, private store: RoomStorage, private content: EventContent = demoContent(store.getValue('demoId'))) {
++    assertGameEntitlement(content);
+     this.content = withRevealPlayback(withTransitionTiming(content));
+   }
+   initialize(hostHash: string, testPlayers = false, demoId?: DemoId) {
+@@ -138,7 +140,7 @@
+         }
+         socket.serializeAttachment({ role: 'host', lastSeen: now } satisfies Session);
+         this.startTestPlayerArrivals(this.state().runId);
+-        safeSend(socket, { type: 'host-ready', clips: [this.content.welcome, ...this.content.rounds.flatMap(r => r.kind === 'song' ? [r.questionClip, r.questionResumeClip, r.answerClip, ...(r.answerOutroClip ? [r.answerOutroClip] : [])] : [r.questionClip, r.answerClip, ...(r.revealVideoClip ? [r.revealVideoClip] : [])]), this.content.closing], songs: this.content.rounds.flatMap(r => r.kind === 'song' ? [{ questionId: r.id, media: r.song, clips: [r.questionClip, r.questionResumeClip, r.answerClip, ...(r.answerOutroClip ? [r.answerOutroClip] : [])] }] : []), images: this.content.rounds.flatMap(r => r.kind === 'photo' || r.kind === 'photo-choice' ? [r.imageUrl] : []), scenes: this.content.rounds.flatMap(r => r.kind === 'movie-ghost' ? [{ questionId: r.id, urls: [r.imageUrl, r.revealImageUrl] }] : []) });
++        safeSend(socket, { type: 'host-ready', clips: [this.content.welcome, ...this.content.rounds.flatMap(r => r.kind === 'song' ? [r.questionClip, r.questionResumeClip, r.answerClip, ...(r.answerOutroClip ? [r.answerOutroClip] : [])] : [r.questionClip, ...(r.kind === 'video-choice' ? [r.questionVideoClip] : []), r.answerClip, ...(r.revealVideoClip ? [r.revealVideoClip] : [])]), this.content.closing], songs: this.content.rounds.flatMap(r => r.kind === 'song' ? [{ questionId: r.id, media: r.song, clips: [r.questionClip, r.questionResumeClip, r.answerClip, ...(r.answerOutroClip ? [r.answerOutroClip] : [])] }] : []), images: this.content.rounds.flatMap(r => r.kind === 'photo' || r.kind === 'photo-choice' ? [r.imageUrl] : []), scenes: this.content.rounds.flatMap(r => r.kind === 'movie-ghost' ? [{ questionId: r.id, urls: [r.imageUrl, r.revealImageUrl] }] : []) });
+         this.sendSnapshots(socket);
+         this.broadcastPresence();
+         await this.schedule();
+@@ -237,7 +239,7 @@
+         return;
+       }
+       const clip = clipFor(state, this.content);
+-      if (!clip || clip.id !== message.clipId || !Number.isFinite(message.timeMs) || state.paused || !['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'reveal_video', 'ending'].includes(state.phase)) return;
++      if (!clip || clip.id !== message.clipId || !Number.isFinite(message.timeMs) || state.paused || !['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'question_video', 'reveal_video', 'ending'].includes(state.phase)) return;
+       if (message.action === 'transition') {
+         const point = transitionPausePoint(state, clip, this.isDemo());
+         if (point === undefined || Math.abs(message.timeMs - point) > 100) return;
+--- a/shared/deployment.ts
++++ b/shared/deployment.ts
+@@ -9,6 +9,8 @@
+ export function isPublicDemoOrigin(origin: string): boolean {
+   return origin === PUBLIC_ORIGIN || origin === 'https://www.tadamevents.com'
+     || origin === 'https://heytadam.com' || origin === 'https://www.heytadam.com'
++    || origin === 'https://tadam-us.netlify.app'
++    || /^https:\/\/deploy-preview-\d+--tadam-us\.netlify\.app$/.test(origin)
+     || origin === 'https://heytadam.netlify.app'
+     || /^https:\/\/deploy-preview-\d+--heytadam\.netlify\.app$/.test(origin);
+ }
+--- /dev/null
++++ b/shared/game-entitlements.ts
+@@ -0,0 +1,8 @@
++import type { EventContent } from './types';
++const PACKAGES = { basic: { questions: 8 }, vip: { questions: 12 } };
++// Entitlements are stored with the server-published content, never accepted from a join message.
++export function assertGameEntitlement(content: EventContent) {
++  const e = content.entitlement;
++  if (!e) return; // Preserve existing games and demos.
++  if (!PACKAGES[e.package] || !/^TD-[A-Z0-9]+$/.test(e.orderId) || !Number.isSafeInteger(e.questionSlots) || e.questionSlots < PACKAGES[e.package].questions || e.questionSlots > 100 || !/^[a-f0-9]{64}$/.test(e.scriptHash) || content.rounds.length > e.questionSlots) throw new Error('Invalid game package allowance');
++}
+--- a/shared/game.ts
++++ b/shared/game.ts
+@@ -33,6 +33,7 @@
+   const round = event.rounds[state.round];
+   if (state.phase === 'transition_hold') return round.kind === 'song' && state.transitionResumePhase === 'answer_outro' ? round.answerOutroClip ?? round.answerClip : round.answerClip;
+   if (state.phase === 'welcome' || state.phase === 'welcome_hold') return event.welcome;
++  if (round.kind === 'video-choice' && ['question_video', 'countdown'].includes(state.phase)) return round.questionVideoClip;
+   if (round.revealVideoClip && ['reveal_video', 'answer_hold'].includes(state.phase)) return round.revealVideoClip;
+   if (round.kind === 'song') {
+     if (state.phase === 'question' || state.phase === 'song_hint') return round.questionClip;
+@@ -63,8 +64,9 @@
+   if (state.paused) return state;
+   switch (state.phase) {
+     case 'welcome': return { ...changePhase(state, 'welcome_hold', now), playheadMs: event.welcome.durationMs };
+-    case 'question': return changePhase(state, event.rounds[state.round].kind === 'song' ? 'song_hint' : 'countdown', now, state.round, answerWindowMs(event));
++    case 'question': return changePhase(state, event.rounds[state.round].kind === 'song' ? 'song_hint' : event.rounds[state.round].kind === 'video-choice' ? 'question_video' : 'countdown', now, state.round, answerWindowMs(event));
+     case 'song_hint': return changePhase(state, 'question_resume', now);
++    case 'question_video':
+     case 'question_resume': return changePhase(state, 'countdown', now, state.round, answerWindowMs(event));
+     case 'song_reveal': {
+       const round = event.rounds[state.round];
+@@ -109,7 +111,7 @@
+ }
+ 
+ export function canAnswer(state: EventState, now: number): boolean {
+-  return !state.paused && (['question', 'question_resume', 'song_hint'].includes(state.phase) || state.phase === 'countdown' && state.deadline !== null && now < state.deadline);
++  return !state.paused && (['question', 'question_video', 'question_resume', 'song_hint'].includes(state.phase) || state.phase === 'countdown' && state.deadline !== null && now < state.deadline);
+ }
+ 
+ // Stable ordering resolves equal totals without expanding the five visible places.
+--- a/shared/types.ts
++++ b/shared/types.ts
+@@ -1,7 +1,7 @@
+ import type { HostThemeId } from './host-theme';
+ import type { DemoId } from './demos';
+ 
+-export type Phase = 'lobby' | 'welcome' | 'welcome_hold' | 'preparing' | 'question' | 'song_hint' | 'question_resume' | 'countdown' | 'answer' | 'song_reveal' | 'answer_outro' | 'transition_hold' | 'reveal_video' | 'answer_hold' | 'ending' | 'finished';
++export type Phase = 'lobby' | 'welcome' | 'welcome_hold' | 'preparing' | 'question' | 'question_video' | 'song_hint' | 'question_resume' | 'countdown' | 'answer' | 'song_reveal' | 'answer_outro' | 'transition_hold' | 'reveal_video' | 'answer_hold' | 'ending' | 'finished';
+ export type Cue = { text: string; startMs: number; endMs: number };
+ export type Clip = { id: string; url: string | null; durationMs: number; cues: Cue[]; transitionStartMs?: number; transitionPauseMs?: number };
+ export type SongMedia = { volume?: number; videoId: string; chorusStartSeconds: number; hintUrl: string; revealUrl: string; hintDurationMs: number; revealDurationMs: number };
+@@ -13,12 +13,15 @@
+ export type Round = RoundBase & (
+   | { kind: 'choice'; options: string[]; correct: number }
+   | { kind: 'movie-ghost'; options: string[]; correct: number; imageUrl: string; revealImageUrl: string; imageAlt: string }
++  | { kind: 'video-choice'; options: string[]; correct: number; questionVideoClip: Clip }
+   | { kind: 'photo-choice'; options: string[]; correct: number; imageUrl: string; imageAlt: string }
+   | { kind: 'song'; options: string[]; correct: number; song: SongMedia; questionResumeClip: Clip; answerOutroClip?: Clip }
+   | { kind: 'photo'; imageUrl: string; imageAlt: string; answer: AnswerRule; options: []; correct: null }
+ );
+ export type AnswerPayload = { choice: number; text?: never } | { text: string; choice?: never };
+-export type EventContent = { answerWindowMs?: number; transitionHoldMs?: number; locale?: 'he' | 'en'; id: string; title: string; celebrant: string; finalTitle: string; rehearsal: boolean; hostImage?: string; welcome: Clip; closing: Clip; rounds: Round[] };
++export type GamePackage = 'basic' | 'vip';
++export type GameEntitlement = { orderId: string; package: GamePackage; questionSlots: number; scriptHash: string };
++export type EventContent = { entitlement?: GameEntitlement; answerWindowMs?: number; transitionHoldMs?: number; locale?: 'he' | 'en'; id: string; title: string; celebrant: string; finalTitle: string; rehearsal: boolean; hostImage?: string; welcome: Clip; closing: Clip; rounds: Round[] };
+ export type EventState = {
+   runId: string; sequence: number; phase: Phase; round: number;
+   answerEpoch?: number;
+@@ -34,7 +37,7 @@
+   type: 'snapshot'; serverNow: number; state: EventState;
+   event: { answerWindowMs?: number; locale?: 'he' | 'en'; title: string; celebrant: string; finalTitle: string; rehearsal: boolean; roundCount: number; demo?: boolean; demoId?: DemoId; hostTheme?: HostThemeId };
+   connected: number; answered: number; hostOnline: boolean;
+-  question: { id: string; title: string; text: string; options: string[]; kind: 'choice' | 'photo' | 'photo-choice' | 'movie-ghost' | 'song'; imageUrl?: string; imageAlt?: string } | null;
++  question: { id: string; title: string; text: string; options: string[]; kind: 'choice' | 'photo' | 'video-choice' | 'photo-choice' | 'movie-ghost' | 'song'; imageUrl?: string; imageAlt?: string } | null;
+   song?: SongMedia;
+   clip: Clip | null;
+   counts: number[] | null; correct: number | null;
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -501,7 +501,7 @@
+     document.querySelector<HTMLElement>('#connection')?.setAttribute('hidden', '');
+ }
+ function fitQuestion() {
+-    if (!fontsReady || !snapshot || !['preparing', 'question', 'song_hint', 'question_resume', 'countdown'].includes(snapshot.state.phase))
++    if (!fontsReady || !snapshot || !['preparing', 'question', 'question_video', 'song_hint', 'question_resume', 'countdown'].includes(snapshot.state.phase))
+         return;
+     const caption = document.querySelector<HTMLElement>('#caption');
+     if (!caption)
+@@ -652,7 +652,7 @@
+             return `<button class="answer ${selected ? 'selected' : ''} ${correct ? 'correct' : ''} ${wrong ? 'wrong' : ''} ${revealed ? 'revealed' : ''} ${revealSettled ? 'held' : ''}" ${locked ? 'disabled' : ''} data-choice="${index}" aria-pressed="${selected}" aria-label="${escape(option)}${revealed ? `, ${counts[index]} ${ui("תשובות")}${correct ? ui(", התשובה הנכונה") : ''}` : ''}"><span class="answer-fill" style="--fill:${fill}%" aria-hidden="true"></span><span class="answer-text">${escape(option)}</span><span class="answer-result" ${revealed ? '' : 'aria-hidden="true"'}><b>${revealed ? counts[index] : ''}</b></span></button>`;
+         }).join('');
+         const photo = q.kind === 'photo' || host && (q.kind === 'movie-ghost' || q.kind === 'photo-choice');
+-        const body = host && (s.phase === 'reveal_video' || snapshot!.clip?.id.endsWith('-family-reveal')) ? '<div id="personal-video-slot" class="song-slot"></div>' : scoreboard ? roundScoreboardView(snapshot!.scoreboard ?? [], { key: boardKey, limit: host ? 5 : 3, self: host ? null : snapshot!.self }) : s.phase === 'preparing' && host ? `<div class="photo-content scene-preparing" role="status">${q.kind === 'song' ? ui("מכין את השיר\u2026") : ui("מכין את התמונה\u2026")}</div>` : host && q.kind === 'song' && revealed ? '<div id="song-slot" class="song-slot"></div>' : photo ? photoQuestionView(snapshot!, selection, locked, revealed) : `<div class="answers" style="--reveal-duration:${ANSWER_REVEAL_MS}ms;--reveal-delay:-${revealElapsed}ms">${answers}</div>`;
++        const body = host && (s.phase === 'reveal_video' || q.kind === 'video-choice' && ['question_video', 'countdown'].includes(s.phase) || snapshot!.clip?.id.endsWith('-family-reveal')) ? '<div id="personal-video-slot" class="song-slot"></div>' : scoreboard ? roundScoreboardView(snapshot!.scoreboard ?? [], { key: boardKey, limit: host ? 5 : 3, self: host ? null : snapshot!.self }) : s.phase === 'preparing' && host ? `<div class="photo-content scene-preparing" role="status">${q.kind === 'song' ? ui("מכין את השיר\u2026") : ui("מכין את התמונה\u2026")}</div>` : host && q.kind === 'song' && revealed ? '<div id="song-slot" class="song-slot"></div>' : photo ? photoQuestionView(snapshot!, selection, locked, revealed) : `<div class="answers" style="--reveal-duration:${ANSWER_REVEAL_MS}ms;--reveal-delay:-${revealElapsed}ms">${answers}</div>`;
+         const title = `<h2 class="round-title">${escape(q.title)} (${ui("מתוך")} ${snapshot!.event.roundCount})</h2>`;
+         view.innerHTML = `${host ? title : ''}<section class="question-screen ${photo ? 'photo-question' : ''}${q.kind === 'song' ? ' song-question' : ''}${scoreboard ? ' scoreboard-active' : ''}">${host ? '' : title}<div class="caption-wrap"><h1 id="caption">${revealed || q.kind === 'song' ? '' : escape(q.text)}</h1></div>${body}${host || scoreboard ? '' : `<div class="timer-space">${timerView(s.phase === 'countdown')}</div>`}</section>${host ? `${timerView(s.phase === 'countdown')}<aside class="host-side"><div data-count>0 ${ui("מחוברים")}</div>${qrCard(true)}</aside>` : ''}`;
+         document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(button => { button.onclick = () => answer(Number(button.dataset.choice)); });
+@@ -809,10 +809,10 @@
+         const caption = document.querySelector<HTMLElement>('#caption');
+         const song = snapshot.question?.kind === 'song';
+         let text = s.phase === 'transition_hold' && s.playheadMs === 0 ? '' : song
+-            ? ['preparing', 'question', 'song_hint', 'question_resume', 'countdown'].includes(s.phase) ? snapshot.question?.text ?? ''
++            ? ['preparing', 'question', 'question_video', 'song_hint', 'question_resume', 'countdown'].includes(s.phase) ? snapshot.question?.text ?? ''
+                 : s.phase === 'song_reveal' ? captionAt(snapshot.clip, snapshot.clip?.durationMs ?? 0)
+                     : captionAt(snapshot.clip, time)
+-            : ['preparing', 'question', 'countdown'].includes(s.phase) ? snapshot.question?.text ?? '' : captionAt(snapshot.clip, time);
++            : ['preparing', 'question', 'question_video', 'countdown'].includes(s.phase) ? snapshot.question?.text ?? '' : captionAt(snapshot.clip, time);
+         // These demos have a separate spoken introduction and post-clue question.
+         // Follow those recorded cues on both host and participant screens.
+         if (song && ['fauda', 'eretz-nehederet'].includes(snapshot.event.demoId ?? '')) {
+--- a/src/media.ts
++++ b/src/media.ts
+@@ -242,7 +242,8 @@
+     update(snapshot: Snapshot) {
+         this.current = snapshot;
+         this.announceScenes();
+-        this.video.classList.toggle('personal-reveal-video', snapshot.state.phase === 'reveal_video' || snapshot.clip?.id.endsWith('-family-reveal') === true);
++        this.video.classList.toggle('personal-reveal-video', snapshot.state.phase === 'reveal_video' || snapshot.question?.kind === 'video-choice' && ['question_video', 'countdown'].includes(snapshot.state.phase) || snapshot.clip?.id.endsWith('-family-reveal') === true);
++        this.video.classList.toggle('question-media-video', snapshot.question?.kind === 'video-choice' && ['question_video', 'countdown'].includes(snapshot.state.phase));
+         this.layout();
+         const s = snapshot.state, key = `${s.runId}:${s.sequence}`;
+         if (key === this.key)
+@@ -257,7 +258,7 @@
+         this.error = '';
+         this.offset = s.playheadMs;
+         this.anchor = performance.now();
+-        const active = !s.paused && ['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'reveal_video', 'ending'].includes(s.phase);
++        const active = !s.paused && ['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'question_video', 'reveal_video', 'ending'].includes(s.phase);
+         if (snapshot.clip?.url) {
+             const url = snapshot.clip.url;
+             const show = (source: string) => {
+@@ -274,7 +275,7 @@
+                 if (!active) {
+                     this.video.pause();
+                     if (s.phase === 'transition_hold') this.video.currentTime = s.playheadMs / 1000;
+-                    if (['finished', 'welcome_hold', 'answer_hold', 'song_hint', 'song_reveal'].includes(s.phase)) {
++                    if (['finished', 'welcome_hold', 'answer_hold', 'song_hint', 'song_reveal', ...(snapshot.question?.kind === 'video-choice' ? ['countdown'] : [])].includes(s.phase)) {
+                         const hold = () => {
+                             if (generation === this.generation)
+                                 this.video.currentTime = Math.max(0, this.video.duration - 0.01);
+@@ -357,7 +358,7 @@
+         if (state.phase === 'transition_hold') return state.playheadMs;
+         if (clip?.url)
+             return this.video.currentTime * 1000;
+-        const active = !this.suspended && !state.paused && ['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'reveal_video', 'ending'].includes(state.phase);
++        const active = !this.suspended && !state.paused && ['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'question_video', 'reveal_video', 'ending'].includes(state.phase);
+         return Math.min(clip?.durationMs ?? 0, this.offset + (active ? (performance.now() - this.anchor) * gameSpeed(state) : 0));
+     }
+     layout() {
+@@ -418,7 +419,7 @@
+             return;
+         }
+         this.audio.pause();
+-        if (!clip || state.paused || !['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'reveal_video', 'ending'].includes(state.phase))
++        if (!clip || state.paused || !['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'question_video', 'reveal_video', 'ending'].includes(state.phase))
+             return;
+         if (this.holdTransition()) return;
+         if (!clip.url && this.time() >= clip.durationMs)
+@@ -440,7 +441,7 @@
+             return;
+         if (!force && performance.now() - this.lastSync < 500)
+             return;
+-        if (!['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'reveal_video', 'ending'].includes(snapshot.state.phase))
++        if (!['welcome', 'question', 'question_resume', 'answer', 'answer_outro', 'question_video', 'reveal_video', 'ending'].includes(snapshot.state.phase))
+             return;
+         this.lastSync = performance.now();
+         const playing = this.waitingFor ? false : snapshot.clip.url ? !this.video.paused && !this.video.ended && this.video.readyState >= 3 : true;
+--- a/src/style.css
++++ b/src/style.css
+@@ -196,3 +196,5 @@
+ /* A personal reveal plays beside the static host, after the spoken answer. */
+ #host-video.personal-reveal-video{inset:40.76% 5.2% auto auto;width:41.405%;height:auto;aspect-ratio:var(--game-song-ratio);object-fit:cover;border-radius:1.25cqw;background:#06154d;z-index:3;transform:none}
+ html[lang=en] #host-video.personal-reveal-video{right:auto;left:5.2%;transform:none}
++
++#host-video.personal-reveal-video.question-media-video{object-fit:contain}
+--- /dev/null
++++ b/tests/manual-game-workflow.ts
+@@ -0,0 +1,39 @@
++import {chromium,webkit} from 'playwright';
++import assert from 'node:assert/strict';
++import{readFile,writeFile,mkdir}from'node:fs/promises';
++import{pathToFileURL}from'node:url';
++import{resolve}from'node:path';
++if(!process.env.GAME_WORKFLOW_DELIVERY_FILE)throw new Error('Set GAME_WORKFLOW_DELIVERY_FILE to the private two-question QA fixture delivery file. Never use a customer game.');
++const root=pathToFileURL(resolve(process.env.GAME_WORKFLOW_REPORT_DIR||'artifacts/manual-game-workflow')+'/');await mkdir(root,{recursive:true});
++const delivery=JSON.parse(await readFile(process.env.GAME_WORKFLOW_DELIVERY_FILE,'utf8')),origin=new URL(delivery.deliveryLink).origin;
++const browser=await chromium.launch(),mobile=await webkit.launch();
++const host=await browser.newPage({viewport:{width:1440,height:900}}),guest=await mobile.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
++let state:any,phone:any;const errors:string[]=[],phases:string[]=[];
++for(const page of [host,guest])page.on('pageerror',e=>errors.push(e.message));
++host.on('websocket',ws=>ws.on('framereceived',f=>{try{const m=JSON.parse(String(f.payload));if(m.type==='snapshot'){state=m;phases.push(m.state.phase);}if(m.type==='presence'&&state)state.connected=m.connected;}catch{}}));
++guest.on('websocket',ws=>ws.on('framereceived',f=>{try{const m=JSON.parse(String(f.payload));if(m.type==='snapshot')phone=m;}catch{}}));
++async function until(fn:()=>boolean,label:string,timeout=90000){const end=Date.now()+timeout;while(!fn()&&Date.now()<end)await host.waitForTimeout(100);assert.ok(fn(),label);}
++try{
++ await host.goto(delivery.deliveryLink);await host.locator('[data-host-link]').waitFor();
++ const hostLink=await host.locator('[data-host-link]').getAttribute('href'),guestLink=await host.locator('[data-play-link]').getAttribute('href');
++ assert.ok(hostLink?.includes('/host/TD-'));assert.ok(guestLink?.includes('/play/TD-'));
++ await host.goto(origin+hostLink);const h=host.frameLocator('iframe');await h.locator('#host-start:not([disabled])').waitFor({timeout:180000});
++ assert.equal(state.event.locale,'en');assert.equal(state.event.demo,false);assert.equal(state.event.roundCount,2);
++ await guest.goto(origin+guestLink);const g=guest.frameLocator('iframe');await g.locator('#player-name').fill('QA Guest');await g.locator('.join-button').click();
++ await until(()=>state?.connected===1,'real participant joins');
++ await h.locator('#host-start').click();await until(()=>state?.state.phase==='question_video','video phase');
++ await h.locator('#pause').click({force:true});await until(()=>state?.state.paused===true,'pause video');
++ const v=h.locator('#host-video');assert.equal(await v.evaluate((v:HTMLVideoElement)=>v.paused),true);
++ const style=await v.evaluate(v=>({transform:getComputedStyle(v).transform,fit:getComputedStyle(v).objectFit,rect:v.getBoundingClientRect().toJSON()}));assert.equal(style.transform,'none');assert.equal(style.fit,'contain');assert.ok(style.rect.width>300);
++ assert.equal(await h.locator('#caption').textContent(),'What color is the screen in this video?');assert.equal(phone.clip.url,null);assert.equal(phone.correct,null);
++ await host.screenshot({path:new URL('host-video.png',root).pathname});await guest.screenshot({path:new URL('phone-answers.png',root).pathname});
++ assert.equal(await g.locator('[data-choice="0"]').isDisabled(),true);
++ await h.locator('#pause').click({force:true});await g.locator('[data-choice="0"]').click();await until(()=>state?.state.phase==='countdown','countdown after video');
++ assert.equal(state.state.deadline-state.serverNow,5000);
++ await until(()=>state?.state.phase==='answer','answer reveal');assert.equal(state.counts[0],1);
++ await until(()=>state?.state.round===1&&state.state.phase==='question','second question');await g.locator('[data-choice="0"]').click();
++ await until(()=>state?.state.phase==='finished','finished game',120000);
++ assert.equal(state.standings.length,1);assert.equal(state.standings[0].name,'QA Guest');
++ assert.deepEqual(errors,[]);await writeFile(new URL('play-report.json',root),JSON.stringify({ok:true,phases:[...new Set(phases)],participants:state.connected,standings:state.standings,errors,host:'Chromium desktop',participant:'WebKit mobile'},null,2));
++ console.log('Real host/participant workflow completed, including uploaded video, pause/resume, answer scoring and final leaderboard.');
++}catch(e){await host.screenshot({path:new URL('host-failure.png',root).pathname}).catch(()=>{});console.error('Current phase',state?.state.phase,'errors',errors);throw e;}finally{await browser.close();await mobile.close();}
+--- /dev/null
++++ b/tests/paid-game.test.ts
+@@ -0,0 +1,49 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {ActorStore} from '../server/actor-store';
++import {RoomEngine,hash,type RoomSocket} from '../server/room-engine';
++import {rehearsal} from '../server/content';
++import {assertGameEntitlement} from '../shared/game-entitlements';
++import {changePhase,clipFor,finishClip,initialState,pauseState,resumeState,canAnswer} from '../shared/game';
++import type {EventContent} from '../shared/types';
++const paid=(pkg:'basic'|'vip'='basic'):EventContent=>({...structuredClone(rehearsal),id:'manual-paid-test',locale:'en',rehearsal:false,entitlement:{orderId:'TD-PACKAGETEST',package:pkg,questionSlots:pkg==='basic'?8:12,scriptHash:'a'.repeat(64)},rounds:[structuredClone(rehearsal.rounds[0])]});
++async function room(content:EventContent){
++ const store=new ActorStore({get:async()=>undefined,put:async()=>{}});await store.load();const sockets:RoomSocket[]=[];
++ const ctx={getWebSockets:()=>sockets,storage:{setAlarm:async()=>{},deleteAlarm:async()=>{}}};
++ const engine=new RoomEngine(ctx,store,content);engine.initialize(await hash('test-host'));
++ function peer(){let session:any={role:'pending',lastSeen:Date.now()};let messages:any[]=[];
++  const socket:RoomSocket={send:r=>messages.push(JSON.parse(r)),close(){},serializeAttachment:s=>{session={...s};},deserializeAttachment:()=>({...session})};sockets.push(socket);
++  return {socket,messages,send:(m:any)=>engine.webSocketMessage(socket,JSON.stringify(m)),identity:()=>messages.find(m=>m.type==='identity'),snapshot:()=>messages.filter(m=>m.type==='snapshot').at(-1)};
++ }
++ return {store,engine,peer,sockets,ctx};
++}
++for(const [pkg,previousLimit] of [['basic',100],['vip',600]] as const)test(pkg+' admits participants beyond the former package cap, including reconnects and restored rooms',async()=>{
++ const f=await room(paid(pkg));
++ // Test admission locally; do not load-test the hosted service.
++ for(let i=0;i<previousLimit;i++){
++   f.store.addPlayer({id:'guest-'+i,name:'Guest '+i,token_hash:'unused-'+i});
++   f.peer().socket.serializeAttachment({role:'player',id:'guest-'+i,lastSeen:Date.now()});
++ }
++ const a=f.peer(),b=f.peer();await Promise.all([a.send({type:'join',name:'A'}),b.send({type:'join',name:'B'})]);
++ assert.ok(a.identity());assert.ok(b.identity());assert.equal(f.store.players().size,previousLimit+2);
++ const reconnect=f.peer();await reconnect.send({type:'join',token:a.identity().token});assert.equal(reconnect.identity().id,a.identity().id);
++ const restored=new RoomEngine(f.ctx,f.store,paid(pkg)),extra=f.peer();await restored.webSocketMessage(extra.socket,JSON.stringify({type:'join',name:'Another guest'}));assert.ok(extra.identity());
++});
++test('invalid or underpaid published question counts fail before a room starts',()=>{
++ for(const mutate of [(c:EventContent)=>c.entitlement!.questionSlots=9.5,(c:EventContent)=>c.entitlement!.package='other' as any,(c:EventContent)=>c.rounds=Array(9).fill(c.rounds[0])]){const c=paid();mutate(c);assert.throws(()=>assertGameEntitlement(c));}
++ const c=paid();c.entitlement!.questionSlots=10;c.rounds=Array(10).fill(c.rounds[0]);assert.doesNotThrow(()=>assertGameEntitlement(c));
++});
++test('video question plays between narration and countdown, pauses/replays, hides URLs from guests and accepts answers',async()=>{
++ const content=paid();const r=content.rounds[0];content.rounds[0]={...r,kind:'video-choice',options:['One','Two','Three','Four'],correct:1,questionVideoClip:{id:'q-video',url:'https://example.com/question.mp4',durationMs:4000,cues:[]}};
++ let state=changePhase(initialState(0),'question',1);state=finishClip(state,content,2);assert.equal(state.phase,'question_video');assert.equal(state.deadline,null);assert.equal(clipFor(state,content)?.id,'q-video');assert.equal(canAnswer(state,3),true);
++ const paused=pauseState({...state,playing:true},1002,'manual');assert.equal(finishClip(paused,content,5000),paused);state=resumeState(paused,6000);assert.equal(state.playheadMs,1000);
++ state=finishClip(state,content,9000);assert.equal(state.phase,'countdown');assert.equal(clipFor(state,content)?.id,'q-video');
++ const f=await room(content),host=f.peer(),guest=f.peer();await host.send({type:'host',token:'test-host'});await guest.send({type:'join',name:'Guest'});
++ assert.ok(host.messages.find(m=>m.type==='host-ready').clips.some((c:any)=>c.id==='q-video'));
++ f.store.save(changePhase(f.store.state(),'question',Date.now()));
++ const end=async()=>{const s=f.store.state(),clip=clipFor(s,content)!;await host.send({type:'media',action:'ended',runId:s.runId,sequence:s.sequence,clipId:clip.id,timeMs:clip.durationMs,playing:false});};
++ await end();assert.equal(host.snapshot().state.phase,'question_video');assert.equal(guest.snapshot().clip.url,null);assert.equal(guest.snapshot().correct,null);
++ const s=f.store.state();await guest.send({type:'media',action:'ended',runId:s.runId,sequence:s.sequence,clipId:'q-video',timeMs:4000,playing:false});assert.equal(f.store.state().phase,'question_video');
++ await guest.send({type:'answer',runId:s.runId,questionId:r.id,choice:1});assert.ok(guest.messages.some(m=>m.type==='receipt'));
++ await end();assert.equal(f.store.state().phase,'countdown');
++});

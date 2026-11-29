@@ -96,10 +96,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <div class="in-prompts" data-prompts></div>
       <div data-media-step hidden>
         <div class="in-media-panel">
-          <div class="in-media-panel__heading"><h3>Add photos to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/{MATERIAL.maxPhotos}</span></div>
+          <div class="in-media-panel__heading"><h3>Add photos/video to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/{MATERIAL.maxPhotos}</span></div>
           <div class="in-gallery-grid">
             <div class="in-gallery" data-gallery></div>
-            <label class="in-gallery-add" data-gallery-add><span aria-hidden="true">＋</span><strong>Add photos</strong><input class="sr-only" type="file" accept="image/*" multiple data-gallery-input /></label>
+            <label class="in-gallery-add" data-gallery-add><span aria-hidden="true">＋</span><strong>Add media</strong><input class="sr-only" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,.mov,.mp4,.webm" multiple data-gallery-input /></label>
           </div>
           <p class="in-err" role="alert" data-media-error></p>
         </div>
@@ -2492,7 +2492,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-gallery { display: contents; }
   .in-gallery__card { display: grid; gap: 10px; align-content: start; min-width: 0; }
   .in-gallery__image { position: relative; }
-  .in-gallery__image img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; }
+  .in-gallery__image img, .in-gallery__image video { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; }
   .in-gallery__image button { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,255,255,.96); color: var(--stage-navy); box-shadow: 0 2px 8px rgba(0,0,40,.22); cursor: pointer; transition: background .15s, transform .15s; }
   .in-gallery__image button svg { display: block; width: 16px; height: 16px; pointer-events: none; }
   .in-gallery__image button:hover { background: var(--game-yellow); transform: scale(1.05); }

@@ -1,0 +1,27 @@
+{
+  "demos": [
+    "tom-13",
+    "friends-wedding",
+    "homer-retirement",
+    "eleven-18"
+  ],
+  "maxima": {
+    "title": 46,
+    "opening": 254,
+    "ending": 279,
+    "question": 88,
+    "option": 29,
+    "reveal": 195,
+    "transition": 23
+  },
+  "headroom": 0.1,
+  "limits": {
+    "title": 51,
+    "opening": 280,
+    "ending": 307,
+    "question": 97,
+    "option": 32,
+    "reveal": 215,
+    "transition": 26
+  }
+}

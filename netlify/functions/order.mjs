@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, PACKAGES, ordersStore } from "../lib/orders.mjs";
+import { MEDIA_EXT } from '../lib/media.mjs';
 
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
@@ -56,9 +57,19 @@ export default async (req, context) => {
   const custom = brief.host === "custom";
   if ((brief.questionCount > 8 || custom) && order.package !== "vip") return json(400, {error: "vip-required"});
   if (custom && !form.get("host-photo")) return json(400, {error: "host-photo"});
-  if ([...form.keys()].some(key => /^photo-\d+$/.test(key) && Number(key.slice(6)) > MAX_PHOTOS) || (Array.isArray(brief.photos) && brief.photos.length > MAX_PHOTOS)) return json(400, {error: "photo-limit"});
+  if ([...form.keys()].some(key => /^(photo|media)-\d+$/.test(key) && Number(key.split("-")[1]) > MAX_PHOTOS) || (Array.isArray(brief.photos) && brief.photos.length > MAX_PHOTOS)) return json(400, {error: "photo-limit"});
   const photos = [];
+  let store;
   for (let i = 1; i <= MAX_PHOTOS; i++) {
+    const asset = form.get(`media-${i}`);
+    if (asset) {
+      if (!/^[a-f0-9]{64}$/.test(String(asset)) || form.get(`photo-${i}`)) return json(400,{error:`media-${i}`});
+      store ||= getStore({ name: ordersStore(context), consistency: "strong" });
+      const uploaded = await store.get(`media/${asset}/meta.json`,{type:'json'});
+      if (!uploaded?.complete || uploaded.id !== order['order-id'] || uploaded.scope !== 'order' || uploaded.tokenHash !== tokenHash || Date.parse(uploaded.expiresAt) <= Date.now()) return json(400,{error:`media-${i}`});
+      photos.push({field:`photo-${i}`,name:`media-${i}.${MEDIA_EXT[uploaded.type]}`,type:uploaded.type,asset,url:new URL(`/api/game-media?asset=${asset}`,req.url).href});
+      continue;
+    }
     const f = form.get(`photo-${i}`);
     if (!f || typeof f === "string") continue;
     if (f.size > MAX_PHOTO_BYTES) return json(400, { error: `photo-${i}` });
@@ -87,9 +98,9 @@ export default async (req, context) => {
       photos.push({field, name: `${field}.${ext}`, type, bytes});
     }
   }
-  if (photos.reduce((n,p) => n + p.bytes.length, 0) > 4 * 1024 * 1024) return json(400, {error: "uploads-too-large"});
+  if (photos.reduce((n,p) => n + (p.bytes?.length || 0), 0) > 4 * 1024 * 1024) return json(400, {error: "uploads-too-large"});
 
-  const store = getStore({ name: ordersStore(context), consistency: "strong" });
+  store ||= getStore({ name: ordersStore(context), consistency: "strong" });
   const id = order["order-id"];
   const previous = await store.get(`${id}/order.json`, { type: "json" });
   // The same draft may be sent again (the customer closed the checkout and pressed again): allow it only from the
@@ -101,13 +112,13 @@ export default async (req, context) => {
   const now = new Date().toISOString();
   for (const old of previous?.photos ?? []) await store.delete(`${id}/${old.field}`);
   for (const p of photos) {
-    await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
+    if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
   }
   await store.setJSON(`${id}/order.json`, {
     ...order,
     status: "awaiting-payment",
     tokenHash,
-    photos: photos.map(({ field, name, type }) => ({ field, name, type })),
+    photos: photos.map(({ field, name, type, asset, url }) => ({ field, name, type, ...(asset ? {asset,url} : {}) })),
     createdAt: previous?.createdAt ?? now,
     updatedAt: now,
   });

@@ -8,7 +8,7 @@ async function ready(page:any,email='leibov@gmail.com') {
   await page.goto('/create/'); await page.locator('#o-email').fill(email);
   const button=page.locator('[data-order-pay]:visible, [data-bar-next]:visible').last();
   await expect(button).toContainText('Pay');
-  await page.clock.install(); await page.clock.pauseAt(new Date());
+  const now=new Date('2026-11-29T12:00:00Z');await page.clock.install({time:now});await page.clock.pauseAt(new Date(+now+1000));
   const down=async()=>{const b=await button.boundingBox();await page.mouse.move(b!.x+b!.width/2,b!.y+b!.height/2);await page.mouse.down()};
   return {button,down,orders:()=>orders,comps:()=>comps};
 }

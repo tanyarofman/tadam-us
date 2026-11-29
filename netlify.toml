@@ -149,15 +149,25 @@
 
 [[redirects]]
   from = "/host/*"
-  to = "https://tadam.base44.app/host/:splat"
+  to = "/.netlify/functions/game-route?role=host&id=:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/play/*"
-  to = "https://tadam.base44.app/play/:splat"
+  to = "/.netlify/functions/game-route?role=play&id=:splat"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/game/*"
+  to = "/game/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/editor/*"
+  to = "/editor/index.html"
+  status = 200
 
 # Game assets come from Base44 so its backup also works during a Worker outage.
 # Existing landing-page files (including fonts) take precedence.

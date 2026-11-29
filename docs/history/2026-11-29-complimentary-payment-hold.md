@@ -26,3 +26,6 @@ cases across desktop Chromium/Firefox and mobile Chromium/WebKit. Browser tests
 intercept orders, payment and notifications; no actual orders, charges or emails
 were created. Updated PR #87 preview. The implementation supports production
 when the create-flow PR is published; this iteration does not merge that PR.
+
+Confirmation spacing follow-up: added 24px between the “Back to the site” button
+and the order/contact links beneath it, on desktop and mobile. Build passes.

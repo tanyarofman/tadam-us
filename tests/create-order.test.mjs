@@ -25,7 +25,7 @@ test('server rejects Basic for extra questions or a custom host',async()=>{
   }
 });
 test('server validates question count and custom media before storing',async()=>{
-  for(const count of [0,13,1.5,'8']) assert.equal((await order(request({questionCount:count,host:'ido'}),{})).status,400);
+  for(const count of [0,1,7,13,8.5,'8']) assert.equal((await order(request({questionCount:count,host:'ido'}),{})).status,400);
   let res=await order(request({questionCount:8,host:'custom'},'vip'),{}); assert.equal((await res.json()).error,'host-photo');
   res=await order(request({questionCount:8,host:'custom'},'vip',{'host-photo':new Blob(['not an image'],{type:'image/png'})}),{}); assert.equal((await res.json()).error,'host-photo');
   res=await order(request({questionCount:8,host:'custom'},'vip',{'host-photo':new Blob([new Uint8Array([255,216,255,0])]),'host-voice':new Blob(['not audio'])}),{}); assert.equal((await res.json()).error,'host-voice');
@@ -39,4 +39,10 @@ test('birthday prompts cover age boundaries and omitted ages', () => {
   assert.match(birthdayAbout('12').placeholder, /School/);
   assert.match(birthdayAbout('18').placeholder, /majors/);
   assert.match(birthdayAbout('24').placeholder, /designer/);
+});
+
+test('server rejects more than three event photos', async () => {
+  const res = await order(request({questionCount:8,host:'ido'},'basic',{'photo-4':new Blob(['photo'])}),{});
+  assert.equal(res.status,400);
+  assert.equal((await res.json()).error,'photo-limit');
 });

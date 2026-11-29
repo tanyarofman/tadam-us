@@ -31,3 +31,13 @@ open; handling both selections via the chooser fixed the test. All four upload
 cases passed on rerun. Orders and payment endpoints are intercepted in tests.
 Desktop and 390px mobile layouts were visually checked. Updated PR #87 preview;
 production publication was not requested for this revision.
+
+Step 8 follow-up: reduced the event-photo limit to three in the UI and order
+endpoint. Existing drafts keep their extra photos visible and ask the user to
+remove extras before continuing; nothing is silently deleted. Added 64px below
+the controls. Replaced the typographic remove mark with a centered SVG in a 36px
+circle, reduced from the first 40px iteration at Ilan's request. Removed the
+eight-question recommendation and combined the timing and package guidance.
+Question count now allows only 8–12, including restored drafts and server checks.
+Build and 14 unit tests pass; the eight relevant browser checks pass across
+desktop Chromium/Firefox and mobile Chromium/WebKit.

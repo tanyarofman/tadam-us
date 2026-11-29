@@ -69,7 +69,7 @@ export const MATERIAL = {
   maxPerPrompt: 3,
   /** A photo is worth this many questions. */
   perPhoto: 1,
-  maxPhotos: 5,
+  maxPhotos: 3,
   /** "Continue" after the questions unlocks at this many answered prompts. */
   minPrompts: 3,
 };
@@ -415,7 +415,7 @@ export const CREATE = {
     photoAttach: "Add a photo",
     photoReplace: "Replace photo",
     photoRemove: "Remove the photo",
-    photoMax: "You can attach up to 5 photos in total.",
+    photoMax: "You can attach up to 3 photos in total.",
     photosBad: "We could not open this photo. Try a JPG or PNG.",
     photoConverting: "Preparing your photo...",
   },

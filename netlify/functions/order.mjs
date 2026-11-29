@@ -1,5 +1,5 @@
 // POST /api/order: the game creator (/create) sends the finished order here just before the Paddle checkout opens.
-// The order (fields + brief-json) and up to 5 photos are kept in Netlify Blobs, store "orders" on production and
+// The order (fields + brief-json) and up to 3 photos are kept in Netlify Blobs, store "orders" on production and
 // "orders-test" on deploy previews and local runs, under the order id. Status "awaiting-payment" until Paddle's
 // webhook (paddle-webhook.mjs) marks it paid and emails the team.
 // See the orders: Netlify > tadam-us > Blobs, or ask Claude to list them with the Netlify CLI.
@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, PACKAGES, ordersStore } from "../lib/orders.mjs";
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const MAX_TEXT = 60_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,10 +52,11 @@ export default async (req, context) => {
   }
 
   if (!brief || typeof brief !== "object") return json(400, {error: "brief-json"});
-  if (!Number.isInteger(brief.questionCount) || brief.questionCount < 1 || brief.questionCount > 12) return json(400, {error: "question-count"});
+  if (!Number.isInteger(brief.questionCount) || brief.questionCount < 8 || brief.questionCount > 12) return json(400, {error: "question-count"});
   const custom = brief.host === "custom";
   if ((brief.questionCount > 8 || custom) && order.package !== "vip") return json(400, {error: "vip-required"});
   if (custom && !form.get("host-photo")) return json(400, {error: "host-photo"});
+  if ([...form.keys()].some(key => /^photo-\d+$/.test(key) && Number(key.slice(6)) > MAX_PHOTOS) || (Array.isArray(brief.photos) && brief.photos.length > MAX_PHOTOS)) return json(400, {error: "photo-limit"});
   const photos = [];
   for (let i = 1; i <= MAX_PHOTOS; i++) {
     const f = form.get(`photo-${i}`);

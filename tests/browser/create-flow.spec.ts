@@ -54,15 +54,18 @@ test('reset is confirmed and clears a draft; basic can upgrade',async({page})=>{
 });
 test('gallery and custom host uploads survive reload and travel with the order',async({page})=>{
   await start(page); await media(page);
+  await expect(page.getByRole('button',{name:'Fewer questions',exact:true})).toBeDisabled();
+  await page.locator('#question-count').fill('7'); await page.locator('#question-count').blur();
+  await expect(page.locator('#question-count')).toHaveValue('8');
   const image={name:'memory.webp',mimeType:'image/webp',buffer:readFileSync('public/create/hosts/ido.webp')};
-  await page.locator('[data-gallery-input]').setInputFiles(Array.from({length:5},(_,i)=>({...image,name:`memory${i}.png`})));
-  await expect(page.locator('[data-gallery] img')).toHaveCount(5);
+  await page.locator('[data-gallery-input]').setInputFiles(Array.from({length:3},(_,i)=>({...image,name:`memory${i}.png`})));
+  await expect(page.locator('[data-gallery] img')).toHaveCount(3);
   await page.getByLabel('Details for photo 1',{exact:true}).fill('Alex and Grandma at the lake, age 8.');
   await page.reload();
   await expect(page.getByLabel('Details for photo 1',{exact:true})).toHaveValue('Alex and Grandma at the lake, age 8.');
-  await expect(page.locator('[data-gallery] img')).toHaveCount(5);
+  await expect(page.locator('[data-gallery] img')).toHaveCount(3);
   await page.locator('[data-gallery-input]').setInputFiles(image);
-  await expect(page.locator('[data-media-error]')).toHaveText('Choose up to 5 photos in total.');
+  await expect(page.locator('[data-media-error]')).toHaveText('Choose up to 3 photos in total.');
   await next(page);
   const firstPicker = page.waitForEvent('filechooser');
   await page.locator('[data-host="custom"]').click();
@@ -87,7 +90,7 @@ test('gallery and custom host uploads survive reload and travel with the order',
   await expect.poll(()=>body).toContain('host-photo');
   expect(body).not.toContain('host-voice');
   expect(body).toContain('Alex and Grandma at the lake, age 8.');
-  expect(body).toContain('host-photo'); expect(body).toContain('photo-5'); expect(body).toContain('"questionCount":8');
+  expect(body).toContain('host-photo'); expect(body).toContain('photo-3'); expect(body).toContain('"questionCount":8');
 });
 
 test('older saved stories and multiple-choice answers remain editable', async({page})=>{
@@ -129,4 +132,16 @@ test('age prompts update on back navigation; shared media controls and Basic req
   await expect(page.locator('[data-pkg][value="basic"]')).toBeEnabled();
   await expect(page.locator('[data-pkg][value="basic"]')).toBeChecked();
   await expect(page.locator('[data-basic-requirements]')).toBeHidden();
+});
+
+test('older drafts keep extra photos visible until the user removes them', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:6,step:3,sub:6,eventId:'birthday',name:'Alex',photos:{one:'one.webp',two:'two.webp',three:'three.webp',four:'four.webp'}})));
+  await page.goto('/create/');
+  await expect(page.locator('[data-gallery-count]')).toHaveText('4/3');
+  await expect(page.locator('#question-count')).toHaveValue('8');
+  await expect(page.locator('[data-media-error]')).toContainText('Please remove 1 photo');
+  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 8 of 10');
+  await page.getByRole('button',{name:'Remove photo 4',exact:true}).click();
+  await expect(page.locator('[data-gallery-count]')).toHaveText('3/3');
+  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 9 of 10');
 });

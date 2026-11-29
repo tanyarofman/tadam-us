@@ -129,6 +129,7 @@ function init(root: HTMLElement, data: Data) {
             const earlier = Object.entries(st.answers).filter(([id,text]) => !ids.has(id) && text.trim()).map(([,text]) => text);
             if (earlier.length) st.answers.extra = [st.answers.extra, "Earlier draft notes:", ...earlier].filter(Boolean).join("\n\n");
           }
+          st.questionCount = Math.max(8, Math.min(12, Math.round(st.questionCount) || 8));
           if (st.host === "auto") st.host = "ido";
           if (Array.isArray(st.photos)) st.photos = {}; // drafts from the older photo screens
           return st;
@@ -770,7 +771,7 @@ function init(root: HTMLElement, data: Data) {
     save();
   });
 
-  /** Attached photos in question order; `field` is the form field the file travels in (photo-1 … photo-5). */
+  /** Attached photos in question order; `field` is the form field the file travels in (photo-1 … photo-3). */
   function photoList() {
     return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event photo ${i+1}`, description: (state.photoDetails[id] || "").trim(), name: photo.file.name, file: photo.file}));
   }
@@ -835,6 +836,7 @@ function init(root: HTMLElement, data: Data) {
   orderForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (sending) return;
+    if (Object.keys(state.photos).length > data.material.maxPhotos) { show(3, shape().prompts.length); return; }
     if (state.host === "custom" && !customPhotoFile) { orderErr.textContent = "Please choose your host photo again before paying."; orderErr.hidden = false; return; }
     const badEmail = !emailIn.value.trim() || !emailIn.validity.valid;
     const noConsent = false;
@@ -986,6 +988,7 @@ function init(root: HTMLElement, data: Data) {
         return;
       }
       if (nx.getAttribute("aria-disabled") === "true") return;
+      if (from === 3 && state.sub === shape().prompts.length && Object.keys(state.photos).length > data.material.maxPhotos) { renderGallery(); return; }
       if (from === 3) {
         const id = shape().prompts[state.sub]?.id;
         if (id && isDone(id)) commit(id);
@@ -1052,13 +1055,14 @@ function init(root: HTMLElement, data: Data) {
   }
   function renderGallery() {
     $("[data-gallery]")!.innerHTML = Object.entries(state.photos).map(([id, name], i) => `<div class="in-gallery__card">
-      <div class="in-gallery__image">${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo ${i + 1}" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}" aria-label="Remove photo ${i + 1}">×</button></div>
+      <div class="in-gallery__image">${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo ${i + 1}" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}" aria-label="Remove photo ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
       <label class="sr-only" for="photo-details-${esc(id)}">Details for photo ${i + 1}</label>
       <textarea id="photo-details-${esc(id)}" class="in-gallery__details" data-photo-details="${esc(id)}" maxlength="2000" placeholder="Tell us about this photo: who's in it, how old were they, where was it taken?">${esc(state.photoDetails[id] || "")}</textarea>
     </div>`).join("");
     const count = Object.keys(state.photos).length;
-    $("[data-gallery-count]")!.textContent = `${count}/5`;
-    $<HTMLElement>("[data-gallery-add]")!.hidden = count >= 5;
+    $("[data-gallery-count]")!.textContent = `${count}/${data.material.maxPhotos}`;
+    $<HTMLElement>("[data-gallery-add]")!.hidden = count >= data.material.maxPhotos;
+    $("[data-media-error]")!.textContent = count > data.material.maxPhotos ? `Please remove ${count - data.material.maxPhotos} photo${count - data.material.maxPhotos === 1 ? "" : "s"} to continue with up to ${data.material.maxPhotos}.` : "";
     renderCount();
   }
   function renderCustomHost() {
@@ -1075,11 +1079,11 @@ function init(root: HTMLElement, data: Data) {
   });
   function renderCount() {
     $<HTMLInputElement>("#question-count")!.value = String(target());
-    $<HTMLButtonElement>('[data-count-change="-1"]')!.disabled = target() <= 1;
+    $<HTMLButtonElement>('[data-count-change="-1"]')!.disabled = target() <= 8;
     $<HTMLButtonElement>('[data-count-change="1"]')!.disabled = target() >= 12;
   }
   const countInput = $<HTMLInputElement>("#question-count")!;
-  function setCount(n: number) { state.questionCount = Math.max(1, Math.min(12, Math.round(n) || 8)); renderCount(); autoPackage(); save(); }
+  function setCount(n: number) { state.questionCount = Math.max(8, Math.min(12, Math.round(n) || 8)); renderCount(); autoPackage(); save(); }
   countInput.addEventListener("change", () => setCount(Number(countInput.value)));
   root.addEventListener("click", e => {
     const t = e.target as HTMLElement;
@@ -1092,11 +1096,11 @@ function init(root: HTMLElement, data: Data) {
     const input = e.target as HTMLInputElement, generation = mediaGeneration;
     const files = [...(input.files || [])]; input.value = "";
     const error = $("[data-media-error]")!; error.textContent = "";
-    if (files.length + Object.keys(state.photos).length > 5) { error.textContent = "Choose up to 5 photos in total."; return; }
+    if (files.length + Object.keys(state.photos).length > data.material.maxPhotos) { error.textContent = `Choose up to ${data.material.maxPhotos} photos in total.`; return; }
     for (const file of files) try {
       const readable = await readablePhoto(file, () => error.textContent = c.stories.photoConverting);
       if (generation !== mediaGeneration) return;
-      if (photoFiles.size >= 5) break;
+      if (photoFiles.size >= data.material.maxPhotos) break;
       const id = crypto.randomUUID(); photoFiles.set(id, {file: readable, url: URL.createObjectURL(readable)}); state.photos[id] = readable.name;
       error.textContent = ""; renderGallery(); save(); await persistMedia();
     } catch { error.textContent = c.stories.photosBad; }

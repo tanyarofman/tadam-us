@@ -96,8 +96,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <div class="in-prompts" data-prompts></div>
       <div data-media-step hidden>
         <div class="in-media-panel">
-          <div class="in-media-panel__heading"><h3>Add photos to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/5</span></div>
-          <p class="in-help">Up to 5 photos. Tell us the story behind each one.</p>
+          <div class="in-media-panel__heading"><h3>Add photos to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/{MATERIAL.maxPhotos}</span></div>
+          <p class="in-help">Up to {MATERIAL.maxPhotos} photos. Tell us the story behind each one.</p>
           <div class="in-gallery-grid">
             <div class="in-gallery" data-gallery></div>
             <label class="in-gallery-add" data-gallery-add><span aria-hidden="true">＋</span><strong>Add photos</strong><input class="sr-only" type="file" accept="image/*" multiple data-gallery-input /></label>
@@ -105,8 +105,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
           <p class="in-err" role="alert" data-media-error></p>
         </div>
         <div class="in-media-panel in-question-panel">
-          <div><label class="display" for="question-count">How many questions should the game have?</label><p class="in-help">Each question adds about a minute. We recommend 8 questions.</p><p class="in-help">Up to 8 with Basic, or up to 12 with VIP.</p></div>
-          <div class="in-question-count"><button type="button" data-count-change="-1" aria-label="Fewer questions">−</button><input id="question-count" type="number" min="1" max="12" value="8" /><button type="button" data-count-change="1" aria-label="More questions">+</button></div>
+          <div><label class="display" for="question-count">How many questions should the game have?</label><p class="in-help">Each question adds about a minute. 8 with Basic, or up to 12 with VIP.</p></div>
+          <div class="in-question-count"><button type="button" data-count-change="-1" aria-label="Fewer questions">−</button><input id="question-count" type="number" min="8" max="12" value="8" /><button type="button" data-count-change="1" aria-label="More questions">+</button></div>
         </div>
       </div>
       <p class="in-tip" data-story-tip hidden></p>
@@ -2481,7 +2481,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .intake .in-host img, .intake .in-host__ph { aspect-ratio: 4/3; object-fit: cover; object-position: top; }
   .intake .in-step[data-step="4"] { row-gap: 12px; padding-bottom: 64px; }
   .intake .in-step[data-step="4"] > .lead { margin: 0 0 8px; }
-  [data-media-step] { display: grid; gap: 20px; }
+  [data-media-step] { display: grid; gap: 20px; padding-bottom: 64px; }
   .in-media-panel { padding: 24px; border: 1px solid var(--in-line); border-radius: 24px; background: rgba(4, 16, 66, .32); }
   .in-media-panel__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .in-media-panel h3 { margin: 0; font-size: 1.45rem; }
@@ -2491,7 +2491,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-gallery__card { display: grid; gap: 10px; align-content: start; min-width: 0; }
   .in-gallery__image { position: relative; }
   .in-gallery__image img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; }
-  .in-gallery__image button { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; background: white; color: var(--stage-navy); font-size: 1.5rem; }
+  .in-gallery__image button { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,255,255,.96); color: var(--stage-navy); box-shadow: 0 2px 8px rgba(0,0,40,.22); cursor: pointer; transition: background .15s, transform .15s; }
+  .in-gallery__image button svg { display: block; width: 16px; height: 16px; pointer-events: none; }
+  .in-gallery__image button:hover { background: var(--game-yellow); transform: scale(1.05); }
+  .in-gallery__image button:focus-visible { outline: 3px solid var(--game-yellow); outline-offset: 3px; }
   .in-gallery__details { width: 100%; min-height: 112px; padding: 12px; border: 1px solid var(--in-line); border-radius: 16px; background: rgba(0, 5, 42, .2); color: var(--text); font: inherit; font-size: 1.05rem; line-height: 1.35; resize: vertical; }
   .in-gallery__details::placeholder { color: var(--text-muted); opacity: 1; }
   .in-gallery-add { min-height: 220px; border: 2px dashed var(--in-line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,255,255,.03); }

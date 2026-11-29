@@ -3,6 +3,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import BlogHeader from "../blog/BlogHeader.astro";
+import PinterestSave from "../blog/PinterestSave.astro";
 import Footer from "../Footer.astro";
 import { emailLink } from "../../config/site";
 import { useCopy, localPath } from "../../content/copy";
@@ -118,6 +119,8 @@ const jsonLd = [
       <div class="prose">
         <Content />
       </div>
+
+      <PinterestSave slug={post.id} title={d.title} description={d.description} articleUrl={url} />
 
       <aside class="article-cta">
         <p class="article-cta-title display">{cta.title}</p>

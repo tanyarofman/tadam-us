@@ -3,7 +3,10 @@ import { useCopy } from "../content/copy";
 import Person from "./art/Person.astro";
 const { copy: COPY } = useCopy(Astro.url);
 const h = COPY.hosts;
-const hostPhotos = ["host-classic-waist", "host-friendly-waist", "host-animated-waist"];
+const hostPhotos = [
+  "host-classic-waist", "host-friendly-waist", "host-animated-waist",
+  "host-santa", "host-superhero", "host-older-woman",
+];
 ---
 
 <section class="hosts" id="hosts" aria-labelledby="hosts-title">
@@ -19,7 +22,7 @@ const hostPhotos = ["host-classic-waist", "host-friendly-waist", "host-animated-
       </div>
       <div class="hosts-photos reveal" role="group" aria-label={h.photosLabel}>
         {hostPhotos.map((name, i) => (
-          <Person name={name} alt={h.alts[i]} width={411} height={736} class={`host-photo host-photo--${i + 1}`} />
+          <Person name={name} alt={h.alts[i]} width={i < 3 ? 411 : 600} height={i < 3 ? 736 : 900} class={`host-photo host-photo--${i + 1}`} />
         ))}
       </div>
     </div>
@@ -44,29 +47,29 @@ const hostPhotos = ["host-classic-waist", "host-friendly-waist", "host-animated-
   .hosts-sub { margin: 0; color: #fff; font-size: clamp(1.4rem, 2.35vw, 1.85rem); line-height: 1.4; max-width: 19ch; }
   .hosts-photos {
     display: grid;
-    width: min(100%, 630px);
+    width: min(100%, 570px);
     justify-self: end;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(10px, 1.5vw, 20px);
+    gap: clamp(12px, 1.5vw, 20px);
     direction: ltr;
     padding-top: 16px;
   }
   .hosts-photos :global(.host-photo) {
-    aspect-ratio: 3 / 4.2 !important;
+    aspect-ratio: 3 / 3.6 !important;
     border-radius: 6px 32px 6px 28px;
     transform: skewX(-4deg);
     box-shadow: 0 16px 32px #0004;
   }
   .hosts-photos :global(.person-img) { object-position: center top; transform: translateY(4%) skewX(4deg) scale(1.14); transform-origin: center; }
   .hosts-custom-title { margin: clamp(28px, 5vh, 56px) 0 0; text-align: center; color: var(--sun-yellow); font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.2; text-wrap: balance; }
-  .hosts-photos :global(.host-photo--2) { transform: skewX(-4deg) translateY(-8px); }
-  .hosts-photos :global(.host-photo--3) { transform: skewX(-4deg) translateY(-16px); }
+  .hosts-photos :global(.host-photo:nth-child(3n + 2)) { transform: skewX(-4deg) translateY(-8px); }
+  .hosts-photos :global(.host-photo:nth-child(3n)) { transform: skewX(-4deg) translateY(-16px); }
   @media (max-width: 760px) {
     .hosts-top { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .hosts-head { text-align: center; justify-items: center; gap: 14px; }
     .hosts-title { justify-items: center; }
     .hosts-sub { max-width: 28ch; }
-    .hosts-photos { width: min(100%, 580px); justify-self: center; }
+    .hosts-photos { width: min(100%, 460px); justify-self: center; }
   }
   @media (max-width: 767px) {
     .hosts-inner { --gutter: 24px; }
@@ -74,6 +77,6 @@ const hostPhotos = ["host-classic-waist", "host-friendly-waist", "host-animated-
     .hosts-title .hl { display: inline-block; }
     /* The English title is longer: on narrow phones it may wrap onto a second line. */
     :global([dir="ltr"]) .hosts-title { flex-wrap: wrap; justify-content: center; }
-    .hosts-sub { max-width: none; white-space: nowrap; font-size: clamp(1.15rem, 5.6vw, 1.6rem); }
+    .hosts-sub { max-width: 30ch; white-space: normal; font-size: clamp(1.15rem, 5.6vw, 1.6rem); }
   }
 </style>

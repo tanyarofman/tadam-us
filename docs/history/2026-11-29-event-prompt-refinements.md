@@ -28,3 +28,13 @@ Validation: build and Astro check pass (one pre-existing Person.astro hint),
 and mobile Chrome/WebKit, including age/spouse changes and current-draft migration.
 Visually checked the longer retirement prompt in mobile WebKit. Changes belong
 to PR #87 preview; no production publication requested for this iteration.
+
+## Follow-up labels
+
+Removed the shared photo-panel subtitle “Up to 3 photos. Tell us the story behind
+each one.” The counter and three-photo limit remain. Baby shower step 5 is now
+“Memorable moments on the way to parenthood”; its step 8 title is “Add a few
+family and pregnancy pictures”. Wedding step 5 uses “Wedding guests and how do
+they know the couple?” Team day step 4 ends its hint at “First names are enough.”
+Build passes; verified all changed screens and subtitle removal in mobile WebKit,
+including visual inspection of the baby shower photo screen. Preview only.

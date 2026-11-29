@@ -378,7 +378,9 @@ function init(root: HTMLElement, data: Data) {
     $<HTMLElement>("[data-media-step]")!.hidden = !media;
     promptsEl.hidden = media;
     if (media) {
-      $("[data-story-title]")!.textContent = event()?.shape === "group" ? `Add a few pictures of ${subjectName()}` : `Add a few pictures from ${subjectName()}'s past`;
+      $("[data-story-title]")!.textContent = state.eventId === "shower"
+        ? "Add a few family and pregnancy pictures"
+        : event()?.shape === "group" ? `Add a few pictures of ${subjectName()}` : `Add a few pictures from ${subjectName()}'s past`;
       $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize.";
       $<HTMLElement>("[data-story-tip]")!.hidden = true;
       renderGallery();

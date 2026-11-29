@@ -76,3 +76,12 @@ former package caps, including reconnects and restored rooms.
 Question videos already have no native or separate playback controls. They play
 automatically and pause/resume only with the host’s game-wide controls. No video
 UI change was needed. The shared GameRoom actor was redeployed with the cap removal.
+
+## Production release with paid extras disabled
+
+Ilan authorized publishing the ready workflow before Tanya completes Paddle.
+Added an explicit `PADDLE_GAME_UPDATES_ENABLED` gate (false in production),
+server enforcement and a recoverable editor message for paid extras. Included
+updates, delivery, media uploads and manual publishing remain available. Existing
+initial-order checkout is unaffected. Enable paid extras only after the real
+sandbox checkout/webhook checks, then redeploy.

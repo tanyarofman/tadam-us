@@ -10,10 +10,14 @@ export function paddleApi(env = process.env, request = fetch) {
     return (await response.json()).data;
   };
 }
+export const paidGameUpdatesEnabled = (env = process.env) => env.PADDLE_GAME_UPDATES_ENABLED === 'true' && Boolean(env.PADDLE_API_KEY) && /^pro_[a-z0-9]{26}$/.test(env.PADDLE_GAME_PRODUCT_ID || '');
+
 export function gameCheckout(env = process.env, request = fetch) {
   const api = paddleApi(env, request);
   return {
+    enabled: paidGameUpdatesEnabled(env),
     async create(game, revision) {
+      if (!paidGameUpdatesEnabled(env)) throw fail(503, 'Paid extras are not available yet. Your changes are saved; you can keep editing.');
       if (!/^pro_[a-z0-9]{26}$/.test(env.PADDLE_GAME_PRODUCT_ID || '')) throw fail(503, 'Payment setup is not ready. Please contact hey@tadamevents.com.');
       const item = (name, amount, quantity) => ({quantity, price:{name, description:name, product_id:env.PADDLE_GAME_PRODUCT_ID, unit_price:{amount:String(amount),currency_code:'USD'}, billing_cycle:null, tax_mode:'external', quantity:{minimum:quantity,maximum:quantity}}});
       const items = [];

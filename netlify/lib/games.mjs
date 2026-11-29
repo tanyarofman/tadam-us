@@ -39,7 +39,7 @@ export async function notifyRevision(store, game, send) {
   await writeGame(store, fresh.data, fresh.etag);
 }
 
-export function createGameService({store, orders, send, checkout, cancelCheckout, adminKey, verifyPublished, siteOrigin = 'https://tadamevents.com'}) {
+export function createGameService({store, orders, send, checkout, cancelCheckout, adminKey, verifyPublished, paidUpdatesAvailable = false, siteOrigin = 'https://tadamevents.com'}) {
   return async (body, authorization = '') => {
     const id = gameId(body.id);
     if (body.action === 'publish' || body.action === 'publication-info') {
@@ -87,7 +87,7 @@ export function createGameService({store, orders, send, checkout, cancelCheckout
       return {path:`/host/${game.hostCode}`};
     }
     owner(game, body.token);
-    if (body.action === 'get') return publicGame(game);
+    if (body.action === 'get') return {...publicGame(game), paidUpdatesAvailable};
     if (body.action === 'quote') {
       const script = validateScript(body.script);
       if (JSON.stringify(script) === JSON.stringify(game.script)) throw fail(400, 'Make a change before updating your game.');
@@ -112,6 +112,7 @@ export function createGameService({store, orders, send, checkout, cancelCheckout
     if (body.action === 'submit') {
       if (pending.state === 'submitted') { await notifyRevision(store, game, send); return {ok:true, submitted:true}; }
       if (pending.quote.totalCents) {
+        if (!paidUpdatesAvailable) throw fail(503, 'Paid extras are not available yet. Your changes are saved; you can keep editing.');
         if (pending.transactionId) return {transactionId:pending.transactionId};
         // The snapshot lock stops concurrent tabs creating two payable transactions.
         if (pending.checkoutStartedAt && Date.now() - Date.parse(pending.checkoutStartedAt) < 60000) throw fail(409, 'Checkout is opening. Please wait a moment and try again.');

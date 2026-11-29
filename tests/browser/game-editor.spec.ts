@@ -5,10 +5,10 @@ import {createMediaHandler} from '../../netlify/functions/game-media.mjs';
 import {readFileSync} from 'node:fs';
 const id='TD-BROWSER1',adminKey='a'.repeat(40),txId='txn_'+'a'.repeat(26);
 function script(count=8){return{title:'Alex Birthday Party Quiz!',opening:'Welcome to Alex’s birthday!',ending:'Thank you for playing!',questions:Array.from({length:count},(_,i)=>({id:`q${i}`,type:'text',question:`What is Alex’s favorite number ${i}?`,options:['One','Two','Three','Four'],correct:1,reveal:'Alex likes two.',transition:'Next question!'}))};}
-async function setup(page:any,used=0){
+async function setup(page:any,used=0,paidUpdatesAvailable=true){
  const store=memoryStore();await store.setJSON(`${id}/order.json`,{status:'paid',package:'basic',email:'customer@example.com'});
  let emails=0;const send=async()=>{emails++;return{ok:true}};
- const service=createGameService({store,orders:store,send,adminKey,verifyPublished:async()=>{},checkout:async()=>txId,cancelCheckout:async()=>{}});
+ const service=createGameService({store,orders:store,send,adminKey,paidUpdatesAvailable,verifyPublished:async()=>{},checkout:async()=>txId,cancelCheckout:async()=>{}});
  const registered:any=await service({id,action:'publish',script:script(),hostCode:'H'+'a'.repeat(13),guestCode:'P'+'b'.repeat(8)},`Bearer ${adminKey}`),token=registered.deliveryLink.split('#')[1];
  const game=await store.get(gameKey(id));game.updatesUsed=used;await store.setJSON(gameKey(id),game);
  await page.route('**/api/game',async(route:any)=>{try{await route.fulfill({json:await service(route.request().postDataJSON())})}catch(error:any){await route.fulfill({status:error.status||400,json:{error:error.message}})}});
@@ -43,4 +43,10 @@ test('create gallery accepts videos, retains descriptions on reload and uses med
  await page.addInitScript(()=>{if(!localStorage.getItem('tadam-create-v1'))localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:8,step:3,sub:6,eventId:'shower',name:'Alex',photos:{}}));});
  await page.goto('/create/');await expect(page.getByText('Add photos/video to your game',{exact:true})).toBeVisible();await expect(page.getByText('Add media',{exact:true})).toBeVisible();await expect(page.locator('[data-story-title]')).toContainText('family and pregnancy pictures/videos');
  const video=Buffer.from([0,0,0,24,...Buffer.from('ftypisom'),0,0,0,0]);await page.locator('[data-gallery-input]').setInputFiles({name:'memory.mp4',mimeType:'video/mp4',buffer:video});await expect(page.locator('[data-gallery] video')).toHaveCount(1);await page.getByLabel('Details for media 1',{exact:true}).fill('The family finding out the news.');await page.reload();await expect(page.locator('[data-gallery] video')).toHaveCount(1);await expect(page.getByLabel('Details for media 1',{exact:true})).toHaveValue('The family finding out the news.');
+});
+test('launch without paid extras keeps edits recoverable and included updates usable',async({page})=>{
+ const f=await setup(page,0,false);await page.goto(`/editor/?id=${id}#${f.token}`);await addText(page);
+ await page.getByRole('button',{name:'Update Game',exact:true}).click();await expect(page.getByRole('button',{name:'Paid extras coming soon'})).toBeDisabled();await expect(page.locator('[data-checkout-error]')).toContainText('Your changes are saved');
+ await page.getByRole('dialog').getByRole('button',{name:'Keep editing',exact:true}).click();await expect(page.locator('[data-question]')).toHaveCount(9);expect((await f.store.get(gameKey(id))).updatesUsed).toBe(0);
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Remove question 9',exact:true}).click();await page.getByLabel("Your Game's Name",{exact:true}).fill('Included update still works');await page.getByRole('button',{name:'Update Game',exact:true}).click();await expect(page.getByRole('button',{name:'Send update',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Send update',exact:true}).click();await expect(page.locator('[data-pending]')).toContainText('Your update request has been received');expect(f.emails()).toBe(1);
 });

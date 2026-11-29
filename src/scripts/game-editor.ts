@@ -65,10 +65,13 @@ function showQuote(p:any) {
   const q=p.quote;
   $('[data-checkout-error]').textContent='';
   $('[data-quote-details]').innerHTML=`${q.extraUpdate?'<p>You’ve used all your included updates. An extra update costs $19.</p>':'<p>This update uses one of your included updates.</p>'}${q.extraQuestions?`<div class="game-price-line"><span>${q.extraQuestions} extra question slot${q.extraQuestions===1?'':'s'} × $9</span><strong>${dollars(q.questionCents)}</strong></div><p>Extra slots stay with this game. Editing those questions later won’t incur another slot charge.</p>`:''}${q.extraUpdate?`<div class="game-price-line"><span>Extra update</span><strong>$19</strong></div>`:''}<div class="game-price-line game-total"><span>${q.totalCents?'Subtotal':'Due today'}</span><strong>${dollars(q.totalCents)}</strong></div>${q.totalCents?'<p>USD. Taxes are calculated at checkout.</p>':''}<p>We’ll receive your changes and prepare your revised game.</p>`;
-  $('[data-confirm]').textContent=q.totalCents?`Continue to payment`:'Send update';
+  const unavailable=!!q.totalCents && game.paidUpdatesAvailable===false;
+  $('[data-confirm]').textContent=unavailable?'Paid extras coming soon':q.totalCents?'Continue to payment':'Send update';
+  $<HTMLButtonElement>('[data-confirm]').disabled=unavailable;
+  if(unavailable)$('[data-checkout-error]').textContent='Paid extras are not available yet. Your changes are saved. Choose Keep editing to continue.';
   dialog.showModal();
 }
-function lock(value:boolean){busy=value;$<HTMLButtonElement>('[data-confirm]').disabled=value;$<HTMLButtonElement>('[data-cancel-quote]').disabled=value;}
+function lock(value:boolean){busy=value;$<HTMLButtonElement>('[data-confirm]').disabled=value || (!!game?.pending?.quote?.totalCents && game.paidUpdatesAvailable===false);$<HTMLButtonElement>('[data-cancel-quote]').disabled=value;}
 async function cancel() {
   if(busy)return;lock(true);
   try {await api('cancel',{request:request||game.pending?.id});game.pending=null;dialog.close();render();save();}
@@ -138,6 +141,7 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();void cancel();});
 $('[data-confirm]').addEventListener('click',async()=>{
   if(busy)return;lock(true);$('[data-checkout-error]').textContent='';
   try {
+    if(game.pending.quote.totalCents && game.paidUpdatesAvailable===false)throw new Error('Paid extras are not available yet. Your changes are saved; you can keep editing.');
     if(game.pending.quote.totalCents)await loadPaddle();
     const result=await api('submit',{request});
     if(result.submitted){localStorage.removeItem(storageKey);dialog.close();await reload();$('[data-pending]').scrollIntoView({block:'center'});}

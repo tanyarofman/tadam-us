@@ -12,7 +12,7 @@ async function setup(pkg='basic',options={}){
  const store=memoryStore(),calls={send:0,checkouts:0,cancel:0};
  await store.setJSON(`${id}/order.json`,{status:'paid',package:pkg,email:'customer@example.com'});
  const send=async()=>{calls.send++;return{ok:!options.failEmail}};
- const service=createGameService({store,orders:store,adminKey,verifyPublished:async()=>{},send,checkout:async()=>{calls.checkouts++;return txId},cancelCheckout:async()=>{calls.cancel++}});
+ const service=createGameService({store,orders:store,adminKey,verifyPublished:async()=>{},paidUpdatesAvailable:options.paidUpdatesAvailable??true,send,checkout:async()=>{calls.checkouts++;return txId},cancelCheckout:async()=>{calls.cancel++}});
  const publish=await service({id,action:'publish',script:script(pkg==='basic'?8:12),hostCode,guestCode},`Bearer ${adminKey}`);
  const token=publish.deliveryLink.split('#')[1];
  const call=(action,body={})=>service({id,token,action,...body});
@@ -83,7 +83,7 @@ test('scripts validate four choices, media, song URLs and measured character lim
  for(const mutate of [s=>s.title='x'.repeat(SCRIPT_LIMITS.title+1),s=>s.questions[0].correct=4,s=>s.questions[0].options[1]=s.questions[0].options[0],s=>s.questions[1].mediaUrl='javascript:alert(1)',s=>s.questions[2].startTime=-1,s=>s.questions[3].originalImageUrl='']){const invalid=structuredClone(s);mutate(invalid);assert.throws(()=>validateScript(invalid));}
 });
 test('server creates exact one-time Paddle items; unconfigured payments fail closed',async()=>{
- let payload;const payments=gameCheckout({PADDLE_API_KEY:'test',PADDLE_GAME_PRODUCT_ID:'pro_'+'a'.repeat(26)},async(_url,init)=>{payload=JSON.parse(init.body);return Response.json({data:{id:txId}})});
+ let payload;const payments=gameCheckout({PADDLE_GAME_UPDATES_ENABLED:'true',PADDLE_API_KEY:'test',PADDLE_GAME_PRODUCT_ID:'pro_'+'a'.repeat(26)},async(_url,init)=>{payload=JSON.parse(init.body);return Response.json({data:{id:txId}})});
  await payments.create({id},{id:'request',quote:{extraUpdate:true,extraQuestions:3}});
  assert.deepEqual(payload.items.map(i=>[i.price.unit_price.amount,i.quantity]),[['1900',1],['900',3]]);
  assert.equal(payload.items[0].price.billing_cycle,null);assert.equal(payload.custom_data.kind,'game-revision');
@@ -109,4 +109,11 @@ test('publication authorization derives package and slots from the paid record, 
 });
 test('passing the date does not retire a game; retirement remains manual',async()=>{
  const f=await setup(),game=await f.store.get(gameKey(id));game.expiresAt='2000-01-01';await f.store.setJSON(gameKey(id),game);assert.equal((await f.call('get')).id,id);
+});
+test('paid extras remain disabled while included updates work and drafts can be recovered',async()=>{
+ const f=await setup('basic',{paidUpdatesAvailable:false});assert.equal((await f.call('get')).paidUpdatesAvailable,false);
+ const q=await f.call('quote',{script:script(9),revision:1});
+ await assert.rejects(f.call('submit',{request:q.request}),e=>e.status===503);assert.equal(f.calls.checkouts,0);assert.equal((await f.call('get')).updatesUsed,0);
+ await f.call('cancel',{request:q.request});const changed=script();changed.title='Included update';const free=await f.call('quote',{script:changed,revision:1});await f.call('submit',{request:free.request});assert.equal((await f.call('get')).updatesUsed,1);assert.equal(f.calls.send,1);
+ const disabled=gameCheckout({PADDLE_API_KEY:'configured',PADDLE_GAME_PRODUCT_ID:'pro_'+'a'.repeat(26)},async()=>{throw new Error('Must not contact Paddle')});assert.equal(disabled.enabled,false);await assert.rejects(disabled.create({id},{quote:{extraQuestions:1}}),e=>e.status===503);
 });

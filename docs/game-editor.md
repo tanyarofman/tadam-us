@@ -40,10 +40,16 @@ Server-only additions:
   The server creates one-time, non-catalog prices for that product; no recurring
   subscription or new paid service is introduced.
 
-Missing payment configuration fails closed. Tests use an in-memory store and
-simulated Paddle callbacks; no real charge, customer email or game production is
-performed. A real sandbox checkout and webhook still need checking with configured
-credentials before release. Do not merge until that check is complete.
+Paid extras are disabled for the initial production release using the Functions-only
+`PADDLE_GAME_UPDATES_ENABLED=false` setting. The editor explains that paid extras
+are not available yet and lets the customer keep editing. Included updates remain
+available. Direct API calls cannot create paid transactions or consume credits
+while the switch is off, even if Paddle credentials are added.
+
+When Tanya finishes configuration, test real sandbox checkout/webhooks for extra
+questions and updates, then explicitly set `PADDLE_GAME_UPDATES_ENABLED=true` in
+the tested environment and redeploy. The server also requires the API key and
+product ID. Existing initial-order checkout is independent of this switch.
 
 Reference: [Paddle custom transaction prices](https://developer.paddle.com/build/transactions/bill-create-custom-items-prices-products/).
 

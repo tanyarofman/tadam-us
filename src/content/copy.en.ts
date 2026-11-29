@@ -186,6 +186,9 @@ export const COPY = {
       "Host: a classic host in a blue suit",
       "Host: a young, smiling host in a purple jacket",
       "Host: an animated character in a purple suit",
+      "Host: a smiling Santa Claus in a red suit",
+      "Host: an original animated superhero in a teal and orange suit",
+      "Host: an older woman with silver hair in a green blazer",
     ],
   },
 

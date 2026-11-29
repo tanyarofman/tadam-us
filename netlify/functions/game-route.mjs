@@ -1,6 +1,8 @@
 // Preserve existing Base44 short links; new order IDs use the private delivery wrapper.
 export default async req => {
-  const url=new URL(req.url), role=url.searchParams.get('role'), id=url.searchParams.get('id');
+  const url=new URL(req.url), route=/^\/(host|play)\/([^/]+)\/?$/.exec(url.pathname);
+  // Netlify's Request retains the original URL when a redirect targets a function.
+  const role=route?.[1] || url.searchParams.get('role'), id=route?.[2] || url.searchParams.get('id');
   if(!['host','play'].includes(role))return new Response('Not found',{status:404});
   const legacy=role==='host'?/^H[A-Za-z0-9]{13}$/:/^P[A-Za-z0-9]{8}$/;
   const path=/^TD-[A-Z0-9]{4,16}$/.test(id||'')?new URL('/game-player/index.html',url.origin).href:legacy.test(id||'')?`https://tadam.base44.app/${role}/${id}`:'';

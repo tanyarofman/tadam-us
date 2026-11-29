@@ -23,15 +23,11 @@ const auth=await fetch(origin+'/api/game',{method:'POST',headers:{'Content-Type'
 const info=await auth.json();if(!auth.ok)throw new Error(info.error);
 const content={...source.content,entitlement:info.entitlement,locale:'en',rehearsal:false};
 assertPublishedGame({content,guestCode:'validation'},{guestCode:'validation',entitlement:info.entitlement,script:info.script});
-const digest=createHash('sha256').update(state.ownerToken).digest('hex');
-// The owner token is persisted before creating data, so a retry finds the same project.
-const program=`const ownerHash=${JSON.stringify(digest)};let p=(await base44.entities.CreatorProject.filter({owner_hash:ownerHash},undefined,1))[0];
-if(!p){p=await base44.entities.CreatorProject.create({owner_hash:ownerHash,status:'manual',draft_json:'{}',revision:0});}
-const content=${JSON.stringify(content)};content.id=p.id;
-await base44.entities.CreatorProject.update(p.id,{published_json:JSON.stringify(content),status:'ready'});
-const links=(await base44.functions.invoke('tadamGameLinks',{action:'create',id:p.id,token:${JSON.stringify(state.ownerToken)}})).data;
-console.log('PUBLICATION_RESULT '+JSON.stringify({projectId:p.id,...links}));`;
-const result=execFileSync('npx',['--no-install','base44','exec'],{cwd:process.env.GAME_BACKEND_DIR,input:program,encoding:'utf8',stdio:['pipe','pipe','pipe'],maxBuffer:4*1024*1024});
+const program=`try { const r=await base44.functions.invoke('tadamManualPublish',${JSON.stringify({ownerToken:state.ownerToken,content})}); console.log('PUBLICATION_RESULT '+JSON.stringify(r.data)); } catch(e) { console.log('PUBLICATION_ERROR '+JSON.stringify({status:e.status||e.response?.status||500,message:e.response?.data?.error||'Backend publication failed'})); }`;
+let result;
+try {result=execFileSync('npx',['--no-install','base44','exec'],{cwd:process.env.GAME_BACKEND_DIR,input:program,encoding:'utf8',stdio:['pipe','pipe','pipe'],maxBuffer:4*1024*1024});}
+catch {throw new Error('Base44 CLI publication failed. Check login/access and retry with the same output file.');}
+if(result.includes('PUBLICATION_ERROR '))throw new Error(result.split('PUBLICATION_ERROR ')[1].split('\n')[0]);
 const match=result.match(/PUBLICATION_RESULT (\{[^\n]+\})/);if(!match)throw new Error('Backend publication response missing; retry with the same output file.');
 const links=JSON.parse(match[1]);state={...state,...links,state:'produced'};
 const registration=resolve(dirname(output),`${source.id}-${source.requestId||'initial'}-registration.json`);

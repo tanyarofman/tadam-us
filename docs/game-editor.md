@@ -36,8 +36,10 @@ Server-only additions:
   manual registration/publication. Never place it in a browser or a public env var.
 - `PADDLE_API_KEY`: permission to create, read and update transactions, for the
   same sandbox/live account as the checkout client token and webhook destination.
-- `PADDLE_GAME_PRODUCT_ID`: existing approved Tadam game product (`pro_...`).
-  The server creates one-time, non-catalog prices for that product; no recurring
+- `PADDLE_GAME_PRODUCT_ID_BASIC` and `PADDLE_GAME_PRODUCT_ID_VIP`: the existing
+  approved Tadam! Basic game and Tadam! VIP game products (`pro_...`). Extras are
+  charged under the product the customer bought (`game.package`). The server
+  creates one-time, non-catalog prices for that product; no recurring
   subscription or new paid service is introduced.
 
 Paid extras are disabled for the initial production release using the Functions-only

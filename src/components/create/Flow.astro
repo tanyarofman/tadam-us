@@ -95,12 +95,19 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <p class="lead" data-story-lead></p>
       <div class="in-prompts" data-prompts></div>
       <div data-media-step hidden>
-        <label class="in-drop">Add photos (up to 5)<input type="file" accept="image/*" multiple data-gallery-input /></label>
-        <div class="in-gallery" data-gallery></div>
-        <p role="alert" data-media-error></p>
-        <label for="question-count">How many questions should the game have?</label>
-        <div class="in-question-count"><button type="button" data-count-change="-1" aria-label="Fewer questions">−</button><input id="question-count" class="in-input" type="number" min="1" max="12" value="8" /><button type="button" data-count-change="1" aria-label="More questions">+</button></div>
-        <p class="in-help">Up to 8 questions with Basic, or up to 12 with VIP.</p>
+        <div class="in-media-panel">
+          <div class="in-media-panel__heading"><h3>Add photos to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/5</span></div>
+          <p class="in-help">Up to 5 photos. Tell us the story behind each one.</p>
+          <div class="in-gallery-grid">
+            <div class="in-gallery" data-gallery></div>
+            <label class="in-gallery-add" data-gallery-add><span aria-hidden="true">＋</span><strong>Add photos</strong><input class="sr-only" type="file" accept="image/*" multiple data-gallery-input /></label>
+          </div>
+          <p class="in-err" role="alert" data-media-error></p>
+        </div>
+        <div class="in-media-panel in-question-panel">
+          <div><label class="display" for="question-count">How many questions should the game have?</label><p class="in-help">Each question adds about a minute. We recommend 8 questions.</p><p class="in-help">Up to 8 with Basic, or up to 12 with VIP.</p></div>
+          <div class="in-question-count"><button type="button" data-count-change="-1" aria-label="Fewer questions">−</button><input id="question-count" type="number" min="1" max="12" value="8" /><button type="button" data-count-change="1" aria-label="More questions">+</button></div>
+        </div>
       </div>
       <p class="in-tip" data-story-tip hidden></p>
 
@@ -116,13 +123,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <p class="lead">{c.details.hostLead}</p>
       <div class="in-hostwrap">
         <div class="in-hosts" role="radiogroup" aria-labelledby="h4" data-hosts></div>
-        <div data-custom-host hidden>
-          <label class="in-drop">Upload host photo<input type="file" accept="image/*" data-host-photo /></label>
-          <div data-host-preview></div>
-          <label data-voice-wrap hidden>Upload voice sample (optional, MP3, MP4 or WAV, up to 2 MB)<input type="file" accept=".mp3,.mp4,.wav,audio/mpeg,audio/wav,video/mp4" data-host-voice /></label>
-          <p data-voice-name></p><button type="button" data-remove-voice hidden>Remove voice sample</button>
-          <p role="alert" data-host-error></p>
-        </div>
+        <input class="sr-only" type="file" accept="image/*" aria-label="Upload host photo" data-host-photo tabindex="-1" />
+        <p class="in-err" role="alert" data-host-error></p>
         <p class="in-hostline" data-host-line aria-live="polite"></p>
       </div>
     </section>
@@ -149,6 +151,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
                   </span>
                   <span class="in-pkg__price display">{p.price}</span>
                   <span class="in-pkg__specs">{p.specs}</span>
+                  {p.id === "basic" && <span class="in-pkg__note" data-basic-requirements hidden></span>}
                   {p.id === "vip" && <span class="in-pkg__note">{c.order.vipExtra}</span>}
                 </label>
               ))
@@ -866,7 +869,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     padding: 0;
     border: 0;
     display: grid;
-    gap: 10px;
+    gap: 18px;
   }
   .in-pkgs__legend {
     padding: 0;
@@ -2269,7 +2272,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   /* hosts with room: wider row, taller pictures, each host's line under the name */
   @media (min-height: 641px) and (min-width: 1100px) {
     .in-step[data-step="4"]:has(.in-hostwrap:not([hidden])) {
-      max-width: 1180px;
+      max-width: 720px;
     }
     .in-hostwrap {
       gap: 20px;
@@ -2476,12 +2479,43 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .intake .in-host__info span span { display: block; }
   .intake .in-host__info { padding: 12px; }
   .intake .in-host img, .intake .in-host__ph { aspect-ratio: 4/3; object-fit: cover; object-position: top; }
-  .in-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 12px; margin-block: 16px; }
-  .in-gallery img, [data-host-preview] img { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; }
-  [data-host-preview] { max-width: 220px; margin-block: 12px; }
-  .in-question-count { display: flex; align-items: center; gap: 16px; margin-block: 12px; }
-  .in-question-count input { width: 90px; text-align: center; }
-  .in-question-count button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.6rem; }
+  .intake .in-step[data-step="4"] { row-gap: 12px; padding-bottom: 64px; }
+  .intake .in-step[data-step="4"] > .lead { margin: 0 0 8px; }
+  [data-media-step] { display: grid; gap: 20px; }
+  .in-media-panel { padding: 24px; border: 1px solid var(--in-line); border-radius: 24px; background: rgba(4, 16, 66, .32); }
+  .in-media-panel__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .in-media-panel h3 { margin: 0; font-size: 1.45rem; }
+  .in-gallery-count { border-radius: 999px; padding: 3px 12px; background: rgba(0, 0, 40, .25); color: var(--game-yellow); }
+  .in-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .in-gallery { display: contents; }
+  .in-gallery__card { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .in-gallery__image { position: relative; }
+  .in-gallery__image img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; }
+  .in-gallery__image button { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; background: white; color: var(--stage-navy); font-size: 1.5rem; }
+  .in-gallery__details { width: 100%; min-height: 112px; padding: 12px; border: 1px solid var(--in-line); border-radius: 16px; background: rgba(0, 5, 42, .2); color: var(--text); font: inherit; font-size: 1.05rem; line-height: 1.35; resize: vertical; }
+  .in-gallery__details::placeholder { color: var(--text-muted); opacity: 1; }
+  .in-gallery-add { min-height: 220px; border: 2px dashed var(--in-line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,255,255,.03); }
+  .in-gallery-add > span { font-size: 3rem; color: var(--game-yellow); line-height: 1; }
+  .in-gallery-add:focus-within, .in-gallery__details:focus { outline: 3px solid var(--game-yellow); outline-offset: 3px; }
+  .in-gallery-add:hover { border-color: var(--game-yellow); }
+  .in-question-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .in-question-panel label { display: block; font-size: 1.45rem; line-height: 1.15; }
+  .in-question-panel .in-help { margin-top: 8px; }
+  .in-question-count { display: flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 6px; border: 1px solid var(--in-line); border-radius: 999px; background: rgba(0, 0, 40, .22); }
+  .in-question-count input { width: 42px; min-width: 0; border: 0; padding: 0; background: transparent; color: var(--game-yellow); text-align: center; font: 700 1.9rem var(--font-display); appearance: textfield; }
+  .in-question-count input::-webkit-inner-spin-button, .in-question-count input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  .in-question-count button { width: 40px; height: 40px; border-radius: 50%; background: white; color: var(--stage-navy); font-size: 1.6rem; line-height: 1; }
+  .in-question-count button:disabled { opacity: .35; cursor: default; }
+  .intake .in-pkg:has(input:disabled) { background: rgba(0,0,25,.25); border-color: rgba(255,255,255,.12); cursor: not-allowed; }
+  .intake .in-pkg:has(input:disabled) > :not(.in-pkg__note) { opacity: .4; }
+  .intake .in-pkg:has(input:disabled) .in-pkg__note { color: var(--text-muted); margin-top: 6px; }
+  @media(max-width: 600px) {
+    .in-media-panel { padding: 18px; }
+    .in-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .in-gallery-add { min-height: 190px; }
+    .in-question-panel { align-items: flex-start; flex-direction: column; }
+    .in-question-count { align-self: center; }
+  }
   @media(max-width: 600px) { .intake .in-hosts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   @media(max-width: 600px) {
     .intake .in-bar__row { gap: 8px; }

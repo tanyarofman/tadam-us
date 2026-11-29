@@ -57,24 +57,36 @@ test('gallery and custom host uploads survive reload and travel with the order',
   const image={name:'memory.webp',mimeType:'image/webp',buffer:readFileSync('public/create/hosts/ido.webp')};
   await page.locator('[data-gallery-input]').setInputFiles(Array.from({length:5},(_,i)=>({...image,name:`memory${i}.png`})));
   await expect(page.locator('[data-gallery] img')).toHaveCount(5);
+  await page.getByLabel('Details for photo 1',{exact:true}).fill('Alex and Grandma at the lake, age 8.');
+  await page.reload();
+  await expect(page.getByLabel('Details for photo 1',{exact:true})).toHaveValue('Alex and Grandma at the lake, age 8.');
+  await expect(page.locator('[data-gallery] img')).toHaveCount(5);
   await page.locator('[data-gallery-input]').setInputFiles(image);
   await expect(page.locator('[data-media-error]')).toHaveText('Choose up to 5 photos in total.');
-  await next(page); await page.locator('[data-host="custom"]').click();
-  await page.locator('[data-host-photo]').setInputFiles(image);
-  await expect(page.locator('[data-voice-wrap]')).toBeVisible();
-  await page.locator('[data-host-voice]').setInputFiles({name:'voice.wav',mimeType:'audio/wav',buffer:Buffer.from('RIFF0000WAVEfmt ')});
+  await next(page);
+  const firstPicker = page.waitForEvent('filechooser');
+  await page.locator('[data-host="custom"]').click();
+  await (await firstPicker).setFiles(image);
+  await expect(page.locator('[data-host="custom"] img')).toBeVisible();
+  await expect(page.locator('[data-host-voice]')).toHaveCount(0);
+  const picker = page.waitForEvent('filechooser');
+  await page.locator('[data-host="custom"]').click();
+  expect((await picker).isMultiple()).toBe(false);
+  await (await picker).setFiles({...image,name:'replacement.webp'});
   await expect.poll(()=>page.evaluate(async()=>{
     const db = await new Promise<IDBDatabase>((res,rej)=>{const r=indexedDB.open('tadam-create-media',1);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-    return await new Promise<boolean>((res,rej)=>{const r=db.transaction('draft').objectStore('draft').get('media');r.onsuccess=()=>res(!!r.result?.host && !!r.result?.voice);r.onerror=()=>rej(r.error)});
+    return await new Promise<boolean>((res,rej)=>{const r=db.transaction('draft').objectStore('draft').get('media');r.onsuccess=()=>res(!!r.result?.host && r.result.host.name === "replacement.webp");r.onerror=()=>rej(r.error)});
   })).toBe(true);
-  await page.reload(); await expect(page.locator('[data-host-preview] img')).toBeVisible();
-  await expect(page.locator('[data-voice-name]')).toHaveText('voice.wav');
+  await page.reload(); await expect(page.locator('[data-host="custom"] img')).toBeVisible();
+  await expect(page.locator('[data-host-photo]')).not.toHaveAttribute('multiple','');
   await next(page); await expect(page.locator('[data-pkg][value="basic"]')).toBeDisabled();
   let body=''; await page.route('**/api/order',async route=>{body=route.request().postData()||'';await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});
   await page.route('https://cdn.paddle.com/**',route=>route.abort());
   await page.locator('#o-email').fill('test@example.com');
   await page.locator('[data-order-form]').evaluate((form:HTMLFormElement)=>form.requestSubmit());
-  await expect.poll(()=>body).toContain('host-voice');
+  await expect.poll(()=>body).toContain('host-photo');
+  expect(body).not.toContain('host-voice');
+  expect(body).toContain('Alex and Grandma at the lake, age 8.');
   expect(body).toContain('host-photo'); expect(body).toContain('photo-5'); expect(body).toContain('"questionCount":8');
 });
 
@@ -87,4 +99,34 @@ test('older saved stories and multiple-choice answers remain editable', async({p
   for(let i=0;i<5;i++) await next(page);
   await expect(page.locator('#pt-extra')).toHaveValue(/Grandpa gave Alex a telescope/);
   await expect(page.locator('#pt-extra')).toHaveValue(/Correct: Chocolate/);
+});
+
+test('age prompts update on back navigation; shared media controls and Basic requirements stay in sync', async ({page}) => {
+  await start(page);
+  for (const [age, hint, example] of [['17','school','School'],['18','major','majors'],['23','major','majors'],['24','title/position','designer']]) {
+    await page.locator('#f-extra').fill(age); await next(page);
+    await expect(page.locator('[data-story-lead]')).toContainText(hint);
+    await expect(page.locator('#pt-b-about')).toHaveAttribute('placeholder',new RegExp(example));
+    await page.locator('[data-bar-back]').click();
+  }
+  await start(page,'wedding'); await media(page);
+  await expect(page.locator('[data-story-lead]')).not.toContainText('Optional.');
+  await page.locator('#question-count').fill('12'); await page.locator('#question-count').blur();
+  await expect(page.getByRole('button',{name:'More questions',exact:true})).toBeDisabled();
+  await next(page); await next(page);
+  await expect(page.locator('[data-basic-requirements]')).toHaveText('Reduce questions to 8 to switch to Basic.');
+  await page.locator('[data-bar-back]').click();
+  const picker = page.waitForEvent('filechooser'); await page.locator('[data-host="custom"]').click();
+  await (await picker).setFiles({name:'host.webp',mimeType:'image/webp',buffer:readFileSync('public/create/hosts/ido.webp')});
+  await expect(page.locator('[data-host="custom"] img')).toBeVisible();
+  await next(page);
+  await expect(page.locator('[data-basic-requirements]')).toHaveText('Select one of our hosts and reduce questions to 8 to switch to Basic.');
+  await page.locator('[data-bar-back]').click(); await page.locator('[data-bar-back]').click();
+  await page.locator('#question-count').fill('8'); await page.locator('#question-count').blur();
+  await next(page); await next(page);
+  await expect(page.locator('[data-basic-requirements]')).toHaveText('Select one of our hosts to switch to Basic.');
+  await page.locator('[data-bar-back]').click(); await page.locator('[data-host="ido"]').click(); await next(page);
+  await expect(page.locator('[data-pkg][value="basic"]')).toBeEnabled();
+  await expect(page.locator('[data-pkg][value="basic"]')).toBeChecked();
+  await expect(page.locator('[data-basic-requirements]')).toBeHidden();
 });

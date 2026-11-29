@@ -6,7 +6,7 @@
  * with the order id in its custom data, and Paddle returns the customer to /create/thanks/.
  */
 import { track } from "../lib/analytics";
-import { fill, MATERIAL, gameTitle } from "../content/create";
+import { fill, MATERIAL, gameTitle, birthdayAbout } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
 
 interface Pkg {
@@ -47,6 +47,7 @@ interface State {
   choices: Record<string, { q: string; answers: string[]; correct: number }>;
   /** Prompt id → file name of the photo attached to that question. */
   photos: Record<string, string>;
+  photoDetails: Record<string, string>;
   details: { date: string; guests: string };
   host: string;
   pkg: string;
@@ -84,6 +85,7 @@ function init(root: HTMLElement, data: Data) {
     modes: {},
     choices: {},
     photos: {},
+    photoDetails: {},
     details: { date: "", guests: "" },
     host: "ido",
     pkg: "basic",
@@ -156,7 +158,7 @@ function init(root: HTMLElement, data: Data) {
   /** The event's wording and questions, plus the closing "anything else?" question that every event gets. */
   const shape = (): ShapeConfig => {
     const sc = { ...data.shapes[event()?.shape ?? "person"], ...(event()?.override || {}) };
-    return { ...sc, prompts: [...sc.prompts, c.more.extra] };
+    return { ...sc, prompts: [...sc.prompts.map(p => p.id === "b-about" ? { ...p, ...birthdayAbout(state.extra) } : p), c.more.extra] };
   };
   const subjectName = () => state.name.trim() || c.ui.someone;
   const target = () => state.questionCount;
@@ -379,7 +381,7 @@ function init(root: HTMLElement, data: Data) {
     promptsEl.hidden = media;
     if (media) {
       $("[data-story-title]")!.textContent = event()?.shape === "group" ? `Add a few pictures of ${subjectName()}` : `Add a few pictures from ${subjectName()}'s past`;
-      $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize. Optional.";
+      $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize.";
       $<HTMLElement>("[data-story-tip]")!.hidden = true;
       renderGallery();
       return;
@@ -685,6 +687,7 @@ function init(root: HTMLElement, data: Data) {
     if (!h) return;
     state.host = h.dataset.host || "ido";
     renderCustomHost();
+    if (state.host === "custom") $<HTMLInputElement>("[data-host-photo]")!.click();
     autoPackage();
     $$<HTMLElement>("[data-host]").forEach((b) => b.setAttribute("aria-checked", String(b === h)));
     showHostLine();
@@ -738,7 +741,11 @@ function init(root: HTMLElement, data: Data) {
     renderPkg();
   }
   function renderPkg() {
-    $$<HTMLInputElement>("[data-pkg]").forEach((r) => { r.checked = r.value === pkg().id; r.disabled = requiresVip(); });
+    $$<HTMLInputElement>("[data-pkg]").forEach((r) => { r.checked = r.value === pkg().id; r.disabled = r.value === "basic" && requiresVip(); });
+    const basicHint = $<HTMLElement>("[data-basic-requirements]")!;
+    const changes = [state.host === "custom" && state.customPhoto ? "select one of our hosts" : "", target() > 8 ? "reduce questions to 8" : ""].filter(Boolean).join(" and ");
+    basicHint.hidden = !changes;
+    basicHint.textContent = changes ? changes[0].toUpperCase() + changes.slice(1) + " to switch to Basic." : "";
     $("[data-price]")!.textContent = pkg().price;
     $("[data-order-item]")!.textContent = fill(c.order.item, { name: pkg().name });
     $("[data-order-item-price]")!.textContent = pkg().price;
@@ -765,7 +772,7 @@ function init(root: HTMLElement, data: Data) {
 
   /** Attached photos in question order; `field` is the form field the file travels in (photo-1 … photo-5). */
   function photoList() {
-    return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event photo ${i+1}`, name: photo.file.name, file: photo.file}));
+    return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event photo ${i+1}`, description: (state.photoDetails[id] || "").trim(), name: photo.file.name, file: photo.file}));
   }
   function brief() {
     const d = state.details;
@@ -783,11 +790,11 @@ function init(root: HTMLElement, data: Data) {
             ? { promptId: p.id, prompt: state.choices[p.id].q.trim() || fill(p.label, { name: subjectName() }), type: "choice", answers: state.choices[p.id].answers.map((a) => a.trim()), correct: state.choices[p.id].correct }
             : { promptId: p.id, prompt: fill(p.label, { name: subjectName() }), type: "free", text: state.answers[p.id].trim() },
         ),
-      photos: photoList().map((x) => ({ field: x.field, promptId: x.id, prompt: x.label, file: x.name })),
+      photos: photoList().map((x) => ({ field: x.field, promptId: x.id, prompt: x.label, description: x.description, file: x.name })),
       logistics: { date: d.date || null, guests: d.guests ? Number(d.guests) : null },
       contact: { email: state.email.trim() },
       host: state.host,
-      customHost: state.host === "custom" ? { photo: state.customPhoto, voice: state.customVoice } : null,
+      customHost: state.host === "custom" ? { photo: state.customPhoto } : null,
       questionCount: target(),
       materialReady: questionsReady(),
 
@@ -799,7 +806,7 @@ function init(root: HTMLElement, data: Data) {
     b.stories.forEach((s) => lines.push(`- ${s.prompt}: ${s.type === "choice" ? (s.answers || []).map((a, i) => (i === s.correct ? "*" : "") + a).join(" / ") : s.text}`));
     if (b.photos.length) {
       lines.push("", "Photos:");
-      b.photos.forEach((x) => lines.push(`- ${x.field}: ${x.prompt}`));
+      b.photos.forEach((x) => lines.push(`- ${x.field}: ${x.prompt}${x.description ? " — " + x.description : ""}`));
     }
     const l = b.logistics;
     const extra = [l.date && `Date: ${l.date}`, l.guests && `Guests: ${l.guests}`].filter(Boolean);
@@ -870,7 +877,7 @@ function init(root: HTMLElement, data: Data) {
       if (state.host === "custom" && customPhotoFile) {
         const blob = await shrink(customPhotoFile);
         fd.append("host-photo", blob, "host.jpg");
-        if (customVoiceFile) fd.append("host-voice", customVoiceFile);
+
       }
       const totalBytes = [...fd.values()].reduce((n, v) => n + (v instanceof Blob ? v.size : new Blob([v]).size), 0);
       if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use smaller photos or a shorter voice sample.");
@@ -1044,27 +1051,42 @@ function init(root: HTMLElement, data: Data) {
     show(1);
   }
   function renderGallery() {
-    $("[data-gallery]")!.innerHTML = Object.entries(state.photos).map(([id, name]) => `<div>${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}">Remove</button></div>`).join("");
-    $<HTMLInputElement>("#question-count")!.value = String(target());
+    $("[data-gallery]")!.innerHTML = Object.entries(state.photos).map(([id, name], i) => `<div class="in-gallery__card">
+      <div class="in-gallery__image">${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo ${i + 1}" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}" aria-label="Remove photo ${i + 1}">×</button></div>
+      <label class="sr-only" for="photo-details-${esc(id)}">Details for photo ${i + 1}</label>
+      <textarea id="photo-details-${esc(id)}" class="in-gallery__details" data-photo-details="${esc(id)}" maxlength="2000" placeholder="Tell us about this photo: who's in it, how old were they, where was it taken?">${esc(state.photoDetails[id] || "")}</textarea>
+    </div>`).join("");
+    const count = Object.keys(state.photos).length;
+    $("[data-gallery-count]")!.textContent = `${count}/5`;
+    $<HTMLElement>("[data-gallery-add]")!.hidden = count >= 5;
+    renderCount();
   }
   function renderCustomHost() {
-    $<HTMLElement>("[data-custom-host]")!.hidden = state.host !== "custom";
-    $<HTMLElement>("[data-voice-wrap]")!.hidden = !customPhotoFile;
-    $("[data-host-preview]")!.innerHTML = customPhotoUrl ? `<img src="${customPhotoUrl}" alt="Your custom host" /><button type="button" data-remove-host>Remove photo</button>` : "";
-    $("[data-voice-name]")!.textContent = state.customVoice;
-    $<HTMLElement>("[data-remove-voice]")!.hidden = !state.customVoice;
+    const tile = $<HTMLElement>('[data-host="custom"]');
+    if (tile) {
+      const visual = tile.querySelector("img, .in-host__ph");
+      if (visual) visual.outerHTML = customPhotoUrl ? `<img src="${customPhotoUrl}" alt="Your custom host" width="520" height="390" />` : `<span class="in-host__ph" aria-hidden="true">＋</span>`;
+    }
+    if (state.host !== "custom") $("[data-host-error]")!.textContent = "";
+  }
+  root.addEventListener("input", e => {
+    const input = e.target as HTMLTextAreaElement;
+    if (input.dataset.photoDetails) { state.photoDetails[input.dataset.photoDetails] = input.value; save(); }
+  });
+  function renderCount() {
+    $<HTMLInputElement>("#question-count")!.value = String(target());
+    $<HTMLButtonElement>('[data-count-change="-1"]')!.disabled = target() <= 1;
+    $<HTMLButtonElement>('[data-count-change="1"]')!.disabled = target() >= 12;
   }
   const countInput = $<HTMLInputElement>("#question-count")!;
-  function setCount(n: number) { state.questionCount = Math.max(1, Math.min(12, Math.round(n) || 8)); countInput.value = String(target()); autoPackage(); save(); }
+  function setCount(n: number) { state.questionCount = Math.max(1, Math.min(12, Math.round(n) || 8)); renderCount(); autoPackage(); save(); }
   countInput.addEventListener("change", () => setCount(Number(countInput.value)));
   root.addEventListener("click", e => {
     const t = e.target as HTMLElement;
     const count = t.closest<HTMLElement>("[data-count-change]");
     if (count) setCount(target() + Number(count.dataset.countChange));
     const remove = t.closest<HTMLElement>("[data-gallery-remove]");
-    if (remove) { const id = remove.dataset.galleryRemove!; URL.revokeObjectURL(photoFiles.get(id)?.url || ""); photoFiles.delete(id); delete state.photos[id]; renderGallery(); save(); void persistMedia(); }
-    if (t.closest("[data-remove-host]")) { mediaGeneration++; customPhotoFile = customVoiceFile = null; state.customPhoto = state.customVoice = ""; URL.revokeObjectURL(customPhotoUrl); customPhotoUrl = ""; renderCustomHost(); autoPackage(); save(); void persistMedia(); }
-    if (t.closest("[data-remove-voice]")) { customVoiceFile = null; state.customVoice = ""; renderCustomHost(); save(); void persistMedia(); }
+    if (remove) { const id = remove.dataset.galleryRemove!; URL.revokeObjectURL(photoFiles.get(id)?.url || ""); photoFiles.delete(id); delete state.photos[id]; delete state.photoDetails[id]; renderGallery(); save(); void persistMedia(); }
   });
   $<HTMLInputElement>("[data-gallery-input]")!.addEventListener("change", async e => {
     const input = e.target as HTMLInputElement, generation = mediaGeneration;
@@ -1088,12 +1110,6 @@ function init(root: HTMLElement, data: Data) {
       URL.revokeObjectURL(customPhotoUrl); customPhotoFile = readable; customPhotoUrl = URL.createObjectURL(readable); state.customPhoto = readable.name;
       $("[data-host-error]")!.textContent = ""; renderCustomHost(); autoPackage(); save(); await persistMedia();
     } catch { $("[data-host-error]")!.textContent = c.stories.photosBad; }
-  });
-  $<HTMLInputElement>("[data-host-voice]")!.addEventListener("change", e => {
-    const input = e.target as HTMLInputElement, file = input.files?.[0]; input.value = "";
-    if (!file) return;
-    if (!/\.(mp3|mp4|wav)$/i.test(file.name) || file.size > 2 * 1024 * 1024) { $("[data-host-error]")!.textContent = "Choose an MP3, MP4 or WAV file up to 2 MB."; return; }
-    customVoiceFile = file; state.customVoice = file.name; $("[data-host-error]")!.textContent = ""; renderCustomHost(); save(); void persistMedia();
   });
   // Keep selected files with the local draft, rather than silently dropping them on reload.
   const dbPromise = new Promise<IDBDatabase>((resolve, reject) => {

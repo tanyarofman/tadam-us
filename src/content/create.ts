@@ -89,6 +89,28 @@ export function fill(text: string, vars: Record<string, string | number>): strin
  */
 const p = (id: string, label: string, hint: string, placeholder: string): Prompt => ({ id, label, hint, placeholder });
 
+/** Birthday copy follows the celebrated age; an omitted age keeps a general prompt. */
+export function birthdayAbout(ageText: string): Pick<Prompt, "hint" | "placeholder"> {
+  const age = /^\d+$/.test(ageText.trim()) ? Number(ageText) : NaN;
+  const common = "What do they like, what are their hobbies, what are they good at (what do they think they're good at...), ";
+  if (Number.isFinite(age) && age < 18) return {
+    hint: common + "what's the name of their school, do they collect anything.",
+    placeholder: "For example: Alex goes to Lincoln Middle School, loves soccer, collects Pokémon cards and thinks they're the family's best dancer.",
+  };
+  if (Number.isFinite(age) && age < 24) return {
+    hint: common + "what's their major, do they collect anything.",
+    placeholder: "For example: Alex majors in biology, plays guitar, collects vinyl records and thinks they make the world's best pancakes.",
+  };
+  if (Number.isFinite(age)) return {
+    hint: common + "what do they do for a living (title/position), do they collect anything.",
+    placeholder: "For example: Alex is a product designer, loves hiking, collects vintage cameras and considers themself an unbeatable home chef.",
+  };
+  return {
+    hint: common + "what do they study or do for a living, do they collect anything.",
+    placeholder: "For example: Alex loves painting, plays basketball, collects postcards and thinks they can win any trivia night.",
+  };
+}
+
 /** Shared by the person events. */
 const NICKNAMES = (pre: string) =>
   p(`${pre}-nick`, "What do people call {name}?", "Nicknames at home, with friends or at work. Add who uses which one.", "For example: Mom calls him Benji, and his friends call him B");
@@ -96,7 +118,7 @@ const NICKNAMES = (pre: string) =>
 /** Birthday (any age): also the default for a person. About this birthday, past birthdays and this year. */
 const BIRTHDAY: Prompt[] = [
   p("b-about", "Tell us a little about {name}", "What do they like? Their hobbies, talents (including what they think they're good at), job, studies or collections.", "For example: Emma studies design, collects vinyl records and thinks she makes the world's best pancakes."),
-  p("b-favorites", "What are {name}'s favorite things?", "Favorite movie, team, book, TV show, song, player, food, person, PlayStation game or places.", "For example: Friends, Taylor Swift, the Lakers, sushi and weekends at the beach."),
+  p("b-favorites", "What are {name}'s favorite things?", "Favorite movie, team, book, TV show, song, football player, food, favorite person, PlayStation game, favorite place.", "For example: The Lion King, the Chiefs, Harry Potter, Friends, Taylor Swift, Patrick Mahomes, sushi, Grandma, Minecraft and the beach."),
   p("b-people", "Who will be at the party, and how do they know {name}?", "Names of brothers, sisters, mom, dad and friends. First names are enough, and only people who will be happy to be in the game.", "For example: Mom Sarah, Dad Mark, sister Lily and college friends Ben and Mia."),
   p("b-year", "What happened in {name}'s life since the last birthday?", "A new friend or partner, a new job or home, a big change, an unusual win or a memorable trip.", "For example: Emma moved to Boston, adopted Milo the cat and finally finished her first half marathon."),
   p("b-now", "What is {name} into right now?", "What might they wish for when they blow out the candles? What do they spend their time on, keep asking for or talk about most?", "For example: Learning guitar, planning a trip to Japan and asking everyone for a puppy."),
@@ -324,7 +346,7 @@ export const HOSTS: Host[] = [
   { id: "cartoon", name: "Goldie", line: "A cartoon character with a lot of personality", image: "/create/hosts/cartoon.webp" },
   { id: "noa", name: "Nora", line: "Young, light and at your pace", image: "/create/hosts/noa.webp" },
   { id: "lian", name: "Lily", line: "Creator style, in the orange studio", image: "/create/hosts/lian.webp" },
-  { id: "custom", name: "Create Your Own", line: "Upload a photo of someone you want to host the game. You must get their approval first!", image: "" },
+  { id: "custom", name: "Create Your Own", line: "You must get their approval first!", image: "" },
   { id: "football", name: "Ray", line: "Finals energy, in the green studio", image: "/create/hosts/football.webp" },
 ];
 
@@ -425,7 +447,7 @@ export const CREATE = {
     edit: "Edit",
     packageLegend: "Choose your package",
     /** One line per package; {questions}, {participants}, {edits}, {linkDays} come from PACKAGES in pricing.ts. */
-    packageSpecs: "{questions} questions · {participants} players · {edits} rounds of edits · link works {linkDays} days",
+    packageSpecs: "{questions} questions · {participants} players · {edits} rounds of edits · link works for {linkDays} days",
     vipBadge: "Your own host",
     vipExtra: "More questions, more guests and the option to create your own host.",
     summaryTitle: "Your order",

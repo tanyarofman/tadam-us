@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import order from '../netlify/functions/order.mjs';
-import {gameTitle, ordinal, EVENTS, SHAPES} from '../src/content/create.ts';
+import {gameTitle, ordinal, EVENTS, SHAPES, birthdayAbout} from '../src/content/create.ts';
 const request = (brief, pkg='basic', attachments={}) => {
   const fd=new FormData();
   for(const [k,v] of Object.entries({'order-id':'TD-TEST123',email:'test@example.com',package:pkg,token:'a-valid-test-token-123456789','brief-json':JSON.stringify(brief)})) fd.set(k,v);
@@ -29,4 +29,14 @@ test('server validates question count and custom media before storing',async()=>
   let res=await order(request({questionCount:8,host:'custom'},'vip'),{}); assert.equal((await res.json()).error,'host-photo');
   res=await order(request({questionCount:8,host:'custom'},'vip',{'host-photo':new Blob(['not an image'],{type:'image/png'})}),{}); assert.equal((await res.json()).error,'host-photo');
   res=await order(request({questionCount:8,host:'custom'},'vip',{'host-photo':new Blob([new Uint8Array([255,216,255,0])]),'host-voice':new Blob(['not audio'])}),{}); assert.equal((await res.json()).error,'host-voice');
+});
+
+test('birthday prompts cover age boundaries and omitted ages', () => {
+  for (const age of ['8', '17']) assert.match(birthdayAbout(age).hint, /school/);
+  for (const age of ['18', '23']) assert.match(birthdayAbout(age).hint, /major/);
+  for (const age of ['24', '60']) assert.match(birthdayAbout(age).hint, /title\/position/);
+  for (const age of ['', 'unknown']) assert.match(birthdayAbout(age).hint, /study or do for a living/);
+  assert.match(birthdayAbout('12').placeholder, /School/);
+  assert.match(birthdayAbout('18').placeholder, /majors/);
+  assert.match(birthdayAbout('24').placeholder, /designer/);
 });

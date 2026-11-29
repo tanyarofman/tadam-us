@@ -2455,6 +2455,9 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
 </style>
 
 <style is:global>
+  .intake [data-order-pay], .intake [data-bar-next] { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
+  .intake button[data-hold-countdown] { color: transparent; }
+  .intake button[data-hold-countdown]::after { content: attr(data-hold-countdown); position: absolute; inset: 0; display: grid; place-items: center; color: var(--btn-fg); pointer-events: none; }
   .intake .in-bar { padding-block: 20px calc(20px + env(safe-area-inset-bottom)); }
   .intake .in-bar__row { align-items: center; min-height: 56px; position: relative; }
   .in-bar__save { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; text-align: center; font-size: .85rem; pointer-events: none; }

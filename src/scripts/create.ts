@@ -5,6 +5,7 @@
  * Sending the order: POST /api/order (brief + photos, stored in Netlify Blobs), then the Paddle checkout opens
  * with the order id in its custom data, and Paddle returns the customer to /create/thanks/.
  */
+import { bindHoldAction } from "../lib/hold-action";
 import { track } from "../lib/analytics";
 import { fill, MATERIAL, gameTitle, birthdayAbout } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
@@ -833,8 +834,8 @@ function init(root: HTMLElement, data: Data) {
     }
   }
   let sending = false;
-  orderForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  orderForm.addEventListener("submit", (e) => { e.preventDefault(); void submitOrder(); });
+  async function submitOrder(complimentary = false) {
     if (sending) return;
     if (Object.keys(state.photos).length > data.material.maxPhotos) { show(3, shape().prompts.length); return; }
     if (state.host === "custom" && !customPhotoFile) { orderErr.textContent = "Please choose your host photo again before paying."; orderErr.hidden = false; return; }
@@ -884,13 +885,22 @@ function init(root: HTMLElement, data: Data) {
       const totalBytes = [...fd.values()].reduce((n, v) => n + (v instanceof Blob ? v.size : new Blob([v]).size), 0);
       if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use smaller photos or a shorter voice sample.");
       const res = await fetch("/api/order", { method: "POST", body: fd });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok && !(complimentary && res.status === 409)) throw new Error(String(res.status));
+      if (complimentary) {
+        const completed = await fetch("/api/complimentary-order", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({orderId: state.orderId, token: state.token}) });
+        if (!completed.ok) throw new Error("Could not complete the complimentary order. Please try again.");
+      }
       try {
         localStorage.setItem(ORDER_KEY, JSON.stringify({ id: state.orderId, event: state.eventId, at: Date.now() }));
       } catch {
         /* ignore */
       }
       track("create_order_submit", { event: state.eventId, package: pkg().id, photos: photoFiles.size });
+      if (complimentary) {
+        track("create_complimentary", { order: state.orderId, package: pkg().id });
+        location.assign(`/create/thanks/?order=${encodeURIComponent(state.orderId)}`);
+        return;
+      }
       const priceId = data.checkout.prices[pkg().id];
       if (data.checkout.token && priceId) {
         try {
@@ -910,7 +920,16 @@ function init(root: HTMLElement, data: Data) {
       if (state.step === 5) setPay(orderLabel());
       else payBtns.forEach((b) => b.removeAttribute("aria-busy"));
     }
-  });
+  }
+  const cancelPaymentHolds = payBtns.map(button => bindHoldAction(button, {
+    eligible: () => state.step === 5 && !sending && emailIn.value.trim().toLowerCase() === "leibov@gmail.com",
+    activate: () => { void submitOrder(true); },
+    progress: seconds => {
+      if (seconds === null) { delete button.dataset.holdCountdown; button.removeAttribute("aria-label"); }
+      else { button.dataset.holdCountdown = `Hold: ${seconds}s`; button.setAttribute("aria-label", `Keep holding for ${seconds} seconds`); }
+    },
+  }));
+  emailIn.addEventListener("input", () => cancelPaymentHolds.forEach(cancel => cancel()));
 
   // ---------- Paddle checkout (overlay on this page) ----------
   let paddleReady: Promise<any> | null = null;

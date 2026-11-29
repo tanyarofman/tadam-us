@@ -24,7 +24,8 @@ export type TrackEvent =
   | "create_order_error"
   | "create_checkout_open"
   | "create_checkout_error"
-  | "create_paid";
+  | "create_paid"
+  | "create_complimentary";
 
 type Gtag = (...args: unknown[]) => void;
 

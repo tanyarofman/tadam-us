@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 interface Props { slug: string; title: string; description: string; articleUrl: string; }
 const { slug, title, description, articleUrl } = Astro.props;
-const imagePath = `/pinterest/${slug}-01.jpg`;
+const imagePath = `/pinterest/${slug}-square.jpg`;
 const hasImage = existsSync(join(process.cwd(), "public", imagePath));
 const imageUrl = new URL(imagePath, Astro.site).href;
 const saveUrl = new URL("https://www.pinterest.com/pin/create/button/");
@@ -12,7 +12,7 @@ saveUrl.search = new URLSearchParams({ url: articleUrl, media: imageUrl, descrip
 {hasImage && (
   <aside class="pinterest-save" aria-label="Save these ideas on Pinterest">
     <a class="pinterest-image-link" href={saveUrl.href} target="_blank" rel="noopener noreferrer" data-track="pinterest_save_click" data-source={`article:${slug}`} aria-label={`Save ${title} on Pinterest`}>
-      <img src={imagePath} alt={`${title}: a Tadam party-planning Pin`} width="1000" height="1500" loading="lazy" decoding="async" data-pin-media={imageUrl} data-pin-url={articleUrl} data-pin-description={title + ". " + description} />
+      <img src={imagePath} alt={`${title}: illustrated party ideas`} width="1024" height="1024" loading="lazy" decoding="async" data-pin-media={imageUrl} data-pin-url={articleUrl} data-pin-description={title + ". " + description} />
       <span class="image-save">Save</span>
     </a>
     <div>
@@ -25,7 +25,7 @@ saveUrl.search = new URLSearchParams({ url: articleUrl, media: imageUrl, descrip
 <style>
  .pinterest-save{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:28px;align-items:center;margin-block:40px;padding:24px;border:1px solid var(--surface-border);border-radius:var(--radius-m);background:var(--surface)}
  .pinterest-image-link{position:relative;display:block;border-radius:12px;overflow:hidden;line-height:0}
- img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+ img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
  h2{font-family:var(--font-display);font-size:1.8rem;line-height:1.15;color:var(--game-yellow);margin:0 0 12px}
  p{line-height:1.5;margin:0 0 20px;color:var(--text-muted)}
  .pinterest-button,.image-save{background:#bd081b;color:#fff;font-weight:700;border-radius:24px;padding:11px 19px;text-decoration:none;display:inline-flex;align-items:center;gap:12px;line-height:1.2}

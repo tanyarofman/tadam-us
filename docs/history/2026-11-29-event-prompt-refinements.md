@@ -42,3 +42,12 @@ including visual inspection of the baby shower photo screen. Preview only.
 Photo-message follow-up: removed “Preparing your photo...” and its conversion
 status callbacks from all photo uploads. HEIC conversion and error messages
 still work as before. Production build and diff checks pass. Preview only.
+
+## Approved production release
+
+Ilan explicitly approved merging PR #87 and publishing the complete creator.
+Merged current main into the branch first, preserving the previously published
+host, Pinterest and blog changes. The only merge conflict was the host history
+record; kept main's additional production-release note. Release verification
+includes the production build, Astro check, unit checks, sharing-image checks,
+and the creator/payment-hold browser checks with orders and payments intercepted.

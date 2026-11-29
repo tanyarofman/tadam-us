@@ -165,16 +165,17 @@ in with admin access. The command does not generate media or send customer email
 
 Before writing the backend, the server checks the paid order, submitted revision,
 and purchased question slots. The resulting entitlement is stored with the game.
-The backend enforces 100 concurrent participants for Basic and 600 for VIP;
-reconnecting the same identity does not consume another slot. Extra question slots
-do not increase participant capacity. Legacy games/demos retain their prior limits.
+Participant admission does not enforce the advertised 100/600 package limits.
+The existing platform-wide connection/storage safeguards remain. Question slots
+and edit credits are still checked against the paid order.
 Registration verifies the actual backend content, package, script hash, question
 count, question types/options, and participant link before switching delivery links.
 
 A video question uses `kind: "video-choice"` and `questionVideoClip` (unique id,
 HTTPS URL, measured durationMs, empty cues). Narration plays first, then the video
 in the question-media area without mirroring/cropping, then the answer countdown.
-Pause, reconnect and replay use the existing synchronized player. Guests answer
+The video has no separate playback controls; it plays automatically and follows
+the host’s game-wide pause/resume control. Guests answer
 from their phones; only the host receives the video asset URL.
 
 The CLI persists its private credentials and project identity before registration,

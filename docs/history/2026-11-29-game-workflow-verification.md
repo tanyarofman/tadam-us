@@ -65,3 +65,14 @@ internal QA delivery link to customers. Retire/delete test artifacts manually.
 
 Remaining before the US release: Tanya's Paddle credentials/configuration, real
 sandbox extra-slot/update checkout and webhook verification, then merge/deploy PR101.
+
+## Follow-up: participant limits and video controls
+
+At Ilan’s request, removed package-specific 100/600 participant admission checks.
+The existing general platform safeguards remain. Question-slot/payment validation
+is unchanged. Verified locally that Basic/VIP rooms admit guests beyond their
+former package caps, including reconnects and restored rooms.
+
+Question videos already have no native or separate playback controls. They play
+automatically and pause/resume only with the host’s game-wide controls. No video
+UI change was needed. The shared GameRoom actor was redeployed with the cap removal.

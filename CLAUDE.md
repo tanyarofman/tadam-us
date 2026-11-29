@@ -35,7 +35,7 @@ This repository started as a copy of the Israeli site. The plan, in order:
 - **No connection to Israel anywhere on the site** (Tanya, 2026-11-24): no country, street address or business number on the legal pages or footer, no Israeli law or courts, no Hebrew words, no .il links, no Israeli examples. Contact is email only.
 - **Hosts and demo artwork (Ilan, 2026-11-25):** ready-made invented hosts remain the Basic option; VIP allows a custom host with explicit permission for the face and voice. The three fictional Friends, Stranger Things and Simpsons demo cards are explicitly approved exceptions to the earlier recognizable-character restriction.
 - Ask before adding a paid service, changing the story order, or using an image of a real person.
-- Contact is email only: hey@tadamevents.com (`src/config/site.ts`). No social accounts for the US yet; don't invent any.
+- Contact is email only: hey@tadamevents.com (`src/config/site.ts`). The English Pinterest business account is https://www.pinterest.com/heytadam/ (confirmed November 29, 2026); don't invent other social accounts.
 
 ## Blog & SEO
 

@@ -1,5 +1,5 @@
 // POST /api/order: the game creator (/create) sends the finished order here just before the Paddle checkout opens.
-// The order (fields + brief-json) and up to 5 photos are kept in Netlify Blobs, store "orders" on production and
+// The order (fields + brief-json) and up to 3 photos are kept in Netlify Blobs, store "orders" on production and
 // "orders-test" on deploy previews and local runs, under the order id. Status "awaiting-payment" until Paddle's
 // webhook (paddle-webhook.mjs) marks it paid and emails the team.
 // See the orders: Netlify > tadam-us > Blobs, or ask Claude to list them with the Netlify CLI.
@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, PACKAGES, ordersStore } from "../lib/orders.mjs";
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const MAX_TEXT = 60_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,12 +44,19 @@ export default async (req, context) => {
   const token = field("token");
   if (!/^[A-Za-z0-9-]{20,64}$/.test(token)) return json(400, { error: "token" });
   const tokenHash = createHash("sha256").update(token).digest("hex");
+  let brief;
   try {
-    JSON.parse(order["brief-json"]);
+    brief = JSON.parse(order["brief-json"]);
   } catch {
     return json(400, { error: "brief-json" });
   }
 
+  if (!brief || typeof brief !== "object") return json(400, {error: "brief-json"});
+  if (!Number.isInteger(brief.questionCount) || brief.questionCount < 8 || brief.questionCount > 12) return json(400, {error: "question-count"});
+  const custom = brief.host === "custom";
+  if ((brief.questionCount > 8 || custom) && order.package !== "vip") return json(400, {error: "vip-required"});
+  if (custom && !form.get("host-photo")) return json(400, {error: "host-photo"});
+  if ([...form.keys()].some(key => /^photo-\d+$/.test(key) && Number(key.slice(6)) > MAX_PHOTOS) || (Array.isArray(brief.photos) && brief.photos.length > MAX_PHOTOS)) return json(400, {error: "photo-limit"});
   const photos = [];
   for (let i = 1; i <= MAX_PHOTOS; i++) {
     const f = form.get(`photo-${i}`);
@@ -61,6 +68,26 @@ export default async (req, context) => {
     // Saved under a fixed name with the checked type, so an email attachment can't pose as another kind of file.
     photos.push({ field: `photo-${i}`, name: `photo-${i}.${EXT[type]}`, type, bytes });
   }
+
+  if (custom) {
+    for (const field of ["host-photo", "host-voice"]) {
+      const file = form.get(field);
+      if (!file || typeof file === "string") continue;
+      if (file.size > (field === "host-voice" ? 2 : 4) * 1024 * 1024) return json(400, {error: field});
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let type = field === "host-photo" ? sniffImage(bytes) : "";
+      if (field === "host-voice") {
+        const ascii = (start, end) => String.fromCharCode(...bytes.slice(start, end));
+        if (ascii(0,3) === "ID3" || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0)) type = "audio/mpeg";
+        else if (ascii(0,4) === "RIFF" && ascii(8,12) === "WAVE") type = "audio/wav";
+        else if (ascii(4,8) === "ftyp") type = "video/mp4";
+      }
+      if (!type) return json(400, {error: field});
+      const ext = EXT[type] || {"audio/mpeg":"mp3", "audio/wav":"wav", "video/mp4":"mp4"}[type];
+      photos.push({field, name: `${field}.${ext}`, type, bytes});
+    }
+  }
+  if (photos.reduce((n,p) => n + p.bytes.length, 0) > 4 * 1024 * 1024) return json(400, {error: "uploads-too-large"});
 
   const store = getStore({ name: ordersStore(context), consistency: "strong" });
   const id = order["order-id"];

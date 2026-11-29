@@ -9,7 +9,7 @@
 //                        tadamevents.com is verified in Resend > Domains. Before that, use
 //                        "Tadam! orders <onboarding@resend.dev>" with ORDER_EMAIL_TO set to the Resend account's own email.
 
-const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+const EXT = { "audio/mpeg": "mp3", "audio/wav": "wav", "video/mp4": "mp4", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
 
 const LABELS = {
   "order-id": "Order",
@@ -31,7 +31,7 @@ export function orderEmailText(order) {
   const lines = Object.entries(LABELS).map(([k, label]) => `${label}: ${order[k] || "-"}`);
   const photos = (order.photos || []).length;
   return [
-    order.status === "paid" ? "A new paid Tadam! order." : "A Tadam! order needs a check: the payment didn't match a package.",
+    order.paymentSource === "complimentary-email-exemption" ? "A new complimentary Tadam! order. No payment was collected." : order.status === "paid" ? "A new paid Tadam! order." : "A Tadam! order needs a check: the payment didn't match a package.",
     "",
     ...lines,
     `Photos: ${photos ? `${photos} attached` : "none"}`,
@@ -53,7 +53,7 @@ export async function sendOrderEmail(order, photos = [], env = process.env) {
   if (!key) return { ok: false, status: 0, error: "RESEND_API_KEY is not set" };
   const to = (env.ORDER_EMAIL_TO || "hey@tadamevents.com").split(",").map((s) => s.trim()).filter(Boolean);
   const from = env.ORDER_EMAIL_FROM || "Tadam! orders <orders@tadamevents.com>";
-  const flag = order.status === "paid" ? "" : "[CHECK] ";
+  const flag = order.paymentSource === "complimentary-email-exemption" ? "[COMPLIMENTARY] " : order.status === "paid" ? "" : "[CHECK] ";
   const body = {
     from,
     to,
@@ -115,7 +115,7 @@ export function customerEmailText(order) {
   const lines = [
     "Hi,",
     "",
-    `Thank you for your order! We received your payment and the stories for ${title}.`,
+    `Thank you for your order! ${order.paymentSource === "complimentary-email-exemption" ? "Your complimentary order is confirmed, and we received the stories for" : "We received your payment and the stories for"} ${title}.`,
     "",
     `Order number: ${order["order-id"]}`,
   ];
@@ -128,7 +128,7 @@ export function customerEmailText(order) {
     "1. We build your game from the stories and photos you sent.",
     "2. The game arrives by email within 72 hours, and you can ask for changes before the event.",
     "",
-    "Your receipt comes separately from Paddle, our payment provider. On your card statement, the charge shows as PADDLE.NET* VELONOVA.",
+    order.paymentSource === "complimentary-email-exemption" ? "This is a complimentary order. No payment was collected." : "Your receipt comes separately from Paddle, our payment provider. On your card statement, the charge shows as PADDLE.NET* VELONOVA.",
     "",
     "Remembered another story, or have a question? Just reply to this email.",
     "",
@@ -146,6 +146,7 @@ const FONT = "'Almoni',Arial,Helvetica,sans-serif";
 export function customerEmailHtml(order) {
   const clean = safeTitle(order["game-title"]);
   const title = clean ? `&ldquo;${esc(clean)}&rdquo;` : "your game";
+  const complimentary = order.paymentSource === "complimentary-email-exemption";
   const rows = [["Order number", esc(order["order-id"] || "")]];
   if (PACKAGE_NAMES[order.package]) rows.push(["Package", PACKAGE_NAMES[order.package]]);
   const date = longDate(order["event-date"]);
@@ -158,7 +159,7 @@ export function customerEmailHtml(order) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Your Tadam! game is on its way</title>
 <style>@font-face{font-family:'Almoni';font-weight:400;src:url(${SITE}/fonts/almoni-tzar-regular-aaa.otf) format('opentype');}@font-face{font-family:'Almoni';font-weight:700;src:url(${SITE}/fonts/almoni-tzar-bold-aaa.otf) format('opentype');}@media (max-width:620px){.card{padding:28px 22px !important}.h1{font-size:28px !important}}</style></head>
 <body style="margin:0;padding:0;background:#00176a;">
-<div style="display:none;max-height:0;overflow:hidden;">Order ${esc(order["order-id"] || "")}: we received your payment and your stories.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Order ${esc(order["order-id"] || "")}: ${complimentary ? "your complimentary order is confirmed." : "we received your payment and your stories."}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#00176a;"><tr><td align="center" style="padding:32px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
 <tr><td align="center" style="padding:8px 0 24px;"><a href="${SITE}"><img src="${SITE}/brand/tadam-logo-email.png" width="200" height="79" alt="Tadam!" style="display:block;border:0;width:200px;height:auto;"></a></td></tr>
@@ -166,16 +167,16 @@ export function customerEmailHtml(order) {
 <tr><td class="card" style="background:#ffffff;padding:36px 40px;border-radius:0 0 20px 20px;">
 <p style="margin:0 0 8px;font:bold 14px/1.4 ${FONT};letter-spacing:1px;text-transform:uppercase;color:#e836a1;">Order confirmed</p>
 <h1 class="h1" style="margin:0 0 16px;font:bold 32px/1.15 ${FONT};color:#00176a;">Thank you for your order!</h1>
-<p style="margin:0 0 24px;font:17px/1.5 ${FONT};color:#00176a;">Hi, we received your payment and the stories for ${title}.</p>
+<p style="margin:0 0 24px;font:17px/1.5 ${FONT};color:#00176a;">Hi, ${complimentary ? "your complimentary order is confirmed, and we received the stories for" : "we received your payment and the stories for"} ${title}.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f1f4ff;border-radius:12px;"><tr><td style="padding:18px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${detail}</table></td></tr></table>
 <h2 style="margin:30px 0 14px;font:bold 22px/1.2 ${FONT};color:#00176a;">What happens next</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${step(1, "We build your game from the stories and photos you sent.")}${step(2, "The game arrives by email, and you can ask for changes before the event.")}</table>
-<p style="margin:10px 0 0;font:15px/1.5 ${FONT};color:#5a6aa8;">Your receipt comes separately from Paddle, our payment provider. On your card statement, the charge shows as <strong>PADDLE.NET* VELONOVA</strong>.</p>
+<p style="margin:10px 0 0;font:15px/1.5 ${FONT};color:#5a6aa8;">${complimentary ? "This is a complimentary order. No payment was collected." : "Your receipt comes separately from Paddle, our payment provider. On your card statement, the charge shows as <strong>PADDLE.NET* VELONOVA</strong>."}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;border-top:1px solid #e3e8fb;"><tr><td style="padding-top:24px;font:17px/1.5 ${FONT};color:#00176a;">Remembered another story, or have a question? <strong>Just reply to this email.</strong></td></tr></table>
 <p style="margin:24px 0 0;font:bold 17px/1.5 ${FONT};color:#00176a;">The Tadam! team</p>
 </td></tr>
 <tr><td align="center" style="padding:28px 0 0;"><a href="${SITE}" style="display:inline-block;background:#ffe600;color:#00176a;font:bold 17px/1 ${FONT};text-decoration:none;padding:14px 30px;border-radius:999px;">Visit tadamevents.com</a></td></tr>
-<tr><td align="center" style="padding:24px 0 8px;font:13px/1.5 ${FONT};color:#a9b6f0;">Tadam! &middot; <a href="mailto:hey@tadamevents.com" style="color:#a9b6f0;">hey@tadamevents.com</a><br>Payments processed by Paddle.com</td></tr>
+<tr><td align="center" style="padding:24px 0 8px;font:13px/1.5 ${FONT};color:#a9b6f0;">Tadam! &middot; <a href="mailto:hey@tadamevents.com" style="color:#a9b6f0;">hey@tadamevents.com</a>${complimentary ? "" : "<br>Payments processed by Paddle.com"}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

@@ -55,6 +55,10 @@ The follow-up demo image fix makes the artwork fill its card in mobile Safari
 when the image height is capped. Details:
 `../history/2026-11-28-demo-image-fill.md`.
 
+The November 28 create-flow revision starts at event selection and uses ten
+numbered steps, optional stories, a photo gallery, custom host uploads and
+automatic package selection. Details: `../history/2026-11-28-create-flow-revision.md`.
+
 ## Paddle review status (checked on the live site, 2026-11-24)
 - **Not submitted to Paddle yet.** There is no record of a sandbox or live account, or of a domain submission.
 - **Website requirements 1 to 11 pass:** product description, $99 price, `/terms` (Paddle as merchant of record), `/privacy`, `/refunds` (14 days), the legal name in the footer and on the legal pages with no country or address, email contact only, self-serve wording in the site and the blog, invented hosts.

@@ -180,3 +180,15 @@ from their phones; only the host receives the video asset URL.
 The CLI persists its private credentials and project identity before registration,
 so retries use the same output file. Each revision creates a separate backend
 project; the prior playable game remains unchanged until registration succeeds.
+
+The Base44 endpoint `tadamManualPublish` requires an authenticated app admin,
+uses the service role internally, and refuses anonymous/customer capabilities.
+An already published backend project is immutable through this endpoint; use a
+new publication key for a revision. The CLI invokes this endpoint through the
+logged-in Base44 CLI. Direct entity writes remain forbidden by the existing RLS.
+
+Shared backend changes are recorded in
+`docs/patches/2026-11-29-shared-game-backend.patch`, relative to the Shtoot checkout.
+That checkout has no tracked Git history; the patch excludes private QA fixtures,
+credentials and generated bundles. Rebuild with `scripts/base44-bundle.mjs` and
+`scripts/creator-bundle.mjs` before deploying the GameRoom actor or functions.

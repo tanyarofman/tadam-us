@@ -8,7 +8,7 @@ function script(count=8){return{title:'Alex Birthday Party Quiz!',opening:'Welco
 async function setup(page:any,used=0){
  const store=memoryStore();await store.setJSON(`${id}/order.json`,{status:'paid',package:'basic',email:'customer@example.com'});
  let emails=0;const send=async()=>{emails++;return{ok:true}};
- const service=createGameService({store,orders:store,send,adminKey,checkout:async()=>txId,cancelCheckout:async()=>{}});
+ const service=createGameService({store,orders:store,send,adminKey,verifyPublished:async()=>{},checkout:async()=>txId,cancelCheckout:async()=>{}});
  const registered:any=await service({id,action:'publish',script:script(),hostCode:'H'+'a'.repeat(13),guestCode:'P'+'b'.repeat(8)},`Bearer ${adminKey}`),token=registered.deliveryLink.split('#')[1];
  const game=await store.get(gameKey(id));game.updatesUsed=used;await store.setJSON(gameKey(id),game);
  await page.route('**/api/game',async(route:any)=>{try{await route.fulfill({json:await service(route.request().postDataJSON())})}catch(error:any){await route.fulfill({status:error.status||400,json:{error:error.message}})}});

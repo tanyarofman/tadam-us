@@ -7,7 +7,7 @@
  */
 import { bindHoldAction } from "../lib/hold-action";
 import { track } from "../lib/analytics";
-import { fill, MATERIAL, gameTitle, birthdayAbout } from "../content/create";
+import { fill, MATERIAL, gameTitle, personalizePrompt, preserveRetiredAnswers } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
 
 interface Pkg {
@@ -124,12 +124,8 @@ function init(root: HTMLElement, data: Data) {
               if (st.modes[id] === "choice") st.answers[id] = [choice.q, ...choice.answers.map((answer, index) => `${index === choice.correct ? "Correct: " : ""}${answer}`)].filter(Boolean).join("\n");
             }
             st.modes = {};
-            const selected = data.events.find(e => e.id === st.eventId);
-            const current = selected?.override?.prompts || data.shapes[selected?.shape || "person"].prompts;
-            const ids = new Set([...current.map(p => p.id), "extra"]);
-            const earlier = Object.entries(st.answers).filter(([id,text]) => !ids.has(id) && text.trim()).map(([,text]) => text);
-            if (earlier.length) st.answers.extra = [st.answers.extra, "Earlier draft notes:", ...earlier].filter(Boolean).join("\n\n");
           }
+          st.answers = preserveRetiredAnswers(st.answers);
           st.questionCount = Math.max(8, Math.min(12, Math.round(st.questionCount) || 8));
           if (st.host === "auto") st.host = "ido";
           if (Array.isArray(st.photos)) st.photos = {}; // drafts from the older photo screens
@@ -160,7 +156,7 @@ function init(root: HTMLElement, data: Data) {
   /** The event's wording and questions, plus the closing "anything else?" question that every event gets. */
   const shape = (): ShapeConfig => {
     const sc = { ...data.shapes[event()?.shape ?? "person"], ...(event()?.override || {}) };
-    return { ...sc, prompts: [...sc.prompts.map(p => p.id === "b-about" ? { ...p, ...birthdayAbout(state.extra) } : p), c.more.extra] };
+    return { ...sc, prompts: [...sc.prompts.map(p => personalizePrompt(p, state.eventId, state.extra)), c.more.extra] };
   };
   const subjectName = () => state.name.trim() || c.ui.someone;
   const target = () => state.questionCount;
@@ -396,7 +392,7 @@ function init(root: HTMLElement, data: Data) {
     $("[data-story-count]")!.textContent = isExtra
       ? fill(c.more.unlocked, { n: questionsReady(), name })
       : fill(c.more.count, { i: state.sub + 1, n: all.length - 1 });
-    $("[data-story-title]")!.textContent = fill(cur.label, { name });
+    $("[data-story-title]")!.textContent = fill(cur.label, { name, partner: state.extra.trim() });
     $("[data-story-lead]")!.textContent = fill(cur.hint, { name });
     const tip = $<HTMLElement>("[data-story-tip]")!;
     tip.textContent = shape().storiesLead;
@@ -409,7 +405,7 @@ function init(root: HTMLElement, data: Data) {
       box.className = "in-prompt";
       box.dataset.answered = String(answered);
       box.dataset.prompt = p.id;
-      const label = fill(p.label, { name: subjectName() });
+      const label = fill(p.label, { name: subjectName(), partner: state.extra.trim() });
       const choice = false;
       const cv = state.choices[p.id] || { q: "", answers: ["", "", "", ""], correct: -1 };
       // the suggested question is only a grey hint: an older draft that stored it as text shows it as a hint too
@@ -789,8 +785,8 @@ function init(root: HTMLElement, data: Data) {
         .filter((p) => (modeOf(p.id) === "choice" ? choiceDone(p.id) : (state.answers[p.id] || "").trim()))
         .map((p) =>
           modeOf(p.id) === "choice"
-            ? { promptId: p.id, prompt: state.choices[p.id].q.trim() || fill(p.label, { name: subjectName() }), type: "choice", answers: state.choices[p.id].answers.map((a) => a.trim()), correct: state.choices[p.id].correct }
-            : { promptId: p.id, prompt: fill(p.label, { name: subjectName() }), type: "free", text: state.answers[p.id].trim() },
+            ? { promptId: p.id, prompt: state.choices[p.id].q.trim() || fill(p.label, { name: subjectName(), partner: state.extra.trim() }), type: "choice", answers: state.choices[p.id].answers.map((a) => a.trim()), correct: state.choices[p.id].correct }
+            : { promptId: p.id, prompt: fill(p.label, { name: subjectName(), partner: state.extra.trim() }), type: "free", text: state.answers[p.id].trim() },
         ),
       photos: photoList().map((x) => ({ field: x.field, promptId: x.id, prompt: x.label, description: x.description, file: x.name })),
       logistics: { date: d.date || null, guests: d.guests ? Number(d.guests) : null },

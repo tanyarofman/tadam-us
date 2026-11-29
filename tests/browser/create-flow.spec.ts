@@ -145,3 +145,34 @@ test('older drafts keep extra photos visible until the user removes them', async
   await expect(page.locator('[data-gallery-count]')).toHaveText('3/3');
   await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 9 of 10');
 });
+
+
+test('event prompts personalize names and retain retired stories from current drafts', async ({page}) => {
+  await start(page, 'bachelor');
+  await page.locator('#f-extra').fill('Sam');
+  await next(page); await next(page);
+  await expect(page.locator('[data-story-title]')).toHaveText("Tell us about Alex and Sam's relationship");
+  await page.locator('#pt-h-partner').fill('We met on a hiking trip.');
+  await page.locator('[data-bar-back]').click(); await page.locator('[data-bar-back]').click();
+  await page.locator('#f-extra').fill('');
+  await next(page); await next(page);
+  await expect(page.locator('[data-story-title]')).toHaveText('Who is Alex marrying, and how did they meet?');
+  await expect(page.locator('#pt-h-partner')).toHaveValue('We met on a hiking trip.');
+  await start(page, 'bar-bat');
+  await page.locator('#f-extra').fill('13'); await next(page);
+  await expect(page.locator('[data-story-lead]')).toContainText("what's the name of their school");
+  await page.evaluate(()=>{
+    const state=JSON.parse(localStorage.getItem('tadam-create-v1')!);
+    state.answers['y-family']='Mom Sarah and brother Ben.';
+    state.answers['y-prep']='Practiced with Grandpa.';
+    state.answers.extra='A funny camping story.';
+    state.step=3;state.sub=5;
+    localStorage.setItem('tadam-create-v1',JSON.stringify(state));
+  });
+  await page.reload();
+  await expect(page.locator('#pt-extra')).toHaveValue(/Mom Sarah and brother Ben/);
+  await expect(page.locator('#pt-extra')).toHaveValue(/Practiced with Grandpa/);
+  await expect(page.locator('#pt-extra')).toHaveValue(/A funny camping story/);
+  const saved=await page.locator('#pt-extra').inputValue();
+  await page.reload();await expect(page.locator('#pt-extra')).toHaveValue(saved);
+});

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import order from '../netlify/functions/order.mjs';
-import {gameTitle, ordinal, EVENTS, SHAPES, birthdayAbout} from '../src/content/create.ts';
+import {gameTitle, ordinal, EVENTS, SHAPES, birthdayAbout, personalizePrompt, preserveRetiredAnswers, fill} from '../src/content/create.ts';
 const request = (brief, pkg='basic', attachments={}) => {
   const fd=new FormData();
   for(const [k,v] of Object.entries({'order-id':'TD-TEST123',email:'test@example.com',package:pkg,token:'a-valid-test-token-123456789','brief-json':JSON.stringify(brief)})) fd.set(k,v);
@@ -45,4 +45,31 @@ test('server rejects more than three event photos', async () => {
   const res = await order(request({questionCount:8,host:'ido'},'basic',{'photo-4':new Blob(['photo'])}),{});
   assert.equal(res.status,400);
   assert.equal((await res.json()).error,'photo-limit');
+});
+
+
+test('mitzvah age and spouse details personalize prompts without interpreting names as templates', () => {
+  const prompts = id => EVENTS.find(event => event.id === id).override.prompts;
+  const about = prompts('bar-bat')[0];
+  assert.equal(personalizePrompt(about, 'bar-bat', '13').hint, birthdayAbout('13').hint);
+  assert.equal(personalizePrompt(about, 'bar-bat', '').hint, birthdayAbout('').hint);
+  const relationship = prompts('bachelor')[1];
+  assert.equal(personalizePrompt(relationship, 'bachelor', ' ').label, relationship.label);
+  const named = personalizePrompt(relationship, 'bachelor', ' Sam ');
+  assert.equal(fill(named.label, {name:'Alex',partner:'Sam'}), "Tell us about Alex and Sam's relationship");
+  assert.equal(fill(named.label, {name:'Alex',partner:'Sam {name}'}), "Tell us about Alex and Sam {name}'s relationship");
+  assert.equal(personalizePrompt(relationship, 'bachelor', '').label, relationship.label);
+});
+
+test('retired draft answers stay editable once while active answers keep their keys', () => {
+  const original = {'y-family':'Mom Sarah and brother Ben.', 'y-prep':'Practiced with Grandpa.', 'y-favs':'Soccer and sushi.', 'h-partner':'Met at college.', extra:'A funny camping story.'};
+  const migrated = preserveRetiredAnswers(original);
+  assert.equal(migrated['y-favs'], original['y-favs']);
+  assert.equal(migrated['h-partner'], original['h-partner']);
+  assert.equal(migrated['y-family'], undefined);
+  assert.match(migrated.extra, /A funny camping story/);
+  assert.match(migrated.extra, /Mom Sarah and brother Ben/);
+  assert.match(migrated.extra, /Practiced with Grandpa/);
+  assert.deepEqual(preserveRetiredAnswers(migrated), migrated);
+  assert.equal(original['y-family'], 'Mom Sarah and brother Ben.');
 });

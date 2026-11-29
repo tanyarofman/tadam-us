@@ -38,3 +38,7 @@ family and pregnancy pictures”. Wedding step 5 uses “Wedding guests and how 
 they know the couple?” Team day step 4 ends its hint at “First names are enough.”
 Build passes; verified all changed screens and subtitle removal in mobile WebKit,
 including visual inspection of the baby shower photo screen. Preview only.
+
+Photo-message follow-up: removed “Preparing your photo...” and its conversion
+status callbacks from all photo uploads. HEIC conversion and error messages
+still work as before. Production build and diff checks pass. Preview only.

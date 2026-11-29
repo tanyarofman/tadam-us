@@ -468,7 +468,7 @@ function init(root: HTMLElement, data: Data) {
       }
     };
     if (!state.photos[id] && Object.keys(state.photos).length >= data.material.maxPhotos) return fail(c.stories.photoMax);
-    void readablePhoto(f, () => fail(c.stories.photoConverting)).then(
+    void readablePhoto(f).then(
       (file) => {
         photoFiles.set(id, { file, url: URL.createObjectURL(file) });
         state.photos[id] = file.name;
@@ -482,7 +482,7 @@ function init(root: HTMLElement, data: Data) {
    * A photo the browser can draw. iPhone photos are often HEIC, which only Safari opens: those are converted to JPG
    * in the browser first (the converter, about 1 MB, is downloaded only when such a photo is picked).
    */
-  async function readablePhoto(f: File, onConverting: () => void): Promise<File> {
+  async function readablePhoto(f: File): Promise<File> {
     try {
       (await createImageBitmap(f)).close();
       return f;
@@ -492,7 +492,6 @@ function init(root: HTMLElement, data: Data) {
     const looksHeic = /^image\/hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
     const { heicTo, isHeic } = await import("heic-to");
     if (!looksHeic && !(await isHeic(f))) throw new Error("unreadable");
-    onConverting();
     const jpg = await heicTo({ blob: f, type: "image/jpeg", quality: 0.85 });
     const file = new File([jpg], f.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
     (await createImageBitmap(file)).close();
@@ -1115,7 +1114,7 @@ function init(root: HTMLElement, data: Data) {
     const error = $("[data-media-error]")!; error.textContent = "";
     if (files.length + Object.keys(state.photos).length > data.material.maxPhotos) { error.textContent = `Choose up to ${data.material.maxPhotos} photos in total.`; return; }
     for (const file of files) try {
-      const readable = await readablePhoto(file, () => error.textContent = c.stories.photoConverting);
+      const readable = await readablePhoto(file);
       if (generation !== mediaGeneration) return;
       if (photoFiles.size >= data.material.maxPhotos) break;
       const id = crypto.randomUUID(); photoFiles.set(id, {file: readable, url: URL.createObjectURL(readable)}); state.photos[id] = readable.name;
@@ -1126,7 +1125,7 @@ function init(root: HTMLElement, data: Data) {
     const input = e.target as HTMLInputElement, file = input.files?.[0], generation = ++mediaGeneration; input.value = "";
     if (!file) return;
     try {
-      const readable = await readablePhoto(file, () => {});
+      const readable = await readablePhoto(file);
       if (generation !== mediaGeneration) return;
       URL.revokeObjectURL(customPhotoUrl); customPhotoFile = readable; customPhotoUrl = URL.createObjectURL(readable); state.customPhoto = readable.name;
       $("[data-host-error]")!.textContent = ""; renderCustomHost(); autoPackage(); save(); await persistMedia();

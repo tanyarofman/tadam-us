@@ -19,8 +19,6 @@ faq:
 
 A graduation party mixes people who rarely meet: grandparents, teachers, teammates, neighbors and the graduate's friends. Games give them something to do together, and they turn the party from small talk into stories about the graduate. Here are 25 graduation party games, for high school and college grads, indoors and out.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What games do you play at a graduation party?
 
 The most popular graduation party games are about the graduate: a photo guessing game, trivia about their school years and advice cards. Add a couple of lawn games for guests who want to move around.

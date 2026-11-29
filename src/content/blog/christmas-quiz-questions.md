@@ -19,8 +19,6 @@ faq:
 
 The Christmas quiz is a fixture in British homes: crackers pulled, plates cleared, and someone reading questions from a phone while the teams argue over the answers. Here are 100 Christmas quiz questions with answers, sorted into ready-made rounds, plus how to run a quiz the whole family enjoys, from the youngest to the oldest at the table.
 
-[//]: # "Replace with a real story from a family Christmas quiz, then delete the example scenario."
-
 ## How do you do a Christmas quiz at home?
 
 Split everyone into mixed teams of three to five, pick a quizmaster, and play five or six rounds of 10 questions. Mark each round straight after it ends, so the scores stay exciting until the last question.

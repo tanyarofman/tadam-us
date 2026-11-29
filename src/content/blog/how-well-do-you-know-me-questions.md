@@ -19,8 +19,6 @@ faq:
 
 "How well do you know me?" is the quiz that turns a group of guests into a competition about one person. It works with two best friends on a couch, with a family at a holiday table and with 80 guests at a 40th birthday. Here are 100 questions in five sets, and how to run the quiz so it ends with a clear winner.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is a "how well do you know me" quiz?
 
 It's a quiz about one person: their tastes, habits and stories. Friends or family answer, and whoever gets the most answers right knows them best.
@@ -180,4 +178,4 @@ Give one point for every right answer, and two points for the hard questions nea
 
 On paper, someone has to collect the sheets, mark them and add up the scores, usually while the party waits. That's fine for a table of ten and slow for a room of 60.
 
-In a live game, scoring is automatic. That's what [Tadam!](/) is for: you type in the stories and answers about the guest of honor, add photos, pick a host, and review the questions of your trivia game on the big screen. Guests scan a code and answer from their phones with no app, the leaderboard updates after every question, and the winner is revealed at the end. [Watch the demo](/#demo) to see a full game.
+In a live game, scoring is automatic. That's what [Tadam!](/party-trivia-game/) is for: you type in the stories and answers about the guest of honor, add photos, pick a host, and review the questions of your trivia game on the big screen. Guests scan a code and answer from their phones with no app, the leaderboard updates after every question, and the winner is revealed at the end. [Watch the demo](/#demo) to see a full game.

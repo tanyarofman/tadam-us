@@ -19,8 +19,6 @@ faq:
 
 A family reunion brings together people who share a last name but sometimes not much else: cousins who haven't met since they were kids, in-laws, babies and great-grandparents. Games give them a reason to talk, laugh and get to know each other. Here are 30 family reunion games for all ages, indoors and out.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What games do you play at a family reunion?
 
 The most popular family reunion games are family trivia, relay races, tug of war, a photo guessing game and lawn games like cornhole. The best ones put different generations on the same team.

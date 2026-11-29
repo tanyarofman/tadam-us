@@ -19,8 +19,6 @@ faq:
 
 The shoe game is one of the few reception games that needs almost nothing: two chairs, two pairs of shoes and a list of questions. Done right, it takes ten minutes and gives the room its biggest laugh of the night. Here are 60 questions to choose from, and everything you need to run it, from the opening line to the last question.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is the wedding shoe game?
 
 The shoe game is a reception game in which the couple sits back to back, each holding one of their own shoes and one of their partner's. The MC reads a question, and each partner raises the shoe of whoever the answer is.

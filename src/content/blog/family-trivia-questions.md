@@ -19,8 +19,6 @@ faq:
 
 Family trivia is one of the few games a grandmother, a teenager and a seven-year-old can play together. The secret is the mix: easy questions for kids, harder ones for adults and a round about the family that nobody else could answer. Here are 100 family trivia questions with answers, sorted into rounds.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is family trivia, and how do you play it?
 
 Family trivia is a quiz game for players of all ages, usually in teams that mix kids and adults. One person reads the questions, teams agree on an answer, and the team with the most points wins.
@@ -181,4 +179,4 @@ For questions about one person, like a birthday or anniversary, use our [how wel
 
 Collect stories, photos and facts from relatives before the gathering, turn them into questions, and play them on a TV or big screen with a scoreboard. The family round is always the one people talk about afterward.
 
-That's what [Tadam!](/) is for: you type in family stories and inside jokes, add old photos, pick a host, and review the questions of your live trivia game on the big screen. Everyone in the room scans a code and plays from their phone with no app, and the leaderboard shows who knows the family best. It works for a reunion too; see our [family reunion games](/blog/family-reunion-games/). [Watch the demo](/#demo) to see how a round looks.
+That's what [Tadam!](/party-trivia-game/) is for: you type in family stories and inside jokes, add old photos, pick a host, and review the questions of your live trivia game on the big screen. Everyone in the room scans a code and plays from their phone with no app, and the leaderboard shows who knows the family best. It works for a reunion too; see our [family reunion games](/blog/family-reunion-games/). [Watch the demo](/#demo) to see how a round looks.

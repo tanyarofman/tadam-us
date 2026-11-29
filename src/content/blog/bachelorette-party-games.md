@@ -20,8 +20,6 @@ faq:
 
 A bachelorette party brings together the bride's college friends, her sister, her coworkers and maybe her future sister-in-law. Some have never met. The right game gets them laughing together in the first half hour. Here are 20 bachelorette party games that aren't cheesy, plus 40 ready-made questions for the groom and about the bride.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What does a bachelorette party usually include?
 
 A bachelorette party usually includes a dinner or a night out, a few games about the bride, and something she loves, like a spa day, a concert or a weekend trip. The best ones are planned around the bride's taste, not a standard checklist.

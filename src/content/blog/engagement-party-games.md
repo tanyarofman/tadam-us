@@ -19,8 +19,6 @@ faq:
 
 An engagement party is often the first time the two families, and the two groups of friends, are in one room. A good game gives them something to laugh about together, without turning the party into a show. Here are 20 engagement party games, for the couple and for the guests, and how to keep the evening easy.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## Do you play games at an engagement party?
 
 You don't have to, but one short game helps two families and two groups of friends mix. Keep it light and optional: a trivia round about the couple or a guest bingo works better than a full program of party games.

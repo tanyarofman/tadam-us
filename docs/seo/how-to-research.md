@@ -34,11 +34,12 @@ curl -sS -X POST "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys?draft=tr
 The response has `deploy_ssl_url`. Never deploy to production from a branch; merging to `main` deploys production automatically (see CLAUDE.md).
 
 ## US and Europe (2026-11-24, this repository)
-`research.py` now takes `--market il|us|uk|ie|de|nl` (`--us` still works), and `volume` also returns the peak month and the last 12 months, so seasonality is visible. Requests that drop are retried up to 3 times.
+`research.py` now takes `--market il|us|ca|uk|ie|de|nl` (`--us` still works), and `volume` also returns the peak month and the last 12 months, so seasonality is visible. Requests that drop are retried up to 3 times.
 
 | Market | location_code | language_code |
 |---|---|---|
 | US (main) | 2840 | en |
+| Canada (added 2026-11-28) | 2124 | en |
 | UK | 2826 | en |
 | Ireland | 2372 | en |
 | Germany (English searches) | 2276 | en |

@@ -21,8 +21,6 @@ faq:
 
 Every parent planning a bar mitzvah reaches the same question at some point: what will there be at the event besides food and dancing? The 25 bar mitzvah ideas below, the entertainment Israelis call attractions (אטרקציות), are organized by type, with a short note on who each attraction suits, a table of what works in a hall and what works at home, and how to choose without ending up with five attractions that all do the same thing.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## How do you choose a bar mitzvah attraction?
 
 Start from the crowd and from the moment your event is missing, not from the vendor's catalog. There are usually plenty of photo stations, and what's missing is one moment when the whole hall does something together.

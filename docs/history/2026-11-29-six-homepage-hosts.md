@@ -47,3 +47,9 @@ relax the former board-holding hand, retain the microphone. No text or props add
 
 Build passed; checked the updated six-portrait grid in desktop Chromium and
 mobile WebKit. Updated the existing PR #87 preview, without a production merge.
+
+## Production release
+
+Ilan approved publishing the host section. Extracted the two host-only commits
+onto current main for a focused production PR. The unrelated creator changes
+remain under review in PR #87. Production build passes against current main.

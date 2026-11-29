@@ -1,0 +1,68 @@
+---
+/**
+ * /compare/jackbox-kahoot/: Tadam vs Jackbox vs Kahoot. Approved approach (Tanya, 2026-11-28): honest and generous,
+ * names used only to compare, no logos, no prices. Every competitor fact was checked on their own sites on
+ * 2026-11-28 (see docs/seo/sources.md). Re-check before changing any claim about them.
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+
+const faq = [
+  {
+    q: "Is Tadam like Kahoot?",
+    a: "Both show questions on a shared screen while players answer on their own devices. With Kahoot you usually write the quiz and run it yourself. Tadam builds one game from your guest of honor's stories, and a host on the screen runs it for you.",
+  },
+  {
+    q: "Is Tadam like Jackbox?",
+    a: "Both are played on a shared screen with phones as controllers, and nobody needs an app. Jackbox sells Party Packs of original games you can replay at many game nights. Tadam is one game made for one celebration.",
+  },
+  {
+    q: "Can you play Tadam over Zoom?",
+    a: "Yes. Share the big screen on your video call (Zoom, Google Meet or Microsoft Teams), and guests at home join from their phones with the code on the screen, on the same leaderboard as everyone in the room.",
+  },
+  {
+    q: "Which is best for a birthday or a wedding?",
+    a: "If you want the game to be about the person you're celebrating, Tadam is made for that. If you want a mix of general party games for a group of friends, Jackbox is a great pick.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Tadam vs Jackbox vs Kahoot: Party Games Compared | Tadam!"
+  description="Tadam, Jackbox and Kahoot compared: who writes the questions, who hosts, and which fits a birthday, wedding or team party. A fair, side-by-side guide."
+  eyebrow="Compare party games"
+  h1="Tadam vs Jackbox vs Kahoot: Which Party Game Fits Your Event?"
+  answer="Kahoot and Jackbox are great for general game nights. Tadam is for when the game should be about the people you're celebrating: it's built from your stories and photos, and a host on the screen runs it for you."
+  faq={faq}
+  source="compare-jackbox-kahoot"
+>
+  <h2 id="difference">What is the difference between Tadam, Jackbox and Kahoot?</h2>
+  <p><strong>All three put the game on a shared screen while players answer from their own devices.</strong> The difference is where the content comes from: you write Kahoot quizzes, Jackbox writes its own original games, and Tadam builds one game from your stories.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Jackbox</th><th scope="col">Kahoot</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What it is</th><td>Party Packs of original party games</td><td>A game-based learning platform for quizzes</td><td class="ours">One trivia game show made for your event</td></tr>
+      <tr><th scope="row">Who makes the questions</th><td>The games come ready-made</td><td>You create the quiz</td><td class="ours">Built from your stories and photos about the guest of honor</td></tr>
+      <tr><th scope="row">Who runs it</th><td>The game, on the host's screen</td><td>You, as the host</td><td class="ours">A host character on the screen</td></tr>
+      <tr><th scope="row">How players join</th><td>Room code at jackbox.tv, no app</td><td>Game PIN on their own device</td><td class="ours">Scan the code, play in the phone's browser</td></tr>
+      <tr><th scope="row">Best for</th><td>Game nights with friends, in person or online</td><td>Classrooms, training and general quizzes</td><td class="ours">Birthdays, weddings, showers, retirements and team parties</td></tr>
+    </tbody>
+  </table>
+  <p>Sources: <a href="https://www.jackboxgames.com/how-to-play/" rel="noopener" target="_blank">Jackbox, How to Play</a> and <a href="https://kahoot.com/what-is-kahoot/" rel="noopener" target="_blank">Kahoot, What is Kahoot!</a> (checked November 2026).</p>
+
+  <h2 id="jackbox">When is Jackbox the better choice?</h2>
+  <p><strong>Pick Jackbox for a game night where the fun is the games themselves.</strong> Each Party Pack has several original games, only one person needs to own it, and friends can join in the room or remotely over a shared screen.</p>
+  <p>It's a good fit for regular get-togethers, because you can play different games again and again.</p>
+
+  <h2 id="kahoot">When is Kahoot the better choice?</h2>
+  <p><strong>Pick Kahoot when you want to write your own quiz on any topic.</strong> It was built for learning, so it shines in classrooms, training sessions and general knowledge quizzes where someone is ready to host.</p>
+  <p>You can use it for a party too, but you'll write every question and run the game yourself.</p>
+
+  <h2 id="tadam">When is Tadam the better choice?</h2>
+  <p><strong>Pick Tadam when the game should be about the person you're celebrating.</strong> Every question comes from your stories and photos, and the host on the screen asks it and tells the story behind the answer, so you get to enjoy the party too.</p>
+  <p>It's made for one celebration, like a milestone birthday, a <a href="/blog/bridal-shower-trivia-questions/">bridal shower</a>, a <a href="/blog/rehearsal-dinner-ideas/">rehearsal dinner</a> or a <a href="/blog/retirement-party-ideas/">retirement party</a>. See how it works on the <a href="/party-trivia-game/">party trivia game</a> page.</p>
+
+  <h2 id="together">Can you use them together at one party?</h2>
+  <p><strong>Yes.</strong> A short Tadam game about the guest of honor works well as the main moment of the evening, and a Jackbox pack can keep a smaller group playing later in the night.</p>
+</LandingPage>

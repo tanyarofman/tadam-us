@@ -19,8 +19,6 @@ faq:
 
 A couples shower, also called a Jack and Jill shower, celebrates both partners with guests from both sides. The games are different from a bridal shower: both partners play, the questions are about the two of them, and everyone, not only the bride's friends, gets a turn. Here are 25 games and ideas, and how to plan the afternoon around them.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is a couples shower?
 
 A couples shower is a wedding shower for both partners, with a guest list of friends and family from both sides. It has the gifts and the games of a bridal shower, but the groom (or the second partner) is there and in the spotlight too.

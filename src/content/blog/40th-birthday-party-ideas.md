@@ -19,8 +19,6 @@ faq:
 
 Forty is the birthday people actually want to celebrate: old enough to have stories, young enough to stay up for them. The party works best when it feels like the person turning 40, not like a generic "over the hill" banner. Here are 30 ideas, from a backyard dinner to a weekend away, and how to make the night about their story.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How do you throw a great 40th birthday party?
 
 Start from the person: who they want there, what they love to eat, and whether they enjoy the spotlight. Then choose one format, one theme and one moment that tells their story.
@@ -128,4 +126,4 @@ Put their story on the screen: photos from every decade, a few short videos from
 
 [Toastmasters suggests keeping a toast to two or three minutes](https://www.toastmasters.org/resources/public-speaking-tips/how-to-give-a-toast), and that goes double when several people speak. Pick three speakers from different parts of the birthday person's life, and let the game do the rest.
 
-That's what [Tadam!](/) is for. You type in stories and inside jokes about the birthday person, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals who knows them best. [Watch the demo](/#demo), and if a 50th is next in the family, see our [50th birthday party ideas](/blog/50th-birthday-party-ideas/), or for a younger friend, our [30th birthday ideas](/blog/30th-birthday-ideas/).
+That's what [Tadam!](/party-trivia-game/) is for. You type in stories and inside jokes about the birthday person, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals who knows them best. [Watch the demo](/#demo), and if a 50th is next in the family, see our [50th birthday party ideas](/blog/50th-birthday-party-ideas/), or for a younger friend, our [30th birthday ideas](/blog/30th-birthday-ideas/).

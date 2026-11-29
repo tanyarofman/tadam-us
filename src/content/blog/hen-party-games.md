@@ -19,8 +19,6 @@ faq:
 
 A hen do brings together the bride's school friends, her uni friends, her colleagues, her sister and maybe her mum and future mother-in-law. Some of them have never met. The right game gets everyone laughing together in the first half hour. Here are 25 hen party games for every kind of group, plus 30 ready-made questions about the bride.
 
-[//]: # "Replace with a real story from a hen do, then delete the example scenario."
-
 ## What games do you play at a hen party?
 
 The most popular hen party games are about the bride: Mr and Mrs, a quiz about her, and two truths and a lie. Add a game that suits where you are, like bingo in a pub or "What am I" on a night in.

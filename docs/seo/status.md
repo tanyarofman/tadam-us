@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-11-26 (pricing and customer testimonials).
+Last updated: 2026-11-28 (blog wave 5).
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 
@@ -100,6 +100,8 @@ automatic package selection. Details: `../history/2026-11-28-create-flow-revisio
 - 2026-11-25: **Google Analytics 4** (PR #53, merged on Tanya's request; preview checked in GA4 Realtime): GA account "Tadam", property tadamevents.com, Measurement ID `G-RNQE8BY438` (`src/config/site.ts`). Consent Mode v2, option A: a cookie banner for Europe only, ads off everywhere, "Cookie settings" in the footer. Site events (create, demo, contact clicks, FAQ, Coming soon signup) go to GA4. Privacy policy section 9 and its draft updated. See `../history/2026-11-25-google-analytics.md`.
 - 2026-11-25: **Indexing, all pages at once.** Google's Request indexing quota (about 10 a day) was used up again, and URL inspection showed "No referring sitemaps detected": Search Console had last read the sitemap on 2026-11-24, when it listed 22 pages (the live sitemap now has 43). Tanya resubmitted `sitemap-index.xml` in Search Console (submitted 2026-11-25; check that "Discovered pages" goes up to 43). In Bing Webmaster Tools she submitted all 43 sitemap addresses in URL Submission (quota 100 a day, "43 URLs submitted successfully") and added `sitemap-0.xml` directly, because Bing had found only 1 address through the sitemap index.
 - 2026-11-25: **IndexNow** (PR "IndexNow"): after every production deploy, the Netlify function `netlify/functions/deploy-succeeded.mjs` tells Bing (and the other IndexNow engines) which pages are new, changed or removed, so new articles don't need manual submission in Bing. Key file `public/4133d0b66cd2c52cdac1f70b5cc52e5c.txt` (public by design). The page fingerprints of the last deploy are kept in Netlify Blobs (store `indexnow`); the first production deploy sends all 43 pages. Logs: Netlify, Logs, Functions, `deploy-succeeded`. Google doesn't use IndexNow: for Google, the sitemap and Request indexing still apply.
+- 2026-11-28: **Wave 5** (headings approved by Tanya, `headings-wave5-2026-11-28.md`). DataForSEO questions for 6 topics (`data/questions-us-wave5-2026-11-28.csv`, 177; `data/questions-uk-wave5-2026-11-28.csv`, 142): $0.22 (balance $37.37 to $37.15). PR #89 (seasonal, merge first; live 4 to 8 weeks before Feb 14): `valentines-day-party-ideas`, `galentines-party-ideas`. PR #90 (year-round): `pub-quiz-questions` and `stag-do-ideas` (UK spelling), `70th-birthday-party-ideas`, `80th-birthday-party-ideas`. After merge: Request indexing in Search Console for https://tadamevents.com/blog/valentines-day-party-ideas/, https://tadamevents.com/blog/galentines-party-ideas/, https://tadamevents.com/blog/pub-quiz-questions/, https://tadamevents.com/blog/stag-do-ideas/, https://tadamevents.com/blog/70th-birthday-party-ideas/ and https://tadamevents.com/blog/80th-birthday-party-ideas/ (Bing gets them through IndexNow).
+- 2026-11-28: **Product and comparison pages** (headings approved by Tanya). DataForSEO, US: volumes for 30 product and competitor phrases and 4 SERPs (`data/seeds-us-trivia-maker.txt`, `data/volume-us-trivia-maker-2026-11-28.csv`, `data/serp-us-trivia-maker-2026-11-28.csv`). Spend $0.10 (balance $37.15 to $37.05). Finding: "trivia maker" (3,600) is free quiz builders, a poor fit, so the product page targets "party trivia game" (2,900) and "how to make a trivia game" instead; "games like jackbox" (1,000) fits better than "kahoot alternative" (210, mostly teachers). New pages `/party-trivia-game/` and `/compare/jackbox-kahoot/`, linked from 6 articles, the footer and `llms.txt`. See `../history/2026-11-28-party-trivia-compare-pages.md`.
 
 ## Next
 1. ~~**English only at the root,** plus the site review fixes that need no decision~~ Done in PR #3 (merged 2026-11-24).
@@ -114,6 +116,8 @@ automatic package selection. Details: `../history/2026-11-28-create-flow-revisio
 4. ~~**Wave 2**~~ All 8 merged 2026-11-24 (#19, #22, #27). Cross-links added (#35). Next: Request indexing for the 8 new URLs.
 5. ~~**UK set**~~ All 3 merged 2026-11-24: `christmas-quiz-questions` (#26), `mr-and-mrs-quiz-questions` and `hen-party-games` (#29), with link swaps in `newlywed-game-questions` and `bachelorette-party-games`. Next: Request indexing for the 3 URLs.
 
+- 2026-11-28: **Canada added as a market** (Tanya). Search Console showed Canada second after the US in the first days (62 of 371 impressions). Plan and Canadian topics (stag and doe, Canadian Thanksgiving, Canada Day): `canada-plan-2026-11.md`. `research.py --market ca` (2124) added; volume run done 2026-11-28: $0.09 (balance $37.05 to $36.96); shortlist: Stag and Doe Games (by mid-December) and Canada Trivia Questions (by late May 2027).
+
 ## Waiting for Tanya
 (Settled on 2026-11-24 and removed from this list: the contact route, now "Create yours" to /create and hey@tadamevents.com (PR #13); prices, $99 per game (PR #13); the privacy, terms and refund pages (PR #12); the test email.)
 - **Google Analytics:** check GA4 Realtime on the live site, mark key events (`launch_list_submit`, `cta_create_click`), and confirm in GA4 Admin: data retention 14 months, Search Console linked, Ilan added. Details in `../history/2026-11-25-google-analytics.md`.
@@ -121,43 +125,17 @@ automatic package selection. Details: `../history/2026-11-28-create-flow-revisio
 - **Request indexing in Search Console** (URL inspection, then Request indexing). Google allows about 10 a day, and the quota ran out on 2026-11-24 and again on 2026-11-25, so continue on the next days in this order. Since the sitemap was resubmitted on 2026-11-25, Google also finds these pages on its own; the requests only move them up the line. Bing has all 43 already (2026-11-25), so this list is for Google only. Tick each one off here when done. The session "Tadam US: Search Console indexing" keeps this list.
   - **Already requested on 2026-11-24:** the home page, /blog/, `40th-birthday-party-ideas`, `50th-birthday-party-ideas`, `bachelorette-party-games`, `bridal-shower-games`, `bridal-shower-trivia-questions`, `general-knowledge-trivia-questions` (per `docs/history/2026-11-24-parallel-sessions.md`).
   - **2026-11-26:** Tanya requested 10 URLs (Day 1 except `hanukkah-trivia`, plus `how-well-do-you-know-me-questions`); quota ran out after that. Next: `hanukkah-trivia` first, then the rest of Day 2. Always list the remaining pages as full https://tadamevents.com links.
-  - **Day 1 (seasonal, December first):**
-    - [x] `/blog/hanukkah-games/` (requested 2026-11-26) (Hanukkah starts Dec 4)
-    - [ ] `/blog/hanukkah-trivia/`
-    - [x] `/blog/christmas-trivia-questions/` (requested 2026-11-26)
-    - [x] `/blog/christmas-games-for-family/` (requested 2026-11-26)
-    - [x] `/blog/office-christmas-party-games/` (requested 2026-11-26)
-    - [x] `/blog/new-years-eve-games/` (requested 2026-11-26)
-    - [x] `/blog/super-bowl-party-games/` (requested 2026-11-26) (should be indexed by mid-December)
-    - [x] `/blog/30th-birthday-ideas/` (requested 2026-11-26) (peaks in January)
-    - [x] `/blog/60th-birthday-party-ideas/` (requested 2026-11-26) (peaks in January)
-    - [x] `/blog/pass-the-parcel-tasks/` (requested 2026-11-26)
-  - **Day 2 (year-round US articles):**
-    - [x] `/blog/how-well-do-you-know-me-questions/` (requested 2026-11-26)
-    - [ ] `/blog/icebreaker-questions/`
-    - [ ] `/blog/team-building-activities-for-work/`
-    - [ ] `/blog/newlywed-game-questions/`
-    - [ ] `/blog/wedding-shoe-game-questions/`
-    - [ ] `/blog/baby-shower-games/`
-    - [ ] `/blog/engagement-party-games/`
-    - [ ] `/blog/retirement-party-ideas/`
-    - [ ] `/blog/couples-shower-games/`
-    - [ ] `/blog/rehearsal-dinner-ideas/`
-  - **Day 3:**
-    - [ ] `/blog/wedding-reception-games/`
-    - [ ] `/blog/christmas-quiz-questions/` (UK set, #26; seasonal, can move up)
-    - [ ] `/blog/team-trivia-for-work/` (wave 3, #20)
-    - [ ] `/blog/virtual-team-building-activities/` (wave 3, #20)
-    - [ ] `/blog/mr-and-mrs-quiz-questions/` (UK set, #29)
-    - [ ] `/blog/hen-party-games/` (UK set, #29)
-  - **Day 4:**
-    - [ ] `/blog/graduation-party-games/` (wave 3, #25, live 2026-11-24 at Tanya's request, earlier than the March plan)
-    - [ ] `/blog/50th-anniversary-party-ideas/` (wave 3, #25)
-    - [ ] `/blog/sweet-16-party-ideas/` (wave 3, #25)
-    - [ ] `/blog/family-reunion-games/` (wave 3, #31)
-    - [ ] `/blog/family-trivia-questions/` (wave 3, #31)
-    - [ ] `/blog/thanksgiving-family-games/` (wave 4, #28; for next season, so last)
-    - [ ] `/blog/friendsgiving-games/` (wave 4, #28; for next season, so last)
+  - **Checked with URL inspection on 2026-11-28:** every older article is now "URL is on Google" (including hanukkah-trivia, christmas-quiz-questions and all of Day 2 to Day 4 above), except `family-reunion-games`. Still to request, in this order:
+    - [ ] https://tadamevents.com/blog/valentines-day-party-ideas/ (new 2026-11-28)
+    - [ ] https://tadamevents.com/blog/galentines-party-ideas/ (new)
+    - [ ] https://tadamevents.com/blog/pub-quiz-questions/ (new, UK 14,800 a month)
+    - [ ] https://tadamevents.com/blog/80th-birthday-party-ideas/ (new)
+    - [ ] https://tadamevents.com/blog/70th-birthday-party-ideas/ (new)
+    - [ ] https://tadamevents.com/blog/stag-do-ideas/ (new, UK)
+    - [ ] https://tadamevents.com/blog/family-reunion-games/ (inspected 2026-11-28: not on Google)
+  - **Landing pages (PR #93, live 2026-11-28):**
+    - [ ] https://tadamevents.com/party-trivia-game/
+    - [ ] https://tadamevents.com/compare/jackbox-kahoot/
     - Add new articles here as their PRs merge.
   - Never request deploy-preview addresses (`deploy-preview-<n>--tadam-us.netlify.app`): they are outside the Search Console property and Netlify serves them with `noindex`.
   - Optional, after the list above: request the 6 already-requested articles again, since their Tadam paragraph changed in PR #17 and PR #24 removed Israel references. Google recrawls on its own, so this can wait.

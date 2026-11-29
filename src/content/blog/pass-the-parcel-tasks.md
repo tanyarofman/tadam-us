@@ -20,8 +20,6 @@ faq:
 
 Some games need no explaining. A circle, music, a parcel going from hand to hand, and everyone hoping the music stops when it reaches them. What turns pass the parcel from one more party game into a moment people remember is what's written inside each layer. Here are 60 ready-made forfeits and questions, by age.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## What is pass the parcel, and how do you play?
 
 Pass the parcel is a party game in which a prize wrapped in many layers goes round a circle while music plays. When the music stops, whoever is holding the parcel unwraps one layer, and the game carries on until the last layer is off.

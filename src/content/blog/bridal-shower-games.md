@@ -19,8 +19,6 @@ faq:
 
 A bridal shower brings together people from every part of the bride's life: her college roommates, her coworkers, her future in-laws and her grandmother. The right game gives them something to share in the first ten minutes. Here are 25 bridal shower games that guests enjoy, sorted by the group you have and the mood you want.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How many games are normal for a bridal shower?
 
 Two or three games are normal for a shower of about three hours. One game is enough for a short brunch, and more than four starts to feel like a schedule.

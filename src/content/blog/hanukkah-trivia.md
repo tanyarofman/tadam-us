@@ -20,8 +20,6 @@ faq:
 
 Eight nights, the same family, the same latkes. Trivia is the easiest way to turn one more candle lighting into a night everyone talks about. The first part here is questions about the holiday, with answers. The second part is the really funny one: questions about your own family.
 
-[//]: # "Replace with a real story from an event when there is one, then delete the example scenario."
-
 ## When is Hanukkah 2026, and which night is best for trivia?
 
 Hanukkah 2026 begins at sundown on Friday, December 4, and lasts eight nights. The best night for trivia is the one when the most family members are together, often the first Friday or the Saturday after.

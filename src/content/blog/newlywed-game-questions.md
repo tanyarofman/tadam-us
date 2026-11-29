@@ -19,8 +19,6 @@ faq:
 
 The newlywed game is simple: one partner answers a question about the other, and the room finds out whether they agree. It works because every question is really a small story about the couple. Here are 100 questions to choose from, sorted by crowd and occasion, and everything you need to host the game.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## What is the newlywed game and how do you play it?
 
 The newlywed game is a couples quiz: each partner answers questions about the other, and you count how many answers match. It is named after [the American TV game show The Newlywed Game](https://en.wikipedia.org/wiki/The_Newlywed_Game), which first aired in 1966.
@@ -199,4 +197,4 @@ Let the guests guess each answer too, before the couple reveals it. Then everyon
 
 On paper, that means answer sheets and a scorekeeper. With a screen, it can be live: the question appears on the big screen, everyone answers from their phone, and the leaderboard updates after each round.
 
-That's what [Tadam!](/) is for. You type in the couple's stories and answers, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and at the end the screen reveals who really knows the couple best. [Watch the demo](/#demo) to see what it looks like. In the UK and Ireland the same game is called Mr and Mrs, and our [Mr and Mrs quiz questions](/blog/mr-and-mrs-quiz-questions/) have 100 more, with sets for the hen do and the stag do.
+That's what [Tadam!](/party-trivia-game/) is for. You type in the couple's stories and answers, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and at the end the screen reveals who really knows the couple best. [Watch the demo](/#demo) to see what it looks like. In the UK and Ireland the same game is called Mr and Mrs, and our [Mr and Mrs quiz questions](/blog/mr-and-mrs-quiz-questions/) have 100 more, with sets for the hen do and the stag do.

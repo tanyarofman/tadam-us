@@ -226,7 +226,8 @@ export const COPY = {
       },
       {
         q: "How is Tadam different from Kahoot or Jackbox?",
-        a: "With Kahoot you build the quiz yourself, and someone has to run it: after each answer, a parent or the organizer usually steps in to tell the story behind it. In Tadam, the host on the screen does that for you. It asks each question, and once everyone has answered, it tells the story behind it, so nobody has to host and you get to enjoy the party too. Jackbox sells packs of party games with the same content for everyone, while Tadam is one game made from your guest of honor's stories and photos.",
+        a: "With Kahoot you build the quiz yourself, and someone has to run it: after each answer, a parent or the organizer usually steps in to tell the story behind it. In Tadam, the host on the screen does that for you. It asks each question, and once everyone has answered, it tells the story behind it, so nobody has to host and you get to enjoy the party too. Jackbox sells packs of party games with the same content for everyone, while Tadam is one game made from your guest of honor's stories and photos. See our full comparison.",
+        link: { text: "full comparison", href: "/compare/jackbox-kahoot/" },
       },
       {
         q: "How soon do we get the game?",
@@ -266,6 +267,8 @@ export const COPY = {
       { label: "Our hosts", href: "/#hosts" },
       { label: "Pricing", href: "/#pricing" },
       { label: "FAQ", href: "/#faq" },
+      { label: "Party trivia game", href: "/party-trivia-game/" },
+      { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
       { label: "Blog", href: "/blog/" },
     ],
     legalLabel: "Legal",

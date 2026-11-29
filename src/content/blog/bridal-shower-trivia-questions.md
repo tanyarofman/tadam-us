@@ -19,8 +19,6 @@ faq:
 
 Every shower has a few people who are sure they know the bride better than anyone: the childhood friend, the college roommate, her mom. Bridal shower trivia settles it. Here are 75 questions about the bride, the couple and the funny side of both, and how to run the quiz so everyone in the room plays.
 
-[//]: # "Replace with a real story from an event, then delete the example scenario."
-
 ## How does "who knows the bride best" work?
 
 The host reads questions about the bride, every guest answers on a card or a phone, and the bride reveals the right answer. Each right answer is a point, and the guest with the most points knows the bride best.
@@ -151,4 +149,4 @@ A few ways that keep the game a surprise:
 
 Show the questions on a screen, let every guest answer at the same moment from their phone, and let the scores add up on their own. Nobody waits for their turn, and the host doesn't spend the shower marking cards.
 
-That's what [Tadam!](/) is for. You type in the bride's stories and answers, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and answer from their phones with no app, the leaderboard updates after every question, and the screen reveals who knows the bride best. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/party-trivia-game/) is for. You type in the bride's stories and answers, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and answer from their phones with no app, the leaderboard updates after every question, and the screen reveals who knows the bride best. [Watch the demo](/#demo) to see a full game.

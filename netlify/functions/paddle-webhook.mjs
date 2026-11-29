@@ -11,7 +11,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, ordersStore, packageOfPrice } from "../lib/orders.mjs";
-import { sendCustomerEmail, sendOrderEmail } from "../lib/notify.mjs";
+import { sendCustomerEmail, sendOrderEmail, sendRevisionEmail } from "../lib/notify.mjs";
+import { acceptRevisionPayment } from "../lib/games.mjs";
 
 const EVENTS = new Set(["transaction.completed", "transaction.paid"]);
 /** Paddle signs each delivery with a timestamp; refuse old ones so a captured request cannot be replayed. */
@@ -47,6 +48,16 @@ export default async (req, context) => {
   if (!EVENTS.has(event.event_type)) return new Response("ignored", { status: 200 });
 
   const tx = event.data || {};
+  if (tx.custom_data?.kind === 'game-revision') {
+    try {
+      const store = getStore({name:ordersStore(context), consistency:'strong'});
+      await acceptRevisionPayment(store, tx, sendRevisionEmail);
+      return new Response('ok');
+    } catch (error) {
+      console.error('Revision payment could not be processed', tx.id, error.status || 500);
+      return new Response('revision processing failed', {status:error.status || 500});
+    }
+  }
   const id = tx.custom_data?.orderId;
   if (!ORDER_ID.test(String(id || ""))) {
     console.error(`Paddle webhook: transaction ${tx.id} has no order id`, tx.custom_data);

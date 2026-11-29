@@ -5,6 +5,7 @@
  * Sending the order: POST /api/order (brief + photos, stored in Netlify Blobs), then the Paddle checkout opens
  * with the order id in its custom data, and Paddle returns the customer to /create/thanks/.
  */
+import { uploadMedia } from "./upload-media";
 import { bindHoldAction } from "../lib/hold-action";
 import { track } from "../lib/analytics";
 import { fill, MATERIAL, gameTitle, personalizePrompt, preserveRetiredAnswers } from "../content/create";
@@ -379,8 +380,8 @@ function init(root: HTMLElement, data: Data) {
     promptsEl.hidden = media;
     if (media) {
       $("[data-story-title]")!.textContent = state.eventId === "shower"
-        ? "Add a few family and pregnancy pictures"
-        : event()?.shape === "group" ? `Add a few pictures of ${subjectName()}` : `Add a few pictures from ${subjectName()}'s past`;
+        ? "Add a few family and pregnancy pictures/videos"
+        : event()?.shape === "group" ? `Add a few pictures/videos of ${subjectName()}` : `Add a few pictures/videos from ${subjectName()}'s past`;
       $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize.";
       $<HTMLElement>("[data-story-tip]")!.hidden = true;
       renderGallery();
@@ -771,7 +772,7 @@ function init(root: HTMLElement, data: Data) {
 
   /** Attached photos in question order; `field` is the form field the file travels in (photo-1 … photo-3). */
   function photoList() {
-    return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event photo ${i+1}`, description: (state.photoDetails[id] || "").trim(), name: photo.file.name, file: photo.file}));
+    return [...photoFiles.entries()].map(([id, photo], i) => ({id, field: `photo-${i+1}`, label: `Event ${photo.file.type.startsWith("video/") ? "video" : "photo"} ${i+1}`, description: (state.photoDetails[id] || "").trim(), name: photo.file.name, file: photo.file}));
   }
   function brief() {
     const d = state.details;
@@ -804,7 +805,7 @@ function init(root: HTMLElement, data: Data) {
     const lines = [`Package: ${pkg().name}`, `Event: ${event()?.label}`, `About: ${b.subject.name}${b.subject.ageOrRole ? " (" + b.subject.ageOrRole + ")" : ""}`, `Game title: ${b.title}`, "", "Stories:"];
     b.stories.forEach((s) => lines.push(`- ${s.prompt}: ${s.type === "choice" ? (s.answers || []).map((a, i) => (i === s.correct ? "*" : "") + a).join(" / ") : s.text}`));
     if (b.photos.length) {
-      lines.push("", "Photos:");
+      lines.push("", "Photos and videos:");
       b.photos.forEach((x) => lines.push(`- ${x.field}: ${x.prompt}${x.description ? " — " + x.description : ""}`));
     }
     const l = b.logistics;
@@ -871,8 +872,9 @@ function init(root: HTMLElement, data: Data) {
       };
       Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
       for (const x of photoList()) {
-        const blob = await shrink(x.file);
-        fd.append(x.field, blob, blob === x.file ? x.file.name : x.file.name.replace(/\.[^.]*$/, "") + ".jpg");
+        const blob = x.file.type.startsWith("video/") ? x.file : await shrink(x.file);
+        const uploaded = await uploadMedia(blob, state.orderId, state.token, "order");
+        fd.append(x.field.replace("photo-", "media-"), uploaded.asset);
       }
       if (state.host === "custom" && customPhotoFile) {
         const blob = await shrink(customPhotoFile);
@@ -880,7 +882,7 @@ function init(root: HTMLElement, data: Data) {
 
       }
       const totalBytes = [...fd.values()].reduce((n, v) => n + (v instanceof Blob ? v.size : new Blob([v]).size), 0);
-      if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use smaller photos or a shorter voice sample.");
+      if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use a smaller host photo.");
       const res = await fetch("/api/order", { method: "POST", body: fd });
       if (!res.ok && !(complimentary && res.status === 409)) throw new Error(String(res.status));
       if (complimentary) {
@@ -1071,9 +1073,9 @@ function init(root: HTMLElement, data: Data) {
   }
   function renderGallery() {
     $("[data-gallery]")!.innerHTML = Object.entries(state.photos).map(([id, name], i) => `<div class="in-gallery__card">
-      <div class="in-gallery__image">${photoFiles.has(id) ? `<img src="${photoFiles.get(id)!.url}" alt="Event photo ${i + 1}" />` : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}" aria-label="Remove photo ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
-      <label class="sr-only" for="photo-details-${esc(id)}">Details for photo ${i + 1}</label>
-      <textarea id="photo-details-${esc(id)}" class="in-gallery__details" data-photo-details="${esc(id)}" maxlength="2000" placeholder="Tell us about this photo: who's in it, how old were they, where was it taken?">${esc(state.photoDetails[id] || "")}</textarea>
+      <div class="in-gallery__image">${photoFiles.has(id) ? (photoFiles.get(id)!.file.type.startsWith("video/") ? `<video src="${photoFiles.get(id)!.url}" controls playsinline preload="metadata" aria-label="Event video ${i + 1}"></video>` : `<img src="${photoFiles.get(id)!.url}" alt="Event photo ${i + 1}" />`) : `<p>Choose ${esc(name)} again</p>`}<button type="button" data-gallery-remove="${esc(id)}" aria-label="Remove media ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
+      <label class="sr-only" for="photo-details-${esc(id)}">Details for media ${i + 1}</label>
+      <textarea id="photo-details-${esc(id)}" class="in-gallery__details" data-photo-details="${esc(id)}" maxlength="2000" placeholder="Tell us about this photo/video: who's in it, how old were they, where was it taken?">${esc(state.photoDetails[id] || "")}</textarea>
     </div>`).join("");
     const count = Object.keys(state.photos).length;
     $("[data-gallery-count]")!.textContent = `${count}/${data.material.maxPhotos}`;
@@ -1112,14 +1114,17 @@ function init(root: HTMLElement, data: Data) {
     const input = e.target as HTMLInputElement, generation = mediaGeneration;
     const files = [...(input.files || [])]; input.value = "";
     const error = $("[data-media-error]")!; error.textContent = "";
-    if (files.length + Object.keys(state.photos).length > data.material.maxPhotos) { error.textContent = `Choose up to ${data.material.maxPhotos} photos in total.`; return; }
+    if (files.length + Object.keys(state.photos).length > data.material.maxPhotos) { error.textContent = `Choose up to ${data.material.maxPhotos} photos/videos in total.`; return; }
     for (const file of files) try {
-      const readable = await readablePhoto(file);
+      const video = /^video\//.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name);
+      if (video && file.size > 15 * 1024 * 1024) throw new Error("Choose a video up to 15 MB.");
+      const type = file.type || (/\.mov$/i.test(file.name) ? "video/quicktime" : /\.webm$/i.test(file.name) ? "video/webm" : "video/mp4");
+      const readable = video ? new File([file], file.name, {type}) : await readablePhoto(file);
       if (generation !== mediaGeneration) return;
       if (photoFiles.size >= data.material.maxPhotos) break;
       const id = crypto.randomUUID(); photoFiles.set(id, {file: readable, url: URL.createObjectURL(readable)}); state.photos[id] = readable.name;
       error.textContent = ""; renderGallery(); save(); await persistMedia();
-    } catch { error.textContent = c.stories.photosBad; }
+    } catch (problem) { error.textContent = problem instanceof Error && problem.message.includes("15 MB") ? problem.message : "We could not open this file. Try a JPG, PNG, MP4, MOV or WebM."; }
   });
   $<HTMLInputElement>("[data-host-photo]")!.addEventListener("change", async e => {
     const input = e.target as HTMLInputElement, file = input.files?.[0], generation = ++mediaGeneration; input.value = "";

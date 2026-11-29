@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+import '../styles/game-editor.css';
+interface Props {title:string}
+const {title} = Astro.props;
+---
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
+  <title>{title} | Tadam!</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="preload" as="font" type="font/otf" href="/fonts/almoni-tzar-regular-aaa.otf" crossorigin/>
+  <link rel="preload" as="font" type="font/otf" href="/fonts/almoni-tzar-bold-aaa.otf" crossorigin/>
+</head><body class="game-page"><header class="game-top"><a href="/" aria-label="Tadam! home"><img src="/brand/tadam-logo-en.webp" alt="Tadam!" width="1000" height="394"/></a><a data-hub-link hidden>Back to your game</a></header><slot/></body></html>

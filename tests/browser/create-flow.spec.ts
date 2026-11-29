@@ -60,12 +60,12 @@ test('gallery and custom host uploads survive reload and travel with the order',
   const image={name:'memory.webp',mimeType:'image/webp',buffer:readFileSync('public/create/hosts/ido.webp')};
   await page.locator('[data-gallery-input]').setInputFiles(Array.from({length:3},(_,i)=>({...image,name:`memory${i}.png`})));
   await expect(page.locator('[data-gallery] img')).toHaveCount(3);
-  await page.getByLabel('Details for photo 1',{exact:true}).fill('Alex and Grandma at the lake, age 8.');
+  await page.getByLabel('Details for media 1',{exact:true}).fill('Alex and Grandma at the lake, age 8.');
   await page.reload();
-  await expect(page.getByLabel('Details for photo 1',{exact:true})).toHaveValue('Alex and Grandma at the lake, age 8.');
+  await expect(page.getByLabel('Details for media 1',{exact:true})).toHaveValue('Alex and Grandma at the lake, age 8.');
   await expect(page.locator('[data-gallery] img')).toHaveCount(3);
   await page.locator('[data-gallery-input]').setInputFiles(image);
-  await expect(page.locator('[data-media-error]')).toHaveText('Choose up to 3 photos in total.');
+  await expect(page.locator('[data-media-error]')).toHaveText('Choose up to 3 photos/videos in total.');
   await next(page);
   const firstPicker = page.waitForEvent('filechooser');
   await page.locator('[data-host="custom"]').click();
@@ -83,6 +83,7 @@ test('gallery and custom host uploads survive reload and travel with the order',
   await page.reload(); await expect(page.locator('[data-host="custom"] img')).toBeVisible();
   await expect(page.locator('[data-host-photo]')).not.toHaveAttribute('multiple','');
   await next(page); await expect(page.locator('[data-pkg][value="basic"]')).toBeDisabled();
+  await page.route('**/api/game-media?**',async route=>{const url=new URL(route.request().url());await route.fulfill({json:url.searchParams.get('action')==='start'?{asset:'a'.repeat(64),chunkSize:1048576}:{ok:true,asset:'a'.repeat(64)}})});
   let body=''; await page.route('**/api/order',async route=>{body=route.request().postData()||'';await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});
   await page.route('https://cdn.paddle.com/**',route=>route.abort());
   await page.locator('#o-email').fill('test@example.com');
@@ -141,7 +142,7 @@ test('older drafts keep extra photos visible until the user removes them', async
   await expect(page.locator('#question-count')).toHaveValue('8');
   await expect(page.locator('[data-media-error]')).toContainText('Please remove 1 photo');
   await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 8 of 10');
-  await page.getByRole('button',{name:'Remove photo 4',exact:true}).click();
+  await page.getByRole('button',{name:'Remove media 4',exact:true}).click();
   await expect(page.locator('[data-gallery-count]')).toHaveText('3/3');
   await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 9 of 10');
 });

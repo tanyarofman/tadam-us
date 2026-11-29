@@ -466,7 +466,7 @@ export const CREATE = {
     errConsent: "Tick the box to continue.",
     errSend: "We could not send the order. Everything you filled in is saved, try again in a moment.",
     errPay: "The payment window did not open. Your order is saved, try again in a moment.",
-    photosMissing: "Some photos were not kept by the browser. Go back and choose them again, or continue without them.",
+    photosMissing: "Some photos/videos were not kept by the browser. Go back and choose them again, or continue without them.",
   },
 
 

@@ -10,7 +10,13 @@ export function paddleApi(env = process.env, request = fetch) {
     return (await response.json()).data;
   };
 }
-export const paidGameUpdatesEnabled = (env = process.env) => env.PADDLE_GAME_UPDATES_ENABLED === 'true' && Boolean(env.PADDLE_API_KEY) && /^pro_[a-z0-9]{26}$/.test(env.PADDLE_GAME_PRODUCT_ID || '');
+const PRODUCT_ENV = {basic:'PADDLE_GAME_PRODUCT_ID_BASIC', vip:'PADDLE_GAME_PRODUCT_ID_VIP'};
+/** The Paddle product the customer bought (Basic or VIP game), so extras are charged under the same product. */
+export const gameProductId = (pkg, env = process.env) => {
+  const id = env[PRODUCT_ENV[pkg]] || '';
+  return /^pro_[a-z0-9]{26}$/.test(id) ? id : null;
+};
+export const paidGameUpdatesEnabled = (env = process.env) => env.PADDLE_GAME_UPDATES_ENABLED === 'true' && Boolean(env.PADDLE_API_KEY) && Object.keys(PRODUCT_ENV).every(pkg => gameProductId(pkg, env));
 
 export function gameCheckout(env = process.env, request = fetch) {
   const api = paddleApi(env, request);
@@ -18,8 +24,9 @@ export function gameCheckout(env = process.env, request = fetch) {
     enabled: paidGameUpdatesEnabled(env),
     async create(game, revision) {
       if (!paidGameUpdatesEnabled(env)) throw fail(503, 'Paid extras are not available yet. Your changes are saved; you can keep editing.');
-      if (!/^pro_[a-z0-9]{26}$/.test(env.PADDLE_GAME_PRODUCT_ID || '')) throw fail(503, 'Payment setup is not ready. Please contact hey@tadamevents.com.');
-      const item = (name, amount, quantity) => ({quantity, price:{name, description:name, product_id:env.PADDLE_GAME_PRODUCT_ID, unit_price:{amount:String(amount),currency_code:'USD'}, billing_cycle:null, tax_mode:'external', quantity:{minimum:quantity,maximum:quantity}}});
+      const productId = gameProductId(game.package, env);
+      if (!productId) throw fail(503, 'Payment setup is not ready. Please contact hey@tadamevents.com.');
+      const item = (name, amount, quantity) => ({quantity, price:{name, description:name, product_id:productId, unit_price:{amount:String(amount),currency_code:'USD'}, billing_cycle:null, tax_mode:'external', quantity:{minimum:quantity,maximum:quantity}}});
       const items = [];
       if (revision.quote.extraUpdate) items.push(item('Extra game update', EXTRA_UPDATE, 1));
       if (revision.quote.extraQuestions) items.push(item('Extra question slot', EXTRA_QUESTION, revision.quote.extraQuestions));

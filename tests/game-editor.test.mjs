@@ -83,9 +83,13 @@ test('scripts validate four choices, media, song URLs and measured character lim
  for(const mutate of [s=>s.title='x'.repeat(SCRIPT_LIMITS.title+1),s=>s.questions[0].correct=4,s=>s.questions[0].options[1]=s.questions[0].options[0],s=>s.questions[1].mediaUrl='javascript:alert(1)',s=>s.questions[2].startTime=-1,s=>s.questions[3].originalImageUrl='']){const invalid=structuredClone(s);mutate(invalid);assert.throws(()=>validateScript(invalid));}
 });
 test('server creates exact one-time Paddle items; unconfigured payments fail closed',async()=>{
- let payload;const payments=gameCheckout({PADDLE_GAME_UPDATES_ENABLED:'true',PADDLE_API_KEY:'test',PADDLE_GAME_PRODUCT_ID:'pro_'+'a'.repeat(26)},async(_url,init)=>{payload=JSON.parse(init.body);return Response.json({data:{id:txId}})});
- await payments.create({id},{id:'request',quote:{extraUpdate:true,extraQuestions:3}});
+ let payload;const payments=gameCheckout({PADDLE_GAME_UPDATES_ENABLED:'true',PADDLE_API_KEY:'test',PADDLE_GAME_PRODUCT_ID_BASIC:'pro_'+'b'.repeat(26),PADDLE_GAME_PRODUCT_ID_VIP:'pro_'+'v'.repeat(26)},async(_url,init)=>{payload=JSON.parse(init.body);return Response.json({data:{id:txId}})});
+ await payments.create({id,package:'basic'},{id:'request',quote:{extraUpdate:true,extraQuestions:3}});
  assert.deepEqual(payload.items.map(i=>[i.price.unit_price.amount,i.quantity]),[['1900',1],['900',3]]);
+ assert.ok(payload.items.every(i=>i.price.product_id==='pro_'+'b'.repeat(26)));
+ await payments.create({id,package:'vip'},{id:'request',quote:{extraUpdate:true}});
+ assert.equal(payload.items[0].price.product_id,'pro_'+'v'.repeat(26));
+ await assert.rejects(payments.create({id,package:'unknown'},{id:'request',quote:{extraUpdate:true}}),e=>e.status===503);
  assert.equal(payload.items[0].price.billing_cycle,null);assert.equal(payload.custom_data.kind,'game-revision');
  await assert.rejects(gameCheckout({}).create({id},{quote:{}}),e=>e.status===503);
 });
@@ -115,5 +119,5 @@ test('paid extras remain disabled while included updates work and drafts can be 
  const q=await f.call('quote',{script:script(9),revision:1});
  await assert.rejects(f.call('submit',{request:q.request}),e=>e.status===503);assert.equal(f.calls.checkouts,0);assert.equal((await f.call('get')).updatesUsed,0);
  await f.call('cancel',{request:q.request});const changed=script();changed.title='Included update';const free=await f.call('quote',{script:changed,revision:1});await f.call('submit',{request:free.request});assert.equal((await f.call('get')).updatesUsed,1);assert.equal(f.calls.send,1);
- const disabled=gameCheckout({PADDLE_API_KEY:'configured',PADDLE_GAME_PRODUCT_ID:'pro_'+'a'.repeat(26)},async()=>{throw new Error('Must not contact Paddle')});assert.equal(disabled.enabled,false);await assert.rejects(disabled.create({id},{quote:{extraQuestions:1}}),e=>e.status===503);
+ const disabled=gameCheckout({PADDLE_API_KEY:'configured',PADDLE_GAME_PRODUCT_ID_BASIC:'pro_'+'b'.repeat(26),PADDLE_GAME_PRODUCT_ID_VIP:'pro_'+'v'.repeat(26)},async()=>{throw new Error('Must not contact Paddle')});assert.equal(disabled.enabled,false);await assert.rejects(disabled.create({id},{quote:{extraQuestions:1}}),e=>e.status===503);
 });

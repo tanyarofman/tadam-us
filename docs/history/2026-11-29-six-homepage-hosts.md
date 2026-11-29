@@ -30,3 +30,20 @@ gradient, no text, logos or watermark):
 Validation: production build passed. Visually checked desktop Chromium
 (1440 × 900) and mobile WebKit (390 × 844): six loaded images, no horizontal
 overflow, section height matches viewport. Updated PR #87 preview; not merged.
+
+## Background variety and Santa follow-up
+
+Reviewed the existing portraits: classic uses blue, friendly uses purple, and
+animated uses teal. Kept those three; changed Santa to forest green, superhero
+to golden yellow, and older woman to coral. Removed Santa's clipboard at Ilan's
+request, retaining the microphone and replacing the board-holding pose with a
+natural open-hand gesture. Built-in image_gen edits preserve each host's identity,
+costume and composition. Replaced the three WebP assets listed above (600 × 900).
+
+Edit prompts: change only the purple backdrop to the specified studio gradient,
+keeping the subject, clothing, face, pose, lighting and framing unchanged. Santa
+received a second edit: remove the clipboard, restore the jacket/background,
+relax the former board-holding hand, retain the microphone. No text or props added.
+
+Build passed; checked the updated six-portrait grid in desktop Chromium and
+mobile WebKit. Updated the existing PR #87 preview, without a production merge.

@@ -17,6 +17,8 @@ test('titles use event details and English age endings',()=>{
   for(const event of EVENTS) {
     const prompts=event.override?.prompts || SHAPES[event.shape].prompts;
     assert.equal(prompts.length,5,event.id); assert.ok(prompts.every(p=>p?.label && p?.hint && p?.placeholder),event.id);
+    const labels = prompts.map(p => p.label.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    assert.equal(new Set(labels).size, prompts.length, `${event.id} must not repeat a question`);
   }
 });
 test('server rejects Basic for extra questions or a custom host',async()=>{
@@ -62,7 +64,7 @@ test('mitzvah age and spouse details personalize prompts without interpreting na
 });
 
 test('retired draft answers stay editable once while active answers keep their keys', () => {
-  const original = {'y-family':'Mom Sarah and brother Ben.', 'y-prep':'Practiced with Grandpa.', 'y-favs':'Soccer and sushi.', 'h-partner':'Met at college.', extra:'A funny camping story.'};
+  const original = {'y-family':'Mom Sarah and brother Ben.', 'y-prep':'Practiced with Grandpa.', 'y-favs':'Soccer and sushi.', 'y-favorites-more':'Percy Jackson and PlayStation.', 'h-partner':'Met at college.', extra:'A funny camping story.'};
   const migrated = preserveRetiredAnswers(original);
   assert.equal(migrated['y-favs'], original['y-favs']);
   assert.equal(migrated['h-partner'], original['h-partner']);
@@ -70,6 +72,9 @@ test('retired draft answers stay editable once while active answers keep their k
   assert.match(migrated.extra, /A funny camping story/);
   assert.match(migrated.extra, /Mom Sarah and brother Ben/);
   assert.match(migrated.extra, /Practiced with Grandpa/);
+  assert.match(migrated.extra, /Percy Jackson and PlayStation/);
+  assert.equal(migrated['y-favorites-more'], undefined);
+  assert.equal(migrated['y-guests'], undefined, 'Saved favorites must not become a guest answer');
   assert.deepEqual(preserveRetiredAnswers(migrated), migrated);
   assert.equal(original['y-family'], 'Mom Sarah and brother Ben.');
 });

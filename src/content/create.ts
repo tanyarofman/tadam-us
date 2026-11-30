@@ -500,7 +500,7 @@ const eventDetails: Record<string, Partial<ShapeConfig>> = {
   "bar-bat": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: [
     { ...BIRTHDAY[0], id: "y-hobby" },
     favorites("y-favs", "For example: Spider-Man, the Lakers, Harry Potter, Stranger Things, Taylor Swift, pizza, Grandma, Minecraft and the beach."),
-    favorites("y-favorites-more", "For example: Their favorite book is Percy Jackson, they never miss a soccer game, and their perfect afternoon is sushi and PlayStation with friends."),
+    { ...BIRTHDAY[2], id: "y-guests", placeholder: "For example: Mom Sarah, Dad Mark, sister Maya, Grandpa David and school friends Ben and Mia." },
     p("y-growing", "How has {name} grown up this year?", "Taller than a parent? A new responsibility, a new friend, a big change, an unusual win or a memorable trip.", "For example: Alex is finally taller than Mom, started walking the dog alone, made a new friend at camp and won the school science fair."),
     { ...BIRTHDAY[4], id: "y-now", placeholder: "For example: Alex is learning guitar, saving for a new bike, practicing basketball every afternoon and asking for a puppy." },
   ] },

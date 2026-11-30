@@ -43,6 +43,8 @@ const article = <C extends [string, ...string[]]>(categories: C) =>
         bubble: z.string().max(60),
       })
       .optional(),
+    /** The game card goes right after this H2 section (1 = after the first section). Default 3. Long articles set it early. */
+    gameCardAfter: z.number().int().min(1).max(12).default(3),
     draft: z.boolean().default(false),
   });
 

@@ -2,7 +2,8 @@
 /**
  * "Try one question": a mini Tadam game screen in the middle of every blog article.
  * The reader picks an answer; only then the right one turns green (a wrong pick pink) and the host's bubble appears.
- * It is rendered after the article body and moved before the 4th H2 by the inline script below (no visible jump;
+ * It is rendered after the article body and moved to the end of section `after` (frontmatter gameCardAfter, default 3,
+ * i.e. before the 4th H2) by the inline script below (no visible jump;
  * without JavaScript it simply stays after the article). Interaction: initGameCard() in src/scripts/blog.ts.
  * Design: docs/superpowers/specs/2026-12-01-blog-game-card-design.md
  */
@@ -20,14 +21,16 @@ export interface GameCardData {
 interface Props {
   card: GameCardData;
   slug: string;
+  /** The card goes right after this H2 section. */
+  after?: number;
 }
-const { card, slug } = Astro.props;
+const { card, slug, after = 3 } = Astro.props;
 const { copy, home } = useCopy(Astro.url);
 const t = copy.blog.gameCard;
 const letters = ["A", "B", "C", "D"];
 ---
 
-<aside class="game-card" data-game-card data-host={card.host} aria-label={t.aria}>
+<aside class="game-card" data-game-card data-host={card.host} data-after={after} aria-label={t.aria}>
   <div class="gc-screen">
     <div class="gc-tv" style={`background-image:url(/blog-hosts/${card.host}.webp)`}>
       <div class="gc-top">
@@ -67,7 +70,8 @@ const letters = ["A", "B", "C", "D"];
   (function () {
     var card = document.currentScript && document.currentScript.previousElementSibling;
     var h2 = document.querySelectorAll(".prose > h2");
-    if (card && h2.length > 3) h2[3].before(card);
+    var after = card ? +card.getAttribute("data-after") : 0;
+    if (card && h2.length > after) h2[after].before(card);
   })();
 </script>
 

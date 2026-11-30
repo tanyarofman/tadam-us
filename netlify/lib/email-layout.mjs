@@ -5,7 +5,7 @@ export const FONT = "'Almoni',Arial,Helvetica,sans-serif";
 
 export const emailStep = (n, text) => `<tr><td width="40" valign="top" style="padding:0 0 14px;"><div style="width:30px;height:30px;line-height:30px;border-radius:15px;background:#ffe600;color:#00176a;font:bold 16px/30px ${FONT};text-align:center;">${n}</div></td><td valign="top" style="padding:4px 0 14px;font:16px/1.5 ${FONT};color:#00176a;">${text}</td></tr>`;
 
-// Shared by payment confirmations and manually sent game-ready emails.
+// Layout for payment confirmations.
 export function customerEmailLayout({pageTitle,preheader,card,actionLabel,actionUrl=SITE,paymentFooter=false}) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${esc(pageTitle)}</title>

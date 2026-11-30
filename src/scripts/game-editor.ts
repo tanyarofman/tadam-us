@@ -11,7 +11,7 @@ const dialog=$<HTMLDialogElement>('[data-quote]');
 const checkout=JSON.parse($('#game-checkout').textContent || '{}');
 const limits=SCRIPT_LIMITS as Record<string,number>;
 function save() {
-  try {localStorage.setItem(storageKey,JSON.stringify({revision:game.revision,script}));$('[data-saved]').textContent='Saved in this browser';}
+  try {localStorage.setItem(storageKey,JSON.stringify({editVersion:game.editVersion,script}));$('[data-saved]').textContent='Saved in this browser';}
   catch {$('[data-saved]').textContent='Could not save in this browser. Keep this page open.';}
 }
 function field(label:string,key:string,value:string,limit:string,index?:number,rows=2) {
@@ -34,13 +34,13 @@ function render() {
   $('[data-script]').innerHTML=`<section class="game-card game-fields">${field("Your Game's Name",'title',script.title,'title',undefined,1)}${field('Game opening','opening',script.opening,'opening',undefined,4)}</section>${script.questions.map(questionCard).join('')}<section class="game-card">${field('Game ending','ending',script.ending,'ending',undefined,4)}</section>`;
   const plan=GAME_PLANS[game.package as keyof typeof GAME_PLANS];
   $('[data-summary]').textContent=`${game.package==='vip'?'VIP':'Basic'} · ${plan.questions + game.extraQuestionSlots} question slots · ${Math.max(0,plan.updates-game.updatesUsed)} included updates remaining`;
-  $<HTMLFieldSetElement>('[data-fields]').disabled=!!game.pending;
-  $('[data-editor-form]').hidden=false;$('[data-footer]').hidden=game.pending?.state==='submitted';
-  $<HTMLButtonElement>('[data-add]').disabled=!!game.pending||script.questions.length>=MAX_GAME_QUESTIONS;
-  $<HTMLButtonElement>('[data-update]').disabled=!!game.pending;
-  const pending=$('[data-pending]');pending.hidden=!game.pending;
-  if(game.pending?.state==='submitted') pending.innerHTML='<strong>Your update request has been received.</strong><p>We’ll prepare your revised game and let you know when it’s ready. Your current playable game is unchanged.</p>';
-  else if(game.pending) pending.innerHTML='<strong>Your update is waiting for confirmation.</strong><p>No additional update request has been sent yet.</p><div class="game-actions"><button class="game-button game-secondary" data-resume-edit>Keep editing</button><button class="game-button" data-resume>Continue update</button></div>';
+  $<HTMLFieldSetElement>('[data-fields]').disabled=!!game.updateDraft;
+  $('[data-editor-form]').hidden=false;$('[data-footer]').hidden=false;
+  $<HTMLButtonElement>('[data-add]').disabled=!!game.updateDraft||script.questions.length>=MAX_GAME_QUESTIONS;
+  $<HTMLButtonElement>('[data-update]').disabled=!!game.updateDraft;
+  const pending=$('[data-pending]');pending.hidden=!game.pending&&!game.updateDraft;
+  if(game.updateDraft) pending.innerHTML='<strong>Your update is waiting for confirmation.</strong><p>No additional update request has been sent yet.</p><div class="game-actions"><button class="game-button game-secondary" data-resume-edit>Keep editing</button><button class="game-button" data-resume>Continue update</button></div>';
+  else if(game.pending?.state==='submitted') pending.innerHTML='<strong>Your update request has been received.</strong><p>You can keep editing while we prepare your game. Each new submission counts as another update and replaces the previous request. Your current playable game is unchanged.</p>';
 }
 function setPath(path:string,value:unknown) {
   const keys=path.split('.'); let target:any=script;
@@ -48,13 +48,13 @@ function setPath(path:string,value:unknown) {
   target[keys.at(-1)!]=value;
 }
 async function reload() {
-  game=await api('get');script=structuredClone(game.pending?.script || game.script);render();
+  game=await api('get');script=structuredClone(game.updateDraft?.script || game.pending?.script || game.script);render();
 }
 async function init() {
   try {
     await reload();
-    if(!game.pending) {
-      try {const local=JSON.parse(localStorage.getItem(storageKey)||'null');if(local?.revision===game.revision && Array.isArray(local.script?.questions)){script=local.script;render();}}catch{}
+    if(!game.updateDraft) {
+      try {const local=JSON.parse(localStorage.getItem(storageKey)||'null');if(local?.editVersion===game.editVersion && Array.isArray(local.script?.questions)){script=local.script;render();}}catch{}
     }
     const hub=$<HTMLAnchorElement>('[data-hub-link]');hub.hidden=false;hub.href=`/game/${gameId}#${gameToken}`;
     $('#question-menu').innerHTML=Object.entries(QUESTION_TYPES).map(([type,name])=>`<button type="button" data-new="${type}">${esc(name)}</button>`).join('');
@@ -71,10 +71,10 @@ function showQuote(p:any) {
   if(unavailable)$('[data-checkout-error]').textContent='Paid extras are not available yet. Your changes are saved. Choose Keep editing to continue.';
   dialog.showModal();
 }
-function lock(value:boolean){busy=value;$<HTMLButtonElement>('[data-confirm]').disabled=value || (!!game?.pending?.quote?.totalCents && game.paidUpdatesAvailable===false);$<HTMLButtonElement>('[data-cancel-quote]').disabled=value;}
+function lock(value:boolean){busy=value;$<HTMLButtonElement>('[data-confirm]').disabled=value || (!!game?.updateDraft?.quote?.totalCents && game.paidUpdatesAvailable===false);$<HTMLButtonElement>('[data-cancel-quote]').disabled=value;}
 async function cancel() {
   if(busy)return;lock(true);
-  try {await api('cancel',{request:request||game.pending?.id});game.pending=null;dialog.close();render();save();}
+  try {await api('cancel',{request:request||game.updateDraft?.id});game.updateDraft=null;dialog.close();render();save();}
   catch(error){$('[data-checkout-error]').textContent=(error as Error).message;$('[data-error]').textContent=(error as Error).message;}
   finally{lock(false);}
 }
@@ -89,7 +89,7 @@ async function loadPaddle() {
 async function waitForPayment() {
   dialog.close();$('[data-error]').textContent='Confirming your payment. Please keep this page open.';
   for(let i=0;i<15;i++) {
-    try {await reload();if(game.pending?.state==='submitted'){localStorage.removeItem(storageKey);$('[data-error]').textContent='';$('[data-pending]').scrollIntoView({block:'center'});return;}}catch{}
+    try {await reload();if(game.pending?.id===request && !game.updateDraft){localStorage.removeItem(storageKey);$('[data-error]').textContent='';$('[data-pending]').scrollIntoView({block:'center'});return;}}catch{}
     await new Promise(resolve=>setTimeout(resolve,2000));
   }
   $('[data-error]').textContent='Payment confirmation is still processing. You can return to this page later. Do not pay again.';
@@ -116,14 +116,14 @@ $('[data-add]').addEventListener('click',()=>{const menu=$('#question-menu');men
 document.addEventListener('click',async e=>{
   const target=e.target as HTMLElement;
   const add=target.closest<HTMLElement>('[data-new]');
-  if(add && !game.pending && script.questions.length<MAX_GAME_QUESTIONS){
+  if(add && !game.updateDraft && script.questions.length<MAX_GAME_QUESTIONS){
     script.questions.push({id:crypto.randomUUID(),type:add.dataset.new!,question:'',options:['','','',''],correct:0,reveal:'',transition:'',mediaType:'image',mediaUrl:'',imageUrl:'',originalImageUrl:'',youtubeUrl:'',startTime:0});
     $('#question-menu').hidden=true;$('[data-add]').setAttribute('aria-expanded','false');render();save();$<HTMLTextAreaElement>(`[data-question="${script.questions.length-1}"] textarea`).focus();$(`[data-question="${script.questions.length-1}"]`).scrollIntoView({behavior:'smooth',block:'center'});
   }
-  const remove=target.closest<HTMLElement>('[data-remove]');if(remove&&!game.pending){if(confirm('Remove this question?')){script.questions.splice(Number(remove.dataset.remove),1);render();save();}}
-  const move=target.closest<HTMLElement>('[data-move]');if(move&&!game.pending){const [i,dir]=move.dataset.move!.split(':').map(Number);if(script.questions[i+dir]){[script.questions[i],script.questions[i+dir]]=[script.questions[i+dir],script.questions[i]];render();save();}}
-  const media=target.closest<HTMLElement>('[data-remove-media]');if(media&&!game.pending){const [i,key]=media.dataset.removeMedia!.split('.');(script.questions[Number(i)] as any)[key]='';render();save();}
-  if(target.closest('[data-resume]'))showQuote(game.pending);
+  const remove=target.closest<HTMLElement>('[data-remove]');if(remove&&!game.updateDraft){if(confirm('Remove this question?')){script.questions.splice(Number(remove.dataset.remove),1);render();save();}}
+  const move=target.closest<HTMLElement>('[data-move]');if(move&&!game.updateDraft){const [i,dir]=move.dataset.move!.split(':').map(Number);if(script.questions[i+dir]){[script.questions[i],script.questions[i+dir]]=[script.questions[i+dir],script.questions[i]];render();save();}}
+  const media=target.closest<HTMLElement>('[data-remove-media]');if(media&&!game.updateDraft){const [i,key]=media.dataset.removeMedia!.split('.');(script.questions[Number(i)] as any)[key]='';render();save();}
+  if(target.closest('[data-resume]'))showQuote(game.updateDraft);
   if(target.closest('[data-resume-edit]'))await cancel();
 });
 $('[data-update]').addEventListener('click',async()=>{
@@ -132,7 +132,7 @@ $('[data-update]').addEventListener('click',async()=>{
   if(uploads){$('[data-error]').textContent='Please wait for your upload to finish.';return;}
   if(!$<HTMLFormElement>('[data-editor-form]').reportValidity())return;
   lock(true);
-  try {script=validateScript(script) as Script;save();const quote=await api('quote',{script,revision:game.revision});game.pending={id:quote.request,quote:quote.quote,state:'awaiting-payment',script};render();showQuote(quote);}
+  try {script=validateScript(script) as Script;save();const quote=await api('quote',{script,revision:game.revision,editVersion:game.editVersion});game.updateDraft={id:quote.request,quote:quote.quote,state:'awaiting-payment',script};render();showQuote(quote);}
   catch(error){$('[data-error]').textContent=(error as Error).message;}
   finally{lock(false);}
 });
@@ -141,8 +141,8 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();void cancel();});
 $('[data-confirm]').addEventListener('click',async()=>{
   if(busy)return;lock(true);$('[data-checkout-error]').textContent='';
   try {
-    if(game.pending.quote.totalCents && game.paidUpdatesAvailable===false)throw new Error('Paid extras are not available yet. Your changes are saved; you can keep editing.');
-    if(game.pending.quote.totalCents)await loadPaddle();
+    if(game.updateDraft.quote.totalCents && game.paidUpdatesAvailable===false)throw new Error('Paid extras are not available yet. Your changes are saved; you can keep editing.');
+    if(game.updateDraft.quote.totalCents)await loadPaddle();
     const result=await api('submit',{request});
     if(result.submitted){localStorage.removeItem(storageKey);dialog.close();await reload();$('[data-pending]').scrollIntoView({block:'center'});}
     else {dialog.close();$('[data-pending]').scrollIntoView({block:'center'});window.Paddle.Checkout.open({transactionId:result.transactionId,settings:{displayMode:'overlay',allowDiscountRemoval:false,showAddDiscounts:false,allowLogout:false}});}

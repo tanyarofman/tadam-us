@@ -122,14 +122,21 @@ An included update is consumed on confirmed submission, not on a draft change or
 an abandoned checkout. A paid update is submitted only after the signed Paddle
 webhook matches the exact server-created transaction, USD prices and quantities.
 Client-reported amounts, discounts, different transactions, and mismatched items
-cannot grant credits. A game can have one outstanding request; its submitted
-script remains frozen while the existing published game stays playable. Customers
-can cancel an unpaid request and return to editing. Checkout cancellation first
+cannot grant credits. A game retains its latest submitted request while the buyer
+keeps editing from that script, even before receiving a newly produced game.
+Every confirmed new submission consumes another included update or incurs the
+normal extra-update price. Opening the editor, saving locally and canceling a
+quote consume none. An unpaid quote is stored separately as `updateDraft`;
+canceling it preserves the last submitted request. A successful submission
+archives and supersedes the old request, and only the current request can be
+published. The existing published game stays playable. Checkout cancellation first
 cancels the transaction on Paddle, preventing payment of an obsolete quote.
 
 The revision and quota change are saved atomically. Email retry does not consume
 another update or add slots again. The team gets the full previous/requested
-scripts, changed/removed question IDs, media references, payment and request IDs.
+scripts, changed/removed question IDs, media references, payment and request IDs,
+including the request being replaced. Browser drafts are tied to the current
+editor version so stale local saves cannot replace a newer submitted script.
 A five-minute scheduled function retries failed team notifications. Resend uses
 one idempotency key per request. Paid webhook retries after publication are also
 recognized from the archived revision.
@@ -140,6 +147,11 @@ the published script and destination codes, clears the request, and preserves th
 customer’s original private delivery URL. Production may publish a corrected
 script within the paid slot allowance; it need not be byte-identical to the request.
 Do not modify the existing player behind its short code until the new game is ready.
+
+For an existing editor-only `draftOnly` record with a submitted request, first
+production follows the same verified publication path. It clears `draftOnly`,
+sets the published status and expiration from the plan, and preserves the owner
+key and consumed updates. A later unpaid quote can remain open during publication.
 
 ## Limits and data lifecycle
 

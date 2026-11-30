@@ -7,6 +7,17 @@ answer: "Pass the parcel is a prize wrapped in many layers that goes round a cir
 date: 2026-11-22
 updated: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "cartoon"
+  subject: "the guest of honour"
+  question: "What is Oliver's favourite dinosaur?"
+  answers:
+    - "T. rex"
+    - "Triceratops"
+    - "Stegosaurus"
+    - "Diplodocus"
+  correct: 2
+  bubble: "Only Oliver's mates know that one!"
 faq:
   - q: "How many layers does pass the parcel need?"
     a: "One layer per player, plus two or three spare. With more than 20 players, wrap two parcels and play in two circles."

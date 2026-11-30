@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v2: blog game card (graduation party games)</title>
+<style>
+@font-face{font-family:"Almoni";src:url("../../public/fonts/almoni-tzar-regular-aaa.otf") format("opentype");font-weight:100 599}
+@font-face{font-family:"Almoni";src:url("../../public/fonts/almoni-tzar-bold-aaa.otf") format("opentype");font-weight:600 900}
+:root{
+  --navy:#001670;--yellow:#ffe600;--ink:#080808;--surface:#00208f;
+  --border:rgba(255,255,255,.16);--muted:rgba(232,240,255,.86);--correct:#34c759;--wrong:#ff7ab8;
+  --red:#e74138;--red-deep:#d62e20;--game:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Almoni,system-ui,Arial,sans-serif;font-size:19px;line-height:1.55;color:#fff;
+  background:linear-gradient(160deg,#0a3bd8 0%,var(--navy) 55%,#030e3f 100%) fixed}
+.note{background:#fff;color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:14px;padding:10px 16px;text-align:center}
+.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}
+h2{font-size:1.9rem;line-height:1.1;color:var(--yellow);margin:48px 0 10px;font-weight:700}
+p{margin:0 0 14px;color:var(--muted)}
+.label{display:inline-block;font-family:system-ui,Arial,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--yellow);color:var(--ink);padding:3px 8px;border-radius:6px;margin:40px 0 -24px}
+.faded{opacity:.4}
+
+/* ================= the game card ================= */
+.game-card{margin:44px 0}
+.tv{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;
+  background:#2a0a6b url("assets/host-lian-stage.jpg") center/cover no-repeat;
+  box-shadow:0 0 0 6px #0b0f2a,0 0 0 8px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.5),0 0 90px rgba(140,60,255,.35)}
+.tv-top{position:absolute;top:4.5%;left:4.5%;right:4.5%;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.tv-logo{display:block;height:clamp(28px,5.2vw,46px);width:auto}
+.tv-chip{font-family:var(--game);font-weight:700;font-size:clamp(11px,1.6vw,14px);color:#fff;
+  background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+/* timer bar like the real game */
+.tv-timer{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15)}
+.tv-timer i{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:left;animation:timer 15s linear infinite}
+.answered .tv-timer i{animation-play-state:paused}
+@keyframes timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+.tv-play{position:absolute;top:17%;right:4.5%;width:50%;display:grid;gap:clamp(8px,1.4vw,14px)}
+.tv-q{font-family:var(--game);font-weight:800;color:var(--yellow);font-size:clamp(17px,2.9vw,27px);line-height:1.15;margin:0 0 4px;
+  text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.answers{display:grid;gap:clamp(6px,1vw,10px)}
+.answers button{font-family:var(--game);font-weight:700;font-size:clamp(13px,1.9vw,17px);border:0;border-radius:999px;
+  padding:clamp(7px,1.1vw,11px) 16px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;
+  display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.18);
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .25s,color .25s}
+.answers b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font-size:.85em;flex:none}
+.answers button:not(:disabled):hover{transform:translateX(6px) scale(1.03);box-shadow:0 6px 0 rgba(0,0,0,.2),0 0 0 3px var(--yellow)}
+.answers button.correct{background:var(--correct);color:#fff;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+.answers button.wrong{background:var(--wrong);color:#fff;animation:shake .35s}
+.answers button:disabled{cursor:default}
+.answers button.dim{opacity:.55}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* host speech bubble after answering */
+.bubble{position:absolute;left:3.5%;top:17%;max-width:25%;background:#fff;color:var(--ink);font-family:var(--game);font-weight:700;
+  font-size:clamp(11px,1.6vw,15px);line-height:1.25;padding:10px 12px;border-radius:16px 16px 4px 16px;
+  opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.answered .bubble{opacity:1;transform:none}
+
+/* under the TV: one line + buttons */
+.card-foot{padding-inline:4.5%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:22px}
+.card-foot p{margin:0;font-size:1.15rem;color:#fff}
+.card-foot p span{color:var(--yellow)}
+.foot-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+
+/* ================= the Create button: buzzer that begs to be pressed ================= */
+.btn-create{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:10px 30px 12px;border:0;border-radius:999px;
+  font:inherit;font-weight:700;font-size:1.4rem;background:var(--yellow);color:var(--ink);cursor:pointer;text-decoration:none;overflow:hidden;
+  box-shadow:0 7px 0 #b8a400,0 0 0 0 rgba(255,230,0,.55);animation:ring 2.2s ease-out infinite;
+  transition:transform .12s,box-shadow .12s}
+.btn-create::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);
+  transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+.btn-create:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 0 #b8a400,0 0 34px rgba(255,230,0,.7)}
+.btn-create:active{transform:translateY(5px);box-shadow:0 2px 0 #b8a400}
+.btn-create .dot{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ff9b8f 0 18%,var(--red) 40%,var(--red-deep) 100%);
+  box-shadow:0 0 0 3px rgba(0,22,112,.18);transition:box-shadow .2s}
+.btn-create:hover .dot{box-shadow:0 0 0 3px rgba(0,22,112,.18),0 0 14px 4px rgba(231,65,56,.8)}
+.btn-create .arrow{transition:transform .2s}
+.btn-create:hover .arrow{transform:translateX(5px)}
+@keyframes ring{0%{box-shadow:0 7px 0 #b8a400,0 0 0 0 rgba(255,230,0,.55)}70%,100%{box-shadow:0 7px 0 #b8a400,0 0 0 16px rgba(255,230,0,0)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+.link-btn{font:inherit;font-size:1.1rem;font-weight:700;background:none;border:0;color:#fff;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:0}
+.link-btn .play{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);font-size:.8rem;transition:all .2s}
+.link-btn:hover .play{background:#fff;color:var(--navy);transform:scale(1.12)}
+
+/* ================= end-of-article box ================= */
+.end-cta{margin:56px 0;padding:30px;border-radius:32px;position:relative;overflow:hidden;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(140,60,255,.35),transparent 60%),var(--surface);border:2px solid var(--border)}
+.end-cta h3{font-size:2.1rem;line-height:1.05;color:#fff;margin:0 0 6px}
+.end-cta h3 span{color:var(--yellow)}
+.end-cta > p{margin:0 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px;color:#fff;line-height:1.25;font-size:1.02rem;
+  transition:opacity .5s ease,transform .5s ease,background .25s,border-color .25s;opacity:0;transform:translateY(10px)}
+.steps.in li{opacity:1;transform:none}
+.steps.in li:nth-child(2){transition-delay:.12s}.steps.in li:nth-child(3){transition-delay:.24s}
+.steps li:hover{background:rgba(255,255,255,.13);border-color:var(--yellow)}
+.steps .ico{transition:filter .25s}.steps li:hover .ico{filter:brightness(1.12)}
+.steps .ico{display:block;height:84px;border-radius:14px;margin-bottom:10px;background-size:cover;background-position:center 20%;position:relative}
+.steps .n{position:absolute;left:8px;top:8px;background:var(--yellow);color:var(--ink);font-weight:700;border-radius:999px;padding:0 9px;font-size:.95rem}
+.s1{background:#1a3fb8 url("../../public/people/family-cheering.webp")}
+.s2{background:#1a3fb8 url("../../public/create/hosts/noa.webp")}
+.s3{background:#1a3fb8 url("../../public/people/event-dinner-phones.webp")}
+.end-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.email{display:block;margin-top:16px;font-size:.95rem;color:var(--muted)}
+.email a{color:var(--muted)}
+
+/* ================= demo popup ================= */
+dialog{border:0;border-radius:24px;padding:20px;background:#030e3f;color:#fff;width:min(900px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog video{width:100%;border-radius:14px;display:block;background:#000}
+dialog .close{float:right;font:inherit;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+dialog h3{margin:0 0 12px;font-size:1.6rem}
+dialog .btn-create{margin-top:16px}
+
+/* ================= mobile: answers drop below the screen, like on the guests' phones ================= */
+@media (max-width:600px){
+  .tv{aspect-ratio:4/3;background-position:30% center}
+  .tv-play{position:static;width:auto;margin-top:14px}
+  .tv-q{position:absolute;left:0;right:0;bottom:6px;padding:40px 16px 12px;font-size:19px;
+    background:linear-gradient(transparent,rgba(20,0,60,.85))}
+  .game-card .play-wrap{display:contents}
+  .bubble{left:auto;right:4%;top:22%;max-width:40%;border-radius:16px 16px 16px 4px}
+  .answers button{font-size:16px;padding:11px 16px}
+  .card-foot{flex-direction:column;align-items:stretch}
+  .btn-create{justify-content:center;width:100%}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}
+  .steps .ico{height:64px;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="note">Mockup v2, not the live site. Tap an answer, hover the buttons, then try <b>Watch the demo</b>. Narrow the window to see mobile.</div>
+<div class="wrap">
+
+  <h2 class="faded">What are good college graduation party games?</h2>
+  <p class="faded">College grads usually want something a little more grown-up: a group game everyone can play from their seat, a toast round, or a trivia game about the grad's four years...</p>
+
+  <div class="label">New: game card (after the 3rd section)</div>
+  <aside class="game-card" id="card" aria-label="Try a Tadam question">
+    <div class="tv">
+      <div class="tv-top"><span class="tv-chip">Question 3 of 8</span><img class="tv-logo" src="../../public/brand/tadam-logo-navigation.webp" alt="Tadam!" width="894" height="394"></div>
+      <div class="bubble" id="bubble" hidden>Only Maya's people know that one!</div>
+      <p class="tv-q" id="q">In 2nd grade, what did Maya want to be?</p>
+      <div class="tv-timer"><i></i></div>
+      <div class="tv-play" id="play"></div>
+    </div>
+    <div class="answers" id="answers">
+      <button data-a="wrong"><b>A</b>An astronaut</button>
+      <button data-a="correct"><b>B</b>A vet</button>
+      <button data-a="wrong"><b>C</b>A chef</button>
+      <button data-a="wrong"><b>D</b>A DJ</button>
+    </div>
+    <div class="card-foot">
+      <p>Your stories. <span>Their game.</span></p>
+      <div class="foot-actions">
+        <button class="link-btn" data-open-demo><span class="play">▶</span>Watch the demo</button>
+        <a class="btn-create" href="#create"><span class="dot"></span>Create your game <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <h2 class="faded">What are outdoor graduation party games?</h2>
+  <p class="faded">If the party is in the backyard, lawn games keep people moving between food and speeches...</p>
+
+  <div class="label">Changed: end-of-article box</div>
+  <aside class="end-cta">
+    <h3>Make the party about <span>the graduate</span></h3>
+    <p>A live trivia game built from your stories. Whoever knows them best wins.</p>
+    <ol class="steps" id="steps">
+      <li><span class="ico s1"><span class="n">1</span></span>Type in stories and photos</li>
+      <li><span class="ico s2"><span class="n">2</span></span>Pick your host</li>
+      <li><span class="ico s3"><span class="n">3</span></span>Play on the TV, guests answer by phone</li>
+    </ol>
+    <div class="end-actions">
+      <a class="btn-create" href="#create"><span class="dot"></span>Create your game <span class="arrow">→</span></a>
+      <button class="link-btn" data-open-demo><span class="play">▶</span>Watch the demo</button>
+    </div>
+    <span class="email">Questions? <a href="#email">Email us</a></span>
+  </aside>
+</div>
+
+<dialog id="demo">
+  <button class="close" data-close aria-label="Close">✕</button>
+  <h3>Demo Video</h3>
+  <video controls playsinline preload="none" poster="../../public/demo/tadam-tom-demo-16x9-poster.jpg">
+    <source src="../../public/demo/tadam-tom-demo-16x9.mp4" type="video/mp4">
+  </video>
+  <a class="btn-create" href="#create"><span class="dot"></span>Create yours <span class="arrow">→</span></a>
+</dialog>
+
+<script>
+// desktop: answers sit on the TV screen; mobile: below it (like the guests' phones)
+const card=document.getElementById('card'),answers=document.getElementById('answers'),play=document.getElementById('play'),q=document.getElementById('q');
+const mq=matchMedia('(max-width:600px)');
+function place(){ if(mq.matches){card.querySelector('.tv').after(answers);} else {play.append(q,answers);} }
+place(); mq.addEventListener('change',place);
+
+const btns=answers.querySelectorAll('button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>{x.disabled=true; if(x.dataset.a==='correct')x.classList.add('correct'); else if(x!==b)x.classList.add('dim');});
+  if(b.dataset.a!=='correct')b.classList.add('wrong');
+  const bub=document.getElementById('bubble');bub.hidden=false;requestAnimationFrame(()=>card.classList.add('answered'));
+}));
+
+const d=document.getElementById('demo');
+document.querySelectorAll('[data-open-demo]').forEach(b=>b.addEventListener('click',()=>d.showModal()));
+d.querySelector('[data-close]').addEventListener('click',()=>{d.querySelector('video').pause();d.close();});
+
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}},{threshold:.3}).observe(document.getElementById('steps'));
+</script>
+</body>
+</html>

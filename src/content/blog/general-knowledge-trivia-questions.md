@@ -7,6 +7,17 @@ answer: "Here are 100 trivia questions for adults with answers, in eight rounds:
 date: 2026-11-22
 updated: 2026-11-24
 category: "Trivia"
+gameCard:
+  host: "ido"
+  subject: "the guest of honor"
+  question: "Where did Grandpa Joe propose to Grandma?"
+  answers:
+    - "On a Ferris wheel"
+    - "At a diner"
+    - "On the beach"
+    - "At a bus stop"
+  correct: 3
+  bubble: "No search engine knows that one!"
 faq:
   - q: "How many questions do you need for a trivia night?"
     a: "Plan 25 to 40 questions for an evening of about an hour. Split them into four or five rounds of eight to ten questions, with a short break after each round to score and refill drinks."

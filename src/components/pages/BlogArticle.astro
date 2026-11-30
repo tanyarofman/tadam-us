@@ -4,6 +4,9 @@ import { render, type CollectionEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import BlogHeader from "../blog/BlogHeader.astro";
 import PinterestSave from "../blog/PinterestSave.astro";
+import GameCard, { type GameCardData } from "../blog/GameCard.astro";
+import DemoModal from "../DemoModal.astro";
+import { CREATE_URL } from "../../config/pricing";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Footer from "../Footer.astro";
@@ -30,7 +33,11 @@ const articleImage = existsSync(join(process.cwd(), "public", articleImagePath))
 const fmt = (date: Date) => date.toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric" });
 const suffixed = `${d.seoTitle ?? d.title} | ${copy.brand}`;
 const pageTitle = suffixed.length <= 60 ? suffixed : (d.seoTitle ?? d.title);
-const cta = d.category === t.teamCategory ? t.ctaTeam : t.ctaFamily;
+const isTeam = d.category === t.teamCategory;
+const gc = t.gameCard;
+/** This article's game card, or its category's default (copy.en.ts, blog.gameCardDefaults). */
+const card: GameCardData = d.gameCard ?? (t.gameCardDefaults as Record<string, GameCardData>)[d.category];
+const stepImages = ["/people/family-cheering.webp", "/create/hosts/noa.webp", "/people/event-dinner-phones.webp"];
 const toc = headings.filter((h) => h.depth === 2);
 const related = all
   .filter((p) => p.id !== post.id)
@@ -126,20 +133,37 @@ const jsonLd = [
         <Content />
       </div>
 
+      <GameCard card={card} slug={post.id} />
+
       <aside class="article-cta">
-        <p class="article-cta-title display">{cta.title}</p>
-        <p>{cta.text}</p>
+        <p class="article-cta-title display">
+          {isTeam ? gc.endTitleTeam : gc.endTitle} <span>{card.subject}</span>
+        </p>
+        <p class="article-cta-text">{isTeam ? gc.endTextTeam : gc.endText}</p>
+        <ol class="cta-steps" data-cta-steps>
+          {
+            gc.steps.map((step, i) => (
+              <li>
+                <span class="cta-step-img" style={`background-image:url(${stepImages[i]})`}>
+                  <span class="cta-step-n">{i + 1}</span>
+                </span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
         <div class="article-cta-actions">
-          <a class="btn btn-buzzer" href={`${home}#demo`} data-track="blog_demo_click" data-source={`article:${post.id}`}>
-            <span class="btn-dot" aria-hidden="true"></span>{t.ctaDemo}
+          <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`article:${post.id}:end`}>
+            <span class="dot" aria-hidden="true"></span>{gc.create} <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a
-            class="article-cta-wa"
-            href={emailLink()}
-            data-track="blog_contact_click"
-            data-source={`article:${post.id}`}>{t.ctaContact}</a
-          >
+          <a class="cta-demo" href={`${home}#demo`} data-open-demo data-source={`article:${post.id}:end`}>
+            <span class="cta-play" aria-hidden="true">▶</span>{gc.demo}
+          </a>
         </div>
+        <p class="article-cta-email">
+          {gc.emailPrefix}{" "}
+          <a href={emailLink()} data-track="blog_contact_click" data-source={`article:${post.id}`}>{gc.emailLink}</a>
+        </p>
       </aside>
 
       <PinterestSave slug={post.id} title={d.title} description={d.description} articleUrl={url} />
@@ -178,6 +202,7 @@ const jsonLd = [
     }
   </main>
   <Footer />
+  <DemoModal />
 </Base>
 
 <script>
@@ -308,30 +333,158 @@ const jsonLd = [
     color: var(--game-yellow);
   }
 
+  /* the end box: three picture steps, Create as the main button (design: docs/superpowers/specs/2026-12-01-blog-game-card-design.md) */
   .article-cta {
     margin-block: 48px;
-    padding: 28px;
+    padding: clamp(22px, 4vw, 30px);
     border-radius: var(--radius-l);
-    background: var(--surface-solid);
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(140, 60, 255, 0.3), transparent 60%),
+      var(--surface-solid);
     border: 2px solid var(--surface-border);
-    display: grid;
-    gap: 14px;
   }
   .article-cta-title {
+    margin: 0 0 6px;
     font-size: var(--fs-h3);
+    color: #fff;
+    line-height: 1.05;
+  }
+  .article-cta-title span {
     color: var(--game-yellow);
-    line-height: 1.1;
+  }
+  .article-cta-text {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+  }
+  .cta-steps {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .cta-steps li {
+    margin: 0;
+    padding: 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      background 0.25s,
+      border-color 0.25s;
+  }
+  /* slide in once when scrolled to (blog.ts adds .is-ready, then .is-in) */
+  .cta-steps.is-ready li {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .cta-steps.is-in li {
+    opacity: 1;
+    transform: none;
+  }
+  .cta-steps.is-in li:nth-child(2) {
+    transition-delay: 0.12s, 0.12s, 0s, 0s;
+  }
+  .cta-steps.is-in li:nth-child(3) {
+    transition-delay: 0.24s, 0.24s, 0s, 0s;
+  }
+  .cta-steps li:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: var(--game-yellow);
+  }
+  .cta-step-img {
+    position: relative;
+    display: block;
+    height: 84px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    background: var(--purple-mid) center 20% / cover no-repeat;
+    transition: filter 0.25s;
+  }
+  .cta-steps li:hover .cta-step-img {
+    filter: brightness(1.12);
+  }
+  .cta-step-n {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--game-yellow);
+    color: var(--pill-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
   }
   .article-cta-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 24px;
-    margin-top: 6px;
+    gap: 16px 24px;
   }
-  .article-cta-wa {
-    color: var(--text);
-    text-underline-offset: 5px;
+  .cta-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+  .cta-play {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0.8rem;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .cta-demo:hover .cta-play,
+  .cta-demo:focus-visible .cta-play {
+    background: #fff;
+    color: var(--stage-navy);
+    transform: scale(1.12);
+  }
+  .article-cta-email {
+    margin: 16px 0 0;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+  .article-cta-email a {
+    color: var(--text-muted);
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 600px) {
+    .cta-steps {
+      grid-template-columns: 1fr;
+    }
+    .cta-steps li {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .cta-step-img {
+      height: 64px;
+      margin: 0;
+    }
+    .article-cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cta-demo {
+      justify-content: center;
+    }
   }
 
   .article-faq h2,

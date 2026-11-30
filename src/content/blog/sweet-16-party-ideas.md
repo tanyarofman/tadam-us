@@ -6,6 +6,17 @@ targetKeyword: "sweet 16 party ideas"
 answer: "A sweet 16 can be a big party, a sleepover for a few close friends or a day out somewhere special. Start with what the birthday teen wants, then choose a place, a theme and one or two activities everyone can join. Below are 35 ideas at home, out, for small groups and for boys, plus themes and ideas instead of a party."
 date: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "noa"
+  subject: "the birthday teen"
+  question: "What did Emma beg for on her 10th birthday?"
+  answers:
+    - "A puppy"
+    - "A phone"
+    - "Bangs"
+    - "A drum kit"
+  correct: 3
+  bubble: "Her friends knew. Did you?"
 faq:
   - q: "Can a sweet 16 be for boys?"
     a: "Yes. The name comes from girls' parties, but many boys celebrate 16 with a party too. Some families just call it a 16th birthday and plan around his interests, like a game night, a sports day or a trip."

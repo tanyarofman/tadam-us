@@ -6,6 +6,17 @@ targetKeyword: "friendsgiving games"
 answer: "The best Friendsgiving games are about the friends themselves: guess who brought each dish, hand out potluck awards, play most likely to and finish with a round of trivia about the group. Add one table game for while people eat and one team game for after dinner. Below are 20 games with players and supplies."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "football"
+  subject: "your friends"
+  question: "Who once called a store-bought pie homemade?"
+  answers:
+    - "Jake"
+    - "Priya"
+    - "Sam"
+    - "Lily"
+  correct: 2
+  bubble: "The group chat never forgets!"
 faq:
   - q: "When is Friendsgiving held?"
     a: "Most groups pick a weekend in November, before or after Thanksgiving, so nobody has to choose between friends and family. Some hold it on the Friday after Thanksgiving with the leftovers."

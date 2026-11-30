@@ -6,6 +6,17 @@ targetKeyword: "graduation party games"
 answer: "The best graduation party games are easy to join for guests who drop in and out: a guess-the-photo game, a trivia game about the graduate, advice cards, lawn games and a prediction board. Below are 25 games for high school and college grads, indoors and out, for large groups and the whole family."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "lian"
+  subject: "the graduate"
+  question: "In 2nd grade, what did Maya want to be?"
+  answers:
+    - "An astronaut"
+    - "A vet"
+    - "A chef"
+    - "A DJ"
+  correct: 1
+  bubble: "Only Maya's people know that one!"
 faq:
   - q: "When is the best time to have a graduation party?"
     a: "Right after the ceremony, or on a weekend in the weeks after it. In late May and June many families host on the same weekends, so send invitations early and check dates with the graduate's close friends."

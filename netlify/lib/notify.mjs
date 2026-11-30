@@ -93,6 +93,7 @@ export async function sendRevisionEmail(game, revision, env = process.env) {
   const text = [
     'A customer submitted a game update for manual production.',
     `Game: ${game.id}`, `Request: ${revision.id}`, `Customer: ${game.email}`, `Package: ${game.package}`,
+    ...(revision.supersedesRequestId ? [`Replaces request: ${revision.supersedesRequestId}. Produce this latest request; do not publish the previous request.`] : []),
     `Questions: ${revision.script.questions.length}`, `Extra question slots purchased: ${q.extraQuestions}`,
     `Extra update: ${q.extraUpdate ? '$19' : 'included'}`, `Subtotal: $${(q.totalCents / 100).toFixed(2)} USD`,
     `Transaction: ${revision.transactionId || 'No payment needed'}`,

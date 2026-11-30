@@ -15,7 +15,7 @@ async function setup(page:any,used=0,paidUpdatesAvailable=true){
  const upload=createMediaHandler(store);
  await page.route('**/api/game-media?**',async(route:any)=>{const request=route.request();const res=await upload(new Request(request.url(),{method:request.method(),headers:request.headers(),body:request.method()==='POST'?request.postDataBuffer():undefined}));await route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:Buffer.from(await res.arrayBuffer())});});
  await page.route('https://cdn.paddle.com/**',async(route:any)=>route.fulfill({contentType:'text/javascript',body:'window.Paddle={Environment:{set(){}},Initialize(o){window.paymentCallback=o.eventCallback},Checkout:{open(o){window.lastTransaction=o.transactionId}}};'}));
- return {store,token,emails:()=>emails,async paid(){const game=await store.get(gameKey(id)),p=game.pending;await acceptRevisionPayment(store,{id:txId,currency_code:'USD',custom_data:{gameId:id,revisionRequest:p.id},items:[...(p.quote.extraUpdate?[{quantity:1,price:{unit_price:{amount:'1900',currency_code:'USD'}}}]:[]),...(p.quote.extraQuestions?[{quantity:p.quote.extraQuestions,price:{unit_price:{amount:'900',currency_code:'USD'}}}]:[])],details:{totals:{discount:'0'}}},send);}};
+ return {store,token,emails:()=>emails,async paid(){const game=await store.get(gameKey(id)),p=game.updateDraft;await acceptRevisionPayment(store,{id:txId,currency_code:'USD',custom_data:{gameId:id,revisionRequest:p.id},items:[...(p.quote.extraUpdate?[{quantity:1,price:{unit_price:{amount:'1900',currency_code:'USD'}}}]:[]),...(p.quote.extraQuestions?[{quantity:p.quote.extraQuestions,price:{unit_price:{amount:'900',currency_code:'USD'}}}]:[])],details:{totals:{discount:'0'}}},send);}};
 }
 async function addText(page:any){await page.getByRole('button',{name:'Add a question'}).click();await page.getByRole('button',{name:'Text Question',exact:true}).click();const card=page.locator('[data-question]').last();await card.getByLabel('Question',{exact:true}).fill('Where did Alex go on vacation?');for(let i=1;i<=4;i++)await card.getByRole('textbox',{name:`Question 9, answer ${i}`}).fill(['Rome','Paris','London','Madrid'][i-1]);await card.getByLabel('Reveal text',{exact:true}).fill('Alex went to Paris with friends.');}
 test('delivery page contains one private host link, public guest link and private editor link',async({page})=>{
@@ -49,4 +49,24 @@ test('launch without paid extras keeps edits recoverable and included updates us
  await page.getByRole('button',{name:'Update Game',exact:true}).click();await expect(page.getByRole('button',{name:'Paid extras coming soon'})).toBeDisabled();await expect(page.locator('[data-checkout-error]')).toContainText('Your changes are saved');
  await page.getByRole('dialog').getByRole('button',{name:'Keep editing',exact:true}).click();await expect(page.locator('[data-question]')).toHaveCount(9);expect((await f.store.get(gameKey(id))).updatesUsed).toBe(0);
  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Remove question 9',exact:true}).click();await page.getByLabel("Your Game's Name",{exact:true}).fill('Included update still works');await page.getByRole('button',{name:'Update Game',exact:true}).click();await expect(page.getByRole('button',{name:'Send update',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Send update',exact:true}).click();await expect(page.locator('[data-pending]')).toContainText('Your update request has been received');expect(f.emails()).toBe(1);
+});
+
+test('returning buyers edit the latest request, retain new drafts, and spend one credit per submission',async({page})=>{
+ const f=await setup(page);await page.goto(`/editor/?id=${id}#${f.token}`);
+ const title=page.getByLabel("Your Game's Name",{exact:true});
+ await title.fill('First requested title');await page.getByRole('button',{name:'Update Game',exact:true}).click();await page.getByRole('button',{name:'Send update',exact:true}).click();
+ await expect(page.locator('[data-pending]')).toContainText('Each new submission counts as another update');await expect(title).toBeEnabled();
+ await page.reload();await expect(title).toHaveValue('First requested title');expect((await f.store.get(gameKey(id))).updatesUsed).toBe(1);
+ await title.fill('Second requested title');await page.reload();await expect(title).toHaveValue('Second requested title');
+ await page.getByRole('button',{name:'Update Game',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Keep editing',exact:true}).click();
+ expect((await f.store.get(gameKey(id))).pending.script.title).toBe('First requested title');expect((await f.store.get(gameKey(id))).updatesUsed).toBe(1);
+ await page.getByRole('button',{name:'Update Game',exact:true}).click();await page.getByRole('button',{name:'Send update',exact:true}).click();
+ await expect(page.locator('[data-summary]')).toContainText('0 included updates remaining');expect((await f.store.get(gameKey(id))).updatesUsed).toBe(2);expect(f.emails()).toBe(2);
+ await page.reload();await expect(title).toHaveValue('Second requested title');await title.fill('Third requested title');
+ await page.getByRole('button',{name:'Update Game',exact:true}).click();await expect(page.locator('.game-total')).toContainText('$19');
+ expect((await f.store.get(gameKey(id))).pending.script.title).toBe('Second requested title');
+ await page.getByRole('button',{name:'Continue to payment'}).click();await expect.poll(()=>page.evaluate(()=>(window as any).lastTransaction)).toBe(txId);
+ await f.paid();await page.evaluate(()=>(window as any).paymentCallback({name:'checkout.completed'}));
+ await expect(title).toBeEnabled();await expect(title).toHaveValue('Third requested title');expect((await f.store.get(gameKey(id))).updatesUsed).toBe(3);expect(f.emails()).toBe(3);
+ await page.reload();await expect(title).toHaveValue('Third requested title');expect((await f.store.get(gameKey(id))).script.title).toBe(script().title);
 });

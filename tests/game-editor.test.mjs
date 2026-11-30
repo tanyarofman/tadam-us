@@ -121,3 +121,53 @@ test('paid extras remain disabled while included updates work and drafts can be 
  await f.call('cancel',{request:q.request});const changed=script();changed.title='Included update';const free=await f.call('quote',{script:changed,revision:1});await f.call('submit',{request:free.request});assert.equal((await f.call('get')).updatesUsed,1);assert.equal(f.calls.send,1);
  const disabled=gameCheckout({PADDLE_API_KEY:'configured',PADDLE_GAME_PRODUCT_ID_BASIC:'pro_'+'b'.repeat(26),PADDLE_GAME_PRODUCT_ID_VIP:'pro_'+'v'.repeat(26)},async()=>{throw new Error('Must not contact Paddle')});assert.equal(disabled.enabled,false);await assert.rejects(disabled.create({id},{quote:{extraQuestions:1}}),e=>e.status===503);
 });
+
+test('each submitted edit counts before production; canceling keeps the last request and stale editors cannot overwrite it',async()=>{
+ const f=await setup(),one=script();one.title='First request';
+ const first=await f.call('quote',{script:one,revision:1});await f.call('submit',{request:first.request});
+ const base=await f.call('get'),two={...one,title:'Second request'};
+ await assert.rejects(f.call('quote',{script:one,revision:1,editVersion:base.editVersion}),e=>e.status===400);
+ await assert.rejects(f.call('quote',{script:two,revision:1}),e=>e.status===409);
+ const quote=await f.call('quote',{script:two,revision:1,editVersion:base.editVersion});
+ assert.equal((await f.call('get')).pending.id,first.request);
+ assert.equal((await f.call('get')).updatesUsed,1);
+ await f.call('cancel',{request:quote.request});
+ assert.equal((await f.call('get')).pending.script.title,one.title);
+ const second=await f.call('quote',{script:two,revision:1,editVersion:base.editVersion});
+ const results=await Promise.allSettled([f.call('submit',{request:second.request}),f.call('submit',{request:second.request})]);
+ assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
+ await f.call('submit',{request:second.request});await f.call('submit',{request:first.request});
+ const game=await f.call('get');assert.equal(game.updatesUsed,2);assert.equal(game.pending.script.title,two.title);assert.equal(game.updateDraft,null);assert.equal(game.script.title,script().title);
+ assert.equal((await f.store.get(`game-history/${id}/${first.request}.json`)).script.title,one.title);
+ assert.equal(f.calls.send,2);
+ await assert.rejects(f.call('quote',{script:{...two,title:'Stale'},revision:1,editVersion:base.editVersion}),e=>e.status===409);
+ await assert.rejects(f.service({id,action:'publish',requestId:first.request,script:one,hostCode,guestCode},`Bearer ${adminKey}`),e=>e.status===409);
+ const third=await f.call('quote',{script:{...two,title:'Third request'},revision:1,editVersion:game.editVersion});assert.equal(third.quote.totalCents,1900);
+ await f.call('submit',{request:third.request});assert.equal((await f.call('get')).pending.id,second.request);
+ await acceptRevisionPayment(f.store,transaction(third.request,0,true),f.send);await acceptRevisionPayment(f.store,transaction(third.request,0,true),f.send);
+ assert.equal((await f.call('get')).updatesUsed,3);assert.equal((await f.call('get')).pending.id,third.request);assert.equal(f.calls.send,3);
+});
+
+test('publication can finish during a later quote; paid slots and old payment retries survive superseding requests',async()=>{
+ const f=await setup(),one=script(9);const first=await f.call('quote',{script:one,revision:1});await f.call('submit',{request:first.request});const tx=transaction(first.request,1);await acceptRevisionPayment(f.store,tx,f.send);
+ const base=await f.call('get'),two={...one,title:'Later changes'};
+ const second=await f.call('quote',{script:two,revision:1,editVersion:base.editVersion});assert.equal(second.quote.totalCents,0);
+ await f.service({id,action:'publish',requestId:first.request,script:one,hostCode,guestCode},`Bearer ${adminKey}`);
+ assert.equal((await f.call('get')).updateDraft.id,second.request);
+ await f.call('submit',{request:second.request});await acceptRevisionPayment(f.store,tx,f.send);
+ const game=await f.call('get');assert.equal(game.revision,2);assert.equal(game.extraQuestionSlots,1);assert.equal(game.updatesUsed,2);assert.equal(game.pending.script.title,two.title);
+});
+
+test('legacy unpaid requests remain resumable and cancelable',async()=>{
+ const f=await setup(),one=script();one.title='Legacy quote';const q=await f.call('quote',{script:one,revision:1});
+ const old=await f.store.get(gameKey(id));old.pending=old.updateDraft;delete old.updateDraft;await f.store.setJSON(gameKey(id),old);
+ const view=await f.call('get');assert.equal(view.pending,null);assert.equal(view.updateDraft.id,q.request);
+ await f.call('submit',{request:q.request});assert.equal((await f.call('get')).updatesUsed,1);
+});
+
+test('first production promotes an editor-only draft while retaining its private link and edit credits',async()=>{
+ const f=await setup('vip');const draft=await f.store.get(gameKey(id));Object.assign(draft,{draftOnly:true,status:'script-review',publishedAt:null,expiresAt:null,hostCode:null,guestCode:null});await f.store.setJSON(gameKey(id),draft);
+ const next=script(12);next.title='Approved production';const q=await f.call('quote',{script:next,revision:1});await f.call('submit',{request:q.request});
+ await f.service({id,action:'publish',requestId:q.request,script:next,hostCode,guestCode},`Bearer ${adminKey}`);
+ const game=await f.store.get(gameKey(id));assert.equal(game.draftOnly,false);assert.equal(game.status,'published');assert.equal(game.ownerHash,draft.ownerHash);assert.equal(game.updatesUsed,1);assert.ok(Date.parse(game.expiresAt)>Date.parse(game.publishedAt));
+});

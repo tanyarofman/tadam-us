@@ -1,14 +1,30 @@
 import {active,fail,gameKey,owner,readGame,sameSecret} from './games.mjs';
+import {esc,FONT,emailStep,customerEmailLayout} from './email-layout.mjs';
 
-const esc=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 export function readyEmailBody(record,env=process.env){
   const title=String(record.title).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g,' ').slice(0,100);
-  const instructions='Choose Host Game to open it on your big screen, or Edit Game to review the script and request changes. Guests can join by scanning the QR code on the host screen.';
+  const host='Open Host Game on your big screen. Guests can join using the QR code on the host screen.';
+  const edit='Choose Edit Game to review your script and request changes.';
   const privacy='Keep this link private, as it gives access to your host screen and editor.';
-  const closing='Have a wonderful celebration! If you need anything, just reply to this email.';
+  const packageName={basic:'Basic',vip:'VIP'}[record.package];
+  const rows=[['Order number',record.gameId || ''],...(packageName?[['Package',packageName]]:[])];
+  if(/^\d{4}-\d{2}-\d{2}$/.test(record.eventDate || '')){
+    const date=new Date(`${record.eventDate}T00:00:00Z`);
+    if(!Number.isNaN(+date))rows.push(['Event date',date.toLocaleDateString('en-US',{timeZone:'UTC',dateStyle:'long'})]);
+  }
+  const detail=rows.map(([label,value],i)=>`<tr><td style="padding:${i ? "10px" : "0"} 0 0;font:15px/1.4 ${FONT};color:#5a6aa8;">${label}</td><td align="right" style="padding:${i ? "10px" : "0"} 0 0;font:bold 16px/1.4 ${FONT};color:#00176a;">${esc(value)}</td></tr>`).join('');
+  const card=`<p style="margin:0 0 8px;font:bold 14px/1.4 ${FONT};letter-spacing:1px;text-transform:uppercase;color:#e836a1;">Game ready</p>
+<h1 class="h1" style="margin:0 0 16px;font:bold 32px/1.15 ${FONT};color:#00176a;">Your game is ready!</h1>
+<p style="margin:0 0 24px;font:17px/1.5 ${FONT};color:#00176a;">Hi, your game, &ldquo;${esc(title)}&rdquo;, is ready!</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f1f4ff;border-radius:12px;"><tr><td style="padding:18px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${detail}</table></td></tr></table>
+<h2 style="margin:30px 0 14px;font:bold 22px/1.2 ${FONT};color:#00176a;">Ready to play?</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${emailStep(1,host)}${emailStep(2,edit)}</table>
+<p style="margin:10px 0 0;font:15px/1.5 ${FONT};color:#5a6aa8;">${privacy}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;border-top:1px solid #e3e8fb;"><tr><td style="padding-top:24px;font:17px/1.5 ${FONT};color:#00176a;">Have a wonderful celebration! Need a hand? <strong>Just reply to this email.</strong></td></tr></table>
+<p style="margin:24px 0 0;font:bold 17px/1.5 ${FONT};color:#00176a;">The Tadam! team</p>`;
   return {from:env.CUSTOMER_EMAIL_FROM || 'Tadam! <hey@tadamevents.com>',to:[record.email],reply_to:'hey@tadamevents.com',subject:'Your Tadam! game is ready!',
-    text:`Hi,\n\nYour game, "${title}", is ready!\n\nOpen your private game page:\n${record.deliveryLink}\n\n${instructions}\n\n${privacy}\n\n${closing}\n\nThe Tadam! team\n`,
-    html:`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Tadam! game is ready!</title></head><body style="margin:0;background:#00176a;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td align="center" style="padding-bottom:24px"><img src="https://tadamevents.com/brand/tadam-logo-email.png" width="200" alt="Tadam!" style="border:0;max-width:100%;height:auto"></td></tr><tr><td style="padding:32px;background:#fff;border-top:6px solid #e836a1;border-radius:16px;color:#00176a;font-size:17px;line-height:1.6"><h1 style="font-size:30px;line-height:1.2;margin:0 0 24px">Your game is ready!</h1><p>Hi,</p><p>Your game, &ldquo;${esc(title)}&rdquo;, is ready!</p><p style="margin:28px 0"><a href="${esc(record.deliveryLink)}" style="display:inline-block;padding:14px 28px;border-radius:999px;background:#ffe600;color:#00176a;font-weight:bold;text-decoration:none">Open your game</a></p><p>${instructions}</p><p style="font-size:15px;color:#5a6aa8">${privacy}</p><p>${closing}</p><p style="margin-bottom:0"><strong>The Tadam! team</strong></p></td></tr></table></td></tr></table></body></html>`};
+    text:`Hi, your game, "${title}", is ready!\n\n${rows.map(([label,value])=>`${label}: ${value}`).join('\n')}\n\nReady to play?\n1. ${host}\n2. ${edit}\n\n${privacy}\n\nHave a wonderful celebration! Need a hand? Just reply to this email.\n\nThe Tadam! team\n\nOpen your game:\n${record.deliveryLink}\n`,
+    html:customerEmailLayout({pageTitle:'Your Tadam! game is ready!',preheader:`Your game, ${title}, is ready to play.`,card,actionLabel:'Open your game',actionUrl:record.deliveryLink})};
 }
 
 export async function sendReadyEmail(record,env=process.env){
@@ -29,12 +45,17 @@ export function createReadyService({store,adminKey,send=sendReadyEmail,env=proce
     if(game.draftOnly||!game.publishedAt||!/^H[A-Za-z0-9]{13}$/.test(game.hostCode||'')||!/^P[A-Za-z0-9]{8}$/.test(game.guestCode||'')||game.pending)throw fail(409,'Finish production of the current script before sending.');
     const order=await store.get(`${game.id}/order.json`,{type:'json'});
     if(order?.status!=='paid'||!game.email||order.email!==game.email)throw fail(409,'The confirmed order email must match the game.');
-    const key=`game-ready/${game.id}/${game.revision}.json`;
+    const resend=body.resendId!==undefined;
+    if(resend&&(typeof body.resendId!=='string'||!/^[a-z0-9][a-z0-9-]{7,63}$/.test(body.resendId)||typeof body.resendReason!=='string'||!body.resendReason.trim()||body.resendReason.length>300))throw fail(400,'Provide a stable resend ID and the reason for this explicitly requested resend.');
+    const originalKey=`game-ready/${game.id}/${game.revision}.json`;
+    const original=resend?await store.get(originalKey,{type:'json'}):null;
+    if(resend&&!original?.sentAt)throw fail(409,'Send the original ready email before requesting a resend.');
+    const key=resend?`game-ready/${game.id}/${game.revision}/resends/${body.resendId}.json`:originalKey;
     let saved=await store.getWithMetadata(key,{type:'json'});
     if(!saved){
       // A legacy manual send without a receipt must not accidentally be repeated.
-      if(game.preparation?.customerNotificationSent&&(!game.preparation.customerNotification?.revision||game.preparation.customerNotification.revision===game.revision))throw fail(409,'This game was already emailed manually. Check the saved receipt.');
-      const record={gameId:game.id,revision:game.revision,email:game.email,title:game.script.title,deliveryLink:`${siteOrigin}/game/${game.id}#${body.token}`,createdAt:now().toISOString(),idempotencyKey:`game-ready/${game.id}/revision-${game.revision}`};
+      if(!resend&&game.preparation?.customerNotificationSent&&(!game.preparation.customerNotification?.revision||game.preparation.customerNotification.revision===game.revision))throw fail(409,'This game was already emailed manually. Check the saved receipt.');
+      const record={gameId:game.id,revision:game.revision,email:game.email,title:game.script.title,package:order.package,eventDate:order['event-date'],deliveryLink:`${siteOrigin}/game/${game.id}#${body.token}`,createdAt:now().toISOString(),idempotencyKey:`game-ready/${game.id}/revision-${game.revision}${resend?`/resend-${body.resendId}`:''}`,...(resend?{resendId:body.resendId,resendReason:body.resendReason.trim(),resendOf:original.id}:{})};
       record.message=readyEmailBody(record,env);
       await store.setJSON(key,record,{onlyIfNew:true});saved=await store.getWithMetadata(key,{type:'json'});
     }
@@ -51,7 +72,7 @@ export function createReadyService({store,adminKey,send=sendReadyEmail,env=proce
     }
     for(let attempt=0;attempt<3;attempt++){
       const fresh=await readGame(store,game.id);
-      if(fresh.data.revision!==record.revision||fresh.data.preparation?.customerNotification?.id===record.id)break;
+      if(fresh.data.revision!==record.revision||fresh.data.preparation?.customerNotification?.id===record.id||Date.parse(fresh.data.preparation?.customerNotification?.sentAt)>Date.parse(record.sentAt))break;
       fresh.data.preparation={...fresh.data.preparation,customerNotificationSent:true,customerNotification:{provider:record.provider,id:record.id,sentAt:record.sentAt,revision:record.revision}};
       if((await store.setJSON(gameKey(game.id),fresh.data,{onlyIfMatch:fresh.etag})).modified)break;
     }

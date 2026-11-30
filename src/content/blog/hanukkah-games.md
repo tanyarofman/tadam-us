@@ -7,6 +7,17 @@ answer: "To play dreidel, everyone puts a piece of gelt in the pot and takes tur
 date: 2026-11-22
 updated: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "ido"
+  subject: "your family"
+  question: "Who always eats the most latkes?"
+  answers:
+    - "Aunt Debbie"
+    - "Grandpa Sol"
+    - "Cousin Max"
+    - "Mom"
+  correct: 1
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How do you play dreidel?"
     a: "Each player puts one piece of gelt in the pot, then players take turns spinning the dreidel. Nun means nothing, gimel means take the whole pot, hei means take half, and shin means add one to the pot."

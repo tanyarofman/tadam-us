@@ -6,6 +6,17 @@ targetKeyword: "60th birthday party ideas"
 answer: "A great 60th birthday party is built around six decades of the person's life: family, old friends, their favorite food and a moment that tells their story. Choose a format first (a family dinner, a party at home or a trip), then one theme and one personal moment, like a toast or a game. Below are 30 ideas, with the guest count and planning effort for each."
 date: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "ido"
+  subject: "the birthday person"
+  question: "What was Linda's very first job?"
+  answers:
+    - "Lifeguard"
+    - "Paper route"
+    - "Movie usher"
+    - "Ice cream scooper"
+  correct: 3
+  bubble: "Sixty years of stories. Who knew?"
 faq:
   - q: "What symbolizes turning 60?"
     a: "Diamonds are the usual symbol, because a 60th anniversary is called a diamond jubilee. Many 60th parties use silver, white or diamond decor for that reason."

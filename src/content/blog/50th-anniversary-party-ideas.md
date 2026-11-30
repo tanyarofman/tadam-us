@@ -6,6 +6,17 @@ targetKeyword: "50th anniversary party ideas"
 answer: "Most 50th anniversary parties are planned by the couple's children: a dinner, an open house or a family weekend, with photos from five decades and a moment for stories. Below are 30 ideas, how to plan the party, what to serve, the gold gift tradition and how to make the day about the couple's story."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "lian"
+  subject: "the couple"
+  question: "Where did Carol and Frank go on their honeymoon?"
+  answers:
+    - "Niagara Falls"
+    - "Las Vegas"
+    - "Hawaii"
+    - "Myrtle Beach"
+  correct: 0
+  bubble: "Fifty years of stories. Who knew?"
 faq:
   - q: "Do you bring gifts to a 50th anniversary party?"
     a: "A card is always welcome, and a small gift is optional. Many couples ask for no gifts, so a written memory, an old photo or a donation to a cause they care about is a good choice."

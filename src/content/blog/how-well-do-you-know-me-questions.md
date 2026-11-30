@@ -6,6 +6,17 @@ targetKeyword: "how well do you know me questions"
 answer: "A how well do you know me quiz is a set of questions about one person, answered by their friends or family, with points for every right answer. Choose 15 to 20 questions with one clear answer, like a favorite food or a first job, write the answers down first, and reveal them one by one. Below are 100 questions in five sets: easy, best friends, couples, family and birthday parties."
 date: 2026-11-24
 category: "Trivia"
+gameCard:
+  host: "noa"
+  subject: "the guest of honor"
+  question: "What does Josh always order late at night?"
+  answers:
+    - "Pancakes"
+    - "Tacos"
+    - "Pizza"
+    - "Cereal"
+  correct: 1
+  bubble: "Think you know Josh? Now prove it!"
 faq:
   - q: "How many questions should a how well do you know me quiz have?"
     a: "15 to 20 questions are enough for a party, about 15 minutes. For a quick quiz in a group chat, 10 questions keep people answering to the end."

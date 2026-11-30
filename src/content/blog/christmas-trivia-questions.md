@@ -6,6 +6,17 @@ targetKeyword: "christmas trivia"
 answer: "Good Christmas trivia mixes history, traditions, carols, food and customs from other countries, with a hard round for the experts and easy questions for kids. For example: Christmas became a US federal holiday in 1870, \"Silent Night\" was first performed in Austria in 1818, and poinsettias come from Mexico. Below are 60 questions with answers, each checked against a reliable source."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "cartoon"
+  subject: "your family"
+  question: "What did Uncle Ray re-gift three years in a row?"
+  answers:
+    - "A fruitcake"
+    - "A lava lamp"
+    - "Wool socks"
+    - "A snow globe"
+  correct: 0
+  bubble: "The family never forgets!"
 faq:
   - q: "How many questions should a Christmas trivia game have?"
     a: "About 20 to 30 questions in three or four rounds fill 30 to 45 minutes. For a short game between dinner and dessert, one round of 10 is enough."

@@ -6,6 +6,17 @@ targetKeyword: "30th birthday ideas"
 answer: "A good 30th birthday fits the person turning 30: a big house party for the social one, a dinner or a weekend away for the lowkey one. Choose a format first (at home, out or away), then one theme and one personal moment, like a toast or a game about their life. Below are 30 ideas, with the guest count and planning effort for each."
 date: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "football"
+  subject: "the birthday person"
+  question: "What did Chris swear to do before turning 30?"
+  answers:
+    - "Run a marathon"
+    - "Learn guitar"
+    - "Visit Japan"
+    - "Open a café"
+  correct: 2
+  bubble: "Only Chris's people know that one!"
 faq:
   - q: "When should invitations go out for a 30th birthday?"
     a: "About four weeks ahead for a house party or a dinner, and six weeks for a formal party. For a weekend away, send a save-the-date two to three months ahead."

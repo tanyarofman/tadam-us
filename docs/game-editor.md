@@ -30,6 +30,19 @@ No email is sent when registering or publishing. When Ilan explicitly asks to se
 the delivery email, send the single private game-page link from the saved output.
 Do not put that link, a customer script, or a key in Git or a PR description.
 
+For an explicitly authorized ready email, POST to `/api/game-ready` with the
+publishing admin bearer key and JSON `{id, token, revision}`. `token` is the owner
+key from the saved private delivery URL; `revision` must match the checked,
+published game. Keep these values in a private file or process memory. The server
+sends the buyer one branded email with Host Game/Edit Game instructions and the
+single private delivery link. The mail credential stays inside Netlify.
+
+The action rejects drafts, pending production, mismatched order emails and stale
+revisions. A durable per-revision receipt and Resend idempotency key prevent
+repeat sends. Retry the identical request after a transient error; an uncertain
+attempt older than 23 hours requires checking Resend before proceeding. Neither
+publication nor opening a customer page triggers this endpoint.
+
 ## Configuration before production
 
 Existing `RESEND_API_KEY`, `ORDER_EMAIL_TO`, `ORDER_EMAIL_FROM`,

@@ -17,6 +17,7 @@ gameCard:
     - "A whole year"
   correct: 2
   bubble: "Even she didn't know that!"
+gameCardAfter: 2
 faq:
   - q: "Who hosts the engagement party?"
     a: "Traditionally the bride's parents, but today it's often the couple themselves, the other set of parents, both families together or close friends. Some couples have more than one, for example one in each hometown."
@@ -28,13 +29,13 @@ faq:
     a: "Yes, that's the main rule: don't invite anyone to the engagement party who won't be invited to the wedding. The reverse isn't true, so the engagement party can be much smaller."
 ---
 
-An engagement party is often the first time the two families, and the two groups of friends, are in one room. A good game gives them something to laugh about together, without turning the party into a show. Here are 20 engagement party games, for the couple and for the guests, and how to keep the evening easy.
+An engagement party is often the first time both families and both friend groups share a room. A good game gives them something to laugh about together without turning the party into a show. Here are 20 engagement party games, for the couple and the guests, and how to keep the evening easy.
 
 ## Do you play games at an engagement party?
 
 You don't have to, but one short game helps two families and two groups of friends mix. Keep it light and optional: a trivia round about the couple or a guest bingo works better than a full program of party games.
 
-Most engagement parties are cocktail parties, dinners or backyard barbecues, with no fixed schedule. One game in the middle of the party, right before or after the toasts, gives the evening a center. The rest of the time, an activity guests can join at their own pace keeps the room moving.
+Most engagement parties are cocktail parties, dinners or backyard barbecues with no fixed schedule. One game in the middle, near the toasts, gives the evening a center; an activity guests join at their own pace keeps the room moving.
 
 ## What are fun engagement party games?
 
@@ -65,18 +66,18 @@ The most fun engagement party games are about the couple and easy to join: how w
 
 A few notes:
 
-- **Find the guest bingo (3).** Each square is a fact about a guest ("was the couple's first roommate", "flew in from abroad"). Guests find the people who match, so the two families meet.
-- **Wedding guessing game (4).** Guests guess the first dance song, the honeymoon spot and who will cry first. Open the ballots at the wedding.
-- **Proposal story quiz (16).** Questions about the proposal itself: where, what was said, and who knew in advance.
-- **Map of their story (11).** A map with pins for where they met, their first trip and where the wedding will be.
+- **Find the guest bingo (3).** Squares are guest facts ("was the couple's first roommate", "flew in from abroad"). Hunting for matches makes the two families meet.
+- **Wedding guessing game (4).** Guess the first dance song, the honeymoon spot and who cries first. Open the ballots at the wedding.
+- **Proposal story quiz (16).** Where, what was said, and who knew in advance.
+- **Map of their story (11).** Pins for where they met, their first trip and the wedding.
 
 ## What engagement party games are there for the couple?
 
 The best couple games are the shoe game, a "what did they say" round and two truths and a lie. Each partner answers questions about the other, and the guests see who really knows whom.
 
-- **Shoe game (5).** The couple sits back to back, each holding one of their own shoes and one of their partner's, and raises a shoe to answer "who is more likely to…". Save the full version for the reception, and play five or six questions here.
-- **What did they say (6).** Before the party, ask each partner 10 questions about the other. At the party, the other partner guesses, then the real answer is revealed.
-- **Two truths and a lie (7).** Each partner tells three stories about the relationship, and the room guesses the lie.
+- **Shoe game (5).** The couple sits back to back, each holding one of their own shoes and one of their partner's, and raises a shoe to answer "who is more likely to…". Play five or six questions; save the full version for the reception.
+- **What did they say (6).** Ask each partner 10 questions about the other beforehand. At the party, the other guesses before the reveal.
+- **Two truths and a lie (7).** Each partner tells three stories about the relationship; the room guesses the lie.
 
 For ready-made questions, see our [100 newlywed game questions](/blog/newlywed-game-questions/), which work just as well before the wedding.
 
@@ -86,16 +87,16 @@ For 50 guests or more, choose games everyone plays at once from their seats or w
 
 - **Couple trivia in teams (1).** Tables or groups of six, one answer sheet each.
 - **Find the guest bingo (3).** The bigger the group, the better it works.
-- **Who is more likely (8).** Every guest gets a paddle with the couple's photos and votes on each question.
-- **Name that love song (13).** Two seconds of each song, teams shout the answer.
+- **Who is more likely (8).** Every guest votes with a paddle showing the couple's photos.
+- **Name that love song (13).** Two seconds of each song; teams shout the answer.
 
-Avoid games that need volunteers on a stage: in a big group, most guests just watch.
+Skip games that need volunteers on a stage: in a big group, most guests just watch.
 
 ## How do you entertain guests at an engagement party?
 
 Give guests a reason to talk to each other: name tags with how they know the couple, an activity they can join at their own pace, one short game and a few toasts. Good food and a good playlist do the rest.
 
-1. **Name tags with a line.** "Sarah, the bride's college roommate." It's the easiest icebreaker for two families.
+1. **Name tags with a line.** "Sarah, the bride's college roommate." The easiest icebreaker for two families.
 2. **One activity from the start.** Advice cards, a map of their story or a photo booth.
 3. **One game in the middle.** About 15 minutes, everyone in the room.
 4. **Short toasts.** A parent from each side and one friend, two minutes each.
@@ -109,9 +110,9 @@ Small, shareable prizes work best: a bottle of wine, a box of chocolates, a cand
 
 - **A prize basket.** Winners choose in order.
 - **Something to share.** Wine or chocolate the winners can open at the party.
-- **A wedding-themed prize.** The winner gets the first dance with the couple at the wedding, or a reserved seat at the rehearsal dinner.
+- **A wedding-themed prize.** The first dance with the couple at the wedding, or a reserved seat at the rehearsal dinner.
 
-For the next party on the calendar, see our [couples shower games and ideas](/blog/couples-shower-games/).
+For the next party, see our [couples shower games and ideas](/blog/couples-shower-games/).
 
 ## How do you make the engagement party about the couple's story?
 
@@ -119,4 +120,4 @@ Collect stories from both sides before the party: how they met, the first trip, 
 
 Start from our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/), adapted to the two of them.
 
-That's what [Tadam!](/) is for. You type in stories and inside jokes about the couple, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals which side knows the couple best. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/) is for. Add stories, inside jokes and photos of the couple, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard reveals which side knows the couple best. [Watch the demo](/#demo) to see a full game.

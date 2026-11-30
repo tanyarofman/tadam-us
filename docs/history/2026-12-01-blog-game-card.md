@@ -15,6 +15,13 @@
 - The demo popup code loads only on the first demo click (it pulls in the homepage scroll library).
 - `public/people/custom-host-strip.webp` looks like real famous actors; not used in the blog. Check where else it appears.
 
+## Card placement and tighter articles (Tanya, 2026-12-01)
+- Tanya chose an article-by-article setting over "right after In short": frontmatter `gameCardAfter` (default 3). Every article now sets it; the card moved earlier in all 45 (median ~640 -> ~510 words before it; latest is the 40th birthday at ~830).
+- Tanya asked to shorten the articles a bit without losing anything from the SEO work. Brief: `docs/seo/tighten-brief-2026-12-01.md`. A new checker, `tools/seo/compare_article_seo.py`, compares each article with a git revision and fails if the frontmatter, any H2/H3, the capsule under each H2, the table, the example scenario, any link, any bold label, the list item counts or the target keyword count changed.
+- Result: 45 articles, 74,931 -> 70,427 words (-6%; free prose roughly -15 to -30%). The protected parts (capsules, tables, the question and game lists the titles count) are most of each body, so the 15 to 25% target was not reachable without cutting real content.
+- A proofreading pass then fixed 155 places in 44 articles where the tightening had hurt: dropped hedges ("many", "usually", "traditionally"), lost how-to-play steps, missing subjects, "Per [source]", one fact made wrong. Lesson: tightening by agents needs a proofreading pass every time.
+- The game card was also added to `/party-trivia-game/` and `/compare/jackbox-kahoot/` (after the first section; `LandingPage.astro` props `gameCard`, `gameCardAfter`).
+
 ## Open
 - Request indexing for the two pages above.
 - Part 2: rewrite the Tadam paragraph of the five articles into a real section (show Tanya the headings first).

@@ -18,6 +18,7 @@ gameCard:
     - "At a bus stop"
   correct: 3
   bubble: "No search engine knows that one!"
+gameCardAfter: 2
 faq:
   - q: "How many questions do you need for a trivia night?"
     a: "Plan 25 to 40 questions for an evening of about an hour. Split them into four or five rounds of eight to ten questions, with a short break after each round to score and refill drinks."
@@ -29,13 +30,13 @@ faq:
     a: "Yes, if every team mixes ages and the easy round comes first. Kids often know the science and animal answers, and adults cover history and geography."
 ---
 
-A good trivia question is one where half the room is sure of the answer and the other half is sure of a different one. Here are 100 trivia questions for adults with answers, sorted into rounds from easy to hard, so you can build a whole trivia night in ten minutes.
+A good trivia question is one where half the room is sure of one answer and the other half is sure of another. Here are 100 trivia questions for adults with answers, in rounds from easy to hard, so you can build a trivia night in ten minutes.
 
 ## How do you run a trivia night with these questions?
 
 Pick four or five rounds, eight to ten questions each, and split players into teams of four to six. Read each question twice, give 30 seconds to answer, and score after every round.
 
-The format comes from the pub quiz, which took off in Britain after [a company called Burns and Porter organized quiz leagues in pubs in the 1970s](https://en.wikipedia.org/wiki/Pub_quiz). What works in a pub works at home or at the office: teams, short rounds and a small prize. Use the table to choose your rounds.
+The format comes from the pub quiz, which took off in Britain after [a company called Burns and Porter organized quiz leagues in pubs in the 1970s](https://en.wikipedia.org/wiki/Pub_quiz). Teams, short rounds and a small prize work just as well at home or at the office. Choose your rounds from the table.
 
 | Round | Questions | Level | Best for |
 |---|---|---|---|
@@ -48,10 +49,10 @@ The format comes from the pub quiz, which took off in Britain after [a company c
 | Hard questions | 10 | Hard | Trivia fans |
 | Funny facts | 8 | Mid | Last round |
 
-A few tips from hosts who run trivia often:
+Tips from regular hosts:
 
 - **Ban phones** or set a 30-second limit per question.
-- **Mix the teams.** Put people who don't know each other on the same team.
+- **Mix the teams.** Put people who don't know each other together.
 - **Keep the last round surprising,** so the scores can still change.
 
 ## What are easy trivia questions to warm up?
@@ -79,14 +80,14 @@ Start with questions almost everyone can answer, so every team scores in round o
 Good geography questions mix capitals people half remember with surprising facts about rivers, deserts and borders. Capitals that aren't the biggest city, like Canberra and Ottawa, catch a lot of teams.
 
 16. **What is the capital of Australia?** Canberra, not Sydney.
-17. **What is the longest river in the world?** The Nile, by most measurements. Some researchers argue for the Amazon.
+17. **What is the longest river in the world?** The Nile, by most measurements (some argue for the Amazon).
 18. **Which US state has the most people?** California.
 19. **What is the largest country by area?** Russia.
 20. **What is the smallest country in the world?** Vatican City.
 21. **Which US state is made up entirely of islands?** Hawaii.
 22. **What is the capital of Canada?** Ottawa.
 23. **Which mountain range is the traditional border between Europe and Asia?** The Ural Mountains.
-24. **What is the largest desert in the world?** Antarctica. The Sahara is the largest hot desert.
+24. **What is the largest desert in the world?** Antarctica. The Sahara is the largest hot one.
 25. **Which river flows through Paris?** The Seine.
 26. **In which country is the city of Istanbul?** Turkey (Türkiye).
 27. **What is the highest mountain above sea level?** Mount Everest.
@@ -119,7 +120,7 @@ Good history questions ask about dates and events most adults learned in school,
 Good science questions have short answers that sound simple but make people hesitate: chemical symbols, body facts and animals. They also suit mixed ages, since kids often know them best.
 
 46. **What is the chemical symbol for gold?** Au.
-47. **What is the largest planet in the solar system?** Jupiter. According to [NASA](https://science.nasa.gov/jupiter/), it's more than twice as massive as all the other planets combined.
+47. **What is the largest planet in the solar system?** Jupiter. According to [NASA](https://science.nasa.gov/jupiter/), it's more than twice as massive as all other planets combined.
 48. **Which gas do plants take in from the air?** Carbon dioxide.
 49. **How many bones are in the adult human body?** 206.
 50. **What is the closest star to Earth?** The Sun.
@@ -188,11 +189,11 @@ Funny trivia questions have answers that make people laugh or argue, like animal
 93. **What is a group of flamingos called?** A flamboyance.
 94. **Botanically, which is a berry: a banana or a strawberry?** The banana.
 95. **What color is a polar bear's skin?** Black.
-96. **Which is older: Oxford University or the Aztec city of Tenochtitlan?** Oxford. Teaching there began before 1100, more than two centuries before Tenochtitlan was founded.
+96. **Which is older: Oxford University or the Aztec city of Tenochtitlan?** Oxford. Teaching there began before 1100, over two centuries before Tenochtitlan was founded.
 97. **What is a baby kangaroo called?** A joey.
 98. **Which animal has fingerprints so close to ours they're hard to tell apart?** The koala.
 99. **What is a group of crows called?** A murder.
-100. **How many eyes does a honeybee have?** Five: two large ones and three small ones on top of its head.
+100. **How many eyes does a honeybee have?** Five: two large and three small ones on top of its head.
 
 > **Example scenario (not a real event):** A neighborhood trivia night with six teams. Going into the funny round, the "Cul-de-Sac Crew" trails by four points. Question 93 asks what a group of flamingos is called, and a ten-year-old on the team whispers "flamboyance". They win by one point and she keeps the trophy on her desk for a year.
 
@@ -200,7 +201,7 @@ Funny trivia questions have answers that make people laugh or argue, like animal
 
 The best questions about someone are about stories only friends and family know: first jobs, childhood nicknames, travel mishaps. They turn a trivia night into a celebration of a person, and nobody can look up the answer.
 
-Some ideas for a birthday, a retirement or a team party:
+Ideas for a birthday, retirement or team party:
 
 - What was their first job?
 - Which city did they almost move to?
@@ -208,6 +209,6 @@ Some ideas for a birthday, a retirement or a team party:
 - What's the most-played song on their phone?
 - Which food can't they stand?
 
-For a full list, see our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/). For a work crowd, open with one of our [icebreaker questions for work](/blog/icebreaker-questions/), or build a whole afternoon from our [30 team building activities](/blog/team-building-activities-for-work/).
+For more, see our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/). For a work crowd, open with our [icebreaker questions for work](/blog/icebreaker-questions/) or build an afternoon from our [30 team building activities](/blog/team-building-activities-for-work/).
 
-When you want a round like that on a big screen, use [Tadam!](/). You type in stories and answers about the guest of honor, add photos, pick a host, and review the questions of your personal trivia game. Everyone plays from their phone with no app, and the leaderboard shows who knows them best. [Watch the demo](/#demo) to see a full game.
+For a round like that on a big screen, use [Tadam!](/). Add stories, answers and photos about the guest of honor, pick a host, and review the questions of your personal trivia game. Everyone plays from their phone with no app, and the leaderboard shows who knows them best. [Watch the demo](/#demo) to see a full game.

@@ -17,6 +17,7 @@ gameCard:
     - "At home"
   correct: 1
   bubble: "Only her people know that one!"
+gameCardAfter: 1
 faq:
   - q: "Who plans the bridal shower games?"
     a: "The host plans them, usually the maid of honor, the bridesmaids or a mother of the couple. Check the plan with the bride, or with someone close to her if the shower is a surprise, so no game makes her uncomfortable."
@@ -28,21 +29,21 @@ faq:
     a: "No. Many showers have one game or none, and fill the time with a meal, a toast and an activity instead. Plan around what the bride enjoys, not around a checklist."
 ---
 
-A bridal shower brings together people from every part of the bride's life: her college roommates, her coworkers, her future in-laws and her grandmother. The right game gives them something to share in the first ten minutes. Here are 25 bridal shower games that guests enjoy, sorted by the group you have and the mood you want.
+A bridal shower mixes every part of the bride's life, from college roommates to her grandmother. The right game gets them talking in ten minutes. Here are 25 bridal shower games guests enjoy, sorted by group and mood.
 
 ## How many games are normal for a bridal shower?
 
 Two or three games are normal for a shower of about three hours. One game is enough for a short brunch, and more than four starts to feel like a schedule.
 
-A planner quoted by The Knot calls [three hours or less the sweet spot for a bridal shower](https://www.theknot.com/content/how-long-are-bridal-showers). In that time you also have a meal, gift opening and time to talk, so the games get about 30 to 45 minutes in all.
+A planner quoted by The Knot calls [three hours or less the sweet spot for a bridal shower](https://www.theknot.com/content/how-long-are-bridal-showers). With a meal, gift opening and time to talk, the games get 30 to 45 minutes of it.
 
 A plan that works for most showers:
 
-1. **As guests arrive:** a game people can play on their own, like bridal bingo or the advice cards.
+1. **As guests arrive:** a solo game, like bridal bingo or advice cards.
 2. **After the meal:** the main game, usually about the bride.
-3. **Before the gifts or at the end:** one short, funny game to finish on a laugh.
+3. **Before the gifts or at the end:** one short, funny game.
 
-Here are all 25 games at a glance. Energy means how loud and active the game gets: low, mid or high.
+Energy below means how loud and active a game gets.
 
 | Game | Group size | Time | Supplies | Energy |
 |---|---|---|---|---|
@@ -76,63 +77,63 @@ Here are all 25 games at a glance. Energy means how loud and active the game get
 
 For 15 guests or fewer, choose games that let people talk and tell stories. A quiz about the bride, two truths and a lie, and whose memory is it all work around one table.
 
-**1. How well do you know the bride.** The host asks questions about the bride, everyone writes an answer, and the bride reveals the right one. We have [75 ready-made bridal shower trivia questions](/blog/bridal-shower-trivia-questions/) for it.
+**1. How well do you know the bride.** Guests write answers to questions about the bride, and she reveals the right ones. Use our [75 ready-made bridal shower trivia questions](/blog/bridal-shower-trivia-questions/).
 
-**2. What did the groom say.** Before the shower, ask the groom 10 to 15 questions about the bride and record his answers, on paper or on video. At the shower the bride guesses each answer before you reveal it.
+**2. What did the groom say.** Record the groom's answers to 10 to 15 questions about the bride beforehand. She guesses each before you reveal it.
 
-**3. Two truths and a lie about the bride.** Each guest tells three short stories about the bride, and the room guesses which one never happened. It's also the fastest way for guests from different circles to meet.
+**3. Two truths and a lie about the bride.** Each guest tells three stories about the bride; the room spots the fake. Great for mixing circles.
 
-**4. Advice cards.** Every guest writes one serious piece of advice and one funny one for the couple. The bride reads some aloud and keeps all of them.
+**4. Advice cards.** Each guest writes one serious piece of advice and one funny one for the couple. The bride reads some aloud.
 
-**5. Recipe card swap.** Send a blank recipe card with the invitation, and each guest brings a favorite recipe. The bride guesses who brought which dish, and ends the day with a cookbook from the people she loves.
+**5. Recipe card swap.** Guests fill in a recipe card sent with the invitation. The bride guesses whose is whose and keeps a cookbook from the people she loves.
 
-**6. Whose memory is it?** Each guest writes a memory with the bride on a slip of paper, without a name. The bride reads them one by one and guesses who wrote each.
+**6. Whose memory is it?** Guests write unsigned memories of the bride; she reads them out and guesses the authors.
 
 ## What are easy bridal shower games for a big group?
 
 With 20 guests or more, choose games people can play from their seats or on their own, with no turns to wait for. Bingo, a purse hunt and don't say "wedding" keep a big room busy with little effort.
 
-**7. Bridal shower bingo.** Each square has a gift the bride might open: a mixing bowl, towels, a picture frame. Guests mark squares during gift opening, and the first full row wins.
+**7. Bridal shower bingo.** Squares are gifts she might open, like towels or a picture frame. First full row during gift opening wins.
 
-**8. What's in your purse?** The host reads a list of items, from a receipt to a bandage, and guests score a point for each one in their bag. The strangest item earns a bonus point.
+**8. What's in your purse?** Guests score a point for each listed item in their bag, from a receipt to a bandage. Strangest item earns a bonus.
 
-**9. What's on your phone?** Like the purse game, with phones: a photo of a pet, more than 20 unread emails, a selfie from this morning. Points for each.
+**9. What's on your phone?** The purse game with phones: a pet photo, more than 20 unread emails, a morning selfie.
 
-**10. Don't say "wedding."** Every guest gets a clothespin. Whoever hears someone say "wedding" takes their clothespin, and whoever has the most at the end wins.
+**10. Don't say "wedding."** Everyone wears a clothespin. Catch someone saying "wedding" and take theirs; most clothespins wins.
 
-**11. Guess how many kisses.** Fill a jar with chocolate kisses, and guests write their guess on a card. The closest guess takes the jar home.
+**11. Guess how many kisses.** Guests write their guess for a jar of chocolate kisses. The closest takes the jar home.
 
-**12. Pass the bouquet.** Guests pass a bouquet while music plays. When the music stops, whoever holds it takes a note from the bouquet and answers the question or does the task on it.
+**12. Pass the bouquet.** Pass a bouquet while music plays. When the music stops, the holder pulls a note from the bouquet and answers the question or does the task.
 
-**13. Find the guest who.** A sheet of squares like "has known the bride since grade school" or "has been to the couple's favorite restaurant". Guests walk around and find someone for each square.
+**13. Find the guest who.** Guests mingle to find someone for each square, like "has known the bride since grade school".
 
 ## What are funny bridal shower games?
 
 Funny games get guests moving or making things up: a toilet paper wedding dress, a fill in the blanks love story, acting out the proposal. Keep them silly, not embarrassing, especially with family in the room.
 
-**14. Toilet paper wedding dress.** Teams design a wedding dress out of toilet paper on one teammate in five minutes. The bride picks the winner.
+**14. Toilet paper wedding dress.** Teams get five minutes to make a toilet paper wedding dress on one teammate. The bride picks the winner.
 
-**15. Would she rather.** The host reads a choice, like "a beach honeymoon or a city honeymoon", and guests vote on what the bride would choose. Then the bride answers.
+**15. Would she rather.** Guests vote on the bride's pick, like "a beach honeymoon or a city honeymoon", then she answers.
 
-**16. Fill in the blanks love story.** Write the story of how the couple met with blanks for nouns, adjectives and places. Guests call out words without seeing the story, and the host reads the result.
+**16. Fill in the blanks love story.** Guests call out words for blanks in the couple's how-we-met story, then the host reads it.
 
-**17. Act out the proposal.** Small teams have two minutes to rehearse the couple's proposal story, then perform it. The bride judges accuracy, the room judges drama.
+**17. Act out the proposal.** Teams rehearse the proposal for two minutes, then perform. The bride judges accuracy, the room judges drama.
 
-**18. Bride charades.** Cards with moments from the couple's life: the first date, the first apartment, the dog's first day home. Teams act them out without words.
+**18. Bride charades.** Teams silently act out the couple's moments: the first date, the first apartment, the dog's first day home.
 
 ## What bridal shower games are about the bride?
 
 The best games use the bride's own photos, trips and story, so every answer teaches the guests something new about her. They take some preparation, but they're the ones guests talk about afterward.
 
-**19. How old was she?** Show 10 to 15 photos of the bride from childhood to today, and guests guess her age in each. Her mom and grandmother usually win this one.
+**19. How old was she?** Guests guess her age in 10 to 15 photos from childhood to today. Her mom and grandmother usually win.
 
-**20. Where in the world?** Photos from the couple's trips, and guests guess the place. Add a bonus point for the year.
+**20. Where in the world?** Guests guess the place in photos from the couple's trips, with a bonus point for the year.
 
-**21. Love story timeline.** Hand out cards with moments from the relationship, like the first date, the first trip and the proposal. Teams race to put them in the right order.
+**21. Love story timeline.** Teams race to order moments like the first date, first trip and proposal.
 
-**22. Family vs friends.** The bride's family plays against her friends, with questions about the bride from every stage of her life. Each side knows things the other doesn't.
+**22. Family vs friends.** Her family plays against her friends, with questions from every stage of her life.
 
-If you want a full quiz with ready-made questions, start with the bride section of our [100 newlywed game questions](/blog/newlywed-game-questions/), which has 15 questions written for showers and bachelorette parties.
+For a full quiz, use the bride section of our [100 newlywed game questions](/blog/newlywed-game-questions/), which has 15 questions written for showers and bachelorette parties.
 
 > **Example scenario (not a real event):** A shower for 30 guests. During "How old was she?", photo 7 shows the bride in a cap and gown, and half the room guesses 22. Her grandmother calls out "Eighth grade, she was 14!" and the bride admits she wore the cap to every school event that year. The grandmother wins the round and the bride's best friend asks for a recount.
 
@@ -140,32 +141,30 @@ If you want a full quiz with ready-made questions, start with the bride section 
 
 At a couples shower, choose games where both partners play and both families compete. The couples newlywed game, two families trivia and a date night jar include everyone.
 
-**23. The couples newlywed game.** The couple answers questions about each other, sitting back to back. You can run it like the wedding shoe game. For a shower where both partners are guests of honor, see our [couples shower games](/blog/couples-shower-games/).
+**23. The couples newlywed game.** The couple sits back to back answering questions about each other, like the wedding shoe game. When both partners are guests of honor, see our [couples shower games](/blog/couples-shower-games/).
 
-**24. Two families trivia.** The bride's side and the groom's side answer questions about both partners. It's the fastest way for two families to learn each other's stories.
+**24. Two families trivia.** Each side answers questions about both partners, and two families learn each other's stories.
 
-**25. Date night jar.** Every guest or couple writes a date idea on a card and drops it in a jar. The couple takes the jar home and pulls one out every month.
+**25. Date night jar.** Guests write date ideas for a jar, and the couple pulls one out every month.
 
 ## How do you make a bridal shower actually fun?
 
 Build the shower around the bride's personality, keep the games short, and leave plenty of time to eat and talk. A shower is fun when guests feel part of the bride's story, not like an audience to a schedule.
 
-- **Ask the bride what she enjoys.** Some brides love being the center of a quiz, others would rather watch.
-- **Mix the guests early.** An icebreaker game in the first 20 minutes makes the rest of the day easier.
+- **Ask the bride what she enjoys.** Some love the spotlight of a quiz, others would rather watch.
+- **Mix the guests early.** Play an icebreaker in the first 20 minutes.
 - **Keep each game under 15 minutes.** End while people still want more.
 - **Make gift opening shorter.** Play bingo during it, or open gifts in small groups.
-- **Know who hosts.** The Knot's [guide for shower hosts](https://www.theknot.com/content/bridal-shower-host-etiquette) says the maid of honor, the bridal party or the mother of the bride traditionally host, and that the bride herself shouldn't, since a shower is a gift-giving event for her.
+- **Know who hosts.** The Knot's [guide for shower hosts](https://www.theknot.com/content/bridal-shower-host-etiquette) says the maid of honor, bridal party or mother of the bride traditionally host, but not the bride herself, since a shower is a gift-giving event for her.
 
 ## What can you do instead of games at a bridal shower?
 
 Choose one shared activity instead: a workshop, a brunch with toasts, or a live quiz about the bride on a screen. Guests still get a reason to talk, without anyone being put on the spot.
 
-Some ideas:
-
 - **A workshop:** flower arranging, candle making or a cooking class.
-- **A toast circle:** each guest shares a short wish or memory, and someone records it for the bride.
-- **A memory book:** guests bring a photo with the bride and write a page next to it.
+- **A toast circle:** each guest shares a short wish or memory, recorded for the bride.
+- **A memory book:** guests bring a photo with the bride and write a page.
 - **A tea party or brunch** with a long table and no agenda.
-- **A live game on the screen.** All the guests answer questions about the bride from their phones, and the screen shows who knows her best.
+- **A live game on the screen.** Guests answer questions about the bride from their phones, and the screen shows who knows her best.
 
-That last one is what [Tadam!](/) does. You type in stories and answers about the bride, add photos, pick a host, and review the questions of your personal trivia game on the big screen. Guests scan a code and play from their phones with no app, and at the end the leaderboard reveals who knows the bride best. [Watch the demo](/#demo) to see a full game.
+That last one is what [Tadam!](/) does. You add stories, answers and photos about the bride, pick a host, and review the questions of your personal trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals who knows her best. [Watch the demo](/#demo) to see a full game.

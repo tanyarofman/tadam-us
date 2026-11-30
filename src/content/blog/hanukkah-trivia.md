@@ -18,6 +18,7 @@ gameCard:
     - "Little Lily"
   correct: 0
   bubble: "Only this family knows that one!"
+gameCardAfter: 3
 faq:
   - q: "How many questions do you need for Hanukkah trivia?"
     a: "Between 15 and 25 questions, which takes about 15 minutes. Mix about half holiday questions with half questions about the family."
@@ -29,23 +30,23 @@ faq:
     a: "Hanukkah 2026 begins at sundown on Friday, December 4, and ends at nightfall on Saturday, December 12. The first candle is lit on Friday evening."
 ---
 
-Eight nights, the same family, the same latkes. Trivia is the easiest way to turn one more candle lighting into a night everyone talks about. The first part here is questions about the holiday, with answers. The second part is the really funny one: questions about your own family.
+Eight nights, the same family, the same latkes. Trivia turns one more candle lighting into a night everyone talks about. First come questions about the holiday, with answers; then the really funny part: questions about your own family.
 
 ## When is Hanukkah 2026, and which night is best for trivia?
 
 Hanukkah 2026 begins at sundown on Friday, December 4, and lasts eight nights. The best night for trivia is the one when the most family members are together, often the first Friday or the Saturday after.
 
-[Hebcal's Hanukkah 2026 calendar](https://www.hebcal.com/holidays/chanukah-2026) puts the holiday from the 25th of Kislev to the 2nd of Tevet, which ends on Saturday, December 12. This year the first candle is lit on a Friday night, so the first night already comes with a family dinner. Play right after the candles and before dessert, while everyone's still at the table.
+[Hebcal's Hanukkah 2026 calendar](https://www.hebcal.com/holidays/chanukah-2026) runs the holiday from the 25th of Kislev to the 2nd of Tevet, ending Saturday, December 12. This year the first candle falls on a Friday night, so the first night comes with a family dinner. Play after the candles and before dessert, while everyone's at the table.
 
 ## How do you host Hanukkah trivia at home?
 
 Choose a host, split into mixed-age teams, and alternate holiday questions with family questions. A visible score and a small prize turn it into a real competition.
 
-1. **Choose a host.** One person reads the questions and keeps the pace. Kids aged 10 to 13 make great hosts.
+1. **Choose a host.** One person reads and keeps the pace. Kids aged 10 to 13 make great hosts.
 2. **Make teams.** Grandparents with grandkids, cousins against parents.
-3. **Mix the rounds.** A holiday question, a family question, a photo question, then repeat.
+3. **Mix the rounds.** A holiday question, a family question, a photo question, repeat.
 4. **Keep the score visible.** A sheet on the table, a whiteboard on the fridge, or a screen.
-5. **Have a small prize.** The winning team lights the next candle, or gets first pick of the jelly doughnuts.
+5. **Have a small prize.** The winners light the next candle or pick the first jelly doughnut.
 
 ## Which Hanukkah trivia questions suit which age?
 
@@ -92,37 +93,37 @@ Ask about the story itself: who the Maccabees were, where they came from and wha
 
 Ask about the sources, the debates and a few American firsts. These are the questions that get Grandpa arguing with the grandkid who just learned it this week.
 
-21. **Is the Hanukkah story in the Hebrew Bible?** No. The revolt is told in the Books of Maccabees, and the miracle of the oil first appears in the Talmud, [in tractate Shabbat 21b](https://www.sefaria.org/Shabbat.21b), which asks "What is Hanukkah."
+21. **Is the Hanukkah story in the Hebrew Bible?** No. The revolt is told in the Books of Maccabees; the miracle of the oil first appears in the Talmud, [in tractate Shabbat 21b](https://www.sefaria.org/Shabbat.21b), which asks "What is Hanukkah."
 22. **Which Maccabee brother was killed when a war elephant fell on him?** Eleazar, as told in [1 Maccabees, chapter 6](https://bible.usccb.org/bible/1maccabees/6).
-23. **Which school of sages said to light eight candles on the first night and one fewer each night?** The House of Shammai. The House of Hillel said to start with one and add one each night, and that's the custom followed today.
-24. **Which heroine is linked to Hanukkah, and why do some families eat cheese on the holiday?** Judith. In her story, she fed an enemy general salty cheese and wine before defeating him.
+23. **Which school of sages said to light eight candles on the first night and one fewer each night?** The House of Shammai. The House of Hillel said to start with one and add one each night, which is today's custom.
+24. **Which heroine is linked to Hanukkah, and why do some families eat cheese on the holiday?** Judith, who fed an enemy general salty cheese and wine before defeating him.
 25. **How many branches did the menorah in the Temple have?** Seven. A Hanukkah menorah holds eight candles plus the shamash.
 26. **Which prayer is added to the daily prayers and grace after meals on Hanukkah?** Al HaNissim, "for the miracles."
-27. **Which candle do you light first each night?** The newest one, on the left. You add candles from right to left and light from left to right.
-28. **In which year was a public menorah first lit near the White House?** 1979, in Lafayette Park. It later grew into the [National Menorah](https://www.smithsonianmag.com/smart-news/why-theres-30-foot-menorah-national-mall-180961553/), lit every year near the White House.
-29. **In which year did Thanksgiving and the first full day of Hanukkah fall on the same day, nicknamed "Thanksgivukkah"?** [2013](https://brandeis.edu/now/2013/November/thanksgivukkah.html), and it won't happen again for tens of thousands of years.
+27. **Which candle do you light first each night?** The newest one, on the left. Add candles right to left, light left to right.
+28. **In which year was a public menorah first lit near the White House?** 1979, in Lafayette Park. It grew into the [National Menorah](https://www.smithsonianmag.com/smart-news/why-theres-30-foot-menorah-national-mall-180961553/), lit every year near the White House.
+29. **In which year did Thanksgiving and the first full day of Hanukkah fall on the same day, nicknamed "Thanksgivukkah"?** [2013](https://brandeis.edu/now/2013/November/thanksgivukkah.html), and not again for tens of thousands of years.
 30. **Which old spinning top game is the dreidel based on?** The teetotum, a betting top played in England and Ireland, according to the [Library of Congress Folklife Today blog](https://blogs.loc.gov/folklife/2022/12/the-truth-behind-the-hanukkah-dreidel-metafolklore-play-and-spin/).
 
 ## How do you write funny Hanukkah trivia questions about your own family?
 
 Ask every family member in advance for one question about something only they know. Every question becomes a little story, and everyone else guesses.
 
-This is where your trivia stops being "one more Hanukkah quiz from the internet" and becomes something that only happens at your house. Here are ten questions to copy and fill in:
+This is where it stops being "one more Hanukkah quiz from the internet" and becomes something only your house has. Ten questions to copy and fill in:
 
 31. Who in the family ate the most latkes last Hanukkah?
 32. Which grandkid once set a napkin on fire during candle lighting?
 33. What does Grandma always say when the latkes come out of the pan?
 34. Which cousin holds the record for the longest dreidel spin?
-35. Which year did the whole family get stuck in traffic on the way to a Hanukkah party, and where were you going?
+35. Which year did the whole family get stuck in traffic on the way to a Hanukkah party, and where to?
 36. Who sings the Hanukkah blessings with the most wrong words?
 37. What was the strangest Hanukkah gift anyone here ever got?
 38. Who's team applesauce and who's team sour cream?
-39. Whose childhood photo is this? (Show a photo of a relative at age 5 and let everyone guess.)
+39. Whose childhood photo is this? (Show a photo of a relative at age 5.)
 40. What did Grandpa do on Hanukkah when he was the grandkids' age?
 
 > Tip: collect the family questions in the family group chat a week ahead. That way everyone arrives with an answer only they know.
 
-For more question ideas, borrow from our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/) and our [trivia questions for adults](/blog/general-knowledge-trivia-questions/). For games to play between rounds, see [how to play dreidel and 12 more Hanukkah games](/blog/hanukkah-games/).
+For more ideas, borrow from our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/) and [trivia questions for adults](/blog/general-knowledge-trivia-questions/). Between rounds, see [how to play dreidel and 12 more Hanukkah games](/blog/hanukkah-games/).
 
 > **Example scenario (not a real event):** Friday night, first candle, 14 relatives around the table and the trivia on the TV. "What does Grandma always say when the latkes come out of the pan?" comes up on the screen, all the grandkids answer "Just one more!", and Grandma picks a different answer. The cousins lead until the last question, when Grandpa recognizes his son's childhood photo and wins it for his team.
 
@@ -130,4 +131,4 @@ For more question ideas, borrow from our [how well do you know me questions](/bl
 
 Show the questions on the TV and let everyone answer from their own phone. The score updates on the screen, so nobody has to count points on paper.
 
-That's how [Tadam!](/) works. You type in your family's stories, nicknames and inside jokes, add a few photos, pick a host, and review the questions before the game is ready. On the night, the game plays on the big screen, everyone scans a code and answers from their phone with no app, and the leaderboard shows which team really knows the family best. It fits a big Hanukkah party, a milestone birthday or a family reunion during the holidays. [Watch the demo](/#demo) to see a full game.
+That's how [Tadam!](/) works. Add your family's stories, nicknames, inside jokes and a few photos, pick a host, and review the questions. On the night it plays on the big screen, everyone answers from their phone with no app, and the leaderboard shows which team really knows the family best. It fits a big Hanukkah party, a milestone birthday or a holiday family reunion. [Watch the demo](/#demo) to see a full game.

@@ -17,6 +17,7 @@ gameCard:
     - "A snow globe"
   correct: 0
   bubble: "The family never forgets!"
+gameCardAfter: 2
 faq:
   - q: "How many questions should a Christmas trivia game have?"
     a: "About 20 to 30 questions in three or four rounds fill 30 to 45 minutes. For a short game between dinner and dessert, one round of 10 is enough."
@@ -28,13 +29,13 @@ faq:
     a: "Yes, when the questions are about history, food and customs rather than belief. Add questions about traditions from other countries, and everyone at the table has a fair chance."
 ---
 
-Christmas trivia works at any December gathering: a family dinner, a party with friends or an office lunch. These 60 questions cover the history of the holiday, traditions, carols, food and customs around the world, with a hard round for the know-it-alls and easy questions for kids. Every answer was checked against a reliable source, and the questions stay right year after year. (In the UK, the same game is called a Christmas quiz.)
+Christmas trivia works at any December gathering: family dinner, a party with friends or an office lunch. These 60 questions cover history, traditions, carols, food and customs around the world, with a hard round for the know-it-alls and easy ones for kids. Every answer was checked against a reliable source and stays right year after year. (In the UK, it's called a Christmas quiz.)
 
 ## What are good Christmas trivia questions?
 
 Good Christmas trivia questions have one clear answer, teach the room something and mix easy with hard. Plan rounds of about 8 to 10 questions on different topics, so every guest has a round they're good at.
 
-The rounds below: history (1 to 10), traditions (11 to 20), carols (21 to 28), food (29 to 36), around the world (37 to 44), a hard round (45 to 52) and kids (53 to 60). For an hour of play, choose three or four rounds. If you need more, our [100 Christmas quiz questions](/blog/christmas-quiz-questions/) add British traditions, a funny round and a numbers round.
+The rounds: history (1 to 10), traditions (11 to 20), carols (21 to 28), food (29 to 36), around the world (37 to 44), hard (45 to 52) and kids (53 to 60). For an hour, pick three or four. Need more? Our [100 Christmas quiz questions](/blog/christmas-quiz-questions/) add British traditions, a funny round and a numbers round.
 
 ## What are some Christmas history trivia questions?
 
@@ -131,7 +132,7 @@ The answers come from Britannica on [Las Posadas](https://www.britannica.com/top
 
 Hard Christmas questions ask for exact numbers, years and names: the total gifts in "The Twelve Days of Christmas", the year "Silent Night" was first sung, or the man the poinsettia is named after. Save them for a final round or a tiebreaker.
 
-Many have number answers, so give a point for the closest guess if nobody gets it exactly. The total of 364 gifts is simple math: add every gift in all 12 verses, as [Princeton's Cotsen Children's Library](https://blogs.princeton.edu/cotsen/tag/james-pitt) shows. The poem in question 51 is covered by [Britannica](https://www.britannica.com/topic/A-Visit-from-St-Nicholas).
+For number answers, give a point for the closest guess if nobody is exact. The 364 gifts come from adding every gift in all 12 verses, as [Princeton's Cotsen Children's Library](https://blogs.princeton.edu/cotsen/tag/james-pitt) shows. For question 51, see [Britannica](https://www.britannica.com/topic/A-Visit-from-St-Nicholas).
 
 45. How many gifts are given in total across all 12 verses of "The Twelve Days of Christmas"? **364**
 46. Who commissioned the first commercial Christmas card in 1843? **Henry Cole**
@@ -166,12 +167,12 @@ Split guests into mixed teams of three to six, read each question twice and give
 - **Teams:** mix ages and families, so no team is all experts.
 - **Answer sheets:** one per team per round, with a team name on top.
 - **Timing:** 30 seconds per question, about 10 minutes per round.
-- **Fun facts:** after each answer, add one line of the story behind it.
+- **Fun facts:** add one line of backstory after each answer.
 - **Tiebreaker:** a number question, like the total gifts in "The Twelve Days of Christmas". Closest answer wins.
-- **Prizes:** first pick of dessert, a paper crown or choosing the next activity. For more ideas between rounds, see our [25 Christmas games for family](/blog/christmas-games-for-family/).
+- **Prizes:** first pick of dessert, a paper crown or choosing the next activity. Between rounds, try our [25 Christmas games for family](/blog/christmas-games-for-family/).
 
 ## How do you make Christmas trivia about your own family?
 
 Add a round about the people in the room: who burned the turkey, whose Christmas sweater is the loudest, who opened a gift early as a kid. Questions about your own family are the ones everyone remembers.
 
-You can write them on paper with our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/) as a starting point. Or put them on the TV: that's what [Tadam!](/) does. You add the stories, nicknames and photos, and Tadam turns them into a live trivia game with a host on the big screen. Everyone scans a code and plays from their phone with no app, and the leaderboard shows who really knows the family best. [Watch the demo](/#demo) to see a full game.
+Write them on paper, starting from our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/). Or put them on the TV: that's what [Tadam!](/) does. Add the stories, nicknames and photos, and Tadam turns them into a live trivia game with a host on the big screen. Everyone plays from their phone with no app, and the leaderboard shows who really knows the family best. [Watch the demo](/#demo).

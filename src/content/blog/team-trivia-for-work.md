@@ -17,6 +17,7 @@ gameCard:
     - "Ellen"
   correct: 2
   bubble: "Only this team knows that one!"
+gameCardAfter: 2
 faq:
   - q: "How long should team trivia last at work?"
     a: "Thirty to 45 minutes is enough for three or four rounds and a scoreboard. A 10-minute round of 10 questions also works on its own at the start of a meeting."
@@ -28,25 +29,25 @@ faq:
     a: "Yes, as long as the questions don't reward the same few people every time. Mix general knowledge with questions about the team, so new hires and quieter people get their moment too."
 ---
 
-Team trivia is the easiest group activity to run at work: everyone knows the rules, it fits in a lunch hour, and it works for five people or fifty. The trick is in the setup. Here is how to run it step by step, a plan for a 45-minute game and 40 questions with answers, ready to read out.
+Team trivia is the easiest group activity to run at work: everyone knows the rules, it fits in a lunch hour, and it works for five people or fifty. Here is how to run it, a plan for a 45-minute game and 40 questions with answers, ready to read out.
 
 ## What is team trivia, and how does it work?
 
 Team trivia is a quiz in which players answer as teams, not as individuals. A quizmaster reads the questions, each team agrees on one answer, and the team with the most points at the end wins.
 
-At work, teams make trivia friendlier than a solo quiz. Nobody is put on the spot, people who don't usually work together have to talk, and a team can win even if no one in it knows the most facts. It's one of the [team building activities for work](/blog/team-building-activities-for-work/) that needs almost no budget or preparation.
+At work, teams make it friendlier than a solo quiz: nobody is put on the spot, people who rarely work together have to talk, and a team can win without its own trivia buff. It's one of the [team building activities for work](/blog/team-building-activities-for-work/) that needs almost no budget or preparation.
 
 ## How do you host team trivia at work?
 
 Pick a quizmaster, split people into teams of four to six, and play three or four rounds of 10 questions. Give one point per correct answer, show the scores between rounds and keep a tie-breaker ready.
 
-1. **Choose a quizmaster** who won't play. They read the questions, give the time limit and settle arguments.
-2. **Make mixed teams.** Mix departments, new hires and long-timers. Let each team choose a name.
-3. **Hand out answer sheets** or use a simple form on phones, one per team.
+1. **Choose a quizmaster** who won't play. They read the questions, keep time and settle arguments.
+2. **Make mixed teams.** Mix departments, new hires and long-timers; each team picks a name.
+3. **Hand out answer sheets** or a simple phone form, one per team.
 4. **Set a time limit,** about 30 seconds per question, and read each question twice.
-5. **Collect answers after each round** and read the correct ones aloud. Teams love to argue about the close calls.
-6. **Show the scores between rounds** on a whiteboard or a shared screen.
-7. **Keep a tie-breaker:** a number question like "How many minutes are in a week", where the closest answer wins (10,080).
+5. **Collect answers after each round** and read the correct ones aloud. Teams love arguing over the close calls.
+6. **Show the scores between rounds** on a whiteboard or shared screen.
+7. **Keep a tie-breaker:** a number question like "How many minutes are in a week", closest answer wins (10,080).
 
 A plan for a 45-minute game:
 
@@ -88,7 +89,7 @@ Easy questions are ones most adults know or can work out as a team. Start with t
 26. What is the hardest natural material? **Diamond**
 27. What is the longest river in South America? **The Amazon**
 
-For more rounds like this, use our [100 trivia questions for adults](/blog/general-knowledge-trivia-questions/), sorted by category and difficulty.
+More rounds like this: our [100 trivia questions for adults](/blog/general-knowledge-trivia-questions/), sorted by category and difficulty.
 
 ## What are funny trivia questions for work?
 
@@ -105,7 +106,7 @@ Funny trivia questions have answers that sound made up but are true. They get th
 36. How many years did the Hundred Years' War last? **116 (1337 to 1453)**
 37. What was the first product scanned with a barcode at a US checkout, in 1974? **A pack of chewing gum**
 
-Scientists found that wombat droppings [take their cube shape inside the intestine](https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/), and the gum was scanned at a supermarket in Troy, Ohio, [on June 26, 1974](https://www.smithsonianmag.com/innovation/history-barcode-180956704/). Keep those links handy for the team that protests.
+For the team that protests: scientists found that wombat droppings [take their cube shape inside the intestine](https://www.utas.edu.au/news/2021/1/28/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery/), and the gum was scanned in Troy, Ohio, [on June 26, 1974](https://www.smithsonianmag.com/innovation/history-barcode-180956704/).
 
 ## What are good multiple choice trivia questions for work meetings?
 
@@ -139,7 +140,7 @@ The best work trivia questions are about the team itself: who has lived where, w
 56. Whose childhood dream job was the furthest from what they do now?
 57. Which team photo is from the oldest company event?
 
-Only ask what people agreed to share, and leave out anything about health, family problems or salary. For gentler warm-up questions, see our [icebreaker questions for work](/blog/icebreaker-questions/).
+Ask only what people agreed to share, and skip health, family problems and salary. For gentler warm-ups, see our [icebreaker questions for work](/blog/icebreaker-questions/).
 
 > **Example scenario (not a real event):** A sales team of 24 plays four rounds after the quarterly meeting. "The Mute Button" leads after the funny facts round, until question 56: whose childhood dream job was the furthest from sales. Nobody guesses that the quiet accountant wanted to be a rodeo clown. Her team wins by one point, and the trophy moves to her desk.
 
@@ -147,10 +148,10 @@ Only ask what people agreed to share, and leave out anything about health, famil
 
 Yes. Share your screen with the questions, let teams answer in the chat or a form, and use breakout rooms so each team can talk privately before answering.
 
-In Microsoft Teams, the quizmaster [presents slides or a window from the Share button](https://support.microsoft.com/en-us/office/present-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8). In Zoom, the host can [split a meeting into up to 100 breakout rooms](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540), one per team, and bring everyone back for the answers. Keep rounds a little shorter online, and send each team's answers to the quizmaster in a private message so other teams can't copy.
+In Microsoft Teams, the quizmaster [presents slides or a window from the Share button](https://support.microsoft.com/en-us/office/present-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8). In Zoom, the host can [split a meeting into up to 100 breakout rooms](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540), one per team. Online, keep rounds shorter and have teams send answers to the quizmaster privately so nobody copies.
 
 ## How do you make a trivia game about your own team?
 
 Collect stories, photos and facts from the team, turn them into questions, and play them on a big screen with a host and a live scoreboard. It takes more preparation than general trivia, but people remember it.
 
-That's what [Tadam!](/party-trivia-game/) is for: you type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game on the big screen, for the office party, the offsite or a farewell. Everyone in the room scans a code and plays from their phone with no app, and the leaderboard shows who knows the team best. [Watch the demo](/#demo) to see how a round looks.
+That's what [Tadam!](/party-trivia-game/) is for: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live team trivia game on the big screen, for the office party, the offsite or a farewell. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. [Watch the demo](/#demo) to see a round.

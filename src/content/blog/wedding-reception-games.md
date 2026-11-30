@@ -17,6 +17,7 @@ gameCard:
     - "On a boat"
   correct: 0
   bubble: "Only their people know that one!"
+gameCardAfter: 2
 faq:
   - q: "Are wedding reception games cheesy?"
     a: "Only when they drag on or have nothing to do with the couple. A short game about their story, played by the whole room, feels personal and gets even reluctant guests laughing."
@@ -28,7 +29,7 @@ faq:
     a: "A kids' table with coloring sheets, a scavenger hunt and a few small prizes keeps children busy during the speeches. Include them in the main game too, since they often know the couple's habits well."
 ---
 
-Wedding receptions are long, and most of the time guests are eating, waiting or dancing. A good game fills the gap in between: ten minutes in which the whole room laughs at the same thing and learns something new about the couple. Here are 20 reception games, when to play each one, and how to keep them short.
+Wedding receptions are long, and guests spend most of them eating, waiting or dancing. A good game fills the gaps: ten minutes in which the whole room laughs together and learns something new about the couple. Here are 20 wedding reception games, when to play each, and how to keep them short.
 
 ## What are fun games to play at a wedding?
 
@@ -57,24 +58,24 @@ The most fun wedding games are short, about the couple and easy to join: the sho
 | 19. Karaoke | After party | All | Ongoing |
 | 20. Live trivia on screen | After dinner | All | 15 min |
 
-A few of the favorites:
+A few favorites:
 
-- **Kissing game (4).** Instead of clinking glasses, a table has to do something (sing a love song, name the couple's first date spot) to get the couple to kiss.
+- **Kissing game (4).** Instead of clinking glasses, a table must sing a love song or name the couple's first date spot to get a kiss.
 - **Anniversary dance (5).** All married couples dance, and the DJ calls out years: couples married less than 5 years sit down, then 10, then 20. The last couple standing gives the newlyweds advice.
-- **Centerpiece giveaway (15).** The guest at each table whose birthday is closest to the wedding date takes the centerpiece home.
-- **Table name trivia (9).** Each table is named after a place in the couple's story, with a card explaining it and a question about it.
+- **Centerpiece giveaway (15).** At each table, the guest whose birthday is closest to the wedding date takes the centerpiece.
+- **Table name trivia (9).** Each table is named after a place in the couple's story, with a card explaining it and a question.
 
 ## What couple games can you play at a wedding reception?
 
 The shoe game is the classic: the couple sits back to back, each holding one of their own shoes and one of their partner's, and raises a shoe to answer each question. A newlywed quiz and a "who knows them best" trivia round are the other favorites.
 
-WeddingWire suggests keeping [the shoe game to no more than 10 minutes, about 15 to 20 questions](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game). That's long enough for a few big laughs and short enough to keep the dance floor waiting. For ready-made questions, see our [shoe game questions](/blog/wedding-shoe-game-questions/).
+WeddingWire suggests keeping [the shoe game to no more than 10 minutes, about 15 to 20 questions](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game): enough for a few big laughs without keeping the dance floor waiting. For ready-made questions, see our [shoe game questions](/blog/wedding-shoe-game-questions/).
 
 Other couple games:
 
-- **Newlywed quiz.** The MC asks each partner questions about the other, and the room checks the answers.
-- **Who knows them best (6).** Guests answer questions about the couple, and the winner is the person who knows them best. Often a grandparent.
-- **Two truths and a lie.** Each partner tells three stories, and the guests guess the lie.
+- **Newlywed quiz.** The MC asks each partner about the other, and the room checks the answers.
+- **Who knows them best (6).** Guests answer questions about the couple. The winner is often a grandparent.
+- **Two truths and a lie.** Each partner tells three stories; guests guess the lie.
 
 ## What are good questions for a bride and groom game?
 
@@ -99,21 +100,21 @@ For 100 more, see our [newlywed game questions](/blog/newlywed-game-questions/).
 
 Keep the timeline moving, give guests something to do during the waits, and plan one moment that's about the couple. Table games, a photo scavenger hunt and lawn games fill the gaps, and one main game brings the room together.
 
-A reception is long: WeddingWire describes [a four- or five-hour reception](https://www.weddingwire.com/wedding-ideas/how-long-is-a-wedding-reception) as typical for a full dinner with dancing, and The Knot's [2026 Real Weddings Study](https://www.theknotww.com/press-releases/the-knot-worldwide-unveils-2026-real-weddings-study) puts the average guest count at 117. That's a lot of people who don't all know each other, for a lot of hours.
+WeddingWire calls [a four- or five-hour reception](https://www.weddingwire.com/wedding-ideas/how-long-is-a-wedding-reception) typical for dinner with dancing, and The Knot's [2026 Real Weddings Study](https://www.theknotww.com/press-releases/the-knot-worldwide-unveils-2026-real-weddings-study) puts the average guest count at 117: many people who don't all know each other, for many hours.
 
 - **Cocktail hour:** lawn games and a guest scavenger hunt ("find someone who's been to Japan").
 - **During dinner:** table trivia cards about the couple, and the kissing game.
-- **After dinner:** one main game for the whole room, then the dancing.
+- **After dinner:** one main game for the whole room, then dancing.
 - **All night:** a photo scavenger hunt and an advice card station.
 
 ## When during the reception should games happen?
 
 Play the main game after dinner and before the dancing, when every guest is seated and the room is still fresh. Table games fit during dinner, and lawn games fit the cocktail hour.
 
-- **Don't start with a game.** Guests are hungry and still finding their seats.
-- **Don't interrupt the dancing.** Once the dance floor is full, keep it full.
-- **Do play between courses or right after dinner.** It's the only moment the whole room is seated and facing the same way.
-- **Ask the DJ or MC to run it.** They have the microphone, the music cues and the timeline.
+- **Don't start with a game.** Guests are hungry and still finding seats.
+- **Don't interrupt the dancing.** Once the floor is full, keep it full.
+- **Do play between courses or right after dinner.** The only time the whole room is seated and facing one way.
+- **Ask the DJ or MC to run it.** They have the mic, the music cues and the timeline.
 
 > **Example scenario (not a real event):** A reception for 120 guests. Right after dinner, the MC runs a 12-minute trivia game about the couple. The question "Where did they go on their first trip together" gets the bride's whole table shouting "camping!" The answer is a theme park, because the camping trip was canceled by rain. The groom's grandmother wins the game and gets the first dance with him.
 
@@ -122,14 +123,14 @@ Play the main game after dinner and before the dancing, when every guest is seat
 At the after party, guests want something looser: karaoke, card games, a dance off or a round of trivia about the night itself. Keep it optional, so the guests who want to talk can talk.
 
 - **Karaoke (19).** The couple picks the first song.
-- **Card games (18).** A few decks at each table for the small groups that form late at night.
+- **Card games (18).** A few decks per table for the late-night small groups.
 - **Dance off (14).** The wedding party against the rest.
-- **Trivia about the wedding.** Who cried first? Who caught the bouquet? A quick round with a small prize.
+- **Trivia about the wedding.** Who cried first? Who caught the bouquet? A quick round, a small prize.
 
-If the couple wants something quieter the night before, see our [rehearsal dinner ideas](/blog/rehearsal-dinner-ideas/).
+For something quieter the night before, see our [rehearsal dinner ideas](/blog/rehearsal-dinner-ideas/).
 
 ## How do you make the reception game about the couple?
 
 Collect stories, photos and answers from both partners before the wedding, and turn them into a game every guest plays at once. A game that everyone plays together beats one that six volunteers play on stage.
 
-That's what [Tadam!](/) is for. You type in stories and inside jokes about the couple, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, so the couple can stay at their table and enjoy it, and the leaderboard reveals who knows them best. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/) is for. Type in stories and inside jokes about the couple, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, the couple stays at their table, and the leaderboard reveals who knows them best. [Watch the demo](/#demo) to see a full game.

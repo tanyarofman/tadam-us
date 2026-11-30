@@ -17,6 +17,7 @@ gameCard:
     - "Cereal"
   correct: 1
   bubble: "Think you know Josh? Now prove it!"
+gameCardAfter: 2
 faq:
   - q: "How many questions should a how well do you know me quiz have?"
     a: "15 to 20 questions are enough for a party, about 15 minutes. For a quick quiz in a group chat, 10 questions keep people answering to the end."
@@ -28,13 +29,13 @@ faq:
     a: "Write the answers on a sheet that only the host holds, or record the guest of honor saying them on video. In a live game on a screen, the answers stay hidden until everyone has locked in."
 ---
 
-"How well do you know me?" is the quiz that turns a group of guests into a competition about one person. It works with two best friends on a couch, with a family at a holiday table and with 80 guests at a 40th birthday. Here are 100 questions in five sets, and how to run the quiz so it ends with a clear winner.
+"How well do you know me?" turns a group of guests into a competition about one person. It works for two best friends on a couch, a family at a holiday table or 80 guests at a 40th birthday. Here are 100 questions in five sets, and how to run the quiz to a clear winner.
 
 ## What is a "how well do you know me" quiz?
 
 It's a quiz about one person: their tastes, habits and stories. Friends or family answer, and whoever gets the most answers right knows them best.
 
-The quiz has three common forms. One person makes a quiz about themselves and sends it to friends. A couple tests each other, like in the [newlywed game](/blog/newlywed-game-questions/). Or, at a party, the organizer builds a quiz about the guest of honor and every guest plays. The questions are the same in all three; only the person asking changes.
+It has three common forms: one person makes a quiz about themselves for friends; a couple tests each other, like in the [newlywed game](/blog/newlywed-game-questions/); or a party organizer builds a quiz about the guest of honor for every guest to play. The questions are the same; only the asker changes.
 
 ## How do you make a how well do you know me quiz?
 
@@ -42,9 +43,9 @@ Choose 15 to 20 questions with one clear answer, write the answers down before a
 
 1. **Pick the person.** Yourself, a friend, a partner or the guest of honor at a party.
 2. **Pick the questions.** Start from the lists below. About two thirds should be easy, so everyone scores some points.
-3. **Collect the answers.** If the quiz is about someone else, ask them directly, or ask a person who knows them well.
-4. **Turn some into multiple choice.** "What's her favorite pizza topping?" is hard as an open question and fun with four options.
-5. **Choose a format.** Paper, a group chat, slides on a TV or a live game on phones. The table below compares them.
+3. **Collect the answers.** Ask the person directly, or someone who knows them well.
+4. **Turn some into multiple choice.** "What's her favorite pizza topping?" is hard open-ended and fun with four options.
+5. **Choose a format.** Paper, a group chat, slides on a TV or a live game on phones, compared below.
 
 | | Paper | Group chat | Slides on a TV | Live game on phones |
 |---|---|---|---|---|
@@ -127,7 +128,7 @@ Couples questions ask about the relationship itself: the first date, the first f
 59. Where do I want us to live one day?
 60. What do I love most about our relationship?
 
-If the couple is getting married, the same questions work at a shower or rehearsal dinner. For the reception version, see our [wedding shoe game questions](/blog/wedding-shoe-game-questions/). For the bachelorette party, here are [20 bachelorette party games](/blog/bachelorette-party-games/).
+Getting married? The same questions work at a shower or rehearsal dinner. For the reception, see our [wedding shoe game questions](/blog/wedding-shoe-game-questions/); for the bachelorette, our [20 bachelorette party games](/blog/bachelorette-party-games/).
 
 ## What are how well do you know me questions for family?
 
@@ -179,7 +180,7 @@ Birthday questions mix the birthday person's past with the year that just passed
 99. What's the best advice anyone ever gave me?
 100. What do I wish for this year?
 
-Questions 91, 92 and 99 are the deep ones. They work well near the end, after the room has warmed up. Personal questions like these tend to bring people closer: in a well-known study, [strangers who asked each other increasingly personal questions felt closer](https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness) than strangers who only made small talk.
+Save the deep ones, 91, 92 and 99, for the end, once the room has warmed up. In a well-known study, [strangers who asked each other increasingly personal questions felt closer](https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness) than those who made small talk.
 
 > **Example scenario (not a real event):** At a 40th birthday for 50 guests, question 62 asks for the name of the birthday girl's first dog. Her college roommates guess "Max". Her mom answers "Biscuit" without looking up, and her younger brother answers "Biscuit, the second one". He wins the round, and the story of Biscuit the first fills the next five minutes.
 
@@ -187,6 +188,6 @@ Questions 91, 92 and 99 are the deep ones. They work well near the end, after th
 
 Give one point for every right answer, and two points for the hard questions near the end. In a tie, ask one bonus question, and whoever answers first and right wins.
 
-On paper, someone has to collect the sheets, mark them and add up the scores, usually while the party waits. That's fine for a table of ten and slow for a room of 60.
+On paper, someone collects the sheets, marks them and adds up the scores while the party waits: fine for ten, slow for 60.
 
-In a live game, scoring is automatic. That's what [Tadam!](/party-trivia-game/) is for: you type in the stories and answers about the guest of honor, add photos, pick a host, and review the questions of your trivia game on the big screen. Guests scan a code and answer from their phones with no app, the leaderboard updates after every question, and the winner is revealed at the end. [Watch the demo](/#demo) to see a full game.
+A live game scores itself. That's what [Tadam!](/party-trivia-game/) is for: type in stories and answers about the guest of honor, add photos, pick a host and review the questions of your trivia game for the big screen. Guests answer from their phones, no app needed, the leaderboard updates after every question, and the winner is revealed at the end. [Watch the demo](/#demo).

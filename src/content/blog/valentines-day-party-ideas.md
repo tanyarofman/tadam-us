@@ -17,6 +17,7 @@ gameCard:
     - "At prom"
   correct: 2
   bubble: "Only their people know that one!"
+gameCardAfter: 3
 faq:
   - q: "When should you have a Valentine's Day party?"
     a: "The weekend before February 14 works best, because many couples keep the day itself for a dinner for two. In 2027, Valentine's Day falls on a Sunday, so Saturday the 13th or Friday the 12th are good choices."
@@ -28,7 +29,7 @@ faq:
     a: "Ask for one touch of red or pink, which costs nothing and makes the photos look planned. For a theme party, say the dress code on the invitation."
 ---
 
-Valentine's Day isn't only a dinner for two. A party with friends, couples and singles is a warm way to spend a cold February night, and it takes less planning than you'd think. Here are 25 ideas, from games and food to a party at work and an anti-Valentine's night.
+Valentine's Day isn't only a dinner for two. A party with friends, couples and singles warms up a cold February night, and takes less planning than you'd think. Here are 25 ideas, from games and food to a party at work and an anti-Valentine's night.
 
 ## What do you do at a Valentine's Day party?
 
@@ -66,47 +67,47 @@ You eat, play a game or two, and celebrate the people in the room, couples and f
 
 The best ideas for adults are relaxed and social: a dessert party, a chocolate and wine tasting, karaoke love songs or a games night. Choose one that suits your guests, then add a red and pink dress code so it feels like a theme without much effort.
 
-- **Dessert party (1).** Skip dinner and serve only desserts, with coffee and something sparkling.
-- **Chocolate and wine tasting (3).** Four chocolates, four wines, and score cards for each guest.
-- **Karaoke love songs (9).** Power ballads only. Duets for couples, dramatic solos for singles.
+- **Dessert party (1).** Only desserts, with coffee and something sparkling.
+- **Chocolate and wine tasting (3).** Four chocolates, four wines, a score card each.
+- **Karaoke love songs (9).** Power ballads only: duets for couples, dramatic solos for singles.
 - **Masquerade party (11).** Masks at the door, dim lights and a slow-song playlist.
-- **Card making station (16).** Paper, stickers and pens. Guests write cards to the people they love, or to the host.
+- **Card making station (16).** Paper, stickers and pens for cards to loved ones, or the host.
 
 ## What are fun Valentine's Day party games?
 
 Play games in teams, not just in couples, so single guests are part of the fun. Couples trivia, "how we met" storytelling and a love songs music round work for almost any group.
 
-- **Couples trivia (7).** Each partner answers questions about the other, then the answers are compared. Our [newlywed game questions](/blog/newlywed-game-questions/) work for couples of any age.
-- **How we met (8).** Every couple tells their story in one minute, and the room guesses which detail was made up.
-- **Love songs by decade (13).** Play two seconds of a love song, and teams guess the title and the decade.
-- **Who said "I love you" first.** The room votes on each couple, then the couple reveals the answer.
-- **Heart hunt.** Hide paper hearts around the house with small prizes written on them.
+- **Couples trivia (7).** Each partner answers questions about the other, then they compare. Our [newlywed game questions](/blog/newlywed-game-questions/) work for couples of any age.
+- **How we met (8).** Each couple tells their story in one minute; the room guesses the made-up detail.
+- **Love songs by decade (13).** Play two seconds of a love song; teams guess the title and decade.
+- **Who said "I love you" first.** The room votes, then each couple reveals the answer.
+- **Heart hunt.** Paper hearts hidden around the house, each with a small prize.
 
 ## What food should you serve at a Valentine's Day party?
 
 Serve food that's easy to share and eat standing up: a fondue pot, a pizza bar, small desserts and one signature drink. Red and pink foods like strawberries, raspberries and beets make the table look festive without extra work.
 
-- **Fondue (2).** Cheese first, chocolate later, with bread, fruit and marshmallows to dip.
-- **Heart-shaped pizza (17).** Shape the dough by hand. Guests choose their own toppings.
-- **Potluck in red and pink (4).** Every guest brings one dish in the color of the day.
+- **Fondue (2).** Cheese first, chocolate later, with bread, fruit and marshmallows.
+- **Heart-shaped pizza (17).** Shape the dough by hand; guests choose toppings.
+- **Potluck in red and pink (4).** Each guest brings one dish in the color of the day.
 - **A dessert table.** Chocolate-dipped strawberries, cupcakes, brownies and sugar cookies.
-- **A signature drink.** A pink lemonade or a sparkling punch, with a version without alcohol.
+- **A signature drink.** Pink lemonade or sparkling punch, plus an alcohol-free version.
 
 ## What are unique Valentine's Day party themes?
 
 A theme gives guests something to dress for and talk about: a masquerade, a 1950s sweetheart dance, "lucky in love" casino night or love songs through the decades. Choose one and carry it through the invitation, the music and the food.
 
-- **Masquerade (11).** Elegant, mysterious and easy for guests to dress for.
-- **1950s sweetheart dance (15).** Milkshakes, a jukebox playlist and a dance floor.
+- **Masquerade (11).** Elegant, mysterious and easy to dress for.
+- **1950s sweetheart dance (15).** Milkshakes, a jukebox playlist, a dance floor.
 - **Lucky in love casino night (14).** Card tables, play money and a prize for the biggest winner.
-- **Rom-com night (10).** Pajamas, popcorn and a vote on the best romantic comedy ever made.
-- **Our love story.** Photos of every couple on the wall, from their first date to today.
+- **Rom-com night (10).** Pajamas, popcorn and a vote on the best romantic comedy.
+- **Our love story.** Every couple's photos on the wall, first date to today.
 
 ## What are last-minute Valentine's Day party ideas?
 
 If you have a day or two, keep it simple: order takeout, bring out the board games and ask guests for one red thing each. A potluck or a movie night needs no shopping beyond snacks, and nobody will know it was planned last minute.
 
-- **Takeout and board games (24).** Order from everyone's favorite place and play in teams.
+- **Takeout and board games (24).** Everyone's favorite takeout and team games.
 - **Potluck (4).** Send one message: "bring something red or pink".
 - **Rom-com marathon (10).** Two movies, one couch and a lot of popcorn.
 - **Breakup playlist and bad movies (22).** Perfect for a few single friends on short notice.
@@ -116,9 +117,9 @@ If you have a day or two, keep it simple: order takeout, bring out the board gam
 At work, keep it inclusive and light: a candy exchange, kindness cards for coworkers or a team trivia lunch. Avoid anything about romance, so every employee feels welcome whatever their relationship status.
 
 - **Candy exchange (18).** Everyone brings a bag of candy to share.
-- **Kindness cards (20).** Each person writes a thank-you note to a coworker, drawn from a hat.
-- **Team trivia (19).** A lunch quiz about the team, the company and pop culture, played in mixed teams.
-- **Red and pink day (12).** A dress code is free and makes a fun team photo.
+- **Kindness cards (20).** A thank-you note to a coworker drawn from a hat.
+- **Team trivia (19).** A lunch quiz about the team, the company and pop culture, in mixed teams.
+- **Red and pink day (12).** A free dress code and a fun team photo.
 
 ## What is an anti-Valentine's party?
 
@@ -126,8 +127,8 @@ An anti-Valentine's party is a night for singles, or for anyone tired of hearts 
 
 - **Black and red decor (21).** Black balloons, dead roses and a "no cupids allowed" sign.
 - **Breakup playlist (22).** Every guest adds one song to a shared playlist.
-- **Bad date stories.** Each guest tells their worst first date, and the room votes for the winner.
-- **Galentine's instead (23).** If your guests are women celebrating their friends, see our [Galentine's party ideas](/blog/galentines-party-ideas/).
+- **Bad date stories.** Everyone tells their worst first date; the room votes.
+- **Galentine's instead (23).** Women celebrating their friends? See our [Galentine's party ideas](/blog/galentines-party-ideas/).
 
 ## How do you make a Valentine's party personal?
 
@@ -135,4 +136,4 @@ Make the night about the couples and friends in the room: their stories, how the
 
 > **Example scenario (not a real event):** Six couples and four single friends at a dinner party. The quiz asks which couple met at a laundromat. Most guests guess the newlyweds. It was the couple married for 25 years, and the husband still has the sock that started it all. The single friends' team wins the night.
 
-That's what [Tadam!](/) is for. You type in stories about your guests, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals who knows the couples best. For more questions to start from, see our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/), and [watch the demo](/#demo).
+That's what [Tadam!](/) is for. Type in stories about your guests, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests scan a code and play from their phones, no app needed, and the leaderboard reveals who knows the couples best. For more questions to start from, see our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/), and [watch the demo](/#demo).

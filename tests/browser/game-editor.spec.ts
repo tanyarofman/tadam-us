@@ -18,9 +18,12 @@ async function setup(page:any,used=0,paidUpdatesAvailable=true){
  return {store,token,emails:()=>emails,async paid(){const game=await store.get(gameKey(id)),p=game.updateDraft;await acceptRevisionPayment(store,{id:txId,currency_code:'USD',custom_data:{gameId:id,revisionRequest:p.id},items:[...(p.quote.extraUpdate?[{quantity:1,price:{unit_price:{amount:'1900',currency_code:'USD'}}}]:[]),...(p.quote.extraQuestions?[{quantity:p.quote.extraQuestions,price:{unit_price:{amount:'900',currency_code:'USD'}}}]:[])],details:{totals:{discount:'0'}}},send);}};
 }
 async function addText(page:any){await page.getByRole('button',{name:'Add a question'}).click();await page.getByRole('button',{name:'Text Question',exact:true}).click();const card=page.locator('[data-question]').last();await card.getByLabel('Question',{exact:true}).fill('Where did Alex go on vacation?');for(let i=1;i<=4;i++)await card.getByRole('textbox',{name:`Question 9, answer ${i}`}).fill(['Rome','Paris','London','Madrid'][i-1]);await card.getByLabel('Reveal text',{exact:true}).fill('Alex went to Paris with friends.');}
-test('delivery page contains one private host link, public guest link and private editor link',async({page})=>{
+test('delivery page contains only private host and editor links',async({page})=>{
  const f=await setup(page);await page.goto(`/game/?id=${id}#${f.token}`);
- await expect(page.locator('[data-edit-link]')).toHaveAttribute('href',`/editor/${id}#${f.token}`);await expect(page.locator('[data-host-link]')).toHaveAttribute('href',new RegExp(`/host/${id}#[a-f0-9]{64}`));await expect(page.locator('[data-play-link]')).toHaveAttribute('href',`/play/${id}`);
+ await expect(page.locator('[data-edit-link]')).toHaveAttribute('href',`/editor/${id}#${f.token}`);await expect(page.locator('[data-host-link]')).toHaveAttribute('href',new RegExp(`/host/${id}#[a-f0-9]{64}`));
+ await expect(page.locator('[data-links] a')).toHaveCount(2);await expect(page.locator('[data-play-link]')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Join Game',exact:true})).toHaveCount(0);
+ await expect(page.locator('.game-note')).toContainText('QR code on the host screen');await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({path:`/tmp/tadam-delivery-${test.info().project.name}.png`,fullPage:true});
  await expect(page.locator('body')).not.toContainText('customer@example.com');expect(f.emails()).toBe(0);
 });
 test('Basic can add a ninth question; exhausted edits show $19 plus $9, then wait for payment confirmation',async({page})=>{

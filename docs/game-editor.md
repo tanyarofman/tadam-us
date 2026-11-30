@@ -1,5 +1,8 @@
 # Manual game delivery and customer revisions
 
+Before writing or reviewing a customer script, follow [the English game-writing
+guide](game-writing.md), including its media-count check and owner-edit preferences.
+
 The customer’s paid order still emails the team with the complete brief. Gallery
 uploads now support three photos/videos, up to 15 MB each. Large media travels in
 1 MB chunks to Netlify Blobs, and the email includes private download links.

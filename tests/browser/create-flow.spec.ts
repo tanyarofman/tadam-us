@@ -162,10 +162,19 @@ test('event prompts personalize names and retain retired stories from current dr
   await start(page, 'bar-bat');
   await page.locator('#f-extra').fill('13'); await next(page);
   await expect(page.locator('[data-story-lead]')).toContainText("what's the name of their school");
+  await next(page);
+  await expect(page.locator('[data-story-title]')).toHaveText("What are Alex's favorite things?");
+  await page.locator('#pt-y-favs').fill('Soccer and sushi.');
+  await next(page);
+  await expect(page.locator('[data-story-title]')).toHaveText('Who will be at the party, and how do they know Alex?');
+  await page.locator('#pt-y-guests').fill('School friends Ben and Mia.');
+  await page.reload();
+  await expect(page.locator('#pt-y-guests')).toHaveValue('School friends Ben and Mia.');
   await page.evaluate(()=>{
     const state=JSON.parse(localStorage.getItem('tadam-create-v1')!);
     state.answers['y-family']='Mom Sarah and brother Ben.';
     state.answers['y-prep']='Practiced with Grandpa.';
+    state.answers['y-favorites-more']='Percy Jackson and PlayStation.';
     state.answers.extra='A funny camping story.';
     state.step=3;state.sub=5;
     localStorage.setItem('tadam-create-v1',JSON.stringify(state));
@@ -174,6 +183,7 @@ test('event prompts personalize names and retain retired stories from current dr
   await expect(page.locator('#pt-extra')).toHaveValue(/Mom Sarah and brother Ben/);
   await expect(page.locator('#pt-extra')).toHaveValue(/Practiced with Grandpa/);
   await expect(page.locator('#pt-extra')).toHaveValue(/A funny camping story/);
+  await expect(page.locator('#pt-extra')).toHaveValue(/Percy Jackson and PlayStation/);
   const saved=await page.locator('#pt-extra').inputValue();
   await page.reload();await expect(page.locator('#pt-extra')).toHaveValue(saved);
 });

@@ -23,8 +23,10 @@ interface Props {
   slug: string;
   /** The card goes right after this H2 section. */
   after?: number;
+  /** Analytics placement prefix; blog articles use article:<slug>, landing pages pass their own. */
+  source?: string;
 }
-const { card, slug, after = 3 } = Astro.props;
+const { card, slug, after = 3, source = `article:${slug}` } = Astro.props;
 const { copy, home } = useCopy(Astro.url);
 const t = copy.blog.gameCard;
 const letters = ["A", "B", "C", "D"];
@@ -45,7 +47,7 @@ const letters = ["A", "B", "C", "D"];
       <div class="gc-answers" role="group" aria-label={card.question}>
         {
           card.answers.map((a, i) => (
-            <button type="button" data-gc-answer data-correct={i === card.correct ? "" : undefined} data-source={`article:${slug}`}>
+            <button type="button" data-gc-answer data-correct={i === card.correct ? "" : undefined} data-source={source}>
               <b aria-hidden="true">{letters[i]}</b>
               {a}
             </button>
@@ -57,10 +59,10 @@ const letters = ["A", "B", "C", "D"];
   <div class="gc-foot">
     <p class="gc-tagline">{t.tagline} <span>{t.taglineAccent}</span></p>
     <div class="gc-actions">
-      <a class="gc-demo" href={`${home}#demo`} data-open-demo data-source={`article:${slug}:card`}>
+      <a class="gc-demo" href={`${home}#demo`} data-open-demo data-source={`${source}:card`}>
         <span class="gc-play-ico" aria-hidden="true">▶</span>{t.demo}
       </a>
-      <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`article:${slug}:card`}>
+      <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`${source}:card`}>
         <span class="dot" aria-hidden="true"></span>{t.create} <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>

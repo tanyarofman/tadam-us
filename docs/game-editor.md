@@ -17,9 +17,10 @@ The order ID is also the customer-facing game ID. The initial registration retur
 one private URL, `/game/TD-...#<owner key>`, whose page contains:
 
 - `/host/TD-...#<separate host key>`
-- `/play/TD-...`
 - `/editor/TD-...#<owner key>`
 
+The delivery page has only Host Game and Edit Game. Guests join using the QR code
+on the host screen; the public `/play/TD-...` route remains available.
 Only the participant URL should be shared with guests. Host/editor access requires
 private keys; knowing the game/order ID does not reveal the script or answers.
 The new host/play routes embed the existing game, preserving its player behavior.

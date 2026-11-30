@@ -1,6 +1,6 @@
 // Usage: node tools/brand/blog-host-stage.mjs public/people/host-santa.webp public/blog-hosts/santa.webp [right-side darkening 0..1]
 // Build a 16:9 studio frame from a portrait with a plain gradient background:
-// a blurred, stretched copy of the portrait fills the frame, the sharp portrait sits at ~32% with feathered sides.
+// the clean top strip of the portrait is stretched over the frame, the sharp portrait sits at ~32% with feathered sides.
 import { createRequire } from "node:module"; const sharp = createRequire(import.meta.url)("sharp");
 const [,, src, out] = process.argv;
 const W = 1280, H = 720;

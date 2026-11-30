@@ -27,7 +27,7 @@ const t = copy.blog.gameCard;
 const letters = ["A", "B", "C", "D"];
 ---
 
-<aside class="game-card" data-game-card aria-label={t.aria}>
+<aside class="game-card" data-game-card data-host={card.host} aria-label={t.aria}>
   <div class="gc-screen">
     <div class="gc-tv" style={`background-image:url(/blog-hosts/${card.host}.webp)`}>
       <div class="gc-top">
@@ -175,6 +175,10 @@ const letters = ["A", "B", "C", "D"];
     line-height: 1.15;
     color: var(--game-yellow);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  /* the superhero's stage is yellow: the question goes white there */
+  .game-card[data-host="superhero"] .gc-q {
+    color: #fff;
   }
   .gc-answers {
     display: grid;

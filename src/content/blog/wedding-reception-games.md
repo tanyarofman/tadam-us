@@ -6,6 +6,17 @@ targetKeyword: "wedding reception games"
 answer: "The best wedding reception games are short, involve the whole room and are about the couple: the shoe game, a trivia round about how they met, or table games guests can play between courses. Plan one main game of about 10 minutes, after dinner and before the dancing, and leave a few table games for the quiet moments. Below are 20 ideas, with when to play each one."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "lian"
+  subject: "the couple"
+  question: "Where did Nick propose to Ella?"
+  answers:
+    - "On a hike"
+    - "At a concert"
+    - "At home"
+    - "On a boat"
+  correct: 0
+  bubble: "Only their people know that one!"
 faq:
   - q: "Are wedding reception games cheesy?"
     a: "Only when they drag on or have nothing to do with the couple. A short game about their story, played by the whole room, feels personal and gets even reluctant guests laughing."

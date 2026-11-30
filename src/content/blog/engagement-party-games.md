@@ -6,6 +6,17 @@ targetKeyword: "engagement party games"
 answer: "Engagement party games should be light and help two groups of people meet: a trivia round about how the couple met, a who-knows-them-best quiz, find-the-guest bingo or a wedding guessing game. Plan one main game of about 15 minutes and one or two activities guests join at their own pace. Below are 20 games, with players, time and supplies for each."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "football"
+  subject: "the couple"
+  question: "How long did Dan hide the ring?"
+  answers:
+    - "One day"
+    - "Two weeks"
+    - "Three months"
+    - "A whole year"
+  correct: 2
+  bubble: "Even she didn't know that!"
 faq:
   - q: "Who hosts the engagement party?"
     a: "Traditionally the bride's parents, but today it's often the couple themselves, the other set of parents, both families together or close friends. Some couples have more than one, for example one in each hometown."

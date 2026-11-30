@@ -6,6 +6,17 @@ targetKeyword: "couples shower games"
 answer: "The best couples shower games put both partners in the spotlight: a game where each answers questions about the other, a trivia round about how they met, or a who-said-it round with guests' advice. Plan two or three games in a shower of about three hours, and mix team games with quieter activities. Below are 25 ideas, with players, time and supplies for each."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "ido"
+  subject: "the couple"
+  question: "Who said I love you first?"
+  answers:
+    - "Emily"
+    - "Jake"
+    - "Both at once"
+    - "Neither yet"
+  correct: 0
+  bubble: "Only their people know that one!"
 faq:
   - q: "Who hosts a couples shower?"
     a: "Usually a friend, a member of the wedding party or a relative, often two people together, one from each side. It's best not hosted by the couple themselves, because a shower is a gift-giving event."

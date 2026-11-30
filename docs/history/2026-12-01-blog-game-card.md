@@ -19,4 +19,5 @@
 - Request indexing for the two pages above.
 - Part 2: rewrite the Tadam paragraph of the five articles into a real section (show Tanya the headings first).
 - Done in the same PR (Tanya approved): second batch of six cards, 60th birthday (Ethan), how well do you know me (Nora), Hanukkah games (Ethan, blue stage), 30th birthday (Ray), 50th anniversary (Lily), Christmas trivia (Goldie). Keep questions free of hyphens and abbreviations like "a.m.": they break across lines on the screen.
-- Next batch after these: choose from Search Console once the cards have a week or two of data.
+- Tanya: don't merge until every article has its own card with varied hosts; she will review the whole PR and then decide the next changes (some articles are very long, so the card comes late; she wants to think about placement). Done: cards for the remaining 34 articles. Every published article already had its Pinterest image and Save box.
+- New hosts for variety: Santa (Christmas articles), the superhero (family and kids) and the older woman (milestone birthdays, bridal trivia, Mr and Mrs, rehearsal dinner). Their 16:9 frames are composites of the homepage portraits (`tools/brand/blog-host-stage.mjs`), not new art. On the superhero's yellow stage the question text is white.

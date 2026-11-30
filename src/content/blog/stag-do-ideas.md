@@ -6,6 +6,17 @@ targetKeyword: "stag do ideas"
 answer: "The best stag do ideas suit the groom, not the stereotype: an activity in the day, a good meal and a night out or a night in with his closest mates. Pick one main activity, one meal and one moment about the groom, like a quiz on how well the lads know him. Below are 25 stag do ideas, with a budget band and group size for each."
 date: 2026-11-28
 category: "Weddings and events"
+gameCard:
+  host: "football"
+  subject: "the groom"
+  question: "What did Tom do on his first holiday without his parents?"
+  answers:
+    - "Lost his passport"
+    - "Got a tattoo"
+    - "Missed the flight"
+    - "Fell in a lake"
+  correct: 0
+  bubble: "Only the lads knew that one!"
 faq:
   - q: "When should a stag do be?"
     a: "Usually one to three months before the wedding. That leaves time to recover, and it avoids the final weeks, when the groom is busy with suppliers and seating plans."

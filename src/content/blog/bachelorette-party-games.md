@@ -7,6 +7,17 @@ answer: "The bachelorette party games people enjoy most are about the bride: \"W
 date: 2026-11-22
 updated: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "noa"
+  subject: "the bride"
+  question: "What did Ashley and Ben do on their first date?"
+  answers:
+    - "Went bowling"
+    - "Got lost hiking"
+    - "Saw a movie"
+    - "Ate tacos"
+  correct: 1
+  bubble: "Only the bridesmaids knew that!"
 faq:
   - q: "How many games should you plan for a bachelorette party?"
     a: "Two or three games are enough for an evening, and one is fine for a weekend packed with activities. Keep each game under 20 minutes so there's time to eat, talk and go out."

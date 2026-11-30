@@ -6,6 +6,17 @@ targetKeyword: "80th birthday party ideas"
 answer: "A great 80th birthday party is comfortable, unhurried and full of the people and stories from eight decades. Choose a daytime format close to home, with good seating and clear sound, then add one personal moment, like letters from family, a slideshow or a trivia game about their life. Below are 25 ideas, with the energy level of each and whether it works for guests with limited mobility."
 date: 2026-11-28
 category: "Birthdays"
+gameCard:
+  host: "ido"
+  subject: "the birthday person"
+  question: "Where did Grandpa Walt meet Grandma Rose?"
+  answers:
+    - "At a dance"
+    - "On a train"
+    - "At church"
+    - "At a diner"
+  correct: 1
+  bubble: "Eighty years of stories. Who knew?"
 faq:
   - q: "Should an 80th birthday party be a surprise?"
     a: "Usually not. A surprise can be overwhelming at 80, and knowing ahead lets them rest beforehand, dress for the day and look forward to seeing old friends."

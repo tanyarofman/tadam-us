@@ -6,6 +6,17 @@ targetKeyword: "team trivia"
 answer: "Team trivia at work is a quiz in which small teams of coworkers answer questions together and a quizmaster keeps score. Split people into teams of four to six, run three or four short rounds, and keep it to 30 to 45 minutes. Below are the steps, a round plan and 40 questions with answers, including a round about the team itself."
 date: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "ido"
+  subject: "your team"
+  question: "Who sent the famous reply all email?"
+  answers:
+    - "Paul"
+    - "Fatima"
+    - "Derek"
+    - "Ellen"
+  correct: 2
+  bubble: "Only this team knows that one!"
 faq:
   - q: "How long should team trivia last at work?"
     a: "Thirty to 45 minutes is enough for three or four rounds and a scoreboard. A 10-minute round of 10 questions also works on its own at the start of a meeting."

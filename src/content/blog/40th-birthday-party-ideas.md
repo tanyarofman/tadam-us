@@ -6,6 +6,17 @@ targetKeyword: "40th birthday party ideas"
 answer: "A great 40th birthday party is built around the person turning 40: their friends from every stage of life, their favorite food and music, and a moment that tells their story. Choose a format first (a dinner at home, a night out or a weekend away), then one theme and one game. Below are 30 ideas, with the guest count and planning effort for each."
 date: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "lian"
+  subject: "the birthday person"
+  question: "What did Mike name his very first car?"
+  answers:
+    - "Betsy"
+    - "The Tank"
+    - "Rocket"
+    - "Big Blue"
+  correct: 1
+  bubble: "Only Mike's people know that one!"
 faq:
   - q: "When should invitations go out for a 40th birthday party?"
     a: "About four weeks ahead for a casual party, and six weeks for a formal party or one that guests travel to. For a weekend away, send a save-the-date two to three months ahead."

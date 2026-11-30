@@ -6,6 +6,17 @@ targetKeyword: "50th birthday party ideas"
 answer: "For a 50th, most people choose a dinner or party with family and friends from every stage of life, a trip, or both. The best 50th parties look back: photos from five decades, music from the years they grew up in and a game or toasts built from their stories. Below are 30 ideas, decade themes, what to bring and what to say."
 date: 2026-11-24
 category: "Birthdays"
+gameCard:
+  host: "older-woman"
+  subject: "the birthday person"
+  question: "Where did Karen spend her 21st birthday?"
+  answers:
+    - "In Las Vegas"
+    - "On a cruise"
+    - "At a ballgame"
+    - "In a tent"
+  correct: 3
+  bubble: "Fifty years of stories. Who knew?"
 faq:
   - q: "Should a 50th birthday party be a surprise?"
     a: "Only if you're sure the birthday person enjoys surprises. Many people want a say in a milestone party, so a semi-surprise works well: they know about the party, but not about the guests flying in or the game."

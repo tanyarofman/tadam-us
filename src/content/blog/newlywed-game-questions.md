@@ -6,6 +6,17 @@ targetKeyword: "newlywed game questions"
 answer: "The best newlywed game questions have one clear answer that both partners should know, like who said \"I love you\" first or what the other one orders at a restaurant. Ask 15 to 20 of them, about 10 to 15 minutes, and mix questions about the couple's story with a few funny ones. Below are 100 ready-made questions, sorted for a family crowd, a bridal shower and an anniversary."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "lian"
+  subject: "the couple"
+  question: "Who fell asleep first on the honeymoon flight?"
+  answers:
+    - "Rachel"
+    - "Marcus"
+    - "Both of them"
+    - "Neither"
+  correct: 0
+  bubble: "Only the couple's people knew!"
 faq:
   - q: "Can engaged couples play the newlywed game?"
     a: "Yes. Most couples play it before the wedding, at the bridal shower, the couples shower or the rehearsal dinner, so the game works the same for engaged couples. Just swap questions about married life for questions about the engagement."

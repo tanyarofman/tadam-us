@@ -7,6 +7,17 @@ answer: "The best New Year's Eve games use the year everyone just lived through:
 date: 2026-11-22
 updated: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "football"
+  subject: "your family"
+  question: "What was Dad's resolution five years running?"
+  answers:
+    - "Learn Spanish"
+    - "Run a 5K"
+    - "Fix the fence"
+    - "Eat less cake"
+  correct: 2
+  bubble: "Only this family knows that one!"
 faq:
   - q: "When is New Year's Eve 2026?"
     a: "New Year's Eve 2026 is on Thursday, December 31. At midnight, 2027 begins."

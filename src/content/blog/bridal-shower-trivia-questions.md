@@ -6,6 +6,17 @@ targetKeyword: "bridal shower trivia questions"
 answer: "In \"Who knows the bride best?\" the host asks trivia questions about the bride, every guest writes or taps an answer, and the bride reveals the right one. Use 15 to 25 questions, collect the answers from the bride or her partner a week ahead, and mix questions about her with questions about the couple and a few funny ones. Below are 75 ready-made questions."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "older-woman"
+  subject: "the bride"
+  question: "What is Sarah's guilty pleasure TV?"
+  answers:
+    - "Cooking shows"
+    - "Dating shows"
+    - "True crime"
+    - "Old sitcoms"
+  correct: 1
+  bubble: "Who knows the bride best? You?"
 faq:
   - q: "How many bridal shower trivia questions should you ask?"
     a: "15 to 25 questions, about 20 minutes. Fewer than 15 doesn't separate the winners, and more than 25 starts to compete with the meal and the gifts."

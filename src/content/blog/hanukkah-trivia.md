@@ -7,6 +7,17 @@ answer: "Good Hanukkah trivia mixes questions about the holiday (how many candle
 date: 2026-11-16
 updated: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "cartoon"
+  subject: "your family"
+  question: "Who spun the dreidel off the table last year?"
+  answers:
+    - "Cousin Sam"
+    - "Aunt Ruth"
+    - "Grandpa Max"
+    - "Little Lily"
+  correct: 0
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How many questions do you need for Hanukkah trivia?"
     a: "Between 15 and 25 questions, which takes about 15 minutes. Mix about half holiday questions with half questions about the family."

@@ -6,6 +6,17 @@ targetKeyword: "rehearsal dinner ideas"
 answer: "A good rehearsal dinner is relaxed and personal: a meal the couple loves, toasts from the people closest to them, and one activity that tells their story. Choose a format that fits the guest list (a backyard barbecue, a private room or a family-style dinner), then add one activity, like a slideshow or a game about the couple. Below are 25 ideas, with the vibe, guest count and effort for each."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "older-woman"
+  subject: "the couple"
+  question: "What did Liam's mom catch him doing at age 12?"
+  answers:
+    - "Driving the car"
+    - "Eating the cake"
+    - "Writing poems"
+    - "Dyeing his hair"
+  correct: 2
+  bubble: "Moms always know!"
 faq:
   - q: "Are you supposed to bring a gift to a rehearsal dinner?"
     a: "Guests don't need to, since they'll give a wedding gift. The couple often uses the dinner to thank the wedding party and their parents with small gifts."

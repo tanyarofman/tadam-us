@@ -6,6 +6,17 @@ targetKeyword: "galentines party ideas"
 answer: "A Galentine's party is a get-together for women to celebrate their friendships, traditionally on February 13. The best ones are simple: a brunch or a night in, good food, a craft or a game, and a moment to tell your friends what they mean to you. Below are 25 ideas, sorted by vibe and effort."
 date: 2026-11-28
 category: "Holidays and family"
+gameCard:
+  host: "noa"
+  subject: "your friends"
+  question: "Who cries at the end of every rom com?"
+  answers:
+    - "Mia"
+    - "Chloe"
+    - "Ava"
+    - "All of us"
+  correct: 3
+  bubble: "Your girls knew that one!"
 faq:
   - q: "Who do you invite to a Galentine's party?"
     a: "Invite the women whose friendship you want to celebrate: best friends, sisters, coworkers you're close to, and the friend you've been meaning to see. Six to twelve guests is a comfortable size for a home party."

@@ -7,6 +7,17 @@ answer: "A good icebreaker question for work is easy to answer in under a minute
 date: 2026-11-22
 updated: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "ido"
+  subject: "your team"
+  question: "Who on the team can juggle?"
+  answers:
+    - "Maria"
+    - "Tom"
+    - "Ken"
+    - "Leah"
+  correct: 2
+  bubble: "Only this team knows that one!"
 faq:
   - q: "How long should an icebreaker take?"
     a: "Five to ten minutes at the start of a meeting is enough. With more than ten people, ask one question and give each person 30 seconds, or split into small groups."

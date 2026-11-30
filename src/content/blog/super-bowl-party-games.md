@@ -6,6 +6,17 @@ targetKeyword: "super bowl party games"
 answer: "The best Super Bowl party games work for fans and non-fans at once: football squares played for snacks, commercial bingo, a prediction sheet filled in before kickoff and a short football trivia round at halftime. Plan one game for each stage of the night, keep bets to bragging rights, and give the non-fans a game of their own. Below are 20 games and 20 trivia questions."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "football"
+  subject: "your crew"
+  question: "What did Uncle Rick do when his team lost?"
+  answers:
+    - "Cried"
+    - "Shaved his head"
+    - "Left the party"
+    - "Ate all the wings"
+  correct: 3
+  bubble: "Only this crew knows that one!"
 faq:
   - q: "What do you bring to a Super Bowl party?"
     a: "A dish to share, like wings, dip or a dessert, and something to drink. Ask the host if they need a game supply too, like printed bingo cards or a prize for the winner."

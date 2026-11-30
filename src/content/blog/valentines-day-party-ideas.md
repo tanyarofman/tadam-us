@@ -6,6 +6,17 @@ targetKeyword: "valentine's day party ideas"
 answer: "A good Valentine's Day party for adults mixes couples and singles, keeps the food easy to share and has one game everyone can play. Pick a format (a dinner party, a games night or an anti-Valentine's party), one theme, and one moment that's about the people in the room. Below are 25 ideas, with who each one suits and how much prep it takes."
 date: 2026-11-28
 category: "Holidays and family"
+gameCard:
+  host: "noa"
+  subject: "your people"
+  question: "Where did Kate and Leo have their first kiss?"
+  answers:
+    - "On a Ferris wheel"
+    - "At a bus stop"
+    - "In the rain"
+    - "At prom"
+  correct: 2
+  bubble: "Only their people know that one!"
 faq:
   - q: "When should you have a Valentine's Day party?"
     a: "The weekend before February 14 works best, because many couples keep the day itself for a dinner for two. In 2027, Valentine's Day falls on a Sunday, so Saturday the 13th or Friday the 12th are good choices."

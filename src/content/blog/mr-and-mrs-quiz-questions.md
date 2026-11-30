@@ -6,6 +6,17 @@ targetKeyword: "mr and mrs quiz questions"
 answer: "The best Mr and Mrs quiz questions have one clear answer the couple should both know, like who said \"I love you\" first or what the other one orders at the chippy. Ask 15 to 20, which takes about 15 minutes, and mix questions about the couple's story with funny \"who is most likely to\" ones. At a hen do, film the groom's answers in advance and let the bride guess."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "older-woman"
+  subject: "the couple"
+  question: "What does Lucy always order at the chippy?"
+  answers:
+    - "Fish and chips"
+    - "Battered sausage"
+    - "Chips and gravy"
+    - "A pie"
+  correct: 2
+  bubble: "Only the bride's mates knew that!"
 faq:
   - q: "Is Mr and Mrs the same as the newlywed game?"
     a: "Yes, it's the same game with a British name. In the US it's called the newlywed game, and in the UK and Ireland it's Mr and Mrs, after a long-running TV game show."

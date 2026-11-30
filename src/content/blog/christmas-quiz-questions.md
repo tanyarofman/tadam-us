@@ -6,6 +6,17 @@ targetKeyword: "christmas quiz questions"
 answer: "A good Christmas quiz has five or six rounds of 10 to 15 questions: British traditions, Christmas food, a funny round, a hard round, a numbers round and an easy round for the children. Play in teams after Christmas dinner, read each answer straight after the round, and keep the whole quiz under an hour. Below are 100 questions with answers, sorted into rounds."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "santa"
+  subject: "your family"
+  question: "What does Nan always hide in the Christmas pudding?"
+  answers:
+    - "A coin"
+    - "A ring"
+    - "A button"
+    - "A sprout"
+  correct: 0
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How many questions should a Christmas quiz have?"
     a: "Around 50 to 60 is plenty for a family quiz: five or six rounds of 10. Keep the rest of the 100 for next year, or for a second quiz on Boxing Day."

@@ -31,8 +31,8 @@ const article = <C extends [string, ...string[]]>(categories: C) =>
      */
     gameCard: z
       .object({
-        /** A studio frame in public/blog-hosts/ (the same hosts as the /create flow). */
-        host: z.enum(["ido", "noa", "lian", "football", "cartoon"]),
+        /** A 16:9 studio frame in public/blog-hosts/: the /create hosts, plus santa, superhero and older-woman from the homepage cast. */
+        host: z.enum(["ido", "noa", "lian", "football", "cartoon", "santa", "superhero", "older-woman"]),
         /** Who the party is about, used in the end box: "Make the party about <subject>". */
         subject: z.string(),
         question: z.string().max(70),

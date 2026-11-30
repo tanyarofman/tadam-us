@@ -6,6 +6,17 @@ targetKeyword: "bridal shower games"
 answer: "Two or three games are plenty for a bridal shower that runs about three hours. The games guests enjoy most are about the bride herself, like \"How well do you know the bride\" or \"What did the groom say\", plus one easy game everyone can join, like bridal bingo. Below are 25 games sorted by group size and style, with the time and supplies each one needs."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "lian"
+  subject: "the bride"
+  question: "Where did Megan and Tom get engaged?"
+  answers:
+    - "On a beach"
+    - "At a ballpark"
+    - "In Paris"
+    - "At home"
+  correct: 1
+  bubble: "Only her people know that one!"
 faq:
   - q: "Who plans the bridal shower games?"
     a: "The host plans them, usually the maid of honor, the bridesmaids or a mother of the couple. Check the plan with the bride, or with someone close to her if the shower is a surprise, so no game makes her uncomfortable."

@@ -6,6 +6,17 @@ targetKeyword: "pub quiz questions"
 answer: "Good pub quiz questions have one clear answer that most teams half know, so the room argues over them before writing anything down. A classic quiz has six to eight rounds of ten questions each: general knowledge, music, film and TV, sport, geography, food and drink and history. Below are 100 checked questions and answers in ten rounds, plus how to host your own."
 date: 2026-11-28
 category: "Trivia"
+gameCard:
+  host: "ido"
+  subject: "the guest of honour"
+  question: "What did Gary get banned from at the local?"
+  answers:
+    - "The quiz"
+    - "Karaoke"
+    - "The darts board"
+    - "The fruit machine"
+  correct: 0
+  bubble: "No quiz book knows that one!"
 faq:
   - q: "How long does a pub quiz take?"
     a: "Around two hours for 60 to 80 questions, including marking and a break. Allow about 10 minutes a round, plus time to swap and mark the answer sheets."

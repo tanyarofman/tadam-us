@@ -6,6 +6,17 @@ targetKeyword: "baby shower games"
 answer: "The best baby shower games are quick, involve every guest and are about the parents-to-be: a which-parent quiz, baby photo match, guess the baby food or bingo while gifts are opened. Plan two or three games in a shower of two to three hours, and mix one active game with quieter ones guests can play from their seats. Below are 30 games, with players, time and supplies for each."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "superhero"
+  subject: "the parents-to-be"
+  question: "What was Jess's first word as a baby?"
+  answers:
+    - "Mama"
+    - "Cookie"
+    - "Dog"
+    - "No"
+  correct: 1
+  bubble: "Her mom knew. Did you?"
 faq:
   - q: "Who usually hosts a baby shower?"
     a: "Traditionally a close friend or relative of the parents-to-be, often several of them together. Today almost anyone close to the family can host, and coworkers often throw a second, smaller shower at work."

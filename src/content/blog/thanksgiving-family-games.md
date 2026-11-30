@@ -6,6 +6,17 @@ targetKeyword: "thanksgiving family games"
 answer: "The best Thanksgiving family games fit the rhythm of the day: active games for kids before dinner, gratitude and question games at the table, and a team game, a pie taste test or a trivia round after dinner. Choose games every age can play, mix generations on each team, and keep prizes to leftovers and bragging rights. Below are 25 games and 12 trivia questions."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "lian"
+  subject: "your family"
+  question: "Who burned the turkey in 2019?"
+  answers:
+    - "Mom"
+    - "Uncle Pete"
+    - "Grandma"
+    - "Cousin Jen"
+  correct: 1
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How do you make Thanksgiving fun for a small family?"
     a: "Pick games that work with three or four players, like the gratitude ABC, a blind pie taste test, a question jar and a family photo guessing game. A small table makes it easier for everyone to talk."

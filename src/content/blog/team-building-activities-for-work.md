@@ -7,6 +7,17 @@ answer: "The best team building activities for work are short, optional and abou
 date: 2026-11-16
 updated: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "cartoon"
+  subject: "your team"
+  question: "Who on the team has climbed a real volcano?"
+  answers:
+    - "Sam from design"
+    - "Jo from legal"
+    - "Raj from sales"
+    - "Kim from HR"
+  correct: 2
+  bubble: "Only this team knows that one!"
 faq:
   - q: "How long should a team building activity last?"
     a: "Five to 15 minutes is enough inside a regular meeting. A dedicated session works well at 60 to 90 minutes, and a full day out only makes sense once or twice a year."

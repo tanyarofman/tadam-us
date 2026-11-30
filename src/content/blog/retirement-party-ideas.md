@@ -6,6 +6,17 @@ targetKeyword: "retirement party ideas"
 answer: "A good retirement party celebrates a career and the person behind it: their stories, the people they worked with and what comes next. Choose a format (an office lunch, a dinner out or a backyard party with family), then add speeches, a slideshow and one game about the retiree's years at work. Below are 25 ideas, with where they work, the guest count and the planning effort."
 date: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "football"
+  subject: "the retiree"
+  question: "What did Bob bring to every office potluck?"
+  answers:
+    - "Chili"
+    - "Deviled eggs"
+    - "Brownies"
+    - "Nothing"
+  correct: 3
+  bubble: "Thirty years and the team knew!"
 faq:
   - q: "How long should a retirement party be?"
     a: "An office party usually runs one to two hours, often over lunch or at the end of the day. A dinner or a party at home can run three to four hours."

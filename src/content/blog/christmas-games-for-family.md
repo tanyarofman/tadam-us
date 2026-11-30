@@ -6,6 +6,17 @@ targetKeyword: "christmas games for family"
 answer: "The best Christmas games for family mix ages and need almost no supplies: a white elephant gift swap, a gift-wrap relay in oven mitts, carol charades, candy cane and cup challenges, and a trivia round about the family itself. Pick one game with gifts, one active game for the kids and one that gets the adults talking. Below are 25 games with ages and supplies."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "santa"
+  subject: "your family"
+  question: "Who always opens a present early?"
+  answers:
+    - "Cousin Noah"
+    - "Aunt Pam"
+    - "Grandpa Lou"
+    - "The dog"
+  correct: 3
+  bubble: "Santa saw that!"
 faq:
   - q: "What games can the whole family play at Christmas?"
     a: "Carol charades, the 5 second Christmas game, the cup tower and a white elephant swap work from age 6 to 90. Pair younger kids with an adult so nobody plays alone."

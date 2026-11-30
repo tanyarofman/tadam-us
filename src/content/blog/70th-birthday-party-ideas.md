@@ -6,6 +6,17 @@ targetKeyword: "70th birthday party ideas"
 answer: "A great 70th birthday party celebrates seven decades of a life: family, old friends, the music of their youth and a moment that tells their story. Choose a format the birthday person will enjoy, from a family lunch to a party for everyone they know, then add one theme and one personal moment, like toasts or a game. Below are 25 ideas, plus themes by the decade they grew up in."
 date: 2026-11-28
 category: "Birthdays"
+gameCard:
+  host: "older-woman"
+  subject: "the birthday person"
+  question: "What did Grandma Jean do before she retired?"
+  answers:
+    - "Teacher"
+    - "Nurse"
+    - "Pilot"
+    - "Baker"
+  correct: 2
+  bubble: "Seventy years of surprises!"
 faq:
   - q: "Should a 70th birthday party be a surprise?"
     a: "Only if you know they love surprises, so ask their partner or closest friend first. Many people turning 70 prefer to know, so they can invite old friends and dress for the occasion."

@@ -6,6 +6,17 @@ targetKeyword: "wedding shoe game questions"
 answer: "In the wedding shoe game, the couple sits back to back, each holding one of their own shoes and one of their partner's, and raises the shoe of whoever the answer is. Ask 15 to 20 questions, about 10 minutes, keep them clean when family is in the room, and end with a sweet question like \"Who fell in love first?\". Below are 60 ready-made questions and a short script for the MC."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "cartoon"
+  subject: "the couple"
+  question: "Who is more likely to get lost on the way?"
+  answers:
+    - "Hannah"
+    - "Josh"
+    - "Both of them"
+    - "Neither"
+  correct: 0
+  bubble: "The couple agreed on that one!"
 faq:
   - q: "Can you play the shoe game at a bridal shower?"
     a: "Yes. At a shower the bride often plays alone and raises her shoe or her partner's, while the partner's answers are recorded in advance. It also works at a couples shower, with both partners there."

@@ -6,6 +6,17 @@ targetKeyword: "family reunion games"
 answer: "The best family reunion games mix generations: a family trivia game, a relay race, a photo guessing game and lawn games like cornhole. Split everyone into teams that mix branches of the family, and plan games for the cooler part of the day. Below are 30 family reunion games, indoors and out, plus activities and prize ideas."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "cartoon"
+  subject: "your family"
+  question: "Who once drove four hours to the wrong reunion?"
+  answers:
+    - "Uncle Joe"
+    - "Aunt Lisa"
+    - "Cousin Ben"
+    - "Grandma"
+  correct: 0
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How do you split a family reunion into teams?"
     a: "Mix the branches of the family, so cousins who rarely meet end up on the same team. Color-coded name tags or T-shirts make the teams easy to spot."

@@ -6,6 +6,17 @@ targetKeyword: "family trivia questions"
 answer: "Good family trivia mixes easy questions for kids, harder ones for adults and a round about the family itself. Play in teams that mix ages, read each question twice and keep score on paper or a screen. Below are 100 family trivia questions with answers, in rounds for kids, adults, all ages, funny facts, sports and your own family."
 date: 2026-11-24
 category: "Trivia"
+gameCard:
+  host: "superhero"
+  subject: "your family"
+  question: "Who in the family is scared of birds?"
+  answers:
+    - "Dad"
+    - "Mom"
+    - "Grandpa"
+    - "Little Zoe"
+  correct: 0
+  bubble: "Only this family knows that one!"
 faq:
   - q: "How many questions do you need for a family trivia night?"
     a: "Thirty to 50 questions fill about an hour, in rounds of 10. For a short game after dinner, one or two rounds are enough."

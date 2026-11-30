@@ -7,6 +7,17 @@ answer: "The best office Christmas party games need no talent and no stage: Whit
 date: 2026-11-16
 updated: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "santa"
+  subject: "your team"
+  question: "Who wore a reindeer sweater to a client call?"
+  answers:
+    - "Greg from sales"
+    - "Nina from finance"
+    - "Omar from IT"
+    - "The boss"
+  correct: 3
+  bubble: "Only this team knows that one!"
 faq:
   - q: "How do you play White Elephant at an office party?"
     a: "Everyone brings one wrapped gift within a set spending limit and draws a number. In order, each person either opens a new gift or steals one already opened, and a gift can be stolen only three times."

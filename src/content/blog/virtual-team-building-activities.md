@@ -6,6 +6,17 @@ targetKeyword: "virtual team building activities"
 answer: "The virtual team building activities that work best are short, optional and easy to join from any laptop: a 5-minute question round, a show-and-tell, team trivia in breakout rooms or a shared online game. Below are 25 activities for Zoom and Microsoft Teams, with time and group size, and how to choose one for a remote or hybrid team."
 date: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "superhero"
+  subject: "your team"
+  question: "Whose cat walks across the keyboard on every call?"
+  answers:
+    - "Anna's"
+    - "Ben's"
+    - "Carlos's"
+    - "Dee's"
+  correct: 2
+  bubble: "Only this team knows that one!"
 faq:
   - q: "How long should a virtual team building activity be?"
     a: "Five to 15 minutes at the start of a regular call works best. A dedicated session can run 30 to 60 minutes, but screen fatigue sets in fast, so shorter is usually better."

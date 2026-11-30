@@ -40,7 +40,7 @@ test('legacy manually emailed game is not sent again',async()=>{
 });
 test('ready template escapes title, carries one private link and server send records provider ID',async()=>{
   const record={gameId:id,package:'vip',email:'buyer@example.com',title:'<b>Alex</b>',deliveryLink:`https://tadamevents.com/game/${id}#${token}`,idempotencyKey:'ready-test'};
-  const message=readyEmailBody(record,{});assert.match(message.html,/&lt;b&gt;Alex/);assert.doesNotMatch(message.html,/<b>Alex/);assert.equal(message.html.split(`href="${record.deliveryLink}"`).length-1,1);assert.match(message.text,/QR code/);assert.match(message.html,/VIP/);assert.match(message.html,/font-family:'Almoni'/);assert.match(message.html,/class="card"/);
+  const message=readyEmailBody(record,{});assert.match(message.html,/&lt;b&gt;Alex/);assert.doesNotMatch(message.html,/<b>Alex/);assert.equal(message.html.split(`href="${record.deliveryLink}"`).length-1,1);assert.match(message.text,/QR code/);assert.equal((message.html.match(/href=/g)||[]).length,1);
   const original=globalThis.fetch;try{
     globalThis.fetch=async(url,options)=>{assert.equal(url,'https://api.resend.com/emails');assert.equal(options.headers['Idempotency-Key'],'ready-test');assert.deepEqual(JSON.parse(options.body),message);return Response.json({id:'provider-123'});};
     assert.deepEqual(await sendReadyEmail({...record,message},{RESEND_API_KEY:'test'}),{ok:true,id:'provider-123',status:200});

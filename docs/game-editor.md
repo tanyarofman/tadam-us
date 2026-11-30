@@ -43,8 +43,9 @@ repeat sends. Retry the identical request after a transient error; an uncertain
 attempt older than 23 hours requires checking Resend before proceeding. Neither
 publication nor opening a customer page triggers this endpoint.
 
-Ready emails share the payment-confirmation layout, typography, details panel,
-numbered steps and yellow button. If the owner explicitly requests another email,
+Ready emails use the owner's preferred original design: a white card, simple
+Arial typography, an inline yellow game button and concise host/editor instructions.
+The payment-confirmation design is separate. If the owner explicitly requests another email,
 add a unique, stable `resendId` (8–64 lowercase letters, digits or hyphens) and a
 `resendReason` to the same admin request. Reuse that ID on retries. Each resend
 keeps its own receipt and the original email's receipt; a template change alone

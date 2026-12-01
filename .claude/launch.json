@@ -26,6 +26,12 @@
       "port": 4322
     },
     {
+      "name": "mockups",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4330", "--bind", "127.0.0.1"],
+      "port": 4330
+    },
+    {
       "name": "tadam-netlify",
       "runtimeExecutable": "sh",
       "runtimeArgs": [

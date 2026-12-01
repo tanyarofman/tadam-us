@@ -6,6 +6,18 @@ targetKeyword: "pub quiz questions"
 answer: "Good pub quiz questions have one clear answer that most teams half know, so the room argues over them before writing anything down. A classic quiz has six to eight rounds of ten questions each: general knowledge, music, film and TV, sport, geography, food and drink and history. Below are 100 checked questions and answers in ten rounds, plus how to host your own."
 date: 2026-11-28
 category: "Trivia"
+gameCard:
+  host: "ido"
+  subject: "the guest of honour"
+  question: "What did Gary get banned from at the local?"
+  answers:
+    - "The quiz"
+    - "Karaoke"
+    - "The darts board"
+    - "The fruit machine"
+  correct: 0
+  bubble: "No quiz book knows that one!"
+gameCardAfter: 3
 faq:
   - q: "How long does a pub quiz take?"
     a: "Around two hours for 60 to 80 questions, including marking and a break. Allow about 10 minutes a round, plus time to swap and mark the answer sheets."
@@ -17,13 +29,13 @@ faq:
     a: "A numbers question where the closest answer wins, such as how many steps lead up to a famous landmark or the year something happened. Nobody needs to be exactly right."
 ---
 
-A pub quiz is the great British night out where you can be clever and loud at the same time. All you need is a host, a few teams, pens, answer sheets and good questions. Here are 100 pub quiz questions and answers in ten rounds, every one with an answer that won't change next year, plus how to run the night yourself.
+A pub quiz needs a host, a few teams, pens, answer sheets and good questions. Here are 100 pub quiz questions and answers in ten rounds, each with an answer that won't change next year, plus how to run the night yourself.
 
 ## What are good pub quiz questions?
 
 Good pub quiz questions have one clear answer that most teams half know, so the table has to argue it out. Mix easy, medium and hard questions in every round, and avoid anything whose answer changes over time, like current champions or record holders.
 
-A balanced quiz night looks like this:
+A balanced quiz night:
 
 | Round | Questions | Difficulty |
 |---|---|---|
@@ -187,27 +199,27 @@ Funny questions are trick questions and wordplay that make the whole room groan.
 
 Teams sit at their tables, a quizmaster reads out questions round by round, and each team writes its answers on a sheet. After every round, sheets are marked, usually one point per correct answer, and the team with the most points at the end wins.
 
-Pub quizzes have been around for decades: [Wikipedia's history of the pub quiz](https://en.wikipedia.org/wiki/Pub_quiz) traces them to a quiz mentioned in Yorkshire in 1946 and to leagues in southern England in the 1970s, set up to fill pubs on quieter nights. The basic rules have barely changed:
+[Wikipedia's history of the pub quiz](https://en.wikipedia.org/wiki/Pub_quiz) traces them to a Yorkshire quiz in 1946 and to 1970s leagues in southern England, set up to fill pubs on quiet nights. The rules have barely changed:
 
-- **No phones.** Anyone caught checking one loses the round for the team.
+- **No phones.** Get caught and your team loses the round.
 - **One answer per question.** The quizmaster's answer sheet is final.
-- **Swap and mark.** Teams swap sheets with the next table, which keeps everyone honest.
-- **Joker round.** Each team can double its points on one round it chooses in advance.
+- **Swap and mark.** Teams mark the next table's sheet, which keeps everyone honest.
+- **Joker round.** Each team doubles its points on one round, chosen in advance.
 
 ## How many questions should be in a pub quiz?
 
 Most pub quizzes have 60 to 80 questions: six to eight rounds of ten. That fills about two hours with marking and a break, which is long enough for a proper night out and short enough to finish before last orders.
 
-For a party at home, 40 questions in four rounds is plenty. For a work social or a charity night, keep the full eight rounds but add a picture round that teams can work on during the break.
+At home, 40 questions in four rounds is plenty. For a work social or charity night, keep eight rounds and add a picture round for the break.
 
 ## How do you host a pub quiz at home or at a party?
 
 Pick a quizmaster who won't play, split guests into teams of four to six, and print answer sheets with a box for the team name. Prepare the questions and answers in advance, then run one round at a time with a short marking break.
 
 1. **Write or pick the questions.** Use the rounds above, or our [100 general knowledge trivia questions](/blog/general-knowledge-trivia-questions/) for more.
-2. **Set up the teams.** Mix friends who don't know each other, so nobody's stuck with the same table.
+2. **Set up the teams.** Mix up friends so nobody's stuck with the usual table.
 3. **Plan the rounds.** Ten questions each, with a picture or music round in the middle.
-4. **Mark as you go.** Read the answers aloud after each round, and keep a running scoreboard on a whiteboard.
+4. **Mark as you go.** Read answers aloud after each round and keep a scoreboard on a whiteboard.
 5. **Prepare a tie-break.** One numbers question, closest answer wins.
 
 For December, swap a round for our [Christmas quiz questions](/blog/christmas-quiz-questions/). For colleagues, see our [team trivia for work](/blog/team-trivia-for-work/).
@@ -218,4 +230,4 @@ For December, swap a round for our [Christmas quiz questions](/blog/christmas-qu
 
 Write a round where every answer is a story about someone at the party: where the birthday person grew up, what the groom's first job was, who once got lost on a school trip. Personal questions level the field, because nobody can revise for them.
 
-That's what [Tadam!](/) is for. You type in stories and inside jokes about the people you're celebrating, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard shows who knows the guest of honour best. [Watch the demo](/#demo).
+That's what [Tadam!](/) is for. Type in stories and inside jokes about the people you're celebrating, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests scan a code and play from their phones with no app, and the leaderboard shows who knows the guest of honour best. [Watch the demo](/#demo).

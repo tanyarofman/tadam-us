@@ -6,6 +6,18 @@ targetKeyword: "virtual team building activities"
 answer: "The virtual team building activities that work best are short, optional and easy to join from any laptop: a 5-minute question round, a show-and-tell, team trivia in breakout rooms or a shared online game. Below are 25 activities for Zoom and Microsoft Teams, with time and group size, and how to choose one for a remote or hybrid team."
 date: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "superhero"
+  subject: "your team"
+  question: "Whose cat walks across the keyboard on every call?"
+  answers:
+    - "Anna's"
+    - "Ben's"
+    - "Carlos's"
+    - "Dee's"
+  correct: 2
+  bubble: "Only this team knows that one!"
+gameCardAfter: 2
 faq:
   - q: "How long should a virtual team building activity be?"
     a: "Five to 15 minutes at the start of a regular call works best. A dedicated session can run 30 to 60 minutes, but screen fatigue sets in fast, so shorter is usually better."
@@ -17,49 +29,49 @@ faq:
     a: "Yes, as far as possible. Required social time can feel like one more meeting, so keep it light, put it inside working hours and let people join in the way they're comfortable with."
 ---
 
-A remote team can work together for years without knowing who has a dog, who grew up on a farm or who bakes bread on weekends. Those small facts are what make a team feel like people instead of square video tiles. Here are 25 virtual team building activities that fit into a video call, from 5-minute warm-ups to a full trivia game.
+A remote team can work together for years without knowing who has a dog, who grew up on a farm or who bakes bread on weekends. Those small facts turn video tiles into people. Here are 25 virtual team building activities for a video call, from 5-minute warm-ups to a full trivia game.
 
 ## What are virtual team building activities, and do they work?
 
 Virtual team building activities are games, challenges and conversations that help remote coworkers get to know each other over video, chat or a shared screen. They work best when they are short, regular and optional.
 
-Many teams need them. Gallup reports that [about half of remote-capable US employees work hybrid and about a quarter work fully remote](https://www.gallup.com/401384/indicator-hybrid-work.aspx), and in the overall workforce [22.6 percent of workers teleworked in March 2026](https://www.bls.gov/opub/ted/2026/22-6-percent-of-workers-teleworked-in-march-2026.htm), according to the Bureau of Labor Statistics. Gallup has also found that [fully remote employees report more loneliness](https://www.gallup.com/workplace/645566/remote-workers-face-higher-risks-loneliness.aspx) than people who work on-site: 25 percent compared with 16 percent.
+Many teams need them. Gallup reports that [about half of remote-capable US employees work hybrid and about a quarter work fully remote](https://www.gallup.com/401384/indicator-hybrid-work.aspx), and the Bureau of Labor Statistics found that [22.6 percent of workers teleworked in March 2026](https://www.bls.gov/opub/ted/2026/22-6-percent-of-workers-teleworked-in-march-2026.htm). Gallup also found that [fully remote employees report more loneliness](https://www.gallup.com/workplace/645566/remote-workers-face-higher-risks-loneliness.aspx) than on-site workers: 25 percent compared with 16 percent.
 
 ## What is the 5-minute icebreaker activity?
 
 A 5-minute icebreaker is a quick question or game at the start of a call, where everyone answers in one sentence or in the chat. It warms up the room without taking time from the agenda.
 
 1. **One-word check-in.** Everyone describes their week in one word.
-2. **Show something on your desk.** Each person holds up one object and explains it in a sentence.
-3. **This or that.** Coffee or tea, mountains or beach, early bird or night owl. People answer in the chat.
+2. **Show something on your desk.** Hold up one object and explain it in a sentence.
+3. **This or that.** Coffee or tea, mountains or beach, early bird or night owl, answered in the chat.
 4. **Rose and thorn.** One good thing and one hard thing from the week.
-5. **Guess the view.** Everyone shares a photo of the view from their window, and the team guesses whose it is.
+5. **Guess the view.** Everyone shares a photo of their window view, and the team guesses whose it is.
 
-You'll find 100 more prompts in our [icebreaker questions for work](/blog/icebreaker-questions/), including a set made for virtual meetings.
+Our [icebreaker questions for work](/blog/icebreaker-questions/) have 100 more prompts, including a set for virtual meetings.
 
 ## What are fun virtual team building activities for Zoom?
 
 The most fun Zoom activities use the screen and breakout rooms: trivia, a scavenger hunt at home or a guessing game with photos. Small groups in breakout rooms make quieter people more likely to speak.
 
-6. **Team trivia in breakout rooms.** Each team discusses in its own room, then everyone returns for the answers. Our guide to [team trivia for work](/blog/team-trivia-for-work/) has a round plan and 40 questions.
-7. **Home scavenger hunt.** The host calls out an item ("something older than you", "something blue"), and the first person to show it on camera wins the point.
-8. **Baby photo guess.** People send baby photos ahead of time, and the team guesses who is who.
-9. **Two truths and a lie.** Each person shares three facts, and the team votes on the lie.
-10. **Virtual coffee roulette.** Random pairs meet in breakout rooms for 10 minutes with one question to start.
-11. **Draw it in 60 seconds.** Use the Zoom whiteboard. One person draws a word, the rest guess.
+6. **Team trivia in breakout rooms.** Teams discuss in their own rooms, then return for the answers. Our [team trivia for work](/blog/team-trivia-for-work/) guide has a round plan and 40 questions.
+7. **Home scavenger hunt.** The host calls out an item ("something older than you", "something blue"); first to show it on camera wins.
+8. **Baby photo guess.** People send baby photos ahead, and the team guesses who is who.
+9. **Two truths and a lie.** Each person shares three facts; the team votes on the lie.
+10. **Virtual coffee roulette.** Random pairs meet in breakout rooms for 10 minutes with one starter question.
+11. **Draw it in 60 seconds.** One person draws a word on the Zoom whiteboard, and the rest guess.
 
-The host can [split a Zoom meeting into up to 100 breakout rooms](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540), assigned automatically or by hand.
+The host can [split a Zoom meeting into up to 100 breakout rooms](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540), automatically or by hand.
 
 ## Which virtual team building activities work in Microsoft Teams?
 
 Any activity that runs on a shared screen and the chat works in Microsoft Teams: trivia, polls, show-and-tell and drawing games. Teams also has breakout rooms and a whiteboard, so most Zoom ideas carry over.
 
-12. **Poll of the day.** A silly poll in the chat ("best pizza topping") with the results discussed at the end.
-13. **Show-and-tell.** One person each week shares a hobby, a trip or a skill for five minutes.
-14. **Emoji story.** The host posts a movie plot or a team project in emojis only, and the team decodes it.
-15. **Guess the playlist.** Everyone sends one favorite song, and the team guesses who picked which.
-16. **Team photo challenge.** A weekly theme ("your lunch", "your workspace"), with photos posted in a channel.
-17. **Lightning talks.** Three people, three minutes each, on anything except work.
+12. **Poll of the day.** A silly chat poll ("best pizza topping"), results discussed at the end.
+13. **Show-and-tell.** One person a week shares a hobby, trip or skill for five minutes.
+14. **Emoji story.** The host posts a movie plot or team project in emojis; the team decodes it.
+15. **Guess the playlist.** Everyone sends a favorite song; the team guesses who picked which.
+16. **Team photo challenge.** A weekly theme ("your lunch", "your workspace"), photos posted in a channel.
+17. **Lightning talks.** Three people, three minutes each, on anything but work.
 
 To run a game, the host [presents slides or a window from the Share button](https://support.microsoft.com/en-us/office/present-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8), and players answer in the chat.
 
@@ -67,16 +79,16 @@ To run a game, the host [presents slides or a window from the Share button](http
 
 Most good virtual activities are free: questions, show-and-tell, photo games and trivia only need the video tool your team already uses. The cost is preparation time, not money.
 
-18. **Gratitude round.** Each person thanks one teammate for something specific.
-19. **Online escape puzzle.** Teams solve a set of riddles you prepare in a shared document.
+18. **Gratitude round.** Each person thanks a teammate for something specific.
+19. **Online escape puzzle.** Teams solve riddles you prepare in a shared document.
 20. **Book or podcast club.** One pick a month, discussed for 30 minutes.
 21. **Cook-along.** Everyone makes the same simple recipe on camera.
-22. **Fitness break.** Ten minutes of stretching led by a different person each week.
+22. **Fitness break.** Ten minutes of stretching, led by someone new each week.
 23. **Desk tour.** One person a week shows their workspace and one object with a story.
-24. **Wins wall.** A shared board where people post small wins, work or personal.
+24. **Wins wall.** A shared board for small wins, work or personal.
 25. **Team quiz about the team.** Questions about each other, collected in a short form beforehand.
 
-SHRM points out that [required social events often backfire](https://www.shrm.org/topics-tools/news/why-most-virtual-team-building-fails-what-hr-can-do-about), and that optional formats like coffee chats and interest groups tend to work better. For in-person ideas when the team meets, see our [team building activities for work](/blog/team-building-activities-for-work/).
+SHRM points out that [required social events often backfire](https://www.shrm.org/topics-tools/news/why-most-virtual-team-building-fails-what-hr-can-do-about), while optional coffee chats and interest groups tend to work better. When the team meets in person, see our [team building activities for work](/blog/team-building-activities-for-work/).
 
 ## How do you choose an activity for a remote or hybrid team?
 
@@ -110,13 +122,13 @@ Choose by time, group size and how people join: a quick question for a weekly ca
 | Wins wall | Weekly | Any | Shared board |
 | Team quiz | 20 to 30 | 6 to 50 | Any tool |
 
-A few rules that keep it working:
+Rules that keep it working:
 
-- **Put it inside working hours.** An activity after hours feels like overtime.
+- **Put it inside working hours.** After hours feels like overtime.
 - **Make it optional** and easy to join late or leave early.
-- **Don't require cameras.** Pick activities that also work by voice or chat.
-- **Rotate the host** so it isn't always the manager running the fun.
-- **Ask the team** every few months what they enjoy and what they would drop.
+- **Don't require cameras.** Pick activities that work by voice or chat too.
+- **Rotate the host** so the manager isn't always running the fun.
+- **Ask the team** every few months what to keep and what to drop.
 
 > **Example scenario (not a real event):** A product team of 14 spread over three time zones starts every Monday call with "Guess the view". In week three, the photo of snowy mountains turns out to be from the developer everyone assumed lived in Florida. She moved to Colorado a year ago and never mentioned it. Now the team asks for a weekly snow report.
 
@@ -124,4 +136,4 @@ A few rules that keep it working:
 
 A live trivia game about the team works in one room, on a video call or both at once, like an offsite, a holiday party or a team day with half the team at home. For a hybrid team, it puts everyone in the same game.
 
-[Tadam!](/) is for that kind of game: you type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game on the big screen. Everyone in the room scans a code and plays from their phone with no app, and the leaderboard shows who knows the team best. People outside the room join the same game: share the big screen on your Zoom, Google Meet or Microsoft Teams call, and they play from their phones like everyone else.
+[Tadam!](/) is for that kind of game: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game on the big screen. Everyone in the room plays from their phone with no app, and the leaderboard shows who knows the team best. Remote teammates join too: share the big screen on your Zoom, Google Meet or Microsoft Teams call, and they play from their phones like everyone else.

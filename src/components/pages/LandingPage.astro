@@ -8,6 +8,8 @@ import Base from "../../layouts/Base.astro";
 import BlogHeader from "../blog/BlogHeader.astro";
 import Footer from "../Footer.astro";
 import { useCopy } from "../../content/copy";
+import GameCard, { type GameCardData } from "../blog/GameCard.astro";
+import DemoModal from "../DemoModal.astro";
 
 interface Props {
   /** <title>, max 60 characters. */
@@ -20,8 +22,11 @@ interface Props {
   faq: { q: string; a: string }[];
   /** Short id for analytics, e.g. "party-trivia-game". */
   source: string;
+  /** Optional "try one question" game card (same as in blog articles), placed right after H2 section `gameCardAfter`. */
+  gameCard?: GameCardData;
+  gameCardAfter?: number;
 }
-const { seoTitle, description, eyebrow, h1, answer, faq, source } = Astro.props;
+const { seoTitle, description, eyebrow, h1, answer, faq, source, gameCard, gameCardAfter = 1 } = Astro.props;
 const { copy, home } = useCopy(Astro.url);
 const demos = copy.demos;
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -71,6 +76,7 @@ const jsonLd = [
     <div class="prose">
       <slot />
     </div>
+    {gameCard && <GameCard card={gameCard} slug={source} after={gameCardAfter} source={source} />}
 
     <section class="landing-demos" id="try-demo" aria-labelledby="try-demo-title">
       <h2 id="try-demo-title" class="display">Try a demo game</h2>
@@ -108,7 +114,13 @@ const jsonLd = [
     </section>
   </main>
   <Footer />
+  {gameCard && <DemoModal />}
 </Base>
+
+<script>
+  // the game card's answers and the demo popup (same code as the blog)
+  import "../../scripts/blog";
+</script>
 
 <style>
   .landing { max-width: 860px; padding-block: 40px 72px; }

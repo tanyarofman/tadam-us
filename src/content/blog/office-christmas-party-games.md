@@ -7,6 +7,18 @@ answer: "The best office Christmas party games need no talent and no stage: Whit
 date: 2026-11-16
 updated: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "santa"
+  subject: "your team"
+  question: "Who wore a reindeer sweater to a client call?"
+  answers:
+    - "Greg from sales"
+    - "Nina from finance"
+    - "Omar from IT"
+    - "The boss"
+  correct: 3
+  bubble: "Only this team knows that one!"
+gameCardAfter: 3
 faq:
   - q: "How do you play White Elephant at an office party?"
     a: "Everyone brings one wrapped gift within a set spending limit and draws a number. In order, each person either opens a new gift or steals one already opened, and a gift can be stolen only three times."
@@ -18,7 +30,7 @@ faq:
     a: "Small prizes help, like a gift card, an extra hour off or bragging rights on a trophy that stays on the winner's desk until next year. Keep them modest so the game stays about fun, not winning."
 ---
 
-Most office holiday parties look the same: a speech, a drink, some snacks, and within half an hour people drift back to their desks or out the door. One good game changes that. Here are 15 office Christmas party games, for large groups and small teams, and how to make the party work for everyone on the team.
+Most office holiday parties look the same: a speech, a drink, some snacks, and within half an hour people drift back to their desks. One good game changes that. Here are 15 office Christmas party games for large groups and small teams, and how to make the party work for everyone.
 
 ## What are fun games to play at an office Christmas party?
 
@@ -42,92 +54,92 @@ The best office party games need no special talent, no standing up alone in fron
 | 60-second challenges | Any | 20 min | Low |
 | Holiday Pictionary | 6 to 30 | 20 min | None |
 
-Pick one main game and one or two short ones. Three games is plenty for a two-hour party.
+Pick one main game and one or two short ones; three is plenty for two hours.
 
 ## How do you play White Elephant at work?
 
 Everyone brings one wrapped gift within a set spending limit and draws a number. In order, each player opens a new gift or steals one that's already open, and whoever loses a gift picks again.
 
-The [White Elephant gift exchange](https://en.wikipedia.org/wiki/White_elephant_gift_exchange) is also called Yankee Swap in New England and Dirty Santa in much of the South, where stealing is part of the fun. A few rules keep it friendly at work:
+The [White Elephant gift exchange](https://en.wikipedia.org/wiki/White_elephant_gift_exchange) is also called Yankee Swap in New England and Dirty Santa in much of the South. A few rules keep it friendly at work:
 
-1. **Set a spending limit** and stick to it, so nobody feels awkward.
+1. **Set a spending limit** and stick to it.
 2. **Limit steals.** A gift is "frozen" after its third steal.
-3. **No immediate steal-backs.** You can't take back a gift that was just taken from you.
-4. **Player one gets the last move.** At the end, the first player can swap with anyone, because they had nothing to steal at the start.
+3. **No immediate steal-backs.** You can't retake a gift just taken from you.
+4. **Player one gets the last move.** They can swap with anyone at the end, since they had nothing to steal at the start.
 5. **Keep it work-safe.** Funny is good; anything you wouldn't show your manager is not.
 
-With more than 25 people, split into two or three circles, or the game drags.
+Over 25 people? Split into two or three circles, or the game drags.
 
 ## How do you run Secret Santa at work?
 
 Each person draws a colleague's name in secret and buys them a gift within a set spending limit. At the party, gifts are handed out, and everyone guesses who their Secret Santa was.
 
-- **Draw names two to three weeks ahead.** A free online name drawer lets remote colleagues join and keeps the draw secret.
+- **Draw names two to three weeks ahead.** A free online name drawer keeps it secret and includes remote colleagues.
 - **Ask for a short wish list.** Three ideas, like "coffee, puzzles, anything with cats," take the stress out of shopping.
-- **Make it opt-in.** Not everyone wants to buy a gift, and that's fine.
-- **Add a guessing round.** Before anyone reveals themselves, everyone guesses their Santa. The best guesser wins a small prize.
+- **Make it opt-in.** Not everyone wants to buy a gift.
+- **Add a guessing round.** Before the reveal, everyone guesses their Santa; the best guesser wins a small prize.
 
 ## Which office party games work for large groups?
 
 Choose games where everyone plays at the same time, not one person while 80 others watch. Team trivia, holiday bingo and a photo scavenger hunt all work with 100 people or more.
 
-**Team trivia on a big screen.** Mix general holiday questions with questions about the team: "Who has worked here the longest?" or "Whose desk plant has survived three office moves?" Everyone answers from their phone, and the leaderboard does the scoring.
+**Team trivia on a big screen.** Mix holiday questions with questions about the team: "Who has worked here the longest?" or "Whose desk plant has survived three office moves?" Everyone answers by phone, and the leaderboard keeps score.
 
-**Holiday bingo.** Fill the cards with things that happen at your party: "someone mentions the budget," "a manager dances," "someone wears antlers." The first full row wins.
+**Holiday bingo.** Fill the cards with party moments: "someone mentions the budget," "a manager dances," "someone wears antlers." First full row wins.
 
 **Photo scavenger hunt.** Teams of five get a list (a photo with the CEO, a human Christmas tree, the whole team in one elevator) and 30 minutes.
 
-**Guess the baby photo.** Collect baby photos in advance, show them on the screen, and everyone guesses who's who. It works especially well when the team is new.
+**Guess the baby photo.** Collect baby photos in advance, show them on screen and guess who's who. Great for new teams.
 
 ## Which office party games work for small teams?
 
 With 5 to 20 people, you can play games that let everyone talk and tell a story. These work around one table or in a meeting room.
 
-**Two truths and a lie.** Everyone shares three facts about themselves, and the team guesses the lie. Our [icebreaker questions for work](/blog/icebreaker-questions/) are a good source of prompts.
+**Two truths and a lie.** Three facts each; the team guesses the lie. Our [icebreaker questions for work](/blog/icebreaker-questions/) are a good source of prompts.
 
 **Office awards.** Vote ahead of time on funny categories: longest email, strongest coffee, best Zoom background, most legendary typo.
 
 **Holiday charades.** Act out "untangling the lights," "the last-minute deadline," or "the reply-all email."
 
-**Gingerbread build-off.** Teams of three get a kit and 40 minutes to build the office building, or their dream office.
+**Gingerbread build-off.** Teams of three get a kit and 40 minutes to build the office, or their dream office.
 
 ## What are 60-second challenge games for an office holiday party?
 
 Quick one-minute challenges with household items, played one round at a time with a timer on the screen. They're loud, funny and need no skill.
 
-- **Candy cane hook.** Hold a candy cane in your mouth and hook as many candy canes off the table as you can.
-- **Ornament stack.** Stack plastic ornaments into a tower that stands for five seconds.
-- **Unwrap with mittens.** Unwrap a small gift while wearing oven mitts.
+- **Candy cane hook.** With a candy cane in your mouth, hook as many others off the table as you can.
+- **Ornament stack.** Build a tower of plastic ornaments that stands for five seconds.
+- **Unwrap with mittens.** Unwrap a small gift in oven mitts.
 - **Cookie face.** Move a cookie from your forehead to your mouth with no hands.
 - **Ribbon wrap.** Wrap a teammate in ribbon like a present.
 
-Run them as team relays, so the whole room is cheering instead of watching one person.
+Run them as team relays, so the whole room cheers instead of watching.
 
 ## How do you make a work holiday party inclusive?
 
 Not everyone on your team celebrates Christmas, so call it a holiday party, keep the decorations and food general, and make attendance optional. Pick games anyone can play, like trivia about the team, instead of games that assume everyone knows Christmas traditions.
 
-The [Society for Human Resource Management (SHRM)](https://www.shrm.org/topics-tools/news/hr-magazine/how-to-make-holiday-celebrations-inclusive) advises keeping holiday parties voluntary, choosing a date that doesn't clash with religious observances, and asking a diverse group of employees to help plan. A few practical points:
+The [Society for Human Resource Management (SHRM)](https://www.shrm.org/topics-tools/news/hr-magazine/how-to-make-holiday-celebrations-inclusive) advises keeping holiday parties voluntary, avoiding dates that clash with religious observances, and asking a diverse group of employees to help plan. Also:
 
-- **Offer good non-alcoholic drinks,** not just water. Some colleagues are driving, and some don't drink.
+- **Offer good non-alcoholic drinks,** not just water: some colleagues drive, some don't drink.
 - **Check the date** against Hanukkah and other observances on your team.
-- **Hold it during work hours** if many people have caregiving duties in the evening.
+- **Hold it during work hours** if many people have evening caregiving duties.
 
 ## How do you include remote employees in the holiday party?
 
 Choose games that work from a phone or a laptop, put the main screen on a video call, and send a small box to remote colleagues ahead of time. That way people at home play the same games at the same moment.
 
-It matters, especially for hybrid teams. [Gallup data reported by Fortune](https://fortune.com/2022/08/24/work-bff-more-important-than-ever-declining/) found that only about 2 in 10 US employees have a best friend at work, and that hybrid employees were the least likely: 17% in 2022, down from 22% in 2019.
+It matters, especially for hybrid teams. [Gallup data reported by Fortune](https://fortune.com/2022/08/24/work-bff-more-important-than-ever-declining/) found only about 2 in 10 US employees have a best friend at work, and hybrid employees were least likely: 17% in 2022, down from 22% in 2019.
 
 - Run Secret Santa with an online name drawer and ship the gifts.
 - Share the screen for trivia and bingo, and make sure remote players can hear the host.
-- Give remote colleagues their own team, so they're competing, not just watching.
+- Give remote colleagues their own team, so they compete instead of just watching.
 
 ## Why does a trivia game about your team work so well?
 
 A general quiz feels like a test, but a quiz about the team feels like a party. Every question is a small story about someone in the room, and every answer starts a conversation.
 
-The same [Gallup data](https://fortune.com/2022/08/24/work-bff-more-important-than-ever-declining/) found that employees with a best friend at work were more than twice as likely to be satisfied with their job: 32% against 15%. A game where people discover things about each other is a fast way to build those connections. It also brings in quiet colleagues, who won't give a speech but love seeing their story on the screen. If you're planning more than one event a year, our [team building activities for work](/blog/team-building-activities-for-work/) have ideas for the rest of the calendar.
+The same [Gallup data](https://fortune.com/2022/08/24/work-bff-more-important-than-ever-declining/) found employees with a best friend at work were more than twice as likely to be satisfied with their job: 32% against 15%. A game where people discover things about each other builds those connections fast, and brings in quiet colleagues who won't give a speech but love seeing their story on screen. Planning more than one event a year? Our [team building activities for work](/blog/team-building-activities-for-work/) cover the rest of the calendar.
 
 > **Example scenario (not a real event):** A team of 35 in the big conference room, and eight more joining from home. The question "Who tried to assemble the new break room fridge alone?" gets the biggest laugh, and the quietest person on the team turns out to have traveled the farthest on vacation. In the end, the remote team wins.
 
@@ -135,4 +147,4 @@ The same [Gallup data](https://fortune.com/2022/08/24/work-bff-more-important-th
 
 It's a live trivia game made from your team's stories, played on the big screen with everyone answering from their phone. The prep is collecting a few stories and photos from the team.
 
-With [Tadam!](/), you type in your team's stories and fun facts, add photos, pick a host, and review every question before it reaches the screen. At the party, the game plays on the big screen, everyone scans a code and answers from their phone with no app, and in about 15 minutes there's a winning team and a whole room laughing. For general questions to mix in, see our [trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo) to see a full game.
+With [Tadam!](/), type in your team's stories and fun facts, add photos, pick a host and review every question before it reaches the screen. At the party, everyone scans a code and answers from their phone, no app needed, and in about 15 minutes there's a winning team and a whole room laughing. For general questions to mix in, see our [trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo).

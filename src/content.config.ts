@@ -24,6 +24,27 @@ const article = <C extends [string, ...string[]]>(categories: C) =>
     /** Grouping on the blog index. */
     category: z.enum(categories),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /**
+     * The "try one question" game card shown mid-article (src/components/blog/GameCard.astro).
+     * Optional: without it the article gets its category's default from copy.en.ts (blog.gameCardDefaults).
+     * Write it like a real Tadam question about the person being celebrated, never a general knowledge one.
+     */
+    gameCard: z
+      .object({
+        /** A 16:9 studio frame in public/blog-hosts/: the /create hosts, plus santa, superhero and older-woman from the homepage cast. */
+        host: z.enum(["ido", "noa", "lian", "football", "cartoon", "santa", "superhero", "older-woman"]),
+        /** Who the party is about, used in the end box: "Make the party about <subject>". */
+        subject: z.string(),
+        question: z.string().max(70),
+        answers: z.array(z.string().max(24)).length(4),
+        /** Index (0 to 3) of the right answer. */
+        correct: z.number().int().min(0).max(3),
+        /** What the host says once the reader has picked an answer. */
+        bubble: z.string().max(60),
+      })
+      .optional(),
+    /** The game card goes right after this H2 section (1 = after the first section). Default 3. Long articles set it early. */
+    gameCardAfter: z.number().int().min(1).max(12).default(3),
     draft: z.boolean().default(false),
   });
 

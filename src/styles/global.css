@@ -241,6 +241,93 @@ p {
 .btn-white {
   --btn-bg: var(--pill-white);
 }
+/* "Create your game" in blog articles: a buzzer that asks to be pressed (glow ring, shine sweep, sinks when pressed). */
+.btn-create {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 30px 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--pill-ink);
+  text-decoration: none;
+  background: var(--game-yellow);
+  box-shadow: 0 7px 0 #b8a400;
+  animation: btn-create-ring 2.2s ease-out infinite;
+  transition:
+    transform 0.12s var(--ease-out),
+    box-shadow 0.12s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-create::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.75) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: btn-create-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-create:hover,
+.btn-create:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 0 #b8a400, 0 0 34px rgba(255, 230, 0, 0.7);
+  animation-play-state: paused;
+}
+.btn-create:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #b8a400;
+}
+.btn-create .dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9b8f 0 18%, var(--buzzer-red) 40%, var(--buzzer-red-deep) 100%);
+  box-shadow: 0 0 0 3px rgba(0, 22, 112, 0.18);
+  transition: box-shadow 0.2s;
+}
+.btn-create:hover .dot {
+  box-shadow: 0 0 0 3px rgba(0, 22, 112, 0.18), 0 0 14px 4px rgba(231, 65, 56, 0.8);
+}
+.btn-create .arrow {
+  transition: transform 0.2s;
+}
+.btn-create:hover .arrow {
+  transform: translateX(5px);
+}
+@keyframes btn-create-ring {
+  0% {
+    box-shadow: 0 7px 0 #b8a400, 0 0 0 0 rgba(255, 230, 0, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 7px 0 #b8a400, 0 0 0 16px rgba(255, 230, 0, 0);
+  }
+}
+@keyframes btn-create-shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-create,
+  .btn-create::after {
+    animation: none;
+  }
+}
 .btn-buzzer .btn-dot {
   width: 22px;
   height: 22px;

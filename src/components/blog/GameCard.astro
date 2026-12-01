@@ -1,0 +1,400 @@
+---
+/**
+ * "Try one question": a mini Tadam game screen in the middle of every blog article.
+ * The reader picks an answer; only then the right one turns green (a wrong pick pink) and the host's bubble appears.
+ * It is rendered after the article body and moved to the end of section `after` (frontmatter gameCardAfter, default 3,
+ * i.e. before the 4th H2) by the inline script below (no visible jump;
+ * without JavaScript it simply stays after the article). Interaction: initGameCard() in src/scripts/blog.ts.
+ * Design: docs/superpowers/specs/2026-12-01-blog-game-card-design.md
+ */
+import { useCopy } from "../../content/copy";
+import { CREATE_URL } from "../../config/pricing";
+
+export interface GameCardData {
+  host: string;
+  subject: string;
+  question: string;
+  answers: readonly string[];
+  correct: number;
+  bubble: string;
+}
+interface Props {
+  card: GameCardData;
+  slug: string;
+  /** The card goes right after this H2 section. */
+  after?: number;
+  /** Analytics placement prefix; blog articles use article:<slug>, landing pages pass their own. */
+  source?: string;
+}
+const { card, slug, after = 3, source = `article:${slug}` } = Astro.props;
+const { copy, home } = useCopy(Astro.url);
+const t = copy.blog.gameCard;
+const letters = ["A", "B", "C", "D"];
+---
+
+<aside class="game-card" data-game-card data-host={card.host} data-after={after} aria-label={t.aria}>
+  <div class="gc-screen">
+    <div class="gc-tv" style={`background-image:url(/blog-hosts/${card.host}.webp)`}>
+      <div class="gc-top">
+        <span class="gc-chip">{t.progress}</span>
+        <img class="gc-logo" src="/brand/tadam-logo-navigation.webp" alt="Tadam!" width="894" height="394" loading="lazy" decoding="async" />
+      </div>
+      <p class="gc-bubble" data-gc-bubble hidden>{card.bubble}</p>
+      <div class="gc-timer" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="gc-play">
+      <p class="gc-q">{card.question}</p>
+      <div class="gc-answers" role="group" aria-label={card.question}>
+        {
+          card.answers.map((a, i) => (
+            <button type="button" data-gc-answer data-correct={i === card.correct ? "" : undefined} data-source={source}>
+              <b aria-hidden="true">{letters[i]}</b>
+              {a}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <div class="gc-foot">
+    <p class="gc-tagline">{t.tagline} <span>{t.taglineAccent}</span></p>
+    <div class="gc-actions">
+      <a class="gc-demo" href={`${home}#demo`} data-open-demo data-source={`${source}:card`}>
+        <span class="gc-play-ico" aria-hidden="true">▶</span>{t.demo}
+      </a>
+      <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`${source}:card`}>
+        <span class="dot" aria-hidden="true"></span>{t.create} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</aside>
+<script is:inline>
+  (function () {
+    var card = document.currentScript && document.currentScript.previousElementSibling;
+    var h2 = document.querySelectorAll(".prose > h2");
+    var after = card ? +card.getAttribute("data-after") : 0;
+    if (card && h2.length > after) h2[after].before(card);
+  })();
+</script>
+
+<style>
+  .game-card {
+    --gc-game: Arial, Helvetica, sans-serif;
+    margin-block: 44px 52px;
+    color: #fff;
+  }
+  /* the card sits inside .prose, whose paragraph margins and link color must not reach it */
+  .game-card p {
+    margin: 0;
+  }
+  .game-card a.btn-create {
+    color: var(--pill-ink);
+  }
+  .game-card a.gc-demo {
+    color: #fff;
+  }
+  .gc-screen {
+    display: grid;
+  }
+  .gc-tv,
+  .gc-play {
+    grid-area: 1 / 1;
+  }
+  .gc-tv {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #001670 center / cover no-repeat;
+    box-shadow:
+      0 0 0 6px #0b0f2a,
+      0 0 0 8px rgba(255, 255, 255, 0.12),
+      0 30px 80px rgba(0, 0, 0, 0.45),
+      0 0 80px var(--screen-glow);
+  }
+  .gc-top {
+    position: absolute;
+    top: 4.5%;
+    left: 4.5%;
+    right: 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .gc-chip {
+    font-family: var(--gc-game);
+    font-weight: 700;
+    font-size: clamp(11px, 1.6vw, 14px);
+    line-height: 1.2;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .gc-logo {
+    display: block;
+    height: clamp(28px, 5.2vw, 46px);
+    width: auto;
+  }
+  .gc-timer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .gc-timer i {
+    display: block;
+    height: 100%;
+    background: var(--game-yellow);
+    transform-origin: left;
+    animation: gc-timer 15s linear infinite;
+  }
+  .game-card.is-answered .gc-timer i {
+    animation-play-state: paused;
+  }
+  @keyframes gc-timer {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  /* the question and answers sit on the right half of the screen */
+  .gc-play {
+    justify-self: end;
+    align-self: start;
+    width: 50%;
+    margin: 10% 4.5% 0 0;
+    /* above the screen, which is positioned (grid items honor z-index) */
+    z-index: 1;
+    display: grid;
+    gap: clamp(8px, 1.3vw, 12px);
+  }
+  .gc-q {
+    margin: 0 0 2px;
+    font-family: var(--gc-game);
+    font-weight: 800;
+    font-size: clamp(16px, 2.7vw, 25px);
+    line-height: 1.15;
+    color: var(--game-yellow);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  /* the superhero's stage is yellow: the question goes white there */
+  .game-card[data-host="superhero"] .gc-q {
+    color: #fff;
+  }
+  .gc-answers {
+    display: grid;
+    gap: clamp(6px, 1vw, 10px);
+  }
+  .gc-answers button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(7px, 1.05vw, 10px) 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pill-ink);
+    font-family: var(--gc-game);
+    font-weight: 700;
+    font-size: clamp(13px, 1.8vw, 16px);
+    text-align: start;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    transition:
+      transform 0.18s var(--ease-bounce),
+      box-shadow 0.18s,
+      background 0.25s,
+      color 0.25s,
+      opacity 0.25s;
+  }
+  .gc-answers b {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--stage-navy);
+    color: #fff;
+    font-size: 0.85em;
+  }
+  .gc-answers button:not(:disabled):hover,
+  .gc-answers button:not(:disabled):focus-visible {
+    transform: translateX(6px) scale(1.03);
+    box-shadow:
+      0 6px 0 rgba(0, 0, 0, 0.2),
+      0 0 0 3px var(--game-yellow);
+    outline: none;
+  }
+  .gc-answers button:disabled {
+    cursor: default;
+  }
+  .gc-answers button.is-correct {
+    background: var(--answer-correct);
+    color: #fff;
+    opacity: 1;
+    animation: gc-pop 0.45s var(--ease-bounce);
+  }
+  .gc-answers button.is-wrong {
+    background: var(--answer-wrong);
+    color: #fff;
+    opacity: 1;
+    animation: gc-shake 0.35s;
+  }
+  .gc-answers button.is-dim {
+    opacity: 0.55;
+  }
+  @keyframes gc-pop {
+    50% {
+      transform: scale(1.07);
+    }
+  }
+  @keyframes gc-shake {
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
+
+  /* the host's bubble, only after an answer */
+  .gc-bubble {
+    position: absolute;
+    left: 3.5%;
+    top: 17%;
+    max-width: 25%;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 16px 16px 4px 16px;
+    background: #fff;
+    color: var(--pill-ink);
+    font-family: var(--gc-game);
+    font-weight: 700;
+    font-size: clamp(11px, 1.5vw, 15px);
+    line-height: 1.25;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transform-origin: bottom right;
+    transition:
+      opacity 0.35s,
+      transform 0.35s var(--ease-bounce);
+  }
+  .game-card.is-answered .gc-bubble {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+    margin-top: 22px;
+    padding-inline: 4.5%;
+  }
+  .gc-tagline {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #fff;
+  }
+  .gc-tagline span {
+    color: var(--game-yellow);
+  }
+  .gc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+  }
+  .gc-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+  .gc-play-ico {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0.8rem;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .gc-demo:hover .gc-play-ico,
+  .gc-demo:focus-visible .gc-play-ico {
+    background: #fff;
+    color: var(--stage-navy);
+    transform: scale(1.12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gc-timer i,
+    .gc-answers button {
+      animation: none !important;
+    }
+  }
+
+  /* phones: the question sits at the bottom of the screen, the answers below it, like on the guests' phones */
+  @media (max-width: 600px) {
+    .gc-tv {
+      aspect-ratio: 4 / 3;
+      background-position: 30% center;
+    }
+    .gc-play {
+      display: contents;
+    }
+    .gc-q {
+      grid-area: 1 / 1;
+      align-self: end;
+      z-index: 1;
+      margin: 0;
+      padding: 44px 16px 16px;
+      border-radius: 0 0 26px 26px;
+      font-size: 19px;
+      background: linear-gradient(transparent, rgba(0, 10, 50, 0.85));
+    }
+    .gc-answers {
+      grid-area: 2 / 1;
+      margin-top: 14px;
+    }
+    .gc-answers button {
+      font-size: 16px;
+      padding: 11px 16px;
+    }
+    .gc-bubble {
+      left: auto;
+      right: 4%;
+      top: 22%;
+      max-width: 40%;
+      border-radius: 16px 16px 16px 4px;
+      transform-origin: bottom left;
+    }
+    .gc-foot {
+      flex-direction: column;
+      align-items: stretch;
+      padding-inline: 0;
+    }
+    .gc-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .gc-demo {
+      justify-content: center;
+    }
+  }
+</style>

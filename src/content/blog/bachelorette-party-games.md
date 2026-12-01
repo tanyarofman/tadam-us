@@ -7,6 +7,18 @@ answer: "The bachelorette party games people enjoy most are about the bride: \"W
 date: 2026-11-22
 updated: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "noa"
+  subject: "the bride"
+  question: "What did Ashley and Ben do on their first date?"
+  answers:
+    - "Went bowling"
+    - "Got lost hiking"
+    - "Saw a movie"
+    - "Ate tacos"
+  correct: 1
+  bubble: "Only the bridesmaids knew that!"
+gameCardAfter: 2
 faq:
   - q: "How many games should you plan for a bachelorette party?"
     a: "Two or three games are enough for an evening, and one is fine for a weekend packed with activities. Keep each game under 20 minutes so there's time to eat, talk and go out."
@@ -18,19 +30,19 @@ faq:
     a: "They're the same celebration with different names. Americans say bachelorette party, and people in the UK and Ireland say hen party or hen do."
 ---
 
-A bachelorette party brings together the bride's college friends, her sister, her coworkers and maybe her future sister-in-law. Some have never met. The right game gets them laughing together in the first half hour. Here are 20 bachelorette party games that aren't cheesy, plus 40 ready-made questions for the groom and about the bride.
+A bachelorette party brings together the bride's college friends, her sister, her coworkers and maybe her future sister-in-law, some of whom have never met. The right game gets them laughing in the first half hour. Here are 20 bachelorette party games that aren't cheesy, plus 40 ready-made questions for the groom and about the bride.
 
 ## What does a bachelorette party usually include?
 
 A bachelorette party usually includes a dinner or a night out, a few games about the bride, and something she loves, like a spa day, a concert or a weekend trip. The best ones are planned around the bride's taste, not a standard checklist.
 
-According to The Knot, the [maid of honor and bridesmaids traditionally host the bachelorette party](https://www.theknot.com/content/who-hosts-wedding-events). A plan that works for most groups:
+The Knot notes that the [maid of honor and bridesmaids traditionally host the bachelorette party](https://www.theknot.com/content/who-hosts-wedding-events). A plan that works for most groups:
 
 1. **Start with food.** A dinner or a brunch gives everyone time to meet.
-2. **Play one or two games** while everyone is still at the table.
+2. **Play one or two games** while everyone's at the table.
 3. **Then the main event:** going out, a show, a class or a night in.
 
-Here are all 20 games at a glance:
+All 20 games at a glance:
 
 | Game | Props | Drinking? | Best for |
 |---|---|---|---|
@@ -59,34 +71,32 @@ Here are all 20 games at a glance:
 
 The games that are actually fun are about the bride and her story, not about props and matching sashes. Guests laugh because the answers are true, and the bride hears how much people know her.
 
-**1. What did the groom say.** Before the party, ask the groom 15 to 20 questions about the bride and record his answers. At the party, the bride guesses what he said before you reveal each answer. The questions are below.
+**1. What did the groom say.** Record the groom's answers to 15 to 20 questions about the bride in advance. At the party, she guesses each one before the reveal. The questions are below.
 
-**2. How well do you know the bride.** The bride's friends answer questions about her, and she reveals the right answers. It's the quickest way to find out who has known her longest. There are 20 questions below, and 100 more in our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/).
+**2. How well do you know the bride.** Friends answer questions about her, and she reveals the right answers. It quickly shows who has known her longest. There are 20 questions below, and 100 more in our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/).
 
-**3. Two truths and a lie.** Each guest shares three short stories about the bride, and the group guesses which one never happened. It also helps guests from different circles get to know each other.
+**3. Two truths and a lie.** Each guest shares three short stories about the bride, and the group guesses which never happened. Great for mixing different circles.
 
-**4. Never have I ever.** Players hold up five fingers and lower one for each thing they've done. Keep it clean when relatives are there, and let the bride go first.
+**4. Never have I ever.** Hold up five fingers and lower one for each thing you've done. Keep it clean around relatives, and let the bride go first.
 
-**5. Truth or dare cards.** Write the cards in advance and match them to the group. Light dares, like "sing the chorus of your favorite song", work better than embarrassing ones.
+**5. Truth or dare cards.** Write cards to suit the group. Light dares, like "sing the chorus of your favorite song", beat embarrassing ones.
 
-**6. Most likely to.** Read a prompt like "most likely to be late to the wedding" and everyone points at a guest on three. Add prompts about the bride and the groom.
+**6. Most likely to.** Read a prompt like "most likely to be late to the wedding" and everyone points at a guest on three. Add some about the bride and groom.
 
 **7. Name that love song.** Play the first five seconds of a love song, and teams race to name it. Finish with the couple's own song.
 
-**8. Lip sync battle.** Pairs pick a song and perform it, and the bride judges. It works best with a big group and a long evening.
+**8. Lip sync battle.** Pairs perform a song and the bride judges. Best with a big group and a long evening.
 
 ## How do you play the "what did the groom say" game?
 
 Before the party, interview the groom with 15 to 20 questions about the bride and write down or film his answers. At the party, the bride guesses each answer first, then you reveal what he said.
 
-How to run it:
-
 1. **Interview the groom a week ahead.** Ask him not to tell the bride.
 2. **Film the answers if you can.** His face as he answers is half the fun.
 3. **At the party,** read each question, let the bride guess, then show his answer.
-4. **Score it:** one point for every answer that matches. Some groups give the bride a small "penalty" task for each miss, like telling the story behind the question.
+4. **Score it:** one point per match. Some groups give a small "penalty" for each miss, like telling the story behind the question.
 
-The game is a party version of [The Newlywed Game](https://en.wikipedia.org/wiki/The_Newlywed_Game), the American TV game show from 1966 that tested how well newlywed spouses knew each other.
+It's a party version of [The Newlywed Game](https://en.wikipedia.org/wiki/The_Newlywed_Game), the 1966 American TV show that tested how well newlyweds knew each other.
 
 ## What questions do you ask the groom in advance?
 
@@ -148,38 +158,38 @@ Games without drinking focus on stories, music and making something together: ad
 
 **9. Advice and date night cards.** Each guest writes one piece of marriage advice and one date idea. The bride takes the cards home.
 
-**10. Craft night.** A candle making, flower arranging or painting kit gives everyone something to do with their hands while they talk.
+**10. Craft night.** A candle, flower or painting kit keeps hands busy while everyone talks.
 
 **11. Mocktail contest.** Teams invent a mocktail named after the couple, and the bride picks the winner.
 
-**12. Memory jar.** Each guest writes a favorite memory with the bride. She reads a few out loud and keeps the jar.
+**12. Memory jar.** Guests write a favorite memory with the bride. She reads a few aloud and keeps the jar.
 
 ## Which bachelorette games can you play while out on the town?
 
 Out on the town, choose games that need only a phone and a list: a scavenger hunt, a photo challenge or secret missions. They keep the group together and give the night a shape.
 
-**13. Scavenger hunt.** Give teams a list: a photo with a stranger in a hat, a selfie with a bartender, a napkin signed by someone named after a groomsman. First team to finish wins.
+**13. Scavenger hunt.** Teams get a list: a photo with a stranger in a hat, a selfie with a bartender, a napkin signed by someone named after a groomsman. First to finish wins.
 
 **14. Photo challenge.** Recreate an old photo of the bride, find a sign with the groom's initials, or snap the group mid-jump.
 
-**15. Advice from strangers.** Ask people you meet for their best marriage advice and write it in a notebook. It becomes a great keepsake.
+**15. Advice from strangers.** Ask people you meet for their best marriage advice and write it in a notebook. It makes a great keepsake.
 
-**16. Secret missions.** Each guest draws a card with a small mission, like "get the bride to say the groom's name three times". At the end of the night, everyone reveals their mission.
+**16. Secret missions.** Each guest draws a small mission, like "get the bride to say the groom's name three times", and reveals it at the end of the night.
 
 ## Which games work when moms and grandmas come?
 
 When moms and grandmas join, pick games built on memories and family stories rather than drinking or dares. A love story timeline, guess her age and family vs friends let every generation shine.
 
-**17. Love story timeline.** Hand out cards with moments from the couple's story, like the first date and the proposal. The group puts them in order.
+**17. Love story timeline.** Hand out cards with moments from the couple's story, like the first date and proposal, and the group puts them in order.
 
-**18. Guess her age.** Show 10 photos of the bride from different years, and guests guess how old she was in each. Moms and grandmas usually win.
+**18. Guess her age.** Show 10 photos of the bride and guess her age in each. Moms and grandmas usually win.
 
 **19. Family vs friends.** Split into two teams and ask questions about the bride. Family knows the childhood, friends know the last ten years.
 
-**20. Toast circle.** End the evening with each guest sharing one wish for the bride. Someone records it on a phone, and she watches it again before the wedding.
+**20. Toast circle.** End with each guest sharing one wish for the bride. Record it so she can watch it again before the wedding.
 
 ## How do you turn the bride quiz into a game on the big screen?
 
 Put the questions on a TV or projector, and let every guest answer from their phone at the same time. The screen shows the right answer and who's leading, so nobody has to keep score.
 
-That's what [Tadam!](/) does. You type in stories and the groom's answers, add photos, pick a host, and review the questions of your personal trivia game about the bride. Guests scan a code and play from their phones with no app, and the leaderboard shows who knows the bride best. It works at a bachelorette party, a bridal shower, a rehearsal dinner or a [hen party](/blog/hen-party-games/) for friends in the UK and Ireland. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/) does. Type in stories and the groom's answers, add photos, pick a host and review the questions of your personal trivia game about the bride. Guests play from their phones with no app, and the leaderboard shows who knows the bride best. It works at a bachelorette party, bridal shower, rehearsal dinner or a [hen party](/blog/hen-party-games/) in the UK and Ireland. [Watch the demo](/#demo).

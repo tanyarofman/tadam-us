@@ -7,6 +7,18 @@ answer: "A good icebreaker question for work is easy to answer in under a minute
 date: 2026-11-22
 updated: 2026-11-24
 category: "Companies and teams"
+gameCard:
+  host: "ido"
+  subject: "your team"
+  question: "Who on the team can juggle?"
+  answers:
+    - "Maria"
+    - "Tom"
+    - "Ken"
+    - "Leah"
+  correct: 2
+  bubble: "Only this team knows that one!"
+gameCardAfter: 3
 faq:
   - q: "How long should an icebreaker take?"
     a: "Five to ten minutes at the start of a meeting is enough. With more than ten people, ask one question and give each person 30 seconds, or split into small groups."
@@ -18,22 +30,22 @@ faq:
     a: "One question is plenty for a regular meeting. Save two or three questions, or a game, for a kickoff, an offsite or a team with new members."
 ---
 
-Every team has met in a room where nobody wants to speak first. One good question changes that. Here are 80 icebreaker questions for work, sorted by type and occasion, plus 7 quick games for meetings and team days.
+Every team has met in a room where nobody wants to speak first. One good question changes that. Here are 80 icebreaker questions for work, sorted by type and occasion, plus 7 quick games.
 
 ## What makes a good icebreaker question for work?
 
 A good icebreaker question for work is quick to answer, safe for everyone and a little personal. It should take under a minute and leave people knowing one new thing about a colleague.
 
-Personal questions work for a reason. In a well-known study, strangers who took turns asking each other [increasingly personal questions felt closer than pairs who made small talk](https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness). At work you don't need to go that deep, but the principle holds: a small real story beats a generic opinion.
+Personal questions work. In a well-known study, strangers who took turns asking [increasingly personal questions felt closer than pairs who made small talk](https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness). At work you don't need to go that deep, but the principle holds: a small real story beats a generic opinion.
 
-Four rules for choosing questions:
+Four rules:
 
-- **Easy to answer.** Nobody should need to think for more than a few seconds.
+- **Easy to answer.** A few seconds of thought, at most.
 - **Safe.** Skip family plans, health, money, religion and politics.
 - **Optional.** Anyone can pass.
-- **Matched to the team.** New teams get light questions, close teams can go deeper.
+- **Matched to the team.** Light for new teams, deeper for close ones.
 
-Here's how the types compare:
+How the types compare:
 
 | Type | Example | When to use | Time |
 |---|---|---|---|
@@ -52,7 +64,7 @@ A good staff meeting icebreaker is one quick question about the week or about wo
 1. What's the best thing that happened to you this week?
 2. Describe your week in one word.
 3. What's one thing you're looking forward to this month?
-4. What's the best piece of work advice you've ever received?
+4. What's the best work advice you've received?
 5. What's a small win you had recently?
 6. What's one app or tool you couldn't work without?
 7. Are you a morning person or a night owl?
@@ -135,7 +147,7 @@ Deep icebreaker questions ask about values, lessons and turning points. Use them
 64. What's an embarrassing moment you can laugh about now?
 65. What do you want people to say about working with you?
 
-Question 64 has a practical side too. In a study by Leigh Thompson of the Kellogg School of Management, teams that shared an embarrassing story before brainstorming [came up with more ideas than teams that shared a proud moment](https://insight.kellogg.northwestern.edu/article/boost-creativity-brainstorm-embarrassment).
+Question 64 has a practical side. In a study by Leigh Thompson of the Kellogg School of Management, teams that shared an embarrassing story before brainstorming [came up with more ideas than teams that shared a proud moment](https://insight.kellogg.northwestern.edu/article/boost-creativity-brainstorm-embarrassment).
 
 ## Which icebreaker questions work in virtual meetings?
 
@@ -168,19 +180,19 @@ Holiday icebreaker questions ask about traditions, food and favorite memories, w
 
 Quick icebreaker games need no props and work with five to 30 people: two truths and a lie, a human bingo sheet, or a one-word check-in. Each takes five to ten minutes and gets everyone talking.
 
-**Two truths and a lie.** Each person shares three facts, and the group guesses the false one.
+**Two truths and a lie.** Each person shares three facts; the group spots the false one.
 
-**One-word check-in.** Everyone describes their week in one word, then one person explains theirs.
+**One-word check-in.** Everyone sums up their week in one word, and one person explains theirs.
 
-**Coworker bingo.** Each square says something like "has lived abroad" or "plays an instrument", and people find a colleague for each square.
+**Coworker bingo.** Squares like "has lived abroad" or "plays an instrument"; find a colleague for each.
 
-**Common ground.** Small groups have three minutes to find five things they all have in common, beyond work.
+**Common ground.** Small groups get three minutes to find five things in common beyond work.
 
-**Desert island.** Each person names one book, one song and one food they'd bring to a desert island.
+**Desert island.** Each person names one book, one song and one food to bring.
 
-**The question ball.** Write questions on a beach ball. Whoever catches it answers the question under their right thumb.
+**The question ball.** Write questions on a beach ball; whoever catches it answers the one under their right thumb.
 
-**Guess who.** Everyone answers one question on a card without a name. Read the cards out and guess who wrote each.
+**Guess who.** Everyone answers one question on an unsigned card; read them out and guess who wrote each.
 
 For longer activities, see our [30 team building activities for work](/blog/team-building-activities-for-work/).
 
@@ -188,4 +200,4 @@ For longer activities, see our [30 team building activities for work](/blog/team
 
 Collect answers from the team in advance, turn them into "who said it" questions, and show them on a screen. Everyone guesses from their phone, and the reveal of each answer gets the room talking.
 
-That's what [Tadam!](/) does. You type in stories and fun facts about the team, add photos, pick a host, and review the questions of your personal trivia game on the big screen. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. For general questions to mix in, see our [100 trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/) does. Type in stories and fun facts about the team, add photos, pick a host and review the questions of your personal trivia game for the big screen. Everyone plays from their phone, no app needed, and the leaderboard shows who knows the team best. To mix in general questions, see our [100 trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo).

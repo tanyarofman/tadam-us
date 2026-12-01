@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-11-28 (blog wave 5).
+Last updated: 2026-12-01 (blog game card, Search Console check).
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 
@@ -103,6 +103,12 @@ automatic package selection. Details: `../history/2026-11-28-create-flow-revisio
 - 2026-11-28: **Wave 5** (headings approved by Tanya, `headings-wave5-2026-11-28.md`). DataForSEO questions for 6 topics (`data/questions-us-wave5-2026-11-28.csv`, 177; `data/questions-uk-wave5-2026-11-28.csv`, 142): $0.22 (balance $37.37 to $37.15). PR #89 (seasonal, merge first; live 4 to 8 weeks before Feb 14): `valentines-day-party-ideas`, `galentines-party-ideas`. PR #90 (year-round): `pub-quiz-questions` and `stag-do-ideas` (UK spelling), `70th-birthday-party-ideas`, `80th-birthday-party-ideas`. After merge: Request indexing in Search Console for https://tadamevents.com/blog/valentines-day-party-ideas/, https://tadamevents.com/blog/galentines-party-ideas/, https://tadamevents.com/blog/pub-quiz-questions/, https://tadamevents.com/blog/stag-do-ideas/, https://tadamevents.com/blog/70th-birthday-party-ideas/ and https://tadamevents.com/blog/80th-birthday-party-ideas/ (Bing gets them through IndexNow).
 - 2026-11-28: **Product and comparison pages** (headings approved by Tanya). DataForSEO, US: volumes for 30 product and competitor phrases and 4 SERPs (`data/seeds-us-trivia-maker.txt`, `data/volume-us-trivia-maker-2026-11-28.csv`, `data/serp-us-trivia-maker-2026-11-28.csv`). Spend $0.10 (balance $37.15 to $37.05). Finding: "trivia maker" (3,600) is free quiz builders, a poor fit, so the product page targets "party trivia game" (2,900) and "how to make a trivia game" instead; "games like jackbox" (1,000) fits better than "kahoot alternative" (210, mostly teachers). New pages `/party-trivia-game/` and `/compare/jackbox-kahoot/`, linked from 6 articles, the footer and `llms.txt`. See `../history/2026-11-28-party-trivia-compare-pages.md`.
 
+## Search Console, first week (Nov 23 to 28, read 2026-11-30)
+11 clicks, 1,740 impressions, average position 50. US 927 impressions, Canada 231, UK 198. Birthdays are a third of query impressions ("60th birthday" at position 11). Page 1: `pass-the-parcel-tasks` (position 9, 4 clicks). Top positions on small queries: friendsgiving games (2), general knowledge trivia (2), graduation party games (7), small sweet sixteen party ideas (3). Far: bridal shower (76 to 91), icebreakers (74). No branded searches yet.
+
+## Blog game card (2026-12-01, PR feat/blog-game-card)
+Every article now has a "try one question" game card after the 3rd H2 (host on the studio stage, the reader answers, the host's bubble) and a new end box with "Create your game" to `/create`. Before this, no article linked to `/create`. Event-specific cards (frontmatter `gameCard`) for the five articles with the best first signals (pass the parcel, friendsgiving, general knowledge trivia, graduation, sweet 16) a second batch of six chosen from the same data (60th birthday, how well do you know me, Hanukkah games, 30th birthday, 50th anniversary, Christmas trivia), and then all the other published articles at Tanya's request (45 in all; the hidden bar mitzvah article has none). Eight hosts: the five /create hosts plus Santa, the superhero and the older woman, whose 16:9 frames were built from the homepage portraits with `tools/brand/blog-host-stage.mjs`. The category defaults in `copy.en.ts` remain as a fallback for new articles. Each article sets `gameCardAfter` (which H2 section the card follows); on 2026-12-01 all 45 were tightened by 6% with `tools/seo/compare_article_seo.py` guarding the SEO elements (see `../history/2026-12-01-blog-game-card.md`). The two landing pages have the card too. **New articles:** add `gameCard` and `gameCardAfter` to the frontmatter. Design: `../superpowers/specs/2026-12-01-blog-game-card-design.md`. GA4: `cta_create_click` with placement `article:<slug>:card|end`, `blog_game_answer`, `demo_modal_open`.
+
 ## Next
 1. ~~**English only at the root,** plus the site review fixes that need no decision~~ Done in PR #3 (merged 2026-11-24).
 2. **Existing articles:**
@@ -137,6 +143,10 @@ automatic package selection. Details: `../history/2026-11-28-create-flow-revisio
     - [x] https://tadamevents.com/party-trivia-game/
     - [x] https://tadamevents.com/compare/jackbox-kahoot/
     - Add new articles here as their PRs merge.
+  - **Still not on Google (URL inspection, 2026-11-30): request again with the trailing slash.** Both were last inspected without the slash (a redirect), so the earlier request may not have counted. Tanya's quota was used up on 2026-11-30.
+    - [ ] https://tadamevents.com/blog/stag-do-ideas/ ("Discovered, currently not indexed")
+    - [ ] https://tadamevents.com/compare/jackbox-kahoot/ ("Discovered, currently not indexed")
+    - The other 49 of the 51 sitemap pages were "URL is on Google" on 2026-11-30.
   - Never request deploy-preview addresses (`deploy-preview-<n>--tadam-us.netlify.app`): they are outside the Search Console property and Netlify serves them with `noindex`.
   - Optional, after the list above: request the 6 already-requested articles again, since their Tadam paragraph changed in PR #17 and PR #24 removed Israel references. Google recrawls on its own, so this can wait.
   - Never request redirected or hidden addresses: `hanukkah-quiz`, `new-years-eve-at-home`, `office-holiday-toast`, `team-building-day-ideas`, `hanukkah-riddles`, `tu-bishvat-quiz`, `bar-mitzvah-attractions` (hidden).

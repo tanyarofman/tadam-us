@@ -6,6 +6,18 @@ targetKeyword: "christmas quiz questions"
 answer: "A good Christmas quiz has five or six rounds of 10 to 15 questions: British traditions, Christmas food, a funny round, a hard round, a numbers round and an easy round for the children. Play in teams after Christmas dinner, read each answer straight after the round, and keep the whole quiz under an hour. Below are 100 questions with answers, sorted into rounds."
 date: 2026-11-24
 category: "Holidays and family"
+gameCard:
+  host: "santa"
+  subject: "your family"
+  question: "What does Nan always hide in the Christmas pudding?"
+  answers:
+    - "A coin"
+    - "A ring"
+    - "A button"
+    - "A sprout"
+  correct: 0
+  bubble: "Only this family knows that one!"
+gameCardAfter: 1
 faq:
   - q: "How many questions should a Christmas quiz have?"
     a: "Around 50 to 60 is plenty for a family quiz: five or six rounds of 10. Keep the rest of the 100 for next year, or for a second quiz on Boxing Day."
@@ -17,23 +29,23 @@ faq:
     a: "Yes. For a work Christmas quiz, swap the kids' round for a round about the office, and for Boxing Day add the questions you didn't use on Christmas Day."
 ---
 
-The Christmas quiz is a fixture in British homes: crackers pulled, plates cleared, and someone reading questions from a phone while the teams argue over the answers. Here are 100 Christmas quiz questions with answers, sorted into ready-made rounds, plus how to run a quiz the whole family enjoys, from the youngest to the oldest at the table.
+The Christmas quiz is a fixture in British homes: crackers pulled, plates cleared, teams arguing over answers. Here are 100 Christmas quiz questions with answers in ready-made rounds, plus how to run a quiz the whole family enjoys.
 
 ## How do you do a Christmas quiz at home?
 
 Split everyone into mixed teams of three to five, pick a quizmaster, and play five or six rounds of 10 questions. Mark each round straight after it ends, so the scores stay exciting until the last question.
 
-A plan that works for most families:
+A plan that works:
 
-1. **Make mixed teams.** Put a grandparent, a teenager and a child on each team, so every round has someone who knows the answers.
-2. **Pick a quizmaster** who reads clearly and doesn't play. They keep the answers and the scores.
-3. **Give each team a pen and an answer sheet,** and ban phones during the rounds.
-4. **Swap sheets and mark** after every round. It's quicker, and it's half the fun.
-5. **Finish with a tie-breaker:** a numbers question where the closest answer wins.
+1. **Make mixed teams.** Put a grandparent, a teenager and a child on each team, so every round has someone who knows the answer.
+2. **Pick a quizmaster** who reads clearly, doesn't play, and keeps the answers and the scores.
+3. **Give each team a pen and an answer sheet,** and ban phones.
+4. **Swap sheets and mark** after every round. It's half the fun.
+5. **Finish with a tie-breaker:** closest number wins.
 
-Timing matters on Christmas Day. In many homes the quiz fits between dinner and the [King's Christmas message](https://www.royal.uk/the-christmas-broadcast), which is traditionally broadcast at 3pm. If you want a game for the children before dinner, [pass the parcel with tasks and questions](/blog/pass-the-parcel-tasks/) keeps them busy while the turkey rests.
+In many homes the quiz fits between dinner and the [King's Christmas message](https://www.royal.uk/the-christmas-broadcast), which is traditionally broadcast at 3pm. Before dinner, [pass the parcel with tasks and questions](/blog/pass-the-parcel-tasks/) keeps children busy while the turkey rests.
 
-Here is a ready plan using the rounds below:
+A ready plan using the rounds below:
 
 | Round | Questions | Best for | Time |
 |---|---|---|---|
@@ -50,27 +62,27 @@ Here is a ready plan using the rounds below:
 The best adult questions are about British Christmas traditions everyone half-knows: crackers, Boxing Day, panto and Christmas pudding. Everyone has a guess, and the true story behind each answer gets a conversation going.
 
 1. Which London confectioner is credited with inventing the Christmas cracker? *Answer: Tom Smith*
-2. In which London square does a giant Norwegian Christmas tree stand every December? *Answer: Trafalgar Square*
-3. Which city sends London the Trafalgar Square Christmas tree every year? *Answer: Oslo*
+2. Which London square has a giant Norwegian Christmas tree every December? *Answer: Trafalgar Square*
+3. Which city sends London the Trafalgar Square tree every year? *Answer: Oslo*
 4. What is a Christingle made from? *Answer: An orange, a candle, a red ribbon and sweets on cocktail sticks*
 5. Which bone from the turkey do two people pull to make a wish? *Answer: The wishbone*
-6. What do many British children leave out for Father Christmas, along with a carrot for the reindeer? *Answer: A mince pie, often with a glass of sherry*
+6. What do many British children leave out for Father Christmas, besides a carrot for the reindeer? *Answer: A mince pie, often with a glass of sherry*
 7. Which sport traditionally has a full programme of matches on Boxing Day? *Answer: Football*
-8. What kind of show traditionally opens around Boxing Day, with the audience shouting "He's behind you"? *Answer: A pantomime*
+8. What show traditionally opens around Boxing Day, with the audience shouting "He's behind you"? *Answer: A pantomime*
 9. In a panto, which character is traditionally played by a man in a frock? *Answer: The dame*
 10. At what time is the monarch's Christmas message traditionally broadcast? *Answer: 3pm*
 11. What do you pour over a Christmas pudding before setting it alight? *Answer: Brandy*
 12. Which small silver coin was traditionally hidden in the Christmas pudding? *Answer: A sixpence*
-13. In Scotland, what do you call the first visitor to cross your threshold in the New Year? *Answer: The first-foot*
+13. In Scotland, what is the first visitor of the New Year called? *Answer: The first-foot*
 14. Which plant hung at Christmas has white berries? *Answer: Mistletoe*
 15. Which carol asks for figgy pudding? *Answer: We Wish You a Merry Christmas*
-16. What is the old custom of going door to door singing and drinking to good health called? *Answer: Wassailing*
+16. What is the old custom of singing door to door and drinking to good health? *Answer: Wassailing*
 17. What do the Scots call New Year's Eve? *Answer: Hogmanay*
-18. What do many families in Ireland put in the window on Christmas Eve? *Answer: A lit candle*
+18. What do many Irish families put in the window on Christmas Eve? *Answer: A lit candle*
 19. What three things are inside a classic Christmas cracker? *Answer: A paper crown, a joke and a small gift*
 20. What is 26 December called in Ireland? *Answer: St Stephen's Day*
 
-The cracker story is a good one to tell between rounds: according to [the V&A](https://www.vam.ac.uk/articles/the-christmas-cracker), Tom Smith took the idea from the French bonbon, a sweet wrapped in a twist of paper, and the bang came later.
+A story for between rounds: according to [the V&A](https://www.vam.ac.uk/articles/the-christmas-cracker), Tom Smith borrowed the French bonbon, a sweet in a twist of paper, and added the bang later.
 
 ## What are some funny Christmas quiz questions?
 
@@ -81,7 +93,7 @@ Funny questions are the cracker jokes everyone groans at: puns about reindeer, s
 23. What do you get if you cross a snowman with a vampire? *Answer: Frostbite*
 24. What do elves learn at school? *Answer: The elf-abet*
 25. What do snowmen call their children? *Answer: Chill-dren*
-26. What does Father Christmas suffer from if he gets stuck in a chimney? *Answer: Claus-trophobia*
+26. What does Father Christmas suffer from when stuck in a chimney? *Answer: Claus-trophobia*
 27. Why are Christmas trees so bad at knitting? *Answer: They keep dropping their needles*
 28. What do you call Father Christmas when he claps? *Answer: Santa Claps*
 29. Who hides in the bakery at Christmas? *Answer: A mince spy*
@@ -104,37 +116,37 @@ Food questions are the round everyone at the table can play, because the answers
 41. What is a Christmas pudding traditionally steamed in? *Answer: A pudding basin*
 42. Which cheese is traditionally eaten with Christmas cake in Yorkshire? *Answer: Wensleydale*
 43. What box of chocolate bars do many British children unwrap on Christmas morning? *Answer: A selection box*
-44. What two layers go on top of a traditional Christmas cake? *Answer: Marzipan and icing*
-45. Which bird was the usual Christmas roast in England before turkey? *Answer: Goose*
-46. Which sauce made from bread, milk and onion is served with turkey? *Answer: Bread sauce*
+44. What two layers top a traditional Christmas cake? *Answer: Marzipan and icing*
+45. Which bird was England's usual Christmas roast before turkey? *Answer: Goose*
+46. Which bread, milk and onion sauce is served with turkey? *Answer: Bread sauce*
 47. Which hot spiced drink is sold at Christmas markets? *Answer: Mulled wine*
 48. What is brandy butter usually served with? *Answer: Christmas pudding or mince pies*
 49. Which red sauce goes with the turkey? *Answer: Cranberry sauce*
 50. Which biscuits are often shaped like little people? *Answer: Gingerbread men*
 
-Mince pies have a surprising history too: [Historic UK explains](https://www.historic-uk.com/CultureUK/Mince-Pies/) that the mince pie began as a savoury pie, and the meat only disappeared around the late Victorian era.
+[Historic UK explains](https://www.historic-uk.com/CultureUK/Mince-Pies/) that the mince pie began as a savoury pie, losing its meat only around the late Victorian era.
 
 ## What are hard Christmas quiz questions?
 
 Hard questions reward the family history buff: dates, origins and the meaning behind traditions. Save them for the last round, or use them to break a tie.
 
-51. Which blue cheese, eaten at Christmas, can't legally be made in the village it is named after? *Answer: Stilton*
-52. What is the Welsh carol service, traditionally held before dawn on Christmas morning, called? *Answer: Plygain*
+51. Which Christmas blue cheese can't legally be made in the village it is named after? *Answer: Stilton*
+52. What is the Welsh carol service held before dawn on Christmas morning? *Answer: Plygain*
 53. Since which year has Oslo sent London its Christmas tree? *Answer: 1947*
 54. In what year was the first royal Christmas broadcast on the radio? *Answer: 1932*
 55. Which prayer book gave Stir-up Sunday its name? *Answer: The Book of Common Prayer*
 56. What was a "Christmas box" originally? *Answer: A gift of money for servants and tradespeople*
 57. Which French sweet inspired the Christmas cracker? *Answer: The bonbon, wrapped in a twist of paper*
-58. In a traditional panto, who played the young hero, the principal boy? *Answer: A young woman*
+58. In traditional panto, who played the principal boy? *Answer: A young woman*
 59. In which English county is the village of Stilton? *Answer: Cambridgeshire*
-60. Which kind of tree usually stands in Trafalgar Square at Christmas? *Answer: A Norway spruce*
+60. Which kind of tree stands in Trafalgar Square at Christmas? *Answer: A Norway spruce*
 61. Which song do Scots traditionally sing at midnight on Hogmanay? *Answer: Auld Lang Syne*
-62. The word "wassail" comes from an old greeting. What did it mean? *Answer: Be well, or good health*
+62. "Wassail" comes from an old greeting. What did it mean? *Answer: Be well, or good health*
 63. Which saint's feast day falls on 26 December? *Answer: St Stephen*
 64. In The Twelve Days of Christmas, what arrives on the eighth day? *Answer: Eight maids a-milking*
 65. Which carol tells of a king who looked out "on the Feast of Stephen"? *Answer: Good King Wenceslas*
 
-For the stories behind questions 53, 54 and 56: the [Mayor of London's office](https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas) describes the Norway spruce sent every year as Norway's thank-you for Britain's help in the Second World War, the first royal Christmas broadcast went out on the radio in 1932, and [Britannica](https://www.britannica.com/topic/Boxing-Day) traces Boxing Day to the Christmas boxes given to servants and tradespeople. The [V&A's history of pantomime](https://www.vam.ac.uk/articles/the-story-of-pantomime) explains how the Boxing Day opening tied panto to Christmas and family.
+Behind questions 53, 54 and 56: the [Mayor of London's office](https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas) calls the yearly Norway spruce Norway's thank-you for Britain's help in the Second World War, the first royal Christmas broadcast aired in 1932, and [Britannica](https://www.britannica.com/topic/Boxing-Day) traces Boxing Day to Christmas boxes for servants and tradespeople. The [V&A's history of pantomime](https://www.vam.ac.uk/articles/the-story-of-pantomime) shows how the Boxing Day opening tied panto to Christmas.
 
 ## What Christmas quiz questions have numbers as answers?
 
@@ -147,7 +159,7 @@ Numbers questions make the best tie-breakers, because the closest answer wins ev
 70. How many candles go on a Christingle? *Answer: One*
 71. How many Sundays are there in Advent? *Answer: Four*
 72. How many lords are a-leaping? *Answer: Ten*
-73. How tall is the Trafalgar Square tree, in metres, to the nearest ten? *Answer: About 20*
+73. How tall is the Trafalgar Square tree, in metres, roughly? *Answer: About 20*
 74. How many days after Christmas Day is New Year's Day? *Answer: Seven*
 75. How many drummers are drumming? *Answer: Twelve*
 
@@ -159,46 +171,46 @@ Kids' questions are about what they see at Christmas: crackers, decorations, Fat
 77. What do you pull with the person next to you at Christmas dinner? *Answer: A cracker*
 78. What colour are holly berries? *Answer: Red*
 79. What do you use for a snowman's nose? *Answer: A carrot*
-80. What round decoration made of leaves do people hang on the front door? *Answer: A wreath*
+80. What round leafy decoration hangs on the front door? *Answer: A wreath*
 81. What goes on the very top of the Christmas tree? *Answer: A star or an angel*
-82. What do you open one door of every day in December? *Answer: An Advent calendar*
+82. What has a door to open every day in December? *Answer: An Advent calendar*
 83. Where does Father Christmas live? *Answer: The North Pole*
 84. What are baby reindeer called? *Answer: Calves*
-85. What do you call people who sing from door to door at Christmas? *Answer: Carol singers*
+85. What are people who sing door to door at Christmas called? *Answer: Carol singers*
 86. Which plant do people stand under for a Christmas kiss? *Answer: Mistletoe*
 87. In which month is Christmas? *Answer: December*
-88. What do you hang at the end of the bed or by the fireplace on Christmas Eve? *Answer: A stocking*
-89. What do you call a Christmas show where the audience shouts "Oh no it isn't"? *Answer: A panto*
+88. What do you hang by the bed or fireplace on Christmas Eve? *Answer: A stocking*
+89. Which Christmas show has the audience shouting "Oh no it isn't"? *Answer: A panto*
 90. What do Father Christmas's helpers make in the workshop? *Answer: Toys*
 
 ## What are good "Christmas around the world" quiz questions?
 
 Around the world questions take the family on a quick trip: gifts on different dates, a witch in Italy and Christmas on the beach. They work well for teens who have learned about other countries at school.
 
-91. In Ireland, what is 6 January also called, the day women traditionally get a rest? *Answer: Women's Christmas, or Nollaig na mBan*
+91. In Ireland, what is 6 January called, when women traditionally rest? *Answer: Women's Christmas, or Nollaig na mBan*
 92. What is the hot spiced wine at German Christmas markets called? *Answer: Glühwein*
-93. On which date do many Orthodox Christians, for example in Serbia and Russia, celebrate Christmas? *Answer: 7 January*
+93. On which date do many Orthodox Christians, as in Serbia and Russia, celebrate Christmas? *Answer: 7 January*
 94. What is the big French Christmas Eve feast called? *Answer: Le Réveillon*
 95. In Catalonia, what log "delivers" sweets and small presents? *Answer: The tió de Nadal*
 96. In which country do families traditionally hide their brooms on Christmas Eve? *Answer: Norway*
 97. Which city in the Philippines is famous for its giant Christmas lanterns? *Answer: San Fernando*
-98. On which evening do families in Germany, Poland and Scandinavia usually open their presents? *Answer: Christmas Eve*
+98. On which evening do families in Germany, Poland and Scandinavia usually open presents? *Answer: Christmas Eve*
 99. In Poland, what is set at the Christmas Eve table for an unexpected guest? *Answer: An extra place*
-100. In Japan, Christmas Eve is often celebrated as what kind of evening? *Answer: A romantic date night*
+100. In Japan, Christmas Eve is often what kind of evening? *Answer: A romantic date night*
 
 > **Example scenario (not a real event):** Eleven people round the table after Christmas dinner, three teams. On question 51, Grandad's team is certain Stilton is made in Stilton. The teenagers write the right answer and win, and Grandad asks for a recount. The kids' team takes the funny round on "Sandy Claws" alone.
 
-Want more questions for the same evening? Our [60 Christmas trivia questions](/blog/christmas-trivia-questions/) cover carols, Christmas history and traditions from Mexico to Iceland, with answers.
+Need more? Our [60 Christmas trivia questions](/blog/christmas-trivia-questions/) cover carols, history and traditions from Mexico to Iceland.
 
 ## How do you make a quiz round about your own family?
 
 Ask each relative for two or three stories or old photos in advance, and turn them into questions with one clear answer, like who got lost on the way to Grandma's in 1998. A family round is the one everyone talks about afterwards.
 
-Good family round questions:
+Good questions:
 
 - **Baby photos:** show a childhood photo and ask who it is.
-- **Family firsts:** who passed their driving test first, who moved furthest away.
+- **Family firsts:** first to pass a driving test, furthest to move away.
 - **Christmas past:** the year the turkey was burnt, or the present nobody wanted.
-- **Who said it:** read out a famous family quote and guess who said it.
+- **Who said it:** guess who said a famous family quote.
 
-You can run this round on paper, or put it on the big screen with [Tadam!](/) You add the stories and photos, pick a host, and get a live trivia game about your family, with the host on the TV and every guest playing from their phone. Guests scan a code with no app to install, and the leaderboard shows which team knows the family best. [Watch the demo](/#demo) to see what a game looks like, and keep it in mind for [New Year's Eve games](/blog/new-years-eve-games/) too.
+Run it on paper, or on the big screen with [Tadam!](/) You add the stories and photos, pick a host, and get a live trivia game about your family on the TV, with every guest playing from their phone, no app needed. The leaderboard shows which team knows the family best. [Watch the demo](/#demo), and keep it in mind for [New Year's Eve games](/blog/new-years-eve-games/) too.

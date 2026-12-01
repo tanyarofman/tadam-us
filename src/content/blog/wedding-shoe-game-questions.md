@@ -6,6 +6,18 @@ targetKeyword: "wedding shoe game questions"
 answer: "In the wedding shoe game, the couple sits back to back, each holding one of their own shoes and one of their partner's, and raises the shoe of whoever the answer is. Ask 15 to 20 questions, about 10 minutes, keep them clean when family is in the room, and end with a sweet question like \"Who fell in love first?\". Below are 60 ready-made questions and a short script for the MC."
 date: 2026-11-24
 category: "Weddings and events"
+gameCard:
+  host: "cartoon"
+  subject: "the couple"
+  question: "Who is more likely to get lost on the way?"
+  answers:
+    - "Hannah"
+    - "Josh"
+    - "Both of them"
+    - "Neither"
+  correct: 0
+  bubble: "The couple agreed on that one!"
+gameCardAfter: 3
 faq:
   - q: "Can you play the shoe game at a bridal shower?"
     a: "Yes. At a shower the bride often plays alone and raises her shoe or her partner's, while the partner's answers are recorded in advance. It also works at a couples shower, with both partners there."
@@ -17,29 +29,29 @@ faq:
     a: "Usually the DJ or the MC, who already has the microphone and runs the timeline. A maid of honor or best man who knows the couple well can read them too, as long as the DJ knows when the game starts."
 ---
 
-The shoe game is one of the few reception games that needs almost nothing: two chairs, two pairs of shoes and a list of questions. Done right, it takes ten minutes and gives the room its biggest laugh of the night. Here are 60 questions to choose from, and everything you need to run it, from the opening line to the last question.
+The shoe game needs almost nothing: two chairs, two pairs of shoes and a list of questions. Done right, it takes ten minutes and gets the biggest laugh of the night. Here are 60 questions, and everything you need to run it, from the opening line to the last question.
 
 ## What is the wedding shoe game?
 
 The shoe game is a reception game in which the couple sits back to back, each holding one of their own shoes and one of their partner's. The MC reads a question, and each partner raises the shoe of whoever the answer is.
 
-Neither partner can see what the other raised, but the guests can. When both raise the same shoe, the room cheers. When they raise different shoes, the room laughs, and the couple turns around to find out why. [WeddingWire's guide to the shoe game](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game) describes the same setup: the newlyweds answer without seeing each other's response.
+The guests see both answers; the couple doesn't. A match gets a cheer, a mismatch gets a laugh, and the couple turns around to find out why. [WeddingWire's guide to the shoe game](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game) describes the same setup.
 
-The shoe game is a cousin of the newlywed game, where partners answer questions about each other. If you want a longer quiz for a shower or rehearsal dinner, take a look at our [100 newlywed game questions](/blog/newlywed-game-questions/). For the bachelorette party, see our [bachelorette party games](/blog/bachelorette-party-games/).
+It's a cousin of the newlywed game. For a longer quiz at a shower or rehearsal dinner, see our [100 newlywed game questions](/blog/newlywed-game-questions/), and for the bachelorette, our [bachelorette party games](/blog/bachelorette-party-games/).
 
 ## How many questions should you ask in the shoe game?
 
 Ask 15 to 20 questions. That's enough for a few matches, a few surprises and a strong ending, before the guests drift back to their drinks.
 
-[WeddingWire recommends no more than 10 minutes](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game), which is about 15 to 20 questions. Lists online run much longer ([The Knot alone has 102](https://www.theknot.com/content/shoe-game-wedding-reception-game-questions)), so treat any list, including ours, as a menu: choose the questions that fit this couple, and drop the rest.
+[WeddingWire recommends no more than 10 minutes](https://www.weddingwire.com/wedding-ideas/wedding-shoe-game), about 15 to 20 questions. Lists online run much longer ([The Knot alone has 102](https://www.theknot.com/content/shoe-game-wedding-reception-game-questions)), so treat any list of wedding shoe game questions, ours included, as a menu: pick what fits this couple and drop the rest.
 
-A good mix for 18 questions: 10 clean questions, 6 funny ones, 1 about the wedding day itself, and 1 sweet closing question.
+A good mix for 18: 10 clean, 6 funny, 1 about the wedding day and 1 sweet closer.
 
 ## How long does the shoe game take at a wedding?
 
 Plan on 10 minutes, plus 2 minutes to set up the chairs and introduce the game. Each question takes about half a minute to read, answer and laugh at.
 
-The table shows how to fit it into the reception:
+How to fit it into the reception:
 
 | | What works |
 |---|---|
@@ -50,17 +62,17 @@ The table shows how to fit it into the reception:
 | **Where** | Two chairs back to back in the middle of the dance floor, facing the guests |
 | **What else you need** | A printed question list for the reader, and a copy for the DJ's timeline |
 
-Tell the DJ or planner the exact slot in advance. If dinner runs late, the shoe game is the easiest thing to shorten: cut it to 10 questions and keep the closing one.
+Give the DJ or planner the exact slot. If dinner runs late, cut to 10 questions and keep the closer.
 
 ## How do you introduce the shoe game?
 
 The MC calls the couple to two chairs on the dance floor, explains the rules in two sentences, and asks a warm-up question. The whole introduction takes under a minute.
 
-A short script the MC can read as is:
+A script the MC can read as is:
 
 > "Ladies and gentlemen, it's time to find out how well these two really know each other. They're sitting back to back, each holding one of their own shoes and one of their partner's. I'll ask a question, and they'll raise the shoe of whoever the answer is. No peeking, no talking, and no help from the crowd. Let's start with an easy one: who said 'I love you' first?"
 
-After the warm-up, the MC can read the rest at a steady pace. Pause a second after each reveal, so the guests have time to react.
+Then read the rest at a steady pace, pausing a second after each reveal for the reaction.
 
 ## What are good shoe game questions?
 
@@ -138,23 +150,23 @@ Funny questions ask about small weaknesses and embarrassing habits, the kind eve
 
 End with one warm question that both partners will answer the same way, like who fell in love first. Ask the couple to raise both shoes, or each other's, then turn the chairs around for a kiss.
 
-Some closing questions that work:
+Closing questions that work:
 
 - Who fell in love first?
 - Who's the luckiest person in the room tonight?
 - Who's going to love the other one more in 50 years?
 - Who's going to say "I love you" first tomorrow morning?
 
-The MC can close with: "Give it up for the newlyweds!" Then cue the next song, so the energy goes straight to the dance floor.
+Then the MC says "Give it up for the newlyweds!" and cues the next song, so the energy goes straight to the dance floor.
 
 ## What if the couple doesn't want to be on the spot?
 
 Turn the spotlight from the couple to the guests. Guests answer questions about the couple, and the couple watches, laughs and reveals the right answers.
 
-Not every couple enjoys being on a stage for ten minutes. Some alternatives that keep the laughs and take the pressure off:
+Alternatives that keep the laughs without the stage:
 
-- **A trivia card on every table.** Ten questions about the couple, and the table with the most right answers wins a bottle or first place in the dessert line.
-- **A guest quiz in the program.** Print five questions about the couple in the wedding program, with the answers revealed in a toast.
-- **A live game on the screen.** All the guests answer questions about the couple from their phones, and a leaderboard shows who knows them best.
+- **A trivia card on every table.** Ten questions about the couple; the best table wins a bottle or first place in the dessert line.
+- **A guest quiz in the program.** Five questions about the couple, answers revealed in a toast.
+- **A live game on the screen.** Guests answer questions about the couple on their phones, and a leaderboard shows who knows them best.
 
-The last option is what [Tadam!](/) does. You type in the couple's stories and answers, add photos, pick a host, and review the questions of your personal trivia game on the big screen. Guests scan a code and play from their phones with no app, so the couple can stay at their table and enjoy it. [Watch the demo](/#demo) to see how it works, and for the shower before the wedding, see our [bridal shower games guests actually enjoy](/blog/bridal-shower-games/).
+The last option is what [Tadam!](/) does. Type in the couple's stories and answers, add photos, pick a host, and review the questions of your personal trivia game on the big screen. Guests play from their phones with no app, and the couple can stay at their table. [Watch the demo](/#demo), and for the shower, see our [bridal shower games guests actually enjoy](/blog/bridal-shower-games/).

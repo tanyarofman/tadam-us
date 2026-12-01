@@ -365,7 +365,7 @@ export const CREATE = {
     description: "Create a personal trivia game for your event: tell us about it, pick a package and pay.",
   },
 
-  save: "Saved automatically",
+  save: "Saved",
   restart: "Start over",
   back: "Back",
   next: "Continue",
@@ -407,8 +407,7 @@ export const CREATE = {
     toChoice: "Make it a multiple-choice question",
     toFree: "Write it as a story instead",
     micStop: "Stop recording",
-    recording: "Recording now, go ahead",
-    heard: "What we heard:",
+    recording: "Recording…",
     micDenied: "To record, allow access to the microphone. If you opened this from WhatsApp or Instagram, try Chrome or Safari.",
     micEmpty: "We did not hear anything, try again.",
     photosAgain: "Choose the photo again",

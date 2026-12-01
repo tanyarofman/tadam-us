@@ -49,6 +49,9 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <div class="in-top__meta">
         <p class="in-step-count" data-step-count aria-live="polite" hidden></p>
       </div>
+      <a class="in-close" href="/" aria-label="Close creation and return to homepage" data-create-close hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </a>
     </header>
 
     <div class="in-progress" data-progress role="progressbar" aria-label={c.ui.progress} aria-valuemin="0" aria-valuemax="100" hidden>
@@ -1459,16 +1462,17 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-rec {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: var(--radius-s);
-    background: rgba(231, 65, 56, 0.22);
-    border: 1px solid var(--buzzer-red);
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    color: #8b251d;
+    font-size: 1rem;
+    text-align: left;
     font-weight: 700;
   }
   .in-rec__dot {
-    width: 14px;
-    height: 14px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--buzzer-red);
     animation: in-rec-pulse 1s ease-in-out infinite;
@@ -1480,35 +1484,9 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       opacity: 0.5;
     }
   }
-  .in-rec__bars {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    height: 22px;
-  }
-  .in-rec__bars i {
-    width: 4px;
-    height: 100%;
-    background: #fff;
-    border-radius: 2px;
-    animation: in-rec-bar 0.9s ease-in-out infinite;
-  }
-  .in-rec__bars i:nth-child(2) { animation-delay: 0.15s; }
-  .in-rec__bars i:nth-child(3) { animation-delay: 0.3s; }
-  .in-rec__bars i:nth-child(4) { animation-delay: 0.45s; }
-  .in-rec__bars i:nth-child(5) { animation-delay: 0.6s; }
-  @keyframes in-rec-bar {
-    0%, 100% { transform: scaleY(0.25); }
-    50% { transform: scaleY(1); }
-  }
   .in-rec__time {
     margin-inline-start: auto;
     font-variant-numeric: tabular-nums;
-  }
-  .in-rec__heard {
-    font-size: var(--fs-small);
-    color: var(--text-muted);
-    min-height: 1.4em;
   }
   .in-photo-list {
     grid-template-columns: 1fr;
@@ -1695,7 +1673,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     content: "✓ ";
   }
   @media (prefers-reduced-motion: reduce) {
-    .in-rec__dot, .in-rec__bars i, .in-textarea[data-recording="true"] { animation: none; }
+    .in-rec__dot, .in-textarea[data-recording="true"] { animation: none; }
   }
   @media (min-width: 720px) {
     .in-tiles {
@@ -2355,13 +2333,14 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     font-size: 1.15rem;
   }
   .in-answer .in-rec {
-    margin: 12px 12px 0;
+    margin: 0;
   }
   .in-answer__tools {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 6px 12px 12px;
+    min-height: 62px;
   }
   .in-answer__hint {
     margin-inline-start: auto;
@@ -2369,6 +2348,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     color: #7a83a6;
   }
   .in-step[data-step="3"] .in-tool {
+    flex-shrink: 0;
     width: 44px;
     height: 44px;
     min-height: 0;
@@ -2404,9 +2384,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-step[data-step="3"] .in-prompt__row .in-tool {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
-  }
-  .in-step[data-step="3"] .in-rec__heard:empty {
-    display: none;
   }
   .in-switch {
     justify-self: start;
@@ -2465,6 +2442,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .intake .in-answer__tools { justify-content: flex-end; }
   .intake { padding-top: 24px; row-gap: 14px; }
   .in-top { justify-content: space-between; }
+  .in-close { display: none; }
   .in-top__meta { margin-inline-start: auto; text-align: right; display: grid; gap: 2px; }
   .in-step-count { text-align: right; margin: 0; color: var(--text-muted); }
   .intake .in-progress { margin-top: 0; }
@@ -2527,5 +2505,22 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     .intake .in-bar__next { min-width: 110px; padding-inline: 12px; font-size: 1.2rem; margin-inline-start: auto; }
     .intake .in-bar__skip { margin-inline-start: 0; padding-inline: 4px; }
     .in-bar__save { width: 64px; font-size: .8rem; line-height: 1.2; }
+  }
+  @media(max-width: 699px) {
+    .intake { padding-top: 18px; padding-bottom: calc(100px + env(safe-area-inset-bottom)); row-gap: 10px; }
+    .intake[data-empty-event="true"] { padding-bottom: 24px; }
+    .intake[data-empty-event="true"] .in-bar { display: none; }
+    .in-close { display: grid; place-items: center; width: 44px; height: 44px; color: white; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .in-close:focus-visible { outline: 2px solid var(--game-yellow); outline-offset: 3px; }
+    .intake .in-who,
+    .intake .in-step.in-one:not(.in-hero) { padding-top: 20px; }
+    .intake .in-input,
+    .intake .in-who .in-input--big,
+    .intake .in-who__extra .in-input { min-height: 56px; padding-block: 8px; line-height: 1.25; }
+    .intake .in-who .in-screen__title { font-size: clamp(1.6rem, 7vw, 2rem); }
+    .intake .in-screen figcaption { font-size: 1.1rem; }
+    .intake .in-bar { padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+    .intake .in-bar__row { min-height: 48px; }
+    .intake .in-bar__next { min-height: 48px; padding-block: 8px; line-height: 1.1; }
   }
 </style>

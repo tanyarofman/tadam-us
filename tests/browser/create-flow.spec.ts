@@ -37,15 +37,23 @@ test('all events start directly, use event titles and allow empty stories throug
   await expect(page.locator('[data-agree]')).toBeHidden();
   expect(errors).toEqual([]);
 });
-test('reset is confirmed and clears a draft; basic can upgrade',async({page})=>{
+test('reset is confirmed and clears a draft; basic can upgrade',async({page,isMobile})=>{
   await page.goto('/create/?new'); await expect(page.locator('[data-bar-back]')).toBeDisabled();
+  if(isMobile) {
+    await expect(page.locator('[data-bar]')).toBeHidden();
+    await page.getByRole('link',{name:'Close creation and return to homepage'}).click();
+    await expect(page).toHaveURL(/\/$/);
+  }
   await start(page); await page.locator('#f-extra').fill('12');
+  await expect(page.locator('[data-create-close]')).toBeHidden();
   await page.locator('[data-bar-back]').click();
+  await expect(page.locator('[data-bar]')).toBeVisible();
   await expect(page.locator('[data-bar-back]')).toHaveText('Reset');
   page.once('dialog',d=>d.dismiss()); await page.locator('[data-bar-back]').click();
   await expect(page.locator('[data-event="birthday"]')).toHaveAttribute('aria-checked','true');
   page.once('dialog',d=>d.accept()); await page.locator('[data-bar-back]').click();
   await expect(page.locator('[data-bar-back]')).toBeDisabled();
+  if(isMobile) await expect(page.locator('[data-bar]')).toBeHidden();
   await start(page); await media(page); await next(page); await next(page);
   await expect(page.locator('[data-pkg][value="basic"]')).toBeChecked();
   await expect(page.locator('[data-pkg][value="vip"]')).toBeEnabled();
@@ -186,4 +194,48 @@ test('event prompts personalize names and retain retired stories from current dr
   await expect(page.locator('#pt-extra')).toHaveValue(/Percy Jackson and PlayStation/);
   const saved=await page.locator('#pt-extra').inputValue();
   await page.reload();await expect(page.locator('#pt-extra')).toHaveValue(saved);
+});
+
+test('speech stays in the answer box without changing its size and survives reload', async ({page}, testInfo) => {
+  // Compare layout after disabling the intentional screen-entry animation.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(() => {
+    (window as any).SpeechRecognition = class {
+      onresult:any; onend:any; onerror:any;
+      start(){(window as any).testRecognition=this;}
+      stop(){this.onend?.();}
+    };
+  });
+  await start(page);
+  if(testInfo.project.name.includes('mobile')) {
+    const input=await page.locator('#f-name').boundingBox();
+    const footer=await page.locator('[data-bar]').boundingBox();
+    expect(input!.height).toBeLessThanOrEqual(60);
+    expect(footer!.height).toBeLessThan(90);
+  }
+  await next(page);
+  const answer=page.locator('.in-prompt:not([hidden]) .in-answer');
+  const input=page.locator('#pt-b-about');
+  await input.fill('Alex likes soccer.');
+  const before=await answer.boundingBox();
+  await page.getByRole('button',{name:'Record your answer',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Stop recording',exact:true})).toBeVisible();
+  const status=page.locator('[data-rec="b-about"]');
+  await expect(status).toContainText('Recording…');
+  const recording=await answer.boundingBox();
+  expect(recording!.height).toBeCloseTo(before!.height,0);
+  expect(recording!.y).toBeCloseTo(before!.y,0);
+  await page.evaluate(() => (window as any).testRecognition.onresult({resultIndex:0,results:[{0:{transcript:'And plays guitar'},isFinal:false}]}));
+  await expect(input).toHaveValue('Alex likes soccer. And plays guitar');
+  await expect(page.getByText('What we heard:',{exact:false})).toHaveCount(0);
+  expect((await answer.boundingBox())!.height).toBeCloseTo(before!.height,0);
+  await page.evaluate(() => (window as any).testRecognition.onresult({resultIndex:0,results:[{0:{transcript:'And plays guitar.'},isFinal:true}]}));
+  await expect(input).toHaveValue('Alex likes soccer. And plays guitar.');
+  await expect(page.locator('[data-save]')).toHaveText('Saved');
+  await page.getByRole('button',{name:'Stop recording',exact:true}).click();
+  await expect(status).toBeHidden();
+  expect((await answer.boundingBox())!.height).toBeCloseTo(before!.height,0);
+  await page.reload();
+  await expect(input).toHaveValue('Alex likes soccer. And plays guitar.');
+  await expect(status).toBeHidden();
 });

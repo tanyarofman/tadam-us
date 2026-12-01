@@ -222,6 +222,8 @@ function init(root: HTMLElement, data: Data) {
   const orderLabel = () => fill(c.order.cta, { price: pkg().price });
   function renderBar(step: number) {
     bar.hidden = step === 0 || step === 6;
+    root!.dataset.emptyEvent = String(step === 1 && !hasDraft());
+    $<HTMLElement>("[data-create-close]")!.hidden = step !== 1;
     // on wide screens step 5 pays from the order summary, so the bar hides its button there (CSS reads this)
     bar.dataset.step = String(step);
     $<HTMLElement>("[data-bar-meter]")!.hidden = true;
@@ -432,22 +434,20 @@ function init(root: HTMLElement, data: Data) {
                    .join("")}</div>
                  <div class="in-prompt__row">${attach}</div>`
               : `<div class="in-answer">
-            <div class="in-rec" data-rec="${p.id}" role="status" hidden>
-              <span class="in-rec__dot" aria-hidden="true"></span>
-              <span>${c.stories.recording}</span>
-              <span class="in-rec__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="in-rec__time" data-mic-time="${p.id}">0:00</span>
-            </div>
             <textarea class="in-textarea" id="pt-${p.id}" placeholder="${esc(p.placeholder)}" aria-label="${esc(label)}">${esc(state.answers[p.id] || "")}</textarea>
             <div class="in-answer__tools">
+              <div class="in-rec" data-rec="${p.id}" role="status" hidden>
+                <span class="in-rec__dot" aria-hidden="true"></span>
+                <span>${c.stories.recording}</span>
+                <span class="in-rec__time" data-mic-time="${p.id}" aria-live="off">0:00</span>
+              </div>
               <button type="button" class="in-tool in-mic" aria-pressed="false" data-mic="${p.id}" hidden></button>
 
             </div>
           </div>`
           }
           <p class="in-err" role="alert" data-attach-err hidden></p>
-          ${choice ? "" : `<p class="in-rec__heard" data-mic-heard="${p.id}" aria-live="polite"></p>
-          <p class="in-err" role="alert" data-mic-err="${p.id}" hidden></p>`}
+          ${choice ? "" : `<p class="in-err" role="alert" data-mic-err="${p.id}" hidden></p>`}
 
         </div>`;
       promptsEl.append(box);
@@ -584,7 +584,6 @@ function init(root: HTMLElement, data: Data) {
     const btn = box.querySelector<HTMLButtonElement>(`[data-mic="${id}"]`)!;
     const timeEl = box.querySelector<HTMLElement>(`[data-mic-time="${id}"]`)!;
     const recEl = box.querySelector<HTMLElement>(`[data-rec="${id}"]`)!;
-    const heardEl = box.querySelector<HTMLElement>(`[data-mic-heard="${id}"]`)!;
     const errEl = box.querySelector<HTMLElement>(`[data-mic-err="${id}"]`)!;
     const ta = box.querySelector<HTMLTextAreaElement>("textarea")!;
     const idle = () => {
@@ -616,11 +615,10 @@ function init(root: HTMLElement, data: Data) {
           if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
           else interim += e.results[i][0].transcript;
         }
-        heardEl.textContent = interim ? `${c.stories.heard} ${interim}` : "";
-        if (interim) heard = true;
-        if (finalText.trim()) {
+        const transcript = (finalText + interim).trim();
+        if (transcript) {
           heard = true;
-          ta.value = (base ? base.trimEnd() + " " : "") + finalText.trim();
+          ta.value = (base ? base.trimEnd() + " " : "") + transcript;
           ta.dispatchEvent(new Event("input", { bubbles: true }));
         }
       };
@@ -634,7 +632,6 @@ function init(root: HTMLElement, data: Data) {
         btn.setAttribute("aria-pressed", "false");
         idle();
         recEl.hidden = true;
-        heardEl.textContent = "";
         ta.removeAttribute("data-recording");
         if (!heard && errEl.hidden) showErr(c.stories.micEmpty);
         activeRec = null;

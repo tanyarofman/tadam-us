@@ -1,7 +1,7 @@
 ---
 title: "Sweet 16 Party Ideas: 35 Ideas at Home, Out and for Small Groups"
-seoTitle: "Sweet 16 Party Ideas: 35 Ideas at Home and Out"
-description: "35 sweet 16 party ideas: how to plan it, ideas at home and for small groups, places to go, themes, games, ideas for boys and ideas instead of a party."
+seoTitle: "Sweet 16 Party Ideas: 35 Ideas for Big and Small Groups"
+description: "35 sweet 16 party ideas at home, for small groups and out: themes, games, places to go, ideas for boys, how to plan it and ideas instead of a party."
 targetKeyword: "sweet 16 party ideas"
 answer: "A sweet 16 can be a big party, a sleepover for a few close friends or a day out somewhere special. Start with what the birthday teen wants, then choose a place, a theme and one or two activities everyone can join. Below are 35 ideas at home, out, for small groups and for boys, plus themes and ideas instead of a party."
 date: 2026-11-24

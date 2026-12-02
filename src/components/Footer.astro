@@ -1,6 +1,6 @@
 ---
 /**
- * Site footer: brand + contact, the site links, the legal links, and the legal line Paddle asks for
+ * Site footer: brand + contact, the site links, popular articles, the legal links, and the legal line Paddle asks for
  * ("© <year> <legal name>. Payments processed by Paddle.com.").
  */
 import { useCopy } from "../content/copy";
@@ -27,6 +27,13 @@ const year = new Date().getFullYear();
       <h2 id="footer-game" class="footer-heading">{c.gameLabel}</h2>
       <ul role="list">
         {c.gameLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="footer-ideas">
+      <h2 id="footer-ideas" class="footer-heading">{c.ideasLabel}</h2>
+      <ul role="list">
+        {c.ideasLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
 
@@ -59,7 +66,7 @@ const year = new Date().getFullYear();
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
     gap: 32px 40px;
   }
   .footer-logo img {
@@ -121,7 +128,7 @@ const year = new Date().getFullYear();
     font-size: var(--fs-small);
   }
   .footer-grid.no-brand {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   @media (max-width: 860px) {
     .footer-grid {

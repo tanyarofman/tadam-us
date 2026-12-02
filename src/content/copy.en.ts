@@ -271,6 +271,16 @@ export const COPY = {
       { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
       { label: "Blog", href: "/blog/" },
     ],
+    /** Popular articles: a link from every page helps the ones closest to Google's first page (organic report, 2026-12-02). */
+    ideasLabel: "Party ideas",
+    ideasLinks: [
+      { label: "60th birthday party ideas", href: "/blog/60th-birthday-party-ideas/" },
+      { label: "40th birthday party ideas", href: "/blog/40th-birthday-party-ideas/" },
+      { label: "30th birthday ideas", href: "/blog/30th-birthday-ideas/" },
+      { label: "Sweet 16 party ideas", href: "/blog/sweet-16-party-ideas/" },
+      { label: "Team building activities", href: "/blog/team-building-activities-for-work/" },
+      { label: "Pass the parcel ideas", href: "/blog/pass-the-parcel-tasks/" },
+    ],
     legalLabel: "Legal",
     legalLinks: [
       { label: "Terms of Service", href: "/terms" },

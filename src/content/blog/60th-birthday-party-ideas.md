@@ -1,7 +1,7 @@
 ---
 title: "60th Birthday Party Ideas: 30 Ways to Celebrate Turning 60"
-seoTitle: "60th Birthday Party Ideas: 30 Ways to Celebrate Turning 60"
-description: "30 60th birthday party ideas for mom, dad, a husband or a wife: at home, on a budget, 1967 themes and games that tell the story of their 60 years."
+seoTitle: "60th Birthday Party Ideas: 30 Ways to Make Turning 60 Fun"
+description: "Planning a 60th birthday? 30 party ideas for mom, dad or your spouse: at home, on a budget, 1967 themes and a game built from their 60 years."
 targetKeyword: "60th birthday party ideas"
 answer: "A great 60th birthday party is built around six decades of the person's life: family, old friends, their favorite food and a moment that tells their story. Choose a format first (a family dinner, a party at home or a trip), then one theme and one personal moment, like a toast or a game. Below are 30 ideas, with the guest count and planning effort for each."
 date: 2026-11-24

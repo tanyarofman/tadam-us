@@ -55,6 +55,10 @@ const ogImage = new URL(socialImage?.path ?? "/brand/og-image-en-v1.jpg", Astro.
     <link rel="preload" as="font" type="font/otf" href="/fonts/almoni-tzar-bold-aaa.otf" crossorigin />
     <link rel="preload" as="image" type="image/webp" href="/brand/tadam-logo-en.webp" fetchpriority="high" />
     <Analytics />
+    <script>
+      import { recordVisit } from "../lib/attribution";
+      recordVisit();
+    </script>
     <slot name="head" />
     <script is:inline>
       (function () {

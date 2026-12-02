@@ -92,8 +92,9 @@ We use the cookies and similar storage the site needs to work (for example, to k
 | Cookie | Set by | What for | Kept for |
 |---|---|---|---|
 | `_ga`, `_ga_*` | Google Analytics | Telling visits apart and counting them, so we see which pages and buttons are used | Up to 2 years |
+| `tadam-src` (local storage) | This site | Remembering how you first found the site (for example a search engine, an article or a link) and the page you landed on, so that if you buy a game we know which pages bring customers. Nothing that identifies you | Until you clear your browser's storage |
 
-**In the EU, the UK and Switzerland**, Google Analytics sets no cookies unless you click "Accept" on the cookie banner. Until then, and if you decline, Google receives only cookieless signals (for example, that a page was viewed) without an identifier for your device. **Elsewhere**, analytics cookies are on by default and you can turn them off at any time.
+**In the EU, the UK and Switzerland**, Google Analytics sets no cookies unless you click "Accept" on the cookie banner. Until then, and if you decline, Google receives only cookieless signals (for example, that a page was viewed) without an identifier for your device. **Elsewhere**, analytics cookies are on by default and you can turn them off at any time. The `tadam-src` entry follows the same choice.
 
 To change your choice, use "Cookie settings" (in the footer of every page). Google Analytics data is kept for 14 months. You can also block cookies in your browser or install Google's [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 

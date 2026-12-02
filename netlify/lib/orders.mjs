@@ -13,6 +13,8 @@ export const ORDER_FIELDS = [
   "guests",
   "brief",
   "brief-json",
+  /* where the buyer came from, made by src/lib/attribution.ts */
+  "source",
 ];
 
 /** Made in the browser: "TD-" + time + random. */

@@ -44,7 +44,7 @@ About [3.7 million students are projected to finish high school in the 2026-27 s
 
 ## What are graduation party games for high school grads?
 
-High school graduation party games work best when friends and family both play: a quiz about the graduate's school years, a yearbook scavenger hunt and a photo booth with props. Keep them short and easy to join.
+High school graduation party games work best when friends and family both play: a quiz about the graduate's school years, a yearbook scavenger hunt and a photo booth with props. Keep them short and easy to join. (Many of the same games work for a [sweet 16 party](/blog/sweet-16-party-ideas/).)
 
 5. **Yearbook scavenger hunt.** Teams search old yearbooks for the oldest teacher, the funniest club photo, the graduate's first school picture.
 6. **Senior superlatives for guests.** Guests vote on categories like "most likely to cry at the ceremony".

@@ -1,7 +1,7 @@
 ---
 title: "30th Birthday Ideas: 30 Ways to Celebrate Turning 30"
-seoTitle: "30th Birthday Ideas: 30 Ways to Celebrate Turning 30"
-description: "30 30th birthday ideas for her and for him: house parties, lowkey plans, cheap ideas, dirty 30 themes and games that put their story on the big screen."
+seoTitle: "30th Birthday Ideas: 30 Ways to Celebrate, Big or Lowkey"
+description: "Turning 30? 30 birthday ideas for her and for him: house parties, lowkey plans, cheap ideas, dirty 30 themes and a game built from their story."
 targetKeyword: "30th birthday ideas"
 answer: "A good 30th birthday fits the person turning 30: a big house party for the social one, a dinner or a weekend away for the lowkey one. Choose a format first (at home, out or away), then one theme and one personal moment, like a toast or a game about their life. Below are 30 ideas, with the guest count and planning effort for each."
 date: 2026-11-24

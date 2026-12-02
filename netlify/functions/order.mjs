@@ -38,6 +38,7 @@ export default async (req, context) => {
   const field = (k) => String(form.get(k) ?? "").slice(0, MAX_TEXT).trim();
 
   const order = Object.fromEntries(ORDER_FIELDS.map((k) => [k, field(k)]));
+  order.source = order.source.slice(0, 400);
   if (!ORDER_ID.test(order["order-id"])) return json(400, { error: "order-id" });
   if (!EMAIL.test(order.email) || order.email.length > 120) return json(400, { error: "email" });
   if (!PACKAGES.includes(order.package)) return json(400, { error: "package" });

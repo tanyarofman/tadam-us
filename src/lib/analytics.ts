@@ -50,6 +50,22 @@ export function track(event: TrackEvent, props: Record<string, unknown> = {}) {
   if (import.meta.env.DEV) console.debug("[track]", event, params);
 }
 
+/**
+ * GA4's standard ecommerce "purchase" event, sent once when the Paddle checkout completes (src/scripts/create.ts).
+ * It fills GA4's revenue reports (Monetization, and revenue by channel in Traffic acquisition). GA4 counts
+ * "purchase" as a key event by default. `id` (the Paddle transaction) stops GA4 counting a purchase twice.
+ */
+export function trackPurchase(p: { id: string; value: number; currency: string; item: { id: string; name: string } }) {
+  const params = {
+    transaction_id: p.id,
+    value: p.value,
+    currency: p.currency.toUpperCase(),
+    items: [{ item_id: p.item.id, item_name: p.item.name, price: p.value, quantity: 1 }],
+  };
+  window.gtag?.("event", "purchase", params);
+  if (import.meta.env.DEV) console.debug("[track]", "purchase", params);
+}
+
 /** One click listener for the whole site: any element with data-track="<event>" (and optional data-source). */
 export function initClickTracking() {
   document.addEventListener("click", (e) => {

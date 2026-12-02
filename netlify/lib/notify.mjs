@@ -26,6 +26,7 @@ const LABELS = {
   host: "Host",
   "event-date": "Event date",
   guests: "Guests",
+  source: "Source",
 };
 
 /** Plain-text body: the summary fields, then the brief exactly as the wizard wrote it. */

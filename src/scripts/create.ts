@@ -7,7 +7,8 @@
  */
 import { uploadMedia } from "./upload-media";
 import { bindHoldAction } from "../lib/hold-action";
-import { track } from "../lib/analytics";
+import { track, trackPurchase } from "../lib/analytics";
+import { orderSource } from "../lib/attribution";
 import { fill, MATERIAL, gameTitle, personalizePrompt, preserveRetiredAnswers } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
 
@@ -25,6 +26,12 @@ interface Data {
   copy: typeof CREATE;
   packages: Pkg[];
   checkout: { env: "sandbox" | "production"; token: string; prices: Record<string, string> };
+}
+/** The part of Paddle.js's checkout.completed event data used for the GA4 purchase event. */
+interface PaddleCheckoutData {
+  transaction_id?: string;
+  currency_code?: string;
+  totals?: { total?: number | string };
 }
 declare global {
   interface Window {
@@ -866,6 +873,7 @@ function init(root: HTMLElement, data: Data) {
         guests: d.guests,
         brief: briefText(),
         "brief-json": JSON.stringify(b),
+        source: orderSource(),
       };
       Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
       for (const x of photoList()) {
@@ -939,8 +947,20 @@ function init(root: HTMLElement, data: Data) {
         if (data.checkout.env === "sandbox") P.Environment.set("sandbox");
         P.Initialize({
           token: data.checkout.token,
-          eventCallback: (ev: { name?: string }) => {
-            if (ev?.name === "checkout.completed") track("create_paid", { order: state.orderId, package: pkg().id });
+          eventCallback: (ev: { name?: string; data?: PaddleCheckoutData }) => {
+            if (ev?.name !== "checkout.completed") return;
+            track("create_paid", { order: state.orderId, package: pkg().id });
+            // GA4 revenue: what Paddle charged (in the buyer's currency), else the list price in dollars.
+            const p = pkg();
+            const list = Number(p.price.replace(/[^0-9.]/g, "")) || 0;
+            const total = Number(ev.data?.totals?.total);
+            const paid = Number.isFinite(total) && total > 0;
+            trackPurchase({
+              id: ev.data?.transaction_id || state.orderId,
+              value: paid ? total : list,
+              currency: (paid && ev.data?.currency_code) || "USD",
+              item: { id: p.id, name: `Tadam! ${p.name}` },
+            });
           },
         });
         resolve(P);

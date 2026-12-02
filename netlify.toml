@@ -34,6 +34,23 @@
   status = 302
   force = true
 
+# Addresses visitors tried that don't exist (GA4 "Page Not Found" views, organic report 2026-12-02).
+# /harry-potter-demo exists on Base44 but is not one of the approved demo exceptions (CLAUDE.md), so it isn't proxied.
+[[redirects]]
+  from = "/demo"
+  to = "/#demos"
+  status = 301
+
+[[redirects]]
+  from = "/harry-potter-demo"
+  to = "/#demos"
+  status = 302
+
+[[redirects]]
+  from = "/create."
+  to = "/create/"
+  status = 301
+
 [[redirects]]
   from = "/en"
   to = "/"

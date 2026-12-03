@@ -53,7 +53,7 @@ Negligible (under 100): Canadian Thanksgiving games (10), Grey Cup party ideas (
 | 1 | Stag and Doe Games | stag and doe games 480, buck and doe party 110 | by mid-December 2026 (peak January) |
 | 2 | Canada Trivia Questions (with a Canada Day and hockey round) | canada/canadian trivia questions 1,440, canada day trivia 140, hockey trivia 210 | by late May 2027 (peak late June to July) |
 
-Next: show Tanya the headings for article 1, then write it (US spelling, labeled example scenario, no prices).
+Article 1 written 2026-12-03 (`stag-and-doe-games`, headings approved by Tanya). Next: article 2 by late May 2027.
 
 ## Small changes that need no data
 - The homepage and the event lists already speak to North America. No change needed.

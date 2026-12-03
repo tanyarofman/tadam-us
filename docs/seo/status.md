@@ -133,6 +133,7 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
 5. ~~**UK set**~~ All 3 merged 2026-11-24: `christmas-quiz-questions` (#26), `mr-and-mrs-quiz-questions` and `hen-party-games` (#29), with link swaps in `newlywed-game-questions` and `bachelorette-party-games`. Next: Request indexing for the 3 URLs.
 
 - 2026-11-28: **Canada added as a market** (Tanya). Search Console showed Canada second after the US in the first days (62 of 371 impressions). Plan and Canadian topics (stag and doe, Canadian Thanksgiving, Canada Day): `canada-plan-2026-11.md`. `research.py --market ca` (2124) added; volume run done 2026-11-28: $0.09 (balance $37.05 to $36.96); shortlist: Stag and Doe Games (by mid-December) and Canada Trivia Questions (by late May 2027).
+- 2026-12-03: **Stag and Doe Games** written (`stag-and-doe-games`, PR feat/stag-and-doe-games), with a link in from `stag-do-ideas`. Next for Canada: Canada Trivia Questions by late May 2027.
 
 ## Waiting for Tanya
 (Settled on 2026-11-24 and removed from this list: the contact route, now "Create yours" to /create and hey@tadamevents.com (PR #13); prices, $99 per game (PR #13); the privacy, terms and refund pages (PR #12); the test email.)
@@ -152,6 +153,7 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
   - **Landing pages (PR #93, live 2026-11-28):**
     - [x] https://tadamevents.com/party-trivia-game/
     - [x] https://tadamevents.com/compare/jackbox-kahoot/
+    - [ ] https://tadamevents.com/blog/stag-and-doe-games/ (once merged)
     - Add new articles here as their PRs merge.
   - **Still not on Google (URL inspection, 2026-11-30): request again with the trailing slash.** Both were last inspected without the slash (a redirect), so the earlier request may not have counted. Tanya's quota was used up on 2026-11-30.
     - [ ] https://tadamevents.com/blog/stag-do-ideas/ ("Discovered, currently not indexed")

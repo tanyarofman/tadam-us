@@ -121,7 +121,7 @@ The best stag do tasks are light, harmless and about the groom: collect signatur
 - **Who knows him best.** A quiz with a round each for childhood, school, uni and work.
 - **Pass the phone.** A one-line video message from each guest for his partner, shown at the wedding.
 
-Our [hen party games](/blog/hen-party-games/) work for stags too, with small changes.
+Our [hen party games](/blog/hen-party-games/) work for stags too, with small changes. Planning a party for both partners in Canada? See our [stag and doe games](/blog/stag-and-doe-games/).
 
 ## What are good stag do themes?
 

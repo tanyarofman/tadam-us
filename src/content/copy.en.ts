@@ -341,6 +341,10 @@ export const COPY = {
       taglineAccent: "Their game.",
       demo: "Watch the demo",
       create: "Create your game",
+      /** After the reader answers the card's question: "Now make one about the couple." */
+      next: "Now make one about",
+      /** The phone-only button that sticks to the bottom of an article: "Make a game about the couple" */
+      sticky: "Make a game about",
       endTitle: "Make the party about",
       endTitleTeam: "Make the event about",
       endText: "A live trivia game built from your stories. Whoever knows them best wins.",

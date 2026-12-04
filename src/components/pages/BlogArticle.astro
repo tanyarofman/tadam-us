@@ -6,7 +6,7 @@ import BlogHeader from "../blog/BlogHeader.astro";
 import PinterestSave from "../blog/PinterestSave.astro";
 import GameCard, { type GameCardData } from "../blog/GameCard.astro";
 import DemoModal from "../DemoModal.astro";
-import { CREATE_URL } from "../../config/pricing";
+import { createLink } from "../../lib/create-link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Footer from "../Footer.astro";
@@ -37,6 +37,8 @@ const isTeam = d.category === t.teamCategory;
 const gc = t.gameCard;
 /** This article's game card, or its category's default (copy.en.ts, blog.gameCardDefaults). */
 const card: GameCardData = d.gameCard ?? (t.gameCardDefaults as Record<string, GameCardData>)[d.category];
+/** /create/?event=<id>: the wizard opens with this article's event picked. */
+const createHref = createLink(post.id, d.category);
 const stepImages = ["/people/family-cheering.webp", "/create/hosts/noa.webp", "/people/event-dinner-phones.webp"];
 const toc = headings.filter((h) => h.depth === 2);
 const related = all
@@ -133,7 +135,7 @@ const jsonLd = [
         <Content />
       </div>
 
-      <GameCard card={card} slug={post.id} after={d.gameCardAfter} />
+      <GameCard card={card} slug={post.id} after={d.gameCardAfter} createHref={createHref} />
 
       <aside class="article-cta">
         <p class="article-cta-title display">
@@ -153,7 +155,7 @@ const jsonLd = [
           }
         </ol>
         <div class="article-cta-actions">
-          <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`article:${post.id}:end`}>
+          <a class="btn-create" href={createHref} data-track="cta_create_click" data-source={`article:${post.id}:end`} data-article-end-cta>
             <span class="dot" aria-hidden="true"></span>{gc.create} <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="cta-demo" href={`${home}#demo`} data-open-demo data-source={`article:${post.id}:end`}>
@@ -201,6 +203,10 @@ const jsonLd = [
       )
     }
   </main>
+  <!-- phones only: slides up once the reader reaches the game card, hides again at the end box (src/scripts/blog.ts) -->
+  <a class="sticky-create btn-create" href={createHref} data-track="cta_create_click" data-source={`article:${post.id}:sticky`} data-sticky-create tabindex="-1" aria-hidden="true">
+    <span class="dot" aria-hidden="true"></span>{gc.sticky} {card.subject} <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <Footer />
   <DemoModal />
 </Base>
@@ -210,6 +216,39 @@ const jsonLd = [
 </script>
 
 <style>
+  .sticky-create {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .sticky-create {
+      display: flex;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 50;
+      min-height: 54px;
+      padding: 10px 20px 12px;
+      font-size: 1.15rem;
+      text-align: center;
+      transform: translateY(160%);
+      visibility: hidden;
+      transition:
+        transform 0.35s var(--ease-out),
+        visibility 0s linear 0.35s;
+    }
+    .sticky-create.is-shown {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    .sticky-create,
+    .sticky-create.is-shown {
+      transition: none;
+    }
+  }
   .article-wrap {
     max-width: 820px;
     padding-block: 28px 72px;

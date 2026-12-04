@@ -29,6 +29,41 @@ document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
   );
 });
 
+/**
+ * Phones: the "Make a game about <subject>" button sticks to the bottom of the screen from the game card
+ * (or after one screen, on pages without a card) until the end box with its own Create button comes into view.
+ */
+const sticky = document.querySelector<HTMLElement>("[data-sticky-create]");
+const endCta = document.querySelector<HTMLElement>("[data-article-end-cta]");
+if (sticky && endCta) {
+  const gameCard = document.querySelector<HTMLElement>("[data-game-card]");
+  let shown = false;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    const start = gameCard ? gameCard.getBoundingClientRect().top < vh * 0.6 : window.scrollY > vh;
+    // not while the card's own Create button is on screen
+    const foot = gameCard?.querySelector(".gc-foot")?.getBoundingClientRect();
+    const footOnScreen = !!foot && foot.top < vh && foot.bottom > 0;
+    const show = start && !footOnScreen && endCta.getBoundingClientRect().top > vh;
+    if (show === shown) return;
+    shown = show;
+    sticky.classList.toggle("is-shown", show);
+    sticky.setAttribute("aria-hidden", String(!show));
+    sticky.tabIndex = show ? 0 : -1;
+  };
+  const onScroll = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  update();
+}
+
 /** The end box steps slide in once, when they scroll into view. */
 const steps = document.querySelector<HTMLElement>("[data-cta-steps]");
 if (steps && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

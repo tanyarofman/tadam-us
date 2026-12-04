@@ -115,6 +115,12 @@ function init(root: HTMLElement, data: Data) {
     history.replaceState(null, "", location.pathname);
   }
   let state = load();
+  // /create?event=<id> (from a blog article's button) picks that event, unless the visitor already has a draft with one
+  const linkedEvent = new URLSearchParams(location.search).get("event");
+  if (linkedEvent) {
+    if (!state.eventId && data.events.some((e) => e.id === linkedEvent)) state.eventId = linkedEvent;
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   // The image files live in memory only (a reload loses them and the card asks to pick the photo again).
   // They are sent once, with the order.
   const photoFiles = new Map<string, { file: File; url: string }>();

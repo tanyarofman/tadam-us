@@ -25,8 +25,10 @@ interface Props {
   after?: number;
   /** Analytics placement prefix; blog articles use article:<slug>, landing pages pass their own. */
   source?: string;
+  /** Where "Create your game" goes; articles pass /create/?event=<id> (src/lib/create-link.ts). */
+  createHref?: string;
 }
-const { card, slug, after = 3, source = `article:${slug}` } = Astro.props;
+const { card, slug, after = 3, source = `article:${slug}`, createHref = CREATE_URL } = Astro.props;
 const { copy, home } = useCopy(Astro.url);
 const t = copy.blog.gameCard;
 const letters = ["A", "B", "C", "D"];
@@ -58,11 +60,12 @@ const letters = ["A", "B", "C", "D"];
   </div>
   <div class="gc-foot">
     <p class="gc-tagline">{t.tagline} <span>{t.taglineAccent}</span></p>
+    <p class="gc-next">{t.next} <span>{card.subject}.</span></p>
     <div class="gc-actions">
       <a class="gc-demo" href={`${home}#demo`} data-open-demo data-source={`${source}:card`}>
         <span class="gc-play-ico" aria-hidden="true">▶</span>{t.demo}
       </a>
-      <a class="btn-create" href={CREATE_URL} data-track="cta_create_click" data-source={`${source}:card`}>
+      <a class="btn-create" href={createHref} data-track="cta_create_click" data-source={`${source}:card`}>
         <span class="dot" aria-hidden="true"></span>{t.create} <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -304,9 +307,32 @@ const letters = ["A", "B", "C", "D"];
     font-size: 1.2rem;
     color: #fff;
   }
-  .gc-tagline span {
+  .gc-tagline span,
+  .gc-next span {
     color: var(--game-yellow);
   }
+  /* after an answer: the tagline turns into "Now make one about <subject>." next to the Create button */
+  .gc-next {
+    display: none;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .game-card.is-answered .gc-tagline {
+    display: none;
+  }
+  .game-card.is-answered .gc-next {
+    display: block;
+    animation: gc-next-in 0.45s var(--ease-bounce);
+  }
+  @keyframes gc-next-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
   .gc-actions {
     display: flex;
     flex-wrap: wrap;
@@ -344,7 +370,8 @@ const letters = ["A", "B", "C", "D"];
 
   @media (prefers-reduced-motion: reduce) {
     .gc-timer i,
-    .gc-answers button {
+    .gc-answers button,
+    .gc-next {
       animation: none !important;
     }
   }

@@ -100,6 +100,8 @@ By personality:
 
 For a spouse, the most personal gift is often a memory book (25): letters from every decade, collected quietly over a few weeks.
 
+Looking for 60th birthday ideas for dad? Build the day around his one big hobby, like a golf day, a ball game with his kids or a fishing trip, and end it with a trivia game about his life. For mom, a garden party or a dinner with her oldest friends works well, with a memory book from the family at the end.
+
 ## What is the best theme for a 60th birthday?
 
 The best themes come from their life: the year they were born, the decade they grew up in, or the story of their 60 years. Diamond or silver decor is a classic choice, since a 60th anniversary is called a diamond jubilee.

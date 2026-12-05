@@ -150,7 +150,7 @@ It turns pass the parcel into a game about the birthday girl, the bride-to-be or
 
 > **Example scenario (not a real event):** A 40th birthday in the front room, 18 friends in a circle. The music stops on an old friend from uni, and the note asks "Which hobby did Tom start and give up after a week?" He answers "surfing," Tom's wife corrects him with "pottery," and instead of a sweet he gets a forfeit: a 30-second speech about Tom in an accent of his choice.
 
-Planning the whole party? Our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) have games and themes to go with pass the parcel.
+Planning the whole party? Our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) and [60th birthday party ideas](/blog/60th-birthday-party-ideas/) have games and themes to go with pass the parcel.
 
 ## How do you play pass the parcel with a lot of guests?
 

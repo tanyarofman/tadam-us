@@ -1,7 +1,7 @@
 ---
 title: "70th Birthday Party Ideas: 25 Ways to Celebrate Seven Decades"
-seoTitle: "70th Birthday Party Ideas: 25 Ways to Celebrate Turning 70"
-description: "25 70th birthday party ideas for mom, dad or a friend: themes from 1957, colors, games, small family gatherings and ways to tell the story of their life."
+seoTitle: "70th Birthday Ideas: 25 Ways to Celebrate Turning 70"
+description: "25 70th birthday ideas for mom, dad or a friend: party themes from 1957, colors, games, small family gatherings and ways to tell the story of their life."
 targetKeyword: "70th birthday party ideas"
 answer: "A great 70th birthday party celebrates seven decades of a life: family, old friends, the music of their youth and a moment that tells their story. Choose a format the birthday person will enjoy, from a family lunch to a party for everyone they know, then add one theme and one personal moment, like toasts or a game. Below are 25 ideas, plus themes by the decade they grew up in."
 date: 2026-11-28

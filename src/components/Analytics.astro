@@ -10,6 +10,7 @@
  *   footer and on the privacy page reopens it for anyone. The choice is kept in localStorage ("tadam-consent").
  * - gtag.js loads async. It loads only on tadamevents.com and Netlify deploy previews (previews send debug_mode, so
  *   they show in GA4 DebugView), never on the local dev server.
+ * - Team devices are marked internal with ?team=1 (localStorage "tadam-team"), see below. Visitors never get it.
  * Keep the privacy policy (src/pages/privacy.astro, section "Cookies") in sync with this file.
  */
 import { SITE } from "../config/site";
@@ -31,9 +32,18 @@ const id = SITE.ga4MeasurementId;
     var choice = null;
     try { choice = localStorage.getItem("tadam-consent"); } catch (e) {}
     if (choice === "granted" || choice === "denied") gtag("consent", "update", { analytics_storage: choice });
+    // Team devices: open any page once with ?team=1 (?team=0 undoes it). The device then sends traffic_type=internal,
+    // which GA4's "Internal Traffic" data filter drops, wherever the team member is (the IP rule covers Tanya's home only).
+    var team = false;
+    try {
+      var t = new URLSearchParams(location.search).get("team");
+      if (t === "1") localStorage.setItem("tadam-team", "1");
+      if (t === "0") localStorage.removeItem("tadam-team");
+      team = localStorage.getItem("tadam-team") === "1";
+    } catch (e) {}
     gtag("set", "ads_data_redaction", true);
     gtag("js", new Date());
-    gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false, debug_mode: preview || undefined });
+    gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false, debug_mode: preview || undefined, traffic_type: team ? "internal" : undefined });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;

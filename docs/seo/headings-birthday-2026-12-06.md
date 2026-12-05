@@ -1,4 +1,6 @@
-# Birthday articles: headings for approval (2026-12-06)
+# Birthday articles: headings (approved by Tanya, 2026-12-06)
+
+**Approved on 2026-12-06** as listed below, for both articles. Writing is scheduled for 2026-12-07 (one-time desktop task "tadam-us-birthday-articles"), in one PR.
 
 Why now: on 2026-12-06 Search Console showed birthdays as the cluster closest to page 1 and the best fit for Tadam (`status.md`, "Organic snapshot, read 2026-12-06"), and almost every birthday search peaks in **January**. Seasonal rule: live 4 to 8 weeks before the peak, so these should be written and merged in December.
 

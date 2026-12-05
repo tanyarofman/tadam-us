@@ -16,10 +16,10 @@
 3. GA4: custom dimension "Placement" (event, parameter `placement`) registered. Checked: the Internal Traffic data filter excludes `traffic_type = internal`, which is what the flag sends.
 4. The game card event was tested on the live site: `blog_game_answer` reaches GA4 (204), so 0 answers means no reader answered, not a bug. Card placement unchanged until 150+ organic blog sessions.
 5. DataForSEO: birthday volumes (US, UK) and questions for 3 topics, $0.29 (balance $34.04 to $33.75). Almost every birthday search peaks in January.
-6. Proposal for two new articles, waiting for Tanya's approval: `docs/seo/headings-birthday-2026-12-06.md` (birthday party games for adults; 90th birthday party ideas).
+6. Two new articles, headings approved by Tanya the same day (writing on 2026-12-07): `docs/seo/headings-birthday-2026-12-06.md` (birthday party games for adults; 90th birthday party ideas).
 7. Scheduled task "tadam-us-seo-check" in Tanya's desktop app: every 3 days at 09:30, reads Search Console and GA4 in Chrome, DataForSEO up to $1 a run, compares with the previous run, proposes up to 5 changes in Hebrew, never edits, commits or deploys. Reports: `~/projects/tadam-us-seo-checks/` (baseline 2026-12-06.md).
 
 ## Open
-- Tanya: approve (or change) the headings for the two birthday articles; they must be live in December for the January peak.
+- The two birthday articles: written on 2026-12-07 by a one-time scheduled task, in a PR for Tanya's review; they must be live in December for the January peak.
 - Ilan: after the PR is merged, open https://tadamevents.com/?team=1 once on each device he uses.
 - Tanya: open the scheduled task in the desktop app and click "Run now" once to pre-approve Chrome and the tools, so later runs don't pause.

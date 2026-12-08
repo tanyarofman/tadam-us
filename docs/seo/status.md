@@ -155,6 +155,8 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
 
 - 2026-11-28: **Canada added as a market** (Tanya). Search Console showed Canada second after the US in the first days (62 of 371 impressions). Plan and Canadian topics (stag and doe, Canadian Thanksgiving, Canada Day): `canada-plan-2026-11.md`. `research.py --market ca` (2124) added; volume run done 2026-11-28: $0.09 (balance $37.05 to $36.96); shortlist: Stag and Doe Games (by mid-December) and Canada Trivia Questions (by late May 2027).
 - 2026-12-03: **Stag and Doe Games** written (`stag-and-doe-games`, PR feat/stag-and-doe-games), with a link in from `stag-do-ideas`. Next for Canada: Canada Trivia Questions by late May 2027.
+- 2026-12-07: **Birthday Party Games for Adults** written (`birthday-party-games-for-adults`; targets birthday party games for adults, US 1,900, and birthday games for adults, 1,300; peak January). Headings approved by Tanya 2026-12-06. PR feat/birthday-games-and-90th.
+- 2026-12-07: **90th Birthday Party Ideas** written (`90th-birthday-party-ideas`; targets 90th birthday ideas, US 2,400 and UK 720, and 90th birthday party ideas, US 1,000; peak January). Same PR; `80th-birthday-party-ideas` now links to it (replacing its family trivia link), and /create preselects "Milestone birthday" for the 90th.
 
 ## Waiting for Tanya
 (Settled on 2026-11-24 and removed from this list: the contact route, now "Create yours" to /create and hey@tadamevents.com (PR #13); prices, $99 per game (PR #13); the privacy, terms and refund pages (PR #12); the test email.)
@@ -175,6 +177,8 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
     - [x] https://tadamevents.com/party-trivia-game/
     - [x] https://tadamevents.com/compare/jackbox-kahoot/
     - [ ] https://tadamevents.com/blog/stag-and-doe-games/ (once merged)
+    - [ ] https://tadamevents.com/blog/birthday-party-games-for-adults/ (once merged)
+    - [ ] https://tadamevents.com/blog/90th-birthday-party-ideas/ (once merged)
     - Add new articles here as their PRs merge.
   - **Still not on Google (URL inspection, 2026-11-30): request again with the trailing slash.** Both were last inspected without the slash (a redirect), so the earlier request may not have counted. Tanya's quota was used up on 2026-11-30.
     - [ ] https://tadamevents.com/blog/stag-do-ideas/ ("Discovered, currently not indexed")

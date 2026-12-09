@@ -20,7 +20,7 @@ Changed today: no country or address on the site (Tanya's decision, see `docs/hi
 | 3 | Prices visible without logging in | Home page: Basic $99 and VIP $149, one-time, no subscription | **Done** (PR #13) |
 | 4 | Terms of Service, public, linked in the footer | `/terms` | **Done** (PR #12), lawyer review still to do |
 | 5 | Terms name Paddle as the merchant of record | `/terms` section 3 | **Done** (PR #12) |
-| 6 | Legal business name in the terms and footer, **exactly** as on the Paddle account | `/terms`, `/privacy`, footer: "© 2026 Tanya Rofman. Payments processed by Paddle.com." | **Done** (PR #12, footer without country since PR #24) |
+| 6 | Legal business name in the terms, **exactly** as on the Paddle account | `/terms` and `/privacy` name Tanya Rofman. The footer reads "© 2026 Tadam! Payments processed by Paddle.com." with no legal name since 2026-12-09 (Tanya): Paddle asks for the name in the terms, not the footer | **Done** (PR #12, footer without country since PR #24) |
 | 7 | Privacy policy, public, linked in the footer | `/privacy` | **Done** (PR #12), lawyer review still to do |
 | 8 | Refund policy, public, linked, 14+ days, no "all sales final" or exclusions | `/refunds`: 14 days, no "all sales final" | **Done** (PR #12) |
 | 9 | Support contact on the site | Footer + legal pages: hey@tadamevents.com (forward is live) | **Done.** No Messenger or Facebook link left on the home page |

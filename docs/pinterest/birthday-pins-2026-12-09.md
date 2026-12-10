@@ -12,13 +12,19 @@ pointing at them.
   #7 Sweet 16 (https://www.pinterest.com/pin/265219865552532861/).
 - Scheduled: #5 40th for Fri Dec 11, 12:00 PM and #6 50th for Sat Dec 12,
   12:00 PM (https://www.pinterest.com/heytadam/scheduled-pins/).
-- Not done: #2 80th, #3 70th, #4 30th (wait for the board name decision) and
-  #8 pass the parcel (no board yet).
-- All four are marked "AI modified" and carry the UTM link. Pinterest shows the
+- Board renamed (2026-12-10, Tanya approved): "40th, 50th and 60th Birthday
+  Party Ideas" is now "Milestone Birthday Party Ideas"
+  (https://www.pinterest.com/heytadam/milestone-birthday-party-ideas/).
+- New board: "Party Games for Kids and Adults"
+  (https://www.pinterest.com/heytadam/party-games-for-kids-and-adults/).
+- Scheduled, all at 12:00 PM: #2 80th Sun Dec 13, #3 70th Mon Dec 14,
+  #4 30th Tue Dec 15 (Milestone board), #8 pass the parcel Wed Dec 16
+  (Party Games board).
+- All eight are marked "AI modified" and carry the UTM link. Pinterest shows the
   article's own title and description on the Pin page (rich Pin data from the
   site), not the Pin title typed here.
 - The weekly automation's own scheduled Pin (Super Bowl, Fri Dec 11, 6:00 PM)
-  was left as it is. Add these four to its ledger so it does not repeat them.
+  was left as it is. Add these eight to its ledger so it does not repeat them.
 
 The original note: neither Chrome profile was signed in to heytadam on
 2026-12-09, so the plan was the weekly queue (Ilan) or publishing by hand. Pace: at most 5 a week, like the existing automation. Mark each image

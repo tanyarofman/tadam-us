@@ -90,6 +90,13 @@ Fun activities at a 50th anniversary are about the couple: a game where they ans
 24. **First dance, again.** They dance to their wedding song, and other couples join by length of marriage.
 25. **Wedding trivia.** Their wedding day: the date, the place, what went wrong.
 
+**Looking for funny things to do at a 50th wedding anniversary?** Keep the humor kind and about the two of them:
+
+- **Then and now photos.** The couple recreates their wedding photo, in the same pose.
+- **Who said it?** Guests guess which of the two said each line over the years.
+- **The 50-year awards.** Silly certificates: best snorer, worst navigator, keeper of the remote.
+- **The proposal, retold.** Each tells the story of the proposal separately, and guests spot the differences.
+
 > **Example scenario (not a real event):** A 50th anniversary open house with 55 guests. In wedding trivia, question 6 asks where the couple spent their first night as a married couple. The grandchildren guess a fancy hotel. The answer is a motel by the highway, because the car broke down. The groom's brother, who drove them there, tells the rest of the story.
 
 ## What food do you serve at a 50th anniversary party?

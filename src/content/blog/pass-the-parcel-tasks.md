@@ -1,11 +1,11 @@
 ---
 title: "Pass the Parcel Forfeits and Questions: 60 Ideas for Kids, Teens and Adults"
-seoTitle: "Pass the Parcel Forfeits and Questions: 60 Ready Ideas"
+seoTitle: "Pass the Parcel Forfeits and Questions for Kids and Adults"
 description: "60 pass the parcel forfeits and questions for kids, teens and adults, plus how to wrap the parcel: how many layers, what goes inside, and big groups."
 targetKeyword: "pass the parcel"
 answer: "Pass the parcel is a prize wrapped in many layers that goes round a circle while music plays. When the music stops, whoever is holding it unwraps a layer and does the forfeit or answers the question inside. Here are 60 ready-made forfeits and questions by age, and everything you need to wrap the parcel."
 date: 2026-11-22
-updated: 2026-11-24
+updated: 2026-12-10
 category: "Birthdays"
 gameCard:
   host: "cartoon"
@@ -37,6 +37,8 @@ A circle, music, a parcel going from hand to hand, and everyone hoping the music
 Pass the parcel is a party game in which a prize wrapped in many layers goes round a circle while music plays. When the music stops, whoever is holding the parcel unwraps one layer, and the game carries on until the last layer is off.
 
 It's a [classic British party game](https://en.wikipedia.org/wiki/Pass_the_parcel) for children's birthdays and Christmas. Traditionally a small prize waits in every layer; many families now put a forfeit or question in each layer and save the main prize for the last one.
+
+Playing with grown-ups? Skip to the [forfeits and dares for adults](#what-are-funny-pass-the-parcel-forfeits-for-adults).
 
 ## How do you wrap a pass the parcel?
 
@@ -132,6 +134,8 @@ Forfeits that involve the rest of the room, that are funny without humiliating a
 50. Text "I love you" to a family member now and read out the reply.
 51. Share something nobody in the room knows about you.
 52. Invent an election slogan for someone in the room.
+
+Some families call these dares. For an adult pass the parcel, mix them: a dare in one layer, a question about the guest of honour in the next, and a small treat every third layer so nobody minds losing a turn.
 
 ## How do you make a personal pass the parcel about the guest of honour?
 

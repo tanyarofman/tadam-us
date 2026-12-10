@@ -8,7 +8,7 @@ import { CREATE_URL } from "../config/pricing";
 /** First match wins: the slug is checked before the category. An empty id: no event fits, the plain link. */
 const BY_SLUG: [RegExp, string][] = [
   [/valentines|galentines/, ""],
-  [/(30th|40th|50th|60th|70th|80th|90th)-birthday|sweet-16/, "round-birthday"],
+  [/(18th|21st|30th|40th|50th|60th|70th|80th|90th)-birthday|sweet-16/, "round-birthday"],
   [/birthday/, "birthday"],
   [/mitzvah/, "bar-bat"],
   [/bachelorette|hen-party|stag-do/, "bachelor"],

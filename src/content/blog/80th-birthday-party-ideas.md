@@ -1,7 +1,7 @@
 ---
 title: "80th Birthday Party Ideas: 25 Ways to Celebrate Eight Decades"
 seoTitle: "80th Birthday Party Ideas: 25 Ways to Celebrate Turning 80"
-description: "25 80th birthday party ideas for mom, dad or grandparents: themes, colors, comfortable plans for older guests, what to say and gifts that tell their story."
+description: "25 80th birthday ideas for a party for mom, dad or grandparents: themes, colors, a simple program, comfort for older guests, what to say and gifts."
 targetKeyword: "80th birthday party ideas"
 answer: "A great 80th birthday party is comfortable, unhurried and full of the people and stories from eight decades. Choose a daytime format close to home, with good seating and clear sound, then add one personal moment, like letters from family, a slideshow or a trivia game about their life. Below are 25 ideas, with the energy level of each and whether it works for guests with limited mobility."
 date: 2026-11-28
@@ -72,6 +72,16 @@ Most families celebrate with a meal, a few short toasts, a cake and a gift full 
 3. **Choose an easy venue.** Step-free, quiet enough to talk, close to parking and restrooms.
 4. **Keep the program short.** Food, toasts, one game or slideshow, cake.
 5. **Collect stories in advance.** Letters, photos and video messages make the best gift.
+
+## What is a good program for an 80th birthday party?
+
+A good program for an 80th birthday lasts about two hours and has four parts: a meal, a few short toasts, one shared moment and cake. Leave open time before and after, so every guest gets a few minutes with the guest of honor.
+
+- **Arrival, 20 to 30 minutes:** a seat of honor near the door, so guests come to them.
+- **The meal, 45 minutes:** served at the table is easier than a buffet line.
+- **Toasts, 10 minutes:** one from each generation, two minutes each.
+- **One shared moment, 15 to 20 minutes:** a slideshow, letters read aloud or a quiz about their life.
+- **Cake, a song and a family photo** while everyone is still there.
 
 ## What is traditional for an 80th birthday?
 

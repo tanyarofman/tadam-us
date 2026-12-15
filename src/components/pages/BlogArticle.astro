@@ -94,7 +94,7 @@ const jsonLd = [
 <Base title={pageTitle} description={d.description} ogType="article" socialImage={articleImage}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <meta slot="head" property="article:published_time" content={d.date.toISOString()} />
-  <BlogHeader />
+  <BlogHeader createHref={createHref} source={`article:${post.id}:header`} />
   <main class="container article-wrap">
     <nav class="crumbs" aria-label={t.crumbs}>
       <a href={home}>{copy.brand}</a> <span aria-hidden="true">›</span> <a href={blogHome}>{t.name}</a> <span aria-hidden="true">›</span>{" "}
@@ -156,7 +156,7 @@ const jsonLd = [
         </ol>
         <div class="article-cta-actions">
           <a class="btn-create" href={createHref} data-track="cta_create_click" data-source={`article:${post.id}:end`} data-article-end-cta>
-            <span class="dot" aria-hidden="true"></span>{gc.create} <span class="arrow" aria-hidden="true">→</span>
+            <span class="dot" aria-hidden="true"></span>{gc.sticky} {card.subject} <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="cta-demo" href={`${home}#demo`} data-open-demo data-source={`article:${post.id}:end`}>
             <span class="cta-play" aria-hidden="true">▶</span>{gc.demo}

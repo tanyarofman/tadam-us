@@ -5,7 +5,7 @@ description: "60 pass the parcel forfeits and questions for kids, teens and adul
 targetKeyword: "pass the parcel"
 answer: "Pass the parcel is a prize wrapped in many layers that goes round a circle while music plays. When the music stops, whoever is holding it unwraps a layer and does the forfeit or answers the question inside. Here are 60 ready-made forfeits and questions by age, and everything you need to wrap the parcel."
 date: 2026-11-22
-updated: 2026-12-10
+updated: 2026-12-15
 category: "Birthdays"
 gameCard:
   host: "cartoon"
@@ -25,7 +25,7 @@ faq:
   - q: "Should there be a prize in every layer?"
     a: "For children under about seven, yes: a small sweet or sticker in every layer means nobody goes home in tears. Older children and adults are happy with a forfeit or question in each layer and one main prize in the middle."
   - q: "What age is pass the parcel for?"
-    a: "From about four, with movement and sound forfeits that need no reading. From seven or eight you can mix in questions, and from twelve, forfeits that involve the rest of the group."
+    a: "From about four, with movement and sound forfeits that need no reading. From seven or eight you can mix in questions, and from twelve, forfeits that involve the rest of the group. Adults play it too, with funny forfeits, dares and questions about the guest of honour."
   - q: "Who should control the music in pass the parcel?"
     a: "An adult with their back to the circle, so nobody can say the music was stopped on purpose. For young children, make sure the music stops on each child at least once."
 ---
@@ -120,7 +120,7 @@ Keep them kind: "pass it to the most annoying person here" is funnier written th
 
 ## What are funny pass the parcel forfeits for adults?
 
-Forfeits that involve the rest of the room, that are funny without humiliating anyone, and that you can do without getting up. They work at milestone birthdays, Christmas parties, hen dos and evenings with friends.
+Forfeits and dares that involve the rest of the room, that are funny without humiliating anyone, and that you can do without getting up. They work at milestone birthdays, Christmas parties, hen dos and evenings with friends.
 
 41. Tell a terrible joke, and don't be the first to laugh.
 42. Impersonate someone in the room until people guess who.
@@ -136,6 +136,18 @@ Forfeits that involve the rest of the room, that are funny without humiliating a
 52. Invent an election slogan for someone in the room.
 
 Some families call these dares. For an adult pass the parcel, mix them: a dare in one layer, a question about the guest of honour in the next, and a small treat every third layer so nobody minds losing a turn.
+
+## What are good pass the parcel ideas for adults?
+
+Give the parcel a theme that fits the occasion, and choose a prize the whole room would fight over. Adults play for the laughs, so the notes matter more than the wrapping.
+
+- **Milestone birthday.** Every note is a question about the birthday person, and a wrong answer earns a forfeit. It works at a 30th as well as a 60th, and the guest of honour gets to settle every argument.
+- **Hen do.** Mix dares with questions about the bride-to-be, and add a few "pass it to" notes so the parcel reaches the quiet end of the table.
+- **Christmas party.** Wrap the layers in leftover Christmas paper and put a cracker joke in each one, to be read out in a dramatic voice.
+- **Dinner with friends.** Play it at the table between courses. Keep the dares to things you can do sitting down, and let each player skip one.
+- **The prize.** A bottle of fizz, a scratch card, a box of good chocolates or a silly trophy that comes back every year.
+
+For more games that suit a grown-up crowd, see our [birthday party games for adults](/blog/birthday-party-games-for-adults/).
 
 ## How do you make a personal pass the parcel about the guest of honour?
 
@@ -154,7 +166,7 @@ It turns pass the parcel into a game about the birthday girl, the bride-to-be or
 
 > **Example scenario (not a real event):** A 40th birthday in the front room, 18 friends in a circle. The music stops on an old friend from uni, and the note asks "Which hobby did Tom start and give up after a week?" He answers "surfing," Tom's wife corrects him with "pottery," and instead of a sweet he gets a forfeit: a 30-second speech about Tom in an accent of his choice.
 
-Planning the whole party? Our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) and [60th birthday party ideas](/blog/60th-birthday-party-ideas/) have games and themes to go with pass the parcel.
+Planning the whole party? Our [60th birthday party ideas](/blog/60th-birthday-party-ideas/) have games and themes to go with pass the parcel.
 
 ## How do you play pass the parcel with a lot of guests?
 

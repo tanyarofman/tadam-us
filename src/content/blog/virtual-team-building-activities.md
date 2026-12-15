@@ -1,10 +1,11 @@
 ---
-title: "25 Virtual Team Building Activities Remote Teams Actually Enjoy"
-seoTitle: "25 Virtual Team Building Activities Remote Teams Enjoy"
-description: "25 virtual team building activities for Zoom and Microsoft Teams: 5-minute icebreakers, games, free ideas and how to choose for a remote team."
+title: "25 Virtual Team Building Activities and Games Remote Teams Actually Enjoy"
+seoTitle: "25 Virtual Team Building Activities and Games for Zoom"
+description: "25 virtual team building activities and games for Zoom, Teams and Google Meet: 5-minute icebreakers, large group games and free ideas for remote teams."
 targetKeyword: "virtual team building activities"
 answer: "The virtual team building activities that work best are short, optional and easy to join from any laptop: a 5-minute question round, a show-and-tell, team trivia in breakout rooms or a shared online game. Below are 25 activities for Zoom and Microsoft Teams, with time and group size, and how to choose one for a remote or hybrid team."
 date: 2026-11-24
+updated: 2026-12-10
 category: "Companies and teams"
 gameCard:
   host: "superhero"
@@ -90,6 +91,17 @@ Most good virtual activities are free: questions, show-and-tell, photo games and
 
 SHRM points out that [required social events often backfire](https://www.shrm.org/topics-tools/news/why-most-virtual-team-building-fails-what-hr-can-do-about), while optional coffee chats and interest groups tend to work better. When the team meets in person, see our [team building activities for work](/blog/team-building-activities-for-work/).
 
+## What are virtual team building games for large groups and global teams?
+
+For a large group, choose games where everyone answers at once from their own phone or keyboard, instead of taking turns: live trivia, polls, and photo or guessing rounds. For a team spread across countries, keep it under 30 minutes and rotate the time slot.
+
+- **Everyone plays at once.** With 50 or 500 people on a call, turn-taking games stall. A quiz on a shared screen keeps the whole company in one game.
+- **Teams by office or country.** A little rivalry between locations gets people talking in the chat.
+- **Questions about the company and its people,** not general knowledge that favors one culture or language.
+- **Fit it into a meeting people already attend:** the first 15 minutes of an all hands, a quarterly review or a year-end wrap-up. Our [all hands meeting ideas](/blog/all-hands-meeting-ideas/) has 25 more.
+- **Welcome new hires with it.** A round of questions about the newest teammates introduces them faster than a slide.
+- **Two time slots for global teams,** so no region always joins at midnight.
+
 ## How do you choose an activity for a remote or hybrid team?
 
 Choose by time, group size and how people join: a quick question for a weekly call, breakout games for large groups, and voice or chat activities when cameras are off. Rotate time slots if the team spans time zones.
@@ -134,6 +146,8 @@ Rules that keep it working:
 
 ## Where does a live trivia game fit for remote and hybrid teams?
 
-A live trivia game about the team works in one room, on a video call or both at once, like an offsite, a holiday party or a team day with half the team at home. For a hybrid team, it puts everyone in the same game.
+A live trivia game about the team works fully remote on Zoom, Google Meet or Microsoft Teams, in one room, or both at once. One person shares the game screen, and everyone plays from their phone.
 
-[Tadam!](/) is for that kind of game: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game on the big screen. Everyone in the room plays from their phone with no app, and the leaderboard shows who knows the team best. Remote teammates join too: share the big screen on your Zoom, Google Meet or Microsoft Teams call, and they play from their phones like everyone else.
+[Tadam!](/) is for that kind of game: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game. On the call, one person shares the game in full screen, everyone scans the QR code on the screen with their phone and plays, with no app to install. The leaderboard shows who knows the team best. In a hybrid meeting, people in the room and people at home scan the same code and play the same game.
+
+Teams spread across countries use it for team building, for welcoming new hires, at an all hands, to wrap up a quarter or a year, and to mark a big milestone.

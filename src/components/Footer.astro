@@ -1,7 +1,8 @@
 ---
 /**
- * Site footer: brand + contact, the site links, popular articles, the legal links, and the legal line Paddle asks for
- * ("© <year> <legal name>. Payments processed by Paddle.com.").
+ * Site footer: brand + contact, the site links, popular articles, the legal links, and the line
+ * "© <year> Tadam! Payments processed by Paddle.com." The legal name is on /terms and /privacy only
+ * (Tanya, 2026-12-09): Paddle asks for it in the terms, not in the footer.
  */
 import { useCopy } from "../content/copy";
 import { SITE } from "../config/site";
@@ -12,7 +13,6 @@ interface Props {
 const { hideBrand = false } = Astro.props;
 const { copy: COPY, home } = useCopy(Astro.url);
 const c = COPY.footer;
-const legal = COPY.legalPage;
 const year = new Date().getFullYear();
 ---
 
@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer-bottom">
-    <p>© {year} {legal.legalName}. {c.paddle}</p>
+    <p>© {year} {c.copyrightName} {c.paddle}</p>
   </div>
 </footer>
 

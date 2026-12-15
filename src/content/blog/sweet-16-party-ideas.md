@@ -54,6 +54,10 @@ At home, a sweet 16 works as a backyard party, a movie night, a karaoke party or
 12. **Photo corner** with props and an instant camera.
 13. **Bonfire night** with s'mores, space allowing.
 
+Planning two years ahead? See our [18th birthday ideas](/blog/18th-birthday-ideas/).
+
+**For a sweet 16 house party,** choose one main room, move the furniture to the walls and set a clear end time. Tell the neighbors ahead, keep one adult nearby but out of the way, and plan one activity for the middle of the night, like karaoke or a game about the birthday teen.
+
 ## What are sweet 16 party ideas for small groups?
 
 For a small group, choose something you can only do with a few friends: a sleepover, a cooking class, a day trip or a fancy dinner. Small parties feel special when the plan is personal.
@@ -75,6 +79,8 @@ Popular places for a sweet 16 are rented halls, restaurants with a private room,
 23. **Restaurant with a private room.**
 24. **Rented hall** with a DJ.
 25. **Mini golf** followed by ice cream.
+
+**A sweet 16 at a hotel** works two ways: a private event room for a dinner and dance, or one room for a small sleepover with the pool, room service and a movie. Ask the hotel about its rules for guests under 18 and how many adults must stay.
 
 ## What are good themes for a sweet 16?
 

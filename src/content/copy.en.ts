@@ -290,7 +290,8 @@ export const COPY = {
     /** Reopens the cookie banner (src/components/ConsentBanner.astro). */
     cookieSettings: "Cookie settings",
     contactLabel: "Contact",
-    /** "© 2026 Tanya Rofman." is built from legalPage in Footer.astro. Paddle requires the legal name and this line. */
+    /** The footer line is "© 2026 Tadam! Payments processed by Paddle.com." No legal name here (Tanya, 2026-12-09): it stays on /terms and /privacy. */
+    copyrightName: "Tadam!",
     paddle: "Payments processed by Paddle.com.",
   },
 

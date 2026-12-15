@@ -74,6 +74,18 @@ Start from the person: who they want there, what they love to eat, and how they 
 | 29. Diamond or silver party | Home or out | 20 to 80 | Mid |
 | 30. A grandchildren's show | Home | 10 to 40 | Mid |
 
+## What is a good program for a 60th birthday party?
+
+A good program for a 60th birthday celebration runs two to three hours: arrivals and drinks, a meal, two or three short toasts, one game or slideshow, then cake. Put the personal moment before dessert, while everyone is still seated.
+
+- **First 30 minutes:** guests arrive, drinks, music from their teens and twenties, a table of old photos.
+- **Next 45 minutes:** the meal, seated or buffet.
+- **Toasts:** two or three people, about two minutes each, chosen in advance.
+- **The personal moment, 20 minutes:** a quiz about their life, a slideshow or "60 reasons we love you".
+- **Cake and a song,** then open time to talk, dance or look at photos.
+
+**Planning a surprise 60th?** Choose one person to bring the guest of honor, ask guests to arrive 30 minutes early, and keep the same program. Start it once the surprise has settled and they've greeted everyone.
+
 ## What are 60th birthday party ideas at home?
 
 At home, choose a format your space can hold: a family dinner for a dozen, a garden party for fifty or a cocktail party in the living room. Add one theme and one personal moment, and the party feels planned without a venue.

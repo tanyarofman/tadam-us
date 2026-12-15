@@ -26,6 +26,21 @@ pointing at them.
 - The weekly automation's own scheduled Pin (Super Bowl, Fri Dec 11, 6:00 PM)
   was left as it is. Add these eight to its ledger so it does not repeat them.
 
+## Status, 2026-12-15 (four more, approved by Tanya)
+
+- New covers: `public/pinterest/<slug>-square.jpg` and
+  `public/blog-images/<slug>-og.jpg` for `90th-birthday-party-ideas`,
+  `21st-birthday-ideas`, `18th-birthday-ideas` and
+  `birthday-party-games-for-adults`.
+- Scheduled, all at 12:00 PM, marked "AI modified", with the UTM link
+  (`utm_campaign=<slug>`, `utm_content=<slug>-01`):
+  - "25 90th Birthday Party Ideas", Thu Dec 17, Milestone board
+  - "30 21st Birthday Ideas, With or Without a Bar", Fri Dec 18, Milestone board
+  - "30 18th Birthday Ideas for Turning 18", Sat Dec 19, Milestone board
+  - "25 Birthday Party Games for Adults", Sun Dec 20, Party Games board
+- The Scheduled Pins list showed 9 Pins after this (these four, pass the
+  parcel, and the weekly automation's own). Add these four to its ledger too.
+
 The original note: neither Chrome profile was signed in to heytadam on
 2026-12-09, so the plan was the weekly queue (Ilan) or publishing by hand. Pace: at most 5 a week, like the existing automation. Mark each image
 "AI modified", per `image-policy.md`.

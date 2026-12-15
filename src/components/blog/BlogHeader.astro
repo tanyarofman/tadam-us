@@ -1,6 +1,15 @@
 ---
-/** Slim header for blog pages: logo home, link to the blog index, demo CTA. */
+/**
+ * Slim header for blog pages: logo home, link to the blog index, the demo and the Create button.
+ * `createHref`: the article's own /create/?event=<id> link; `source`: the analytics source of the Create click.
+ */
 import { useCopy, localPath } from "../../content/copy";
+import { CREATE_URL } from "../../config/pricing";
+interface Props {
+  createHref?: string;
+  source?: string;
+}
+const { createHref = CREATE_URL, source = "blog-header" } = Astro.props;
 const { copy, locale, home } = useCopy(Astro.url);
 const b = copy.blog;
 ---
@@ -12,7 +21,8 @@ const b = copy.blog;
     </a>
     <nav class="blog-header-nav" aria-label={b.headerNav}>
       <a href={localPath(locale, "/blog/")}>{b.headerBlog}</a>
-      <a class="btn btn-buzzer blog-header-cta" href={`${home}#demo`} data-track="blog_demo_click" data-source="blog-header">{b.headerDemo}</a>
+      <a href={`${home}#demo`} data-track="blog_demo_click" data-source="blog-header">{b.headerDemo}</a>
+      <a class="btn btn-buzzer blog-header-cta" href={createHref} data-track="cta_create_click" data-source={source}>{b.headerCreate}</a>
     </nav>
   </div>
 </header>
@@ -44,5 +54,15 @@ const b = copy.blog;
     min-height: 44px;
     padding: 6px 22px 8px;
     font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .blog-header-nav {
+      gap: 12px;
+    }
+    .blog-header-cta {
+      padding-inline: 14px;
+      font-size: 1rem;
+    }
   }
 </style>

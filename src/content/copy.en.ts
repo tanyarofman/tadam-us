@@ -318,6 +318,7 @@ export const COPY = {
     name: "Blog",
     headerBlog: "Blog",
     headerDemo: "Demo",
+    headerCreate: "Create your game",
     headerHome: "Tadam! home page",
     headerNav: "Navigation",
     indexTitle: "The Tadam! blog | Event ideas, activities and quizzes",

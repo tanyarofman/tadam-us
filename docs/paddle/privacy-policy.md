@@ -48,6 +48,7 @@ We use service providers ("processors") that handle data only on our instruction
 | Netlify | Hosting the website | US |
 | Google (Google Analytics) | Measuring how visitors use the website | US |
 | Base44 (and the AI models it runs on) | Hosting the game creator and the games, drafting questions from your stories | US |
+| Anthropic (Claude) | Writing the preview questions from the stories you type in the game creator, before you pay | US |
 | ElevenLabs | The host's synthetic voice reading your game's script | [[LOCATION, confirm with Ilan]] |
 | HeyGen | The host's video | US |
 | BytePlus (Seedance) | Video generation | Malaysia, Indonesia and/or the EU |

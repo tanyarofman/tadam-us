@@ -11,6 +11,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@astrojs/sitemap": "^3.7.5",
     "@netlify/blobs": "^11.1.11",
     "astro": "^7.4.14",

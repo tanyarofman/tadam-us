@@ -309,8 +309,8 @@ export const COPY = {
     /** No country, street address or business number on this site (Tanya's decision, 2026-11-24): the US site has no connection to Israel. Contact is by email. */
     legalName: "Tanya Rofman",
     updated: "November 24, 2026",
-    /** The privacy policy changed on its own date (Google Analytics added). */
-    privacyUpdated: "November 25, 2026",
+    /** The privacy policy changed on its own date (Google Analytics added; Anthropic added for the preview, 2026-12-15). */
+    privacyUpdated: "December 15, 2026",
   },
 
   /** Blog pages (index, article frame). The articles themselves are Markdown in src/content/blog-en/. */
@@ -318,6 +318,7 @@ export const COPY = {
     name: "Blog",
     headerBlog: "Blog",
     headerDemo: "Demo",
+    headerCreate: "Create your game",
     headerHome: "Tadam! home page",
     headerNav: "Navigation",
     indexTitle: "The Tadam! blog | Event ideas, activities and quizzes",

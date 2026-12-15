@@ -22,6 +22,8 @@ export type TrackEvent =
   | "create_start"
   | "create_step"
   | "create_prompt_answered"
+  /* the preview before payment: status is shown, ready, short, unavailable or answered */
+  | "create_preview"
   | "create_order_submit"
   | "create_order_error"
   | "create_checkout_open"

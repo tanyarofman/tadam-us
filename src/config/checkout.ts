@@ -36,3 +36,11 @@ export const CHECKOUT = {
     string
   >,
 };
+
+/**
+ * The preview before payment (three questions written from the visitor's stories, netlify/functions/game-preview.mjs).
+ * Off unless PUBLIC_GAME_PREVIEW is "on" at build time, so the wizard has no preview screen on a deploy without the
+ * AI key. To turn it on: Netlify > tadam-us > Environment variables, add ANTHROPIC_API_KEY (secret, Functions scope)
+ * and PUBLIC_GAME_PREVIEW=on, then redeploy. To turn it off again, remove PUBLIC_GAME_PREVIEW and redeploy.
+ */
+export const GAME_PREVIEW = env.PUBLIC_GAME_PREVIEW === "on";

@@ -469,6 +469,40 @@ export const CREATE = {
   },
 
 
+  /**
+   * The preview before payment: three questions written from the stories (netlify/functions/game-preview.mjs).
+   * {name} is who the game is about, {host} the chosen host, {n} a count.
+   */
+  preview: {
+    hostCta: "See your first questions",
+    cta: "Get the full game",
+    loadingTitle: "Writing {name}'s first questions",
+    loadingLead: "This takes about ten seconds. We are reading the stories you just told us.",
+    reading: "Reading:",
+    loadingLast: "Finding answers your guests will argue about",
+    title: "Here is {name}'s game so far",
+    lead: "Questions written from your stories, the way your guests will see them on the TV. Tap an answer to try one.",
+    count: "Question {i} of {n}",
+    host: "{host}, your host",
+    hostCustom: "Your host",
+    source: "From your story:",
+    pick: "Preview questions",
+    question: "Question {i}",
+    hint: "This is a first draft. Your package includes rounds of edits.",
+    moreTitle: "{n} more are waiting",
+    moreLead: "We write the rest from your other stories and photos when you finish.",
+    lockedLabel: "The remaining questions, written after payment",
+    gets: ["Your full game, sent to your email", "{host} hosts it on the TV", "Every guest plays from their phone"],
+    getsCustom: "Your own host on the TV",
+    edit: "Not quite right? Edit my stories",
+    shortTitle: "One more story and we can show you a preview",
+    shortLead: "Your answers are short so far. Add one story with a few details (a place, a habit, a funny moment) and we will write questions from it right here.",
+    shortCta: "Add a story",
+    downTitle: "The preview is taking a break",
+    downLead: "Your stories are saved and nothing is lost. Continue to choose your package, and we write the full game from everything you told us.",
+    skip: "Skip the preview and continue",
+  },
+
   /** Shown only while the checkout is not configured (no Paddle keys on this deploy). */
   pay: {
     title: "The order was saved",

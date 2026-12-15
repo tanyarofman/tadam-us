@@ -26,6 +26,16 @@ interface Data {
   copy: typeof CREATE;
   packages: Pkg[];
   checkout: { env: "sandbox" | "production"; token: string; prices: Record<string, string> };
+  /** The preview before payment is on for this deploy (src/config/checkout.ts). */
+  preview: boolean;
+}
+/** One question of the preview before payment, as netlify/functions/game-preview.mjs returns it. */
+interface PreviewQuestion {
+  question: string;
+  answers: string[];
+  correct: number;
+  /** A quote from the visitor's own story, or "" when there is none to show. */
+  source: string;
 }
 /** The part of Paddle.js's checkout.completed event data used for the GA4 purchase event. */
 interface PaddleCheckoutData {
@@ -65,6 +75,8 @@ interface State {
   orderId: string;
   /** Random secret sent with the order: only this browser can send the same order again. Never shown. */
   token: string;
+  /** The preview questions and a fingerprint of the stories they were written from. */
+  preview: { key: string; questions: PreviewQuestion[] } | null;
 }
 
 const KEY = "tadam-create-v1";
@@ -102,6 +114,7 @@ function init(root: HTMLElement, data: Data) {
     consent: false,
     orderId: "",
     token: "",
+    preview: null,
   });
 
   // /create/?new starts from a clean slate (the saved draft and the last order number are dropped)
@@ -201,7 +214,9 @@ function init(root: HTMLElement, data: Data) {
 
   // ---------- navigation ----------
   /** Step 3: one screen per story question (the last one is "anything else?"). Every other step is one screen. */
-  const subCount = (step: number) => (step === 3 ? shape().prompts.length + 1 : 1);
+  /** Step 4 has a second screen, the preview before payment, when it is on for this deploy. */
+  const subCount = (step: number) => (step === 3 ? shape().prompts.length + 1 : step === 4 && data.preview ? 2 : 1);
+  const onPreview = () => state.step === 4 && state.sub === 1;
   function show(step: number, sub = 0, push = true) {
     activeRec?.stop();
     step = Math.max(1, Math.min(MAX_STEP, step));
@@ -247,7 +262,7 @@ function init(root: HTMLElement, data: Data) {
     barNext.setAttribute("aria-disabled", "false");
     barSkip.hidden = true;
     barNext.hidden = step === 1 && !state.eventId;
-    barNext.textContent = step === 4 ? c.details.cta : step === 5 ? orderLabel() : c.next;
+    barNext.textContent = step === 4 ? (data.preview && state.sub === 0 ? c.preview.hostCta : c.details.cta) : step === 5 ? orderLabel() : c.next;
   }
   $<HTMLElement>("[data-bar-back]")!.addEventListener("click", () => state.step === 1 ? resetDraft() : backward());
   const barSkip = $<HTMLButtonElement>("[data-bar-skip]")!;
@@ -277,7 +292,14 @@ function init(root: HTMLElement, data: Data) {
     if (step === 1) renderEvents();
     if (step === 2) renderWho();
     if (step === 3) renderStories();
-    if (step === 4) renderHosts();
+    if (step === 4) {
+      const preview = onPreview();
+      $$<HTMLElement>("[data-host-screen]").forEach((el) => (el.hidden = preview));
+      $<HTMLElement>("[data-preview]")!.hidden = !preview;
+      $<HTMLElement>('[data-step="4"]')!.toggleAttribute("data-pv-on", preview);
+      if (preview) renderPreview();
+      else renderHosts();
+    }
     if (step === 5) renderOrder();
   }
 
@@ -704,6 +726,117 @@ function init(root: HTMLElement, data: Data) {
     save();
   });
 
+  // ---------- 4, second screen: the preview before payment ----------
+  // Three questions written from the stories typed so far (POST /api/game-preview), shown on the TV with the chosen
+  // host. The result is kept with the draft, so going back and forth does not ask again unless the stories changed.
+  const P = c.preview;
+  const PREVIEW_MIN_CHARS = 120; // same as MIN_STORY_CHARS in netlify/lib/preview.mjs
+  let previewRun = 0;
+  const lockIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+  /** The free-text stories. A question the visitor wrote out in full (four options) needs no rewriting. */
+  const previewStories = () =>
+    shape()
+      .prompts.filter((p) => modeOf(p.id) === "free" && isDone(p.id))
+      .map((p) => ({ prompt: fill(p.label, { name: subjectName(), partner: state.extra.trim() }), text: state.answers[p.id].trim() }));
+  function fingerprint(v: unknown): string {
+    let h = 5381;
+    for (const ch of JSON.stringify(v)) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
+    return String(h);
+  }
+  function setPreview(view: "loading" | "ready" | "short" | "down") {
+    $$<HTMLElement>("[data-pv]").forEach((el) => (el.hidden = el.dataset.pv !== view));
+    barNext.textContent = view === "ready" ? P.cta : c.next;
+    $<HTMLElement>(`[data-pv="${view}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
+    if (view !== "loading") track("create_preview", { status: view, event: state.eventId });
+  }
+  async function renderPreview() {
+    const run = ++previewRun;
+    const stories = previewStories();
+    const key = fingerprint([state.name.trim(), stories]);
+    if (state.preview?.key === key && state.preview.questions.length) return showPreviewQuestions();
+    if (stories.reduce((n, s) => n + s.text.length, 0) < PREVIEW_MIN_CHARS) return setPreview("short");
+
+    $<HTMLElement>("[data-pv-loading-title]")!.textContent = fill(P.loadingTitle, { name: subjectName() });
+    $<HTMLElement>("[data-pv-writing]")!.innerHTML =
+      stories.slice(0, 2).map((s) => `<p><i aria-hidden="true"></i>${esc(P.reading)} <b>${esc(s.prompt)}</b></p>`).join("") +
+      `<p><i aria-hidden="true"></i>${esc(P.loadingLast)}</p>`;
+    setPreview("loading");
+    state.token ||= crypto.randomUUID();
+    save();
+    let view: "short" | "down" = "down";
+    try {
+      const res = await fetch("/api/game-preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draft: state.token, name: subjectName(), event: event()?.label || "", title: state.title, stories }),
+        signal: AbortSignal.timeout(28_000),
+      });
+      const out = (await res.json()) as { ok?: boolean; error?: string; questions?: PreviewQuestion[] };
+      if (out.ok && Array.isArray(out.questions) && out.questions.length) {
+        state.preview = { key, questions: out.questions };
+        save();
+        if (run === previewRun && onPreview()) showPreviewQuestions();
+        return;
+      }
+      if (out.error === "short") view = "short";
+    } catch {
+      /* offline, a timeout, or no preview on this deploy: the wizard carries on without it */
+    }
+    if (run === previewRun && onPreview()) setPreview(view);
+  }
+  function showPreviewQuestions() {
+    const qs = state.preview!.questions;
+    const host = data.hosts.find((h) => h.id === state.host);
+    const custom = state.host === "custom";
+    const image = custom ? customPhotoUrl : host?.image || "";
+    const rest = Math.max(0, target() - qs.length);
+    $<HTMLElement>("[data-pv-title]")!.textContent = fill(P.title, { name: subjectName() });
+    $<HTMLElement>("[data-pv-game]")!.textContent = state.title;
+    $<HTMLElement>("[data-pv-host]")!.innerHTML =
+      (image ? `<img src="${esc(image)}" alt="" width="104" height="104" />` : "") + `<span>${esc(custom ? P.hostCustom : fill(P.host, { host: host?.name || "" }))}</span>`;
+    $<HTMLElement>("[data-pv-dots]")!.innerHTML = qs
+      .map((_, i) => `<button type="button" data-pv-go="${i}" aria-label="${esc(fill(P.question, { i: i + 1 }))}">${i + 1}</button>`)
+      .join("");
+    $<HTMLElement>("[data-pv-more-title]")!.textContent = fill(P.moreTitle, { n: rest });
+    $<HTMLElement>("[data-pv-locked]")!.innerHTML = Array.from({ length: rest }, (_, i) => `<li><b>${qs.length + i + 1}</b><i></i>${lockIcon}</li>`).join("");
+    $<HTMLElement>("[data-pv-gets]")!.innerHTML = [P.gets[0], custom ? P.getsCustom : fill(P.gets[1], { host: host?.name || "" }), P.gets[2]]
+      .map((line) => `<li>${esc(line)}</li>`)
+      .join("");
+    showPreviewQuestion(0);
+    setPreview("ready");
+  }
+  function showPreviewQuestion(i: number) {
+    const qs = state.preview?.questions || [];
+    const q = qs[i];
+    if (!q) return;
+    $<HTMLElement>("[data-pv-tv]")!.removeAttribute("data-revealed");
+    $<HTMLElement>("[data-pv-count]")!.textContent = fill(P.count, { i: i + 1, n: target() });
+    $<HTMLElement>("[data-pv-q]")!.textContent = q.question;
+    $<HTMLElement>("[data-pv-answers]")!.innerHTML = q.answers
+      .map((a, n) => `<li><button type="button" data-pv-answer${n === q.correct ? " data-correct" : ""}>${esc(a)}</button></li>`)
+      .join("");
+    $<HTMLElement>("[data-pv-source-wrap]")!.hidden = !q.source;
+    $<HTMLElement>("[data-pv-source]")!.textContent = q.source;
+    $$<HTMLElement>("[data-pv-go]").forEach((d) => d.setAttribute("aria-current", String(Number(d.dataset.pvGo) === i)));
+  }
+  $<HTMLElement>("[data-preview]")!.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const go = t.closest<HTMLElement>("[data-pv-go]");
+    if (go) return showPreviewQuestion(Number(go.dataset.pvGo));
+    if (t.closest("[data-pv-answer]")) {
+      const tv = $<HTMLElement>("[data-pv-tv]")!;
+      if (!tv.hasAttribute("data-revealed")) track("create_preview", { status: "answered", event: state.eventId });
+      tv.setAttribute("data-revealed", "");
+      return;
+    }
+    if (t.closest("[data-pv-edit]")) {
+      // to the first story still empty, or to the first story when all are filled in
+      const empty = shape().prompts.findIndex((p) => !isDone(p.id));
+      return show(3, Math.max(0, empty));
+    }
+    if (t.closest("[data-pv-skip]")) forward();
+  });
+
   // ---------- 5: summary, contact, order ----------
   const orderForm = $<HTMLFormElement>("[data-order-form]")!;
   const orderErr = $<HTMLElement>("[data-order-err]")!;
@@ -1040,7 +1173,7 @@ function init(root: HTMLElement, data: Data) {
         nameIn.focus();
         return;
       }
-      if (from === 4 && state.host === "custom" && !customPhotoFile) {
+      if (from === 4 && state.sub === 0 && state.host === "custom" && !customPhotoFile) {
         $("[data-host-error]")!.textContent = "Upload a host photo to continue, or choose a character.";
         return;
       }

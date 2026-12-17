@@ -17,7 +17,6 @@ gameCard:
     - "A detective"
   correct: 3
   bubble: "Her oldest friends knew that one!"
-gameCardAfter: 1
 faq:
   - q: "How many games should you play at an adult birthday party?"
     a: "Two or three games are plenty for a party of three to four hours. Leave time between them for food, toasts and talking, which is what most guests came for."

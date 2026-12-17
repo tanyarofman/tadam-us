@@ -17,7 +17,6 @@ gameCard:
     - "The dog"
   correct: 3
   bubble: "Santa saw that!"
-gameCardAfter: 2
 faq:
   - q: "What games can the whole family play at Christmas?"
     a: "Carol charades, the 5 second Christmas game, the cup tower and a white elephant swap work from age 6 to 90. Pair younger kids with an adult so nobody plays alone."

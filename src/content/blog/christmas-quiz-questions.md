@@ -17,7 +17,6 @@ gameCard:
     - "A sprout"
   correct: 0
   bubble: "Only this family knows that one!"
-gameCardAfter: 1
 faq:
   - q: "How many questions should a Christmas quiz have?"
     a: "Around 50 to 60 is plenty for a family quiz: five or six rounds of 10. Keep the rest of the 100 for next year, or for a second quiz on Boxing Day."

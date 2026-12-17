@@ -17,7 +17,6 @@ gameCard:
     - "A courtroom drama"
   correct: 2
   bubble: "Every single bark, too!"
-gameCardAfter: 2
 faq:
   - q: "How many movie trivia questions do you need for a party?"
     a: "Twenty questions fill about half an hour with time to argue over answers. Split them into short rounds, so people can take a break between them."

@@ -17,7 +17,6 @@ gameCard:
     - "Neither"
   correct: 0
   bubble: "The couple agreed on that one!"
-gameCardAfter: 3
 faq:
   - q: "Can you play the shoe game at a bridal shower?"
     a: "Yes. At a shower the bride often plays alone and raises her shoe or her partner's, while the partner's answers are recorded in advance. It also works at a couples shower, with both partners there."

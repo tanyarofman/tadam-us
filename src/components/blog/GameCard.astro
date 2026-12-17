@@ -27,14 +27,21 @@ interface Props {
   source?: string;
   /** Where "Create your game" goes; articles pass /create/?event=<id> (src/lib/create-link.ts). */
   createHref?: string;
+  /** Picks the question the card asks once the reader types a name. */
+  category?: string;
 }
-const { card, slug, after = 3, source = `article:${slug}`, createHref = CREATE_URL } = Astro.props;
+const { card, slug, after = 3, source = `article:${slug}`, createHref = CREATE_URL, category = "Trivia" } = Astro.props;
 const { copy, home } = useCopy(Astro.url);
 const t = copy.blog.gameCard;
 const letters = ["A", "B", "C", "D"];
+const mine = (t.mine as Record<string, { question: string; answers: readonly string[] }>)[category] ?? t.mine.Trivia;
 ---
 
-<aside class="game-card" data-game-card data-host={card.host} data-after={after} aria-label={t.aria}>
+<aside class="game-card" data-game-card data-host={card.host} data-after={after} aria-label={t.aria} data-mine={JSON.stringify({ ...mine, bubble: t.mineBubble })}>
+  <p class="gc-name">
+    <label for={`gc-name-${slug}`}>{t.nameLabel}</label>
+    <input id={`gc-name-${slug}`} type="text" maxlength="40" autocomplete="off" placeholder={t.namePlaceholder} data-gc-name />
+  </p>
   <div class="gc-screen">
     <div class="gc-tv" style={`background-image:url(/blog-hosts/${card.host}.webp)`}>
       <div class="gc-top">
@@ -51,7 +58,7 @@ const letters = ["A", "B", "C", "D"];
           card.answers.map((a, i) => (
             <button type="button" data-gc-answer data-correct={i === card.correct ? "" : undefined} data-source={source}>
               <b aria-hidden="true">{letters[i]}</b>
-              {a}
+              <span data-gc-text>{a}</span>
             </button>
           ))
         }
@@ -60,13 +67,13 @@ const letters = ["A", "B", "C", "D"];
   </div>
   <div class="gc-foot">
     <p class="gc-tagline">{t.tagline} <span>{t.taglineAccent}</span></p>
-    <p class="gc-next">{t.next} <span>{card.subject}.</span></p>
+    <p class="gc-next" data-mine-label={t.mineNext}>{t.next} <span>{card.subject}.</span></p>
     <div class="gc-actions">
       <a class="gc-demo" href={`${home}#demo`} data-open-demo data-source={`${source}:card`}>
         <span class="gc-play-ico" aria-hidden="true">▶</span>{t.demo}
       </a>
       <a class="btn-create" href={createHref} data-track="cta_create_click" data-source={`${source}:card`}>
-        <span class="dot" aria-hidden="true"></span>{t.create} <span class="arrow" aria-hidden="true">→</span>
+        <span class="dot" aria-hidden="true"></span><span data-gc-create data-mine-label={t.mineCreate}>{t.create}</span> <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </div>
@@ -95,6 +102,27 @@ const letters = ["A", "B", "C", "D"];
   }
   .game-card a.gc-demo {
     color: #fff;
+  }
+  .game-card p.gc-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .gc-name input {
+    flex: 1 1 200px;
+    max-width: 320px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 2px solid var(--game-yellow);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pill-ink);
+    font: inherit;
+    font-size: 16px;
   }
   .gc-screen {
     display: grid;
@@ -248,6 +276,10 @@ const letters = ["A", "B", "C", "D"];
     color: #fff;
     opacity: 1;
     animation: gc-shake 0.35s;
+  }
+  .gc-answers button.is-picked {
+    background: var(--game-yellow);
+    animation: gc-pop 0.45s var(--ease-bounce);
   }
   .gc-answers button.is-dim {
     opacity: 0.55;

@@ -17,7 +17,6 @@ gameCard:
     - "All of us"
   correct: 3
   bubble: "Your girls knew that one!"
-gameCardAfter: 3
 faq:
   - q: "Who do you invite to a Galentine's party?"
     a: "Invite the women whose friendship you want to celebrate: best friends, sisters, coworkers you're close to, and the friend you've been meaning to see. Six to twelve guests is a comfortable size for a home party."

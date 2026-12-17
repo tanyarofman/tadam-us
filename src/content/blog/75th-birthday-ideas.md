@@ -17,7 +17,6 @@ gameCard:
     - "In a rowboat"
   correct: 1
   bubble: "Seventy-five years and still full of surprises!"
-gameCardAfter: 1
 faq:
   - q: "Should a 75th birthday party be a surprise?"
     a: "Only if you know they love surprises, so ask their partner or closest friend first. Many people turning 75 prefer to know, so they can look forward to it and invite old friends."

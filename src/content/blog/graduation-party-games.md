@@ -17,7 +17,6 @@ gameCard:
     - "A DJ"
   correct: 1
   bubble: "Only Maya's people know that one!"
-gameCardAfter: 2
 faq:
   - q: "When is the best time to have a graduation party?"
     a: "Right after the ceremony, or on a weekend in the weeks after it. In late May and June many families host on the same weekends, so send invitations early and check dates with the graduate's close friends."

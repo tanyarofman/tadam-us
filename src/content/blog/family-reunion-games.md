@@ -17,7 +17,6 @@ gameCard:
     - "Grandma"
   correct: 0
   bubble: "Only this family knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How do you split a family reunion into teams?"
     a: "Mix the branches of the family, so cousins who rarely meet end up on the same team. Color-coded name tags or T-shirts make the teams easy to spot."

@@ -17,7 +17,6 @@ gameCard:
     - "On a boat"
   correct: 0
   bubble: "Only their people know that one!"
-gameCardAfter: 2
 faq:
   - q: "Are wedding reception games cheesy?"
     a: "Only when they drag on or have nothing to do with the couple. A short game about their story, played by the whole room, feels personal and gets even reluctant guests laughing."

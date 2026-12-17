@@ -17,7 +17,6 @@ gameCard:
     - "A wedding"
   correct: 1
   bubble: "Only Josh's sister knew that one!"
-gameCardAfter: 3
 faq:
   - q: "When should you have a stag and doe?"
     a: "Usually two to four months before the wedding. That gives the couple time to use what it raises for the wedding, and keeps it away from the busy final weeks."

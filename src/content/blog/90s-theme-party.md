@@ -17,7 +17,6 @@ gameCard:
     - "A dance mix"
   correct: 1
   bubble: "Dana's sister still hears it!"
-gameCardAfter: 1
 faq:
   - q: "What should you wear to a 90s theme party?"
     a: "Denim is the easiest start: overalls, mom jeans, a flannel shirt or a denim jacket. Add one detail, like butterfly clips, a choker, a bucket hat or white sneakers, and you're done."

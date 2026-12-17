@@ -17,7 +17,6 @@ gameCard:
     - "Nobody did"
   correct: 2
   bubble: "The roommate takes full credit!"
-gameCardAfter: 2
 faq:
   - q: "When should you have an engagement party?"
     a: "Most are held soon after the engagement, often within a few months. Hold it before the save-the-dates go out, so it doesn't crowd the wedding plans."

@@ -17,7 +17,6 @@ gameCard:
     - "At a diner"
   correct: 1
   bubble: "Eighty years of stories. Who knew?"
-gameCardAfter: 2
 faq:
   - q: "Should an 80th birthday party be a surprise?"
     a: "Usually not. A surprise can be overwhelming at 80, and knowing ahead lets them rest beforehand, dress for the day and look forward to seeing old friends."

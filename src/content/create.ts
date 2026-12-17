@@ -29,6 +29,8 @@ export interface EventTile {
 }
 
 export interface Prompt {
+  chips?: string[];
+  spicy?: boolean;
   id: string;
   label: string;
   hint: string;
@@ -62,7 +64,10 @@ export interface Host {
 /** How much written material counts as one question (starting heuristic, tune with the game generator). */
 export const MATERIAL = {
   /** An answer shorter than this does not count as answered. */
-  minChars: 2,
+  minChars: 8,
+  /** No game without material for this many questions (Tanya, 2026-12-17), and the most one game holds. */
+  minQuestions: 8,
+  maxQuestions: 12,
   /** Characters of story that make one question. */
   charsPerQuestion: 60,
   /** One prompt cannot feed more than this many questions, so one long story is not enough alone. */
@@ -70,8 +75,6 @@ export const MATERIAL = {
   /** A photo is worth this many questions. */
   perPhoto: 1,
   maxPhotos: 3,
-  /** "Continue" after the questions unlocks at this many answered prompts. */
-  minPrompts: 3,
 };
 
 export function fill(text: string, vars: Record<string, string | number>): string {
@@ -87,166 +90,150 @@ export function fill(text: string, vars: Record<string, string | number>): strin
  *    and come back: the draft saves in the browser.
  *  - First names only, and only people who are happy to be in the game (buyers avoid naming friends).
  */
-const p = (id: string, label: string, hint: string, placeholder: string): Prompt => ({ id, label, hint, placeholder });
 
 /** Birthday copy follows the celebrated age; an omitted age keeps a general prompt. */
 export function birthdayAbout(ageText: string): Pick<Prompt, "hint" | "placeholder"> {
   const age = /^\d+$/.test(ageText.trim()) ? Number(ageText) : NaN;
-  const common = "What do they like, what are their hobbies, what are they good at (what do they think they're good at...), ";
+  const common = "Hobbies, talents (real or imagined), ";
   if (Number.isFinite(age) && age < 18) return {
-    hint: common + "what's the name of their school, do they collect anything.",
-    placeholder: "For example: Alex goes to Lincoln Middle School, loves soccer, collects Pokémon cards and thinks they're the family's best dancer.",
+    hint: common + "school, collections.",
+    placeholder: "Alex goes to Lincoln Middle School, loves soccer, collects Pokémon cards and thinks they're the family's best dancer.",
   };
   if (Number.isFinite(age) && age < 24) return {
-    hint: common + "what's their major, do they collect anything.",
-    placeholder: "For example: Alex majors in biology, plays guitar, collects vinyl records and thinks they make the world's best pancakes.",
+    hint: common + "major, collections.",
+    placeholder: "Alex majors in biology, plays guitar, collects vinyl records and thinks they make the world's best pancakes.",
   };
   if (Number.isFinite(age)) return {
-    hint: common + "what do they do for a living (title/position), do they collect anything.",
-    placeholder: "For example: Alex is a product designer, loves hiking, collects vintage cameras and considers themself an unbeatable home chef.",
+    hint: common + "job (title/position), collections.",
+    placeholder: "Alex is a product designer, loves hiking, collects vintage cameras and considers themself an unbeatable home chef.",
   };
   return {
-    hint: common + "what do they study or do for a living, do they collect anything.",
-    placeholder: "For example: Alex loves painting, plays basketball, collects postcards and thinks they can win any trivia night.",
+    hint: common + "studies or job, collections.",
+    placeholder: "Alex loves painting, plays basketball, collects postcards and thinks they can win any trivia night.",
   };
 }
 
-/** Shared by the person events. */
-const NICKNAMES = (pre: string) =>
-  p(`${pre}-nick`, "What do people call {name}?", "Nicknames at home, with friends or at work. Add who uses which one.", "For example: Mom calls him Benji, and his friends call him B");
+/** One card: a short question, an example, and tap-to-add idea starters. `spicy` puts it on the second screen. */
+const q = (id: string, label: string, placeholder: string, chips: string[], spicy = false, hint = ""): Prompt => ({ id, label, hint, placeholder, chips, spicy });
 
-/** Birthday (any age): also the default for a person. About this birthday, past birthdays and this year. */
+/** Birthdays of any age. */
 const BIRTHDAY: Prompt[] = [
-  p("b-about", "Tell us a little about {name}", "What do they like? Their hobbies, talents (including what they think they're good at), job, studies or collections.", "For example: Emma studies design, collects vinyl records and thinks she makes the world's best pancakes."),
-  p("b-favorites", "What are {name}'s favorite things?", "Favorite movie, team, book, TV show, song, football player, food, favorite person, PlayStation game, favorite place.", "For example: The Lion King, the Chiefs, Harry Potter, Friends, Taylor Swift, Patrick Mahomes, sushi, Grandma, Minecraft and the beach."),
-  p("b-people", "Who will be at the party, and how do they know {name}?", "Names of brothers, sisters, mom, dad and friends. First names are enough, and only people who will be happy to be in the game.", "For example: Mom Sarah, Dad Mark, sister Lily and college friends Ben and Mia."),
-  p("b-year", "What happened in {name}'s life since the last birthday?", "A new friend or partner, a new job or home, a big change, an unusual win or a memorable trip.", "For example: Emma moved to Boston, adopted Milo the cat and finally finished her first half marathon."),
-  p("b-now", "What is {name} into right now?", "What might they wish for when they blow out the candles? What do they spend their time on, keep asking for or talk about most?", "For example: Learning guitar, planning a trip to Japan and asking everyone for a puppy."),
+  q("b-about", "Who is {name}, really?", "Emma studies design, collects vinyl and swears nobody makes better pancakes.", ["Hobby", "Thinks they are great at", "Job or school"], false, "Hobbies, talents (real or imagined), studies or job, collections."),
+  q("b-favorites", "Their absolute favorites", "Friends, Taylor Swift, the Chiefs, sushi, Grandma, the beach.", ["Favorite food", "Song they belt out", "Show on repeat", "Team"]),
+  q("b-people", "Who will be in the room?", "Mom Sarah, Dad Mark, sister Lily, college friends Ben and Mia.", ["Family", "Best friends", "From work or school"]),
+  q("b-secret", "Something most guests do not know", "She once got on the wrong flight and did not notice for an hour.", ["Secret talent", "Weirdest job they had", "A fear nobody expects", "Met a famous person"], true),
+  q("b-legend", "The story that gets told every time", "The night he tried to cook for twelve and we ended up ordering pizza.", ["Most embarrassing moment", "Best fail", "Legendary night out", "Thing they will never live down"], true),
+  q("b-quirk", "Habits that drive people crazy", "Says 'five minutes away' while still in the shower.", ["Always late for", "Catchphrase", "Guilty pleasure", "Loses all the time"], true),
 ];
 
-/** Milestone birthday (30, 40, 50 and up): the decades of a life. */
+/** The big round birthdays. */
 const MILESTONE: Prompt[] = [
-  p("m-age", "Which milestone is it, and how does {name} feel about it?", "The number, and what they say about it.", "For example: her 50th. She says she is turning 39 again"),
-  p("m-roots", "Where did {name} grow up?", "A hometown, a street, what those years were like.", "For example: a small town in Ohio, on a street with nine kids her age"),
-  p("m-kid", "What was {name} like as a kid?", "A nickname, a favorite toy, what they wanted to be.", "For example: \"Sunny\", always in a baseball cap, and sure she would be an astronaut"),
-  p("m-twenty", "What was {name} like at 20?", "The music, the hair, the car, the first job.", "For example: big hair, a red car that broke down every week, and a job at the record store"),
-  p("m-work", "What does {name} do, and how did they get there?", "Their job or calling, and one turn along the way.", "For example: a nurse for 20 years, after starting out in law school"),
-  p("m-people", "Who are the important people in {name}'s life?", "Partner, kids, grandkids, best friends. First names are enough.", "For example: her husband Mark, the twins Amy and Jo, and her best friend since college, Lin"),
-  p("m-decade", "What were the big moments of the last ten years?", "A move, a wedding, a new baby, a trip, a big change. Pick two or three.", "For example: moved to Denver, became a grandmother, and ran her first half marathon"),
-  p("m-proud", "What is {name} proudest of?", "Their family, a moment at work, something they built or got through.", "For example: going back to school at 42 and finishing her degree"),
-  p("m-next", "What does {name} still want to do?", "A bucket list item, a trip, a hobby they keep talking about.", "For example: see the northern lights, and learn the piano"),
+  q("m-age", "Which birthday, and how do they feel about it?", "Turning 50, and says she is 39 again.", ["The number", "What they say about it"]),
+  q("m-roots", "Life before you all met them", "Grew up in a small town in Ohio and wanted to be an astronaut.", ["Grew up in", "Childhood nickname", "Dream job as a kid", "First car"]),
+  q("m-people", "Their people", "Husband Mark, twins Amy and Jo, best friend Lin since college.", ["Partner", "Kids", "Oldest friend", "Pets"]),
+  q("m-twenty", "At 20 they were a different person", "Big hair, a red car that broke down weekly and a job at the record store.", ["Worst haircut", "Music they were obsessed with", "A job nobody remembers", "Rebellious moment"], true),
+  q("m-secret", "Something the kids do not know", "Hitchhiked across Italy with 40 dollars.", ["Wild trip", "Broke a rule", "Secret talent", "Almost did"], true),
+  q("m-quirk", "The thing they always do", "Reads every museum sign, out loud, to strangers.", ["Catchphrase", "Drives everyone crazy", "Guilty pleasure", "Will never admit"], true),
 ];
 
-/** Bar or bat mitzvah (about 12 or 13): growing up, the preparation and the family. */
+/** Bar and bat mitzvahs: cheeky and kind. */
 const MITZVAH: Prompt[] = [
-  NICKNAMES("y"),
-  p("y-family", "Who is in {name}'s family?", "Parents, siblings with their ages, grandparents, pets. First names are enough.", "For example: Dad Adam, his sister Maya (9), his brother Theo (5), and Toffee the hamster"),
-  p("y-portion", "What is {name}'s Torah portion about?", "Its name, or one line about the story. Skip it if you are not sure.", "For example: Noah's ark, which is funny because his name is Noah"),
-  p("y-prep", "How did {name} prepare for this day?", "Lessons, practice, a tutor, who helped, what was hard.", "For example: practiced every night with Grandpa on video calls"),
-  p("y-project", "Did {name} do a mitzvah project or volunteer?", "A cause they care about, and what they did. Optional.", "For example: collected 200 books for the children's hospital"),
-  p("y-hobby", "What does {name} do after school?", "Sports, a hobby, a game, a collection. Add one detail only close people know.", "For example: plays in a soccer league, and goes bowling with friends on Fridays"),
-  p("y-favs", "What is {name} into right now?", "A food, a show, a game, a team. Not sure? Ask them, or skip and come back.", "For example: mac and cheese, FIFA on the Xbox, and Formula 1 with Mom"),
-  p("y-growing", "How has {name} grown up this year?", "Taller than a parent? A new responsibility, a first.", "For example: taller than Mom, and now walks his little brother to school"),
-  p("y-funny", "What funny story does the family tell about {name}?", "From when they were little or from this year. A few lines are enough.", "For example: he is waiting for his last baby teeth to fall out so he can get braces"),
+  q("y-hobby", "Who is {name} these days?", "Plays soccer, loves drawing and knows every Formula 1 driver.", ["After school they", "Really good at", "School"], false, "What they like, hobbies, the name of their school, collections."),
+  q("y-favs", "Their current obsessions", "Mac and cheese, Minecraft, the Lakers, one song on repeat.", ["Favorite food", "Game", "Song", "Team"]),
+  q("y-guests", "Who is in the crew?", "Mom, Dad, sister Maya, Grandpa David, friends Ben and Mia.", ["Family", "Best friends", "Pets"]),
+  q("y-funny", "The story the family loves", "At four he mailed his shoes to Grandma.", ["When they were little", "Funniest thing they said", "Kitchen disaster"], true),
+  q("y-secret", "Room confessions", "Keeps a snack drawer nobody is supposed to know about.", ["Hiding in their room", "Excuse they use", "Takes forever to", "Pretends not to like"], true),
+  q("y-growing", "What changed this year?", "Taller than Mom and very pleased about it.", ["New skill", "Suddenly into", "New rule they broke"], true),
 ];
 
-/** Farewell or retirement: the years at work and what comes next. */
+/** Farewells and retirements: office secrets that are safe to say out loud. */
 const FAREWELL: Prompt[] = [
-  p("f-role", "What does {name} do, and for how long?", "The role, the team, the years.", "For example: head of finance for 18 years"),
-  p("f-first", "How did {name} start out here?", "The first day, the first role, the first desk.", "For example: started as an intern in the basement office with no windows"),
-  p("f-known", "What is {name} known for at work?", "What they are the best at, or what everyone comes to them for.", "For example: the only person who understands the old billing system"),
-  p("f-habit", "What does {name} always do or say at work?", "A desk ritual, a line in every meeting, a mug nobody else may touch.", "For example: starts every meeting with \"quick question\", and it is never quick"),
-  p("f-people", "Who does {name} work closest with?", "First names and what they do together. Only people who will be happy to be in the game.", "For example: lunch every day with Dana and Mike from sales"),
-  p("f-moments", "Which work moments does everyone remember?", "A big project, a crisis they saved, a celebration.", "For example: the night before the big launch, when she ordered pizza for 40 people"),
-  p("f-funny", "Which mishap can everyone laugh about today?", "Something that became a legend at work, without hurting anyone.", "For example: the client video call where his cat walked across the keyboard"),
-  p("f-miss", "What will the team miss most about {name}?", "And what will {name} miss least.", "For example: her Friday cookies. She will not miss the 7 a.m. calls"),
-  p("f-next", "What's next for {name}?", "A new job, a trip, a hobby they have waited for. Skip it if it is a secret.", "For example: a sailing trip, and finally learning Spanish"),
+  q("f-known", "What is {name} famous for at work?", "The only person who understands the old billing system.", ["Role and years", "Comes to them for", "On their desk"]),
+  q("f-habit", "Their work people", "Lunch every day with Dana and Mike from sales.", ["Closest friend at work", "Work spouse", "The boss they had"]),
+  q("f-favorites", "Their favorite things", "Coffee at 3 p.m., The Office, the Yankees, their grandkids.", ["Lunch order", "Favorite show", "Weekend plan"]),
+  q("f-legend", "The mishap that became a legend", "The client call where the cat walked across the keyboard.", ["Reply all moment", "Video call fail", "Office party story", "Broke something"], true),
+  q("f-phrase", "What do they say in every meeting?", "'Quick question', and it is never quick.", ["Catchphrase", "Meeting habit", "Email signature move"], true),
+  q("f-next", "What will they really do on Monday?", "Sleep until ten and deny owning a laptop.", ["Plan they talk about", "Will miss", "Will not miss"], true),
 ];
 
-/** Bachelor or bachelorette party: the couple, the crew and the last nights out. */
+/** Bachelor and bachelorette parties: the spiciest set, still safe to hear. */
 const BACHELOR: Prompt[] = [
-  NICKNAMES("h"),
-  p("h-partner", "Who is {name} marrying, and how did they meet?", "The partner's first name and the short version of the story.", "For example: Sam. They met in line for concert tickets that were already sold out"),
-  p("h-proposal", "How did the proposal happen?", "Who asked, where, and one detail that went wrong or right.", "For example: on a hike, and the ring almost fell off the trail"),
-  p("h-crew", "Who is coming to the party, and how does {name} know them?", "School, college, work, family. First names are enough.", "For example: college roommates Kate and Jo, and Lisa from the first job"),
-  p("h-legend", "What is {name}'s most legendary night out?", "Keep it to something {name} will laugh about in front of everyone.", "For example: the karaoke night that ended with a standing ovation from strangers"),
-  p("h-dating", "What was {name}'s dating life like before?", "A first-date disaster, a type, a famous line. Keep it kind.", "For example: always picked the restaurant, and always got lost on the way"),
-  p("h-quirk", "What does {name} do that drives their partner crazy?", "A habit, a mess, a song they sing too often.", "For example: leaves one bite of everything in the fridge"),
-  p("h-planning", "How is the wedding planning going?", "Who plans what, the theme, the guest list debate.", "For example: Sam has a color-coded spreadsheet, and the guest list changed six times"),
-  p("h-future", "What is {name} looking forward to after the wedding?", "The honeymoon, a dog, who will do the cooking.", "For example: two weeks in Greece, and Sam doing all the cooking"),
+  q("h-about", "Meet {name}", "An architect who lives for karaoke and insists nobody makes better tacos.", ["Job", "Thinks they are great at", "Favorite drink"]),
+  q("h-partner", "Who is {name} marrying, and how did it start?", "Sam. They met in a line for tickets that were already sold out.", ["Partner's name", "Met at", "Who made the first move"]),
+  q("h-crew", "Who is coming out?", "Roommates Kate and Jo, cousin Ben, Maya from the first job.", ["College friends", "Family", "Work friends"]),
+  q("h-dating", "Life before the one", "Once took a date to the same restaurant as the last date. Same waiter.", ["Worst date", "Type they swore by", "Celebrity crush", "Ex nobody mentions"], true),
+  q("h-legend", "The most legendary night out", "Karaoke until 4 a.m. and a standing ovation from strangers.", ["Lost something", "Ended up at", "Who had to rescue them", "Morning after"], true),
+  q("h-proposal", "Confessions about the couple", "Sam has a color coded wedding spreadsheet and Alex has never opened it.", ["How the proposal went wrong", "Habit that drives their partner crazy", "Said I love you first", "Secretly hates"], true),
 ];
 
-/** Baby shower: the news, the partner and what is coming. */
+/** Baby showers. */
 const SHOWER: Prompt[] = [
-  p("s-occasion", "What are we celebrating for {name}?", "The wedding or the baby, and roughly when.", "For example: a baby girl, due in March"),
-  p("s-partner", "Who is {name}'s partner, and how did they meet?", "First name and the short version of the story.", "For example: Chris. They met at a friend's barbecue and argued about the music"),
-  p("s-news", "How did {name} share the news?", "The engagement or the pregnancy: who heard first, and how they reacted.", "For example: she told her mom with a baby onesie hidden in a pizza box"),
-  p("s-family", "Who are the people closest to {name}?", "Parents, siblings, best friends. First names are enough.", "For example: her mom Ruth, her big brother Dan, and her best friend Mia"),
-  p("s-kid", "What was {name} like as a kid?", "A childhood nickname, a favorite toy, a dream job.", "For example: \"Bunny\", never let go of her stuffed giraffe, and wanted to be a vet"),
-  p("s-guess", "What kind of parent or spouse will {name} be?", "The fun one, the organized one, the one who cries at every movie.", "For example: the one with a color-coded schedule and snacks for everyone"),
-  p("s-cravings", "What is {name} craving or dreaming about right now?", "Pregnancy cravings, or the wedding detail they cannot wait for.", "For example: pickles with ice cream, every night at 11"),
-  p("s-plans", "What plans can you share?", "Baby names on the list, the nursery, the honeymoon, the wedding theme. Only what they are happy to share.", "For example: the nursery is jungle themed, and the honeymoon is in Portugal"),
-  p("s-funny", "What funny moment happened along the way?", "From the pregnancy, the engagement or the planning.", "For example: she fell asleep at her own engagement dinner"),
+  q("baby-about", "Meet the parents to be", "Emma teaches, Sam cooks, and they are expecting in March.", ["Due date", "Jobs", "Hobbies"]),
+  q("baby-favorites", "Cravings and comfort", "Pickles with ice cream, Friends reruns and Sunday walks.", ["Craving", "Cannot stand the smell of", "Comfort show"]),
+  q("s-family", "Who is coming?", "Mom Ruth, brother Dan, best friend Mia, roommate Jess.", ["Grandparents to be", "Siblings", "Best friends"]),
+  q("baby-news", "How did the news really get out?", "Grandma guessed because Emma turned down sushi.", ["Who knew first", "Funniest reaction", "Almost spoiled it"], true),
+  q("baby-plans", "Who will be which parent?", "Sam will fall asleep first. Emma will have a spreadsheet.", ["The strict one", "Will cry first", "Will change more diapers"], true),
+  q("baby-secret", "Pregnancy moments nobody saw", "Cried at a dog food commercial. Twice.", ["Cried over", "Forgot", "3 a.m. request", "Name that got vetoed"], true),
 ];
 
+/** Weddings. */
 const WEDDING: Prompt[] = [
-  p("w-met", "How did they meet?", "Where, when, and who was there.", "For example: at a friend's party, and he spilled coffee on her"),
-  p("w-date", "What was their first date?", "Where they went, who was late, what happened.", "For example: mini golf, and she won by twelve points"),
-  p("w-proposal", "How did the proposal happen?", "Who asked, where, and what was said.", "For example: on the roof, with a cake he baked himself"),
-  p("w-quirks", "Who is who? Each one's habits", "Who is late, who tidies up, who cooks.", "For example: she is always late, and he always arrives ten minutes early"),
-  p("w-people", "Who are the important people on each side?", "Parents, siblings, best friends. First names are enough.", "For example: her sister and maid of honor Lily, his best man and childhood friend Josh"),
-  p("w-taste", "What song, show or food do they share?", "What they always pick together.", "For example: the first dance song, and a show they watched three times"),
-  p("w-trip", "Which trip or memory do they keep telling?", "A place, an event, an adventure.", "For example: the trip to Italy where they lost the car keys"),
-  p("w-inside", "What is their inside joke?", "Something only people who know them will get. We turn it into the question everyone waits for.", "For example: what they say when someone misses the exit"),
-  p("w-day", "What will make the wedding day special?", "The venue, a theme, a tradition, a detail they planned together.", "For example: a barn wedding, and the cake is from the bakery of their first date"),
+  q("w-about", "Meet {name}", "A designer who loves pottery and a teacher who plays guitar.", ["One of them", "The other", "Together they"]),
+  q("w-met", "How did this start?", "A friend's party, spilled coffee, mini golf on the first date.", ["Met at", "First date", "The proposal"]),
+  q("w-people", "Who is celebrating them?", "Maid of honor Lily, best man Josh, the college crew.", ["Her side", "His side", "Who set them up"]),
+  q("w-first", "First impressions, honestly", "She thought he was the DJ. He let her think so for a week.", ["First thought", "Who chased whom", "Took forever to text back"], true),
+  q("w-home", "What happens behind closed doors", "He says he cooks. He means toast.", ["Snores", "Hogs", "Always late", "Cries at movies"], true),
+  q("w-inside", "The thing only insiders know", "They still argue about who said I love you first.", ["Inside joke", "Pet names", "Biggest silly fight", "Secret hobby"], true),
 ];
 
+/** Anniversaries. */
 const ANNIVERSARY: Prompt[] = [
-  p("a-met", "How long have {name} been together, and how did they meet?", "The years and the short version of the story.", "For example: 25 years. They met on a bus to a summer job"),
-  p("a-wedding", "What do they remember from their wedding day?", "The place, the song, what went wrong.", "For example: it rained, and the band played their song twice by mistake"),
-  p("a-home", "Where have they lived together?", "Cities, houses, the first apartment.", "For example: a tiny apartment in Chicago, then the house on Maple Street"),
-  p("a-family", "Who is in their family today?", "Kids, grandkids, pets. First names are enough.", "For example: three kids, two grandkids, and Biscuit the dog"),
-  p("a-quirks", "Who is who? Each one's habits", "Who drives, who cooks, who is always on time.", "For example: he cooks, she drives, and both claim to have the better sense of direction"),
-  p("a-taste", "What song, show or food do they share?", "What they always pick together.", "For example: Friday pizza, and the same old movie every holiday"),
-  p("a-trip", "Which trip or memory do they keep telling?", "A place, an event, an adventure.", "For example: the road trip where the car broke down and a farmer drove them to town"),
-  p("a-tradition", "What is their tradition as a couple?", "Something they do every year, week or morning.", "For example: coffee on the porch every morning, rain or shine"),
-  p("a-secret", "What is the secret of their relationship, in their words?", "A line they always say, or what their kids say about them.", "For example: \"never go to bed angry, go to bed hungry\""),
+  q("a-about", "Meet {name}", "A retired nurse who gardens and a music teacher who cooks.", ["Years together", "One of them", "The other"]),
+  q("a-met", "How it began", "A bus to a summer job, and a wedding in the pouring rain.", ["Met at", "First date", "Wedding day mishap"]),
+  q("a-family", "Who is celebrating them?", "Amy and Jo, grandkids Max and Ella, neighbors Lin and Mark.", ["Kids", "Grandkids", "Oldest friends"]),
+  q("a-early", "What the kids never heard", "Their first apartment had a bathtub in the kitchen.", ["Before the kids", "Wild trip", "Parents did not approve of", "Got caught"], true),
+  q("a-quirks", "Who is really in charge?", "He thinks he is. She lets him.", ["Drives the other crazy", "Always wins", "Never admits", "Secretly does"], true),
+  q("a-secret", "The argument that never ends", "The thermostat. It has been 30 years.", ["Running fight", "Secret to staying together", "Inside joke"], true),
 ];
 
+/** Family gatherings. */
 const FAMILY: Prompt[] = [
-  p("g-who", "Who is in the family?", "The branches, the oldest and the youngest. First names are enough.", "For example: Grandma Rose, her four kids, and eleven grandkids from 2 to 24"),
-  p("g-roots", "Where does the family come from?", "A hometown, the old family house, how the grandparents met.", "For example: a farm in Iowa, and Grandpa proposed at the county fair"),
-  p("g-tradition", "What does the family always do when you get together?", "A ritual, a game, a toast, a seat nobody else takes.", "For example: the annual touch football game after lunch"),
-  p("g-food", "What food is the family famous for?", "A recipe, who makes it, and who always takes the last piece.", "For example: Aunt Sue's lasagna, and Uncle Bob always takes the corner piece"),
-  p("g-roles", "Who is who in the family?", "The planner, the joker, the one who is always late.", "For example: Mom plans everything, Jake is always late, and Grandpa tells the same joke"),
-  p("g-memory", "Which family memory does everyone tell?", "A trip, a holiday, a day that went wrong in a good way.", "For example: the camping trip where the tent blew away"),
-  p("g-joke", "What running joke keeps coming back?", "Something you only need to start for everyone to laugh.", "For example: \"who ate the pie?\" every Thanksgiving"),
-  p("g-records", "Who holds the family records?", "Most grandkids, longest trip, oldest car, most pets.", "For example: Aunt Meg has five dogs, and Grandpa still drives his 1985 truck"),
-  p("g-news", "What's new in the family this year?", "A new baby, a wedding, a move, a graduation.", "For example: two weddings, one new baby, and Sam started college"),
+  q("g-roots", "Meet the family", "Grew up in Ohio, love camping, everyone claims the best apple pie.", ["From", "Known for", "We always"]),
+  q("g-who", "Who is who?", "Grandma Rose, Amy and Mark, cousins Ben and Mia, Uncle Bob.", ["Oldest", "Youngest", "The planner"]),
+  q("g-food", "Family favorites", "Aunt Sue's lasagna, Monopoly, summers at the lake.", ["Famous dish", "Game", "Movie", "Trip spot"]),
+  q("g-memory", "The story nobody can let go", "The tent blew away with Dad still in it.", ["Vacation disaster", "Holiday fail", "Who got lost", "Police or firefighters"], true),
+  q("g-crimes", "Family crimes", "Somebody ate the pie in 2019. Nobody has confessed.", ["Cheats at", "Regifted", "Always disappears when", "Favorite child"], true),
+  q("g-tradition", "Who does what, every single time", "Grandpa tells the same joke. Jake arrives after dessert.", ["Falls asleep", "Starts the argument", "Takes too many photos"], true),
 ];
 
+/** Class reunions. */
 const REUNION: Prompt[] = [
-  p("r-class", "Which school and which class year?", "And how many years it has been.", "For example: Lincoln High, class of 2006, twenty years ago"),
-  p("r-places", "Where did everyone hang out?", "A table, a diner, a spot behind the gym.", "For example: the back table in the cafeteria, and the diner on Main Street"),
-  p("r-teachers", "Which teachers does everyone remember?", "Names or nicknames, and what they always said.", "For example: Mr. Hall, who said \"settle down\" before anyone made a sound"),
-  p("r-events", "What were the big events of those years?", "A trip, a big game, prom, a school play.", "For example: the senior trip to Washington, and the year the team made the finals"),
-  p("r-who", "Who was who in the class?", "The class clown, the couple, the one who never came to class. Only what people will laugh about.", "For example: Tom was the class clown, and Jen and Mike were the couple everyone knew"),
-  p("r-trends", "What was popular back then?", "Songs, shows, clothes, phones, slang.", "For example: flip phones, skinny jeans, and one song at every party"),
-  p("r-memory", "Which story is still told today?", "A legend from those years that everyone will recognize.", "For example: the day the fire alarm went off during the math final"),
-  p("r-joke", "What running joke keeps coming back?", "A line or a name you only need to say for everyone to laugh.", "For example: \"the cafeteria pizza\""),
-  p("r-now", "What has happened since?", "Weddings, kids, moves, surprising careers. Only what people are happy to share.", "For example: three classmates live abroad, and Kevin is now a chef"),
+  q("r-class", "Which class is this?", "Lincoln High, class of 2006.", ["School", "Year", "Known for"]),
+  q("r-trends", "What you all loved back then", "Flip phones, skinny jeans, one song at every party.", ["Song", "Fashion mistake", "Hangout"]),
+  q("r-who", "The cast", "Tom the clown, Jen and Mike the couple, Coach Pat.", ["Teachers", "Class clown", "Organizers"]),
+  q("r-events", "The day everyone remembers", "The fire alarm during the math final.", ["Got suspended for", "Prom story", "Class trip disaster"], true),
+  q("r-rumors", "Rumors and crushes", "Half the class had a crush on the substitute.", ["Big crush", "Rumor", "Secret couple", "Skipped class to"], true),
+  q("r-now", "Plot twists since graduation", "The quiet one now runs a comedy club.", ["Surprise career", "Married who", "Lives now"], true),
 ];
 
+/** Team days. */
 const TEAM: Prompt[] = [
-  p("t-what", "What does the team do, in a sentence or two?", "So the host can introduce the team.", "For example: we build the mobile app, and support everyone who uses it"),
-  p("t-history", "How did the team start?", "The first project, the first office, the first hire.", "For example: three people in one room, and the first customer came through a friend"),
-  p("t-who", "Who is who on the team?", "Roles, nicknames, the person who always does the same thing.", "For example: Dana always brings cake to the demo, and Ben is the only one who remembers how the system works"),
-  p("t-win", "Which win is the team proudest of?", "A launch, a big deal, a target you hit.", "For example: shipping the new app in eight weeks"),
-  p("t-culture", "What line does the team keep repeating?", "From meetings or the chat.", "For example: \"it works on my machine\" after every bug"),
-  p("t-ritual", "What is the team's tradition?", "Lunch, a weekly demo, the morning stand-up.", "For example: every Thursday we eat together, and whoever is late buys coffee"),
-  p("t-daily", "What does everyone talk about every day?", "A tool, an acronym, the coffee machine, the group chat.", "For example: the broken coffee machine, and whether it is a \"quick\" meeting"),
-  p("t-legend", "Which mishap can everyone laugh about today?", "Something that became a legend, without hurting anyone.", "For example: the demo where the system went down at the worst moment"),
-  p("t-next", "What is the next big goal?", "A launch, a target, a move.", "For example: double the users by the summer"),
+  q("t-what", "Meet {name}", "We build the mobile app and take the lunchtime puzzle very seriously.", ["We do", "Known for", "Started as"]),
+  q("t-culture", "Office favorites", "Friday bagels, a plant named Kevin, one very competitive playlist.", ["Lunch spot", "Coffee habit", "Office object"]),
+  q("t-who", "Who is who?", "Dana designs, Ben builds, Jo tests and organizes soccer.", ["Roles", "Work best friends", "Newest person"]),
+  q("t-win", "The mishap that became a legend", "The demo where the system went down as the client leaned in.", ["Reply all", "Video call fail", "Sent to the wrong person", "Offsite story"], true),
+  q("t-crimes", "Office crimes, safe for HR", "Someone microwaves fish. We know who.", ["Kitchen offense", "Always late to", "Steals", "Camera always off"], true),
+  q("t-next", "What people say when the boss leaves", "'One tiny change' means the whole week.", ["Phrase we overuse", "Meeting that could be an email", "Secret talent on the team"], true),
+];
+
+/** Office parties. */
+const COMPANY_QUESTIONS: Prompt[] = [
+  q("c-history", "Meet {name}", "Three people in one room, now thirty, and a bell for every new customer.", ["We do", "Known for", "Started as"]),
+  q("c-office", "Office favorites", "Friday bagels, a plant named Kevin, one very competitive playlist.", ["Lunch spot", "Coffee habit", "Office object"]),
+  q("c-who", "Who is who?", "Dana designs, Ben builds, Jo tests and organizes soccer.", ["Roles", "Work best friends", "Newest person"]),
+  q("c-year", "The mishap that became a legend", "The demo where the system went down as the client leaned in.", ["Reply all", "Video call fail", "Sent to the wrong person", "Offsite story"], true),
+  q("c-crimes", "Office crimes, safe for HR", "Someone microwaves fish. We know who.", ["Kitchen offense", "Always late to", "Steals", "Camera always off"], true),
+  q("c-next", "What people say when the boss leaves", "'One tiny change' means the whole week.", ["Phrase we overuse", "Meeting that could be an email", "Secret talent on the team"], true),
 ];
 
 /** Company and team events: workplace prompts instead of the family-and-friends ones. No real brands. */
@@ -259,36 +246,26 @@ const COMPANY: Partial<ShapeConfig> = {
   sampleQuestion: "What happens every Thursday at {name}?",
   sampleAnswers: ["Team meeting", "Lunch together", "A release", "A vote on pizza"],
   sampleCorrect: 1,
-  prompts: [
-    p("c-milestone", "What is the company celebrating?", "A launch, a big deal, a target you hit, a year together.", "For example: we shipped the first version after three months of late nights"),
-    p("c-year", "What happened at the company this year?", "New people, a new office, a new product.", "For example: we hired 20 people and moved to the fifth floor"),
-    p("c-who", "Who is who at the company?", "Roles, nicknames, the person who always does the same thing.", "For example: Dana always brings cake to the demo, and Ben is the only one who remembers how the system works"),
-    p("c-history", "How did it all start?", "The first office, the first customer, the first hire.", "For example: three people in a garage, and the first customer came through a friend"),
-    p("c-culture", "What line does everyone at work keep repeating?", "From meetings or the chat.", "For example: \"it works on my machine\" after every bug"),
-    p("c-office", "What does everyone know about the office?", "The coffee, a plant, the name of a meeting room.", "For example: the plant named Kevin, and the meeting room nobody can book"),
-    p("c-ritual", "What is the company's tradition?", "Lunch, a hackathon, the Friday demo.", "For example: every Thursday we eat together, and whoever is late buys coffee"),
-    p("c-legend", "Which mishap can everyone laugh about today?", "Something that became a legend, without hurting anyone.", "For example: the customer demo where the system went down at the worst moment"),
-    p("c-next", "What's ahead for next year?", "A goal, a launch, a move.", "For example: our first office abroad"),
-  ],
+  prompts: COMPANY_QUESTIONS,
 };
 
 /** The event tiles (placeholder list; Tanya will revise it). Each event has its own questions. */
 export const EVENTS: EventTile[] = [
   { id: "birthday", label: "Birthday", shape: "person", icon: "🎂", target: 12 },
-  { id: "round-birthday", label: "Milestone birthday", shape: "person", icon: "🎈", target: 12, override: { prompts: MILESTONE } },
-  { id: "bar-bat", label: "Bar or bat mitzvah", shape: "person", icon: "✡️", target: 12, override: { prompts: MITZVAH } },
-  { id: "farewell", label: "Farewell or retirement", shape: "person", icon: "👋", target: 12, override: { prompts: FAREWELL } },
-  { id: "bachelor", label: "Bachelor or bachelorette party", shape: "person", icon: "🥂", target: 12, override: { prompts: BACHELOR } },
-  { id: "shower", label: "Baby shower", shape: "person", icon: "🎁", target: 12, override: { prompts: SHOWER } },
+  { id: "round-birthday", label: "Milestone birthday", shape: "person", icon: "🎈", target: 12 },
+  { id: "bar-bat", label: "Bar or bat mitzvah", shape: "person", icon: "✡️", target: 12 },
+  { id: "farewell", label: "Farewell or retirement", shape: "person", icon: "👋", target: 12 },
+  { id: "bachelor", label: "Bachelor or bachelorette party", shape: "person", icon: "🥂", target: 12 },
+  { id: "shower", label: "Baby shower", shape: "person", icon: "🎁", target: 12 },
   { id: "wedding", label: "Wedding", shape: "couple", icon: "💍", target: 12 },
-  { id: "anniversary", label: "Anniversary", shape: "couple", icon: "💞", target: 12, override: { prompts: ANNIVERSARY } },
+  { id: "anniversary", label: "Anniversary", shape: "couple", icon: "💞", target: 12 },
   { id: "family", label: "Family gathering", shape: "group", icon: "👨‍👩‍👧‍👦", target: 12 },
-  { id: "reunion", label: "Class reunion", shape: "group", icon: "🎓", target: 12, override: { prompts: REUNION } },
-  { id: "teambuilding", label: "Team day", shape: "group", icon: "🤝", target: 12, override: { prompts: TEAM } },
+  { id: "reunion", label: "Class reunion", shape: "group", icon: "🎓", target: 12 },
+  { id: "teambuilding", label: "Team day", shape: "group", icon: "🤝", target: 12 },
   { id: "toast", label: "Office party", shape: "group", icon: "🍾", target: 12, override: COMPANY },
 ];
 
-const LEAD = "Not sure? Skip it. Everything is saved and you can come back to it later.";
+const LEAD = "Short is fine, details are gold. Stuck? Tap an idea. Skip whatever you do not know.";
 
 /** The wording for a person, a couple and a group; the questions are the default event's (birthday, wedding, family). */
 export const SHAPES: Record<Shape, ShapeConfig> = {
@@ -380,7 +357,7 @@ export const CREATE = {
   },
 
   event: {
-    title: "What are you celebrating?",
+    title: "Who gets the game show?",
   },
 
   who: {
@@ -391,6 +368,12 @@ export const CREATE = {
   },
 
   stories: {
+    pages: [
+      { title: "First, the easy stuff", lead: "Three quick ones about {name}." },
+      { title: "Now the juicy stuff 🌶️", lead: "The things that make the room gasp and laugh. Keep it to what {name} can hear in front of grandma." },
+    ],
+    mediaTitle: "Show us the evidence",
+    mediaLead: "Baby photos, bad haircuts, that one holiday picture. Your guests will lose it.",
     answered: "Answered",
     modeFree: "Free story",
     modeChoice: "Four options",
@@ -400,7 +383,13 @@ export const CREATE = {
     correctShort: "Correct",
     counter: "{n} of {total} questions",
     meterLabel: "We have material for",
-    needMore: "We need at least 3 answers to build a game. {n} more to go.",
+    needMore: "A game needs material for at least {min} questions. We have enough for {n} so far. Add a few more details or a photo.",
+    needFull: "We have enough for {n} of your {total} questions. A few more details will fill the rest.",
+    meterShort: "{n} of the {min} questions we need",
+    meterReady: "{n} questions. Add more details for up to {max}.",
+    meterFull: "all {max} questions",
+    enough: "That's enough, add photos",
+    nudge: ["", "Good for 1 question", "Good for 2 questions", "🔥 Good for 3 questions"],
     backToQuestions: "Back to the questions",
     mic: "Record your answer",
     toolsHint: "Talk or add a photo",
@@ -420,20 +409,23 @@ export const CREATE = {
 
   more: {
     unlocked: "We already have material for {n} questions about {name}",
+    last: "One last question",
     count: "Question {i} of {n}",
     skip: "Skip",
     extra: {
       id: "extra",
-      label: "Anything else you have not told us?",
-      hint: "A funny story, a question of your own, or something you think should be asked about or mentioned in the game.",
-      placeholder: "For example: At the last party, the guest of honor sang every song with the wrong lyrics. Everyone still talks about it.",
+      label: "Anything we should have asked?",
+      hint: "A story, a question of your own, or a topic to stay away from.",
+      placeholder: "Sings every song with the wrong lyrics. Please do not mention the ex.",
+      chips: ["Ask them about", "A question of my own", "Please do not mention"],
+      spicy: true,
     },
     extraQuestion: "Write your question here",
   },
 
   details: {
-    hostTitle: "Select a host for the game",
-    hostLead: "Choose a character or create your own host.",
+    hostTitle: "Who is hosting your show?",
+    hostLead: "Pick a character, or turn someone you love into the host.",
     cta: "Review the order",
   },
 
@@ -524,82 +516,19 @@ export const CREATE = {
   },
 };
 
-/** Reuse the Birthday favorites wording while keeping each event's saved answer separate. */
-const favorites = (id: string, placeholder: string): Prompt => ({ ...BIRTHDAY[1], id, placeholder });
-
 const eventDetails: Record<string, Partial<ShapeConfig>> = {
   birthday: { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: BIRTHDAY },
-  "round-birthday": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 60", prompts: BIRTHDAY },
-  "bar-bat": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: [
-    { ...BIRTHDAY[0], id: "y-hobby" },
-    favorites("y-favs", "For example: Spider-Man, the Lakers, Harry Potter, Stranger Things, Taylor Swift, pizza, Grandma, Minecraft and the beach."),
-    { ...BIRTHDAY[2], id: "y-guests", placeholder: "For example: Mom Sarah, Dad Mark, sister Maya, Grandpa David and school friends Ben and Mia." },
-    p("y-growing", "How has {name} grown up this year?", "Taller than a parent? A new responsibility, a new friend, a big change, an unusual win or a memorable trip.", "For example: Alex is finally taller than Mom, started walking the dog alone, made a new friend at camp and won the school science fair."),
-    { ...BIRTHDAY[4], id: "y-now", placeholder: "For example: Alex is learning guitar, saving for a new bike, practicing basketball every afternoon and asking for a puppy." },
-  ] },
-  farewell: { extraLabel: "Role or position (optional)", extraPlaceholder: "For example: Head of finance", prompts: [
-    p("f-known", "Tell us a little about {name}", "What are they best known for at work, what everyone comes to them for, what they always eat at lunch, what do they have on their desk.", "For example: Alex can fix any spreadsheet, brings the same tuna sandwich every day and has a desk full of tiny plants and family photos."),
-    p("f-habit", "Work friends and habits", "Who does {name} work closest with and what do they do together? A repeated joke in every meeting, a mug nobody else may touch.", "For example: Alex has lunch with Dana and Mike, starts every meeting with 'one quick question' and never lets anyone borrow the blue coffee mug."),
-    favorites("f-favorites", "For example: The Godfather, the Yankees, detective novels, The Office, Queen, pasta, their grandkids and the lake cabin."),
-    p("f-moments", "Which work moments does everyone remember?", "A big project, a promotion, an unusual win, a crisis they saved, a celebration.", "For example: Alex saved the launch when the system crashed, became team lead and celebrated the biggest sale with pizza for the whole office."),
-    p("f-next", "What's next for {name}?", "A new job, a trip, a hobby they have waited for, what do they wish for themselves, what do they spend their time on, what do they talk about most.", "For example: Alex is planning a train trip through Europe, learning Spanish and spending every spare minute restoring an old sailboat."),
-  ] },
-  bachelor: { extraLabel: "Future spouse name (optional)", extraPlaceholder: "For example: Sam", prompts: [
-    p("h-about", "Tell us a little about {name}", "What do they like, what are their hobbies, what are they good at (what do they think they're good at...), what do they study or do for a living, do they collect anything.", "For example: Alex is an architect, loves karaoke and hiking, collects vinyl records and insists nobody makes better tacos."),
-    p("h-partner", "Who is {name} marrying, and how did they meet?", "Tell us how and where they met, what their relationship is like and what they like doing together.", "For example: Alex and Sam met at a friend's barbecue, bonded over terrible puns and now spend Sundays hiking and trying new brunch spots."),
-    favorites("h-favorites", "For example: Bridesmaids, the Knicks, mystery novels, Friends, Beyoncé, tacos, their sister, Mario Kart and New York."),
-    p("h-crew", BIRTHDAY[2].label, "School, college, work, family. First names are enough and only people who will be happy to be in the game.", "For example: School friend Jamie, college roommates Kate and Jo, cousin Ben and Maya from the first job."),
-    p("h-proposal", "The proposal and the wedding", "Who asked and where, what is {name} most looking forward to after the wedding, where are they planning their honeymoon to be.", "For example: Sam proposed on a rainy hike. Alex can't wait to move into their new home together, and they are planning a honeymoon in Greece."),
-  ] },
-  shower: { extraLabel: "Parents name (optional)", extraPlaceholder: "For example: Emma and Sam", prompts: [
-    p("baby-about", "Tell us a little about {name} and the parents-to-be", "What do they like, what are their hobbies, what do they study or do for a living, what are they good at, and what can you share about the baby on the way?", "For example: Emma is a teacher and Sam is a chef. They love hiking, collect children's books and are expecting their first baby in March."),
-    p("baby-favorites", "What are their favorite things right now?", "Favorite movies, shows, songs, food, places, comfort snacks and pregnancy cravings.", "For example: Emma keeps rewatching Friends, craves mangoes and toast, and loves Sunday walks by the lake with Sam."),
-    p("s-family", "Who will be at the shower, and how do they know {name}?", "Parents, siblings, grandparents-to-be and friends. First names are enough and only people who will be happy to be in the game.", "For example: Mom Ruth, brother Dan, Sam's dad Mike, best friend Mia and college roommate Jess."),
-    p("baby-news", "Memorable moments on the way to parenthood", "How they shared the news, who heard first, funny reactions, a new home or an unexpected moment during the pregnancy.", "For example: They gave Grandma tiny shoes at dinner, Sam cried at the first scan and the cat has already claimed the new crib."),
-    p("baby-plans", "What are they looking forward to as parents?", "Baby names they are happy to share, nursery plans, family traditions, what they wish for and what they keep talking about.", "For example: A jungle-themed nursery, reading bedtime stories, teaching the baby to swim and introducing them to the family dog."),
-  ] },
-  wedding: { prompts: [
-    p("w-about", "Tell us a little about {name}", "What does each of them like, what are their hobbies, what do they study or do for a living, what are they good at, and what do they enjoy together?", "For example: Dana is a designer who loves pottery, Ben is a teacher who plays guitar, and both take weekend hikes far too seriously."),
-    p("w-met", "Tell us about {name}'s relationship", "How and where they met, their first date, how the proposal happened, their habits and what they like doing together.", "For example: They met at a friend's party, went mini golfing on their first date and got engaged in the park where they walk their dog."),
-    p("w-taste", "What are {name}'s favorite things?", "Favorite movies, shows, songs, food, teams, games and places. Tell us what they share and where their tastes are completely different.", "For example: They love sushi and road trips. Dana picks romantic comedies, Ben picks sci-fi, and both know every word of their first-dance song."),
-    p("w-people", "Wedding guests and how do they know the couple?", "Parents, siblings, wedding-party members and friends from each side. First names are enough and only people who will be happy to be in the game.", "For example: Dana's sister Lily is maid of honor, Ben's childhood friend Josh is best man, and their college friends introduced them."),
-    p("w-day", "The wedding and what comes next", "What makes the day special, what they are most looking forward to, honeymoon plans, a new home or a shared dream.", "For example: They chose the bakery from their first date for the cake, are honeymooning in Italy and hope to adopt another dog."),
-  ] },
-  anniversary: { prompts: [
-    p("a-about", "Tell us a little about {name}", "What does each of them like, what are their hobbies, what do they do or did they do for a living, and what are they known for together?", "For example: Pat is a retired nurse who gardens, Lee teaches music and cooks, and together they host the family's loudest Sunday lunches."),
-    p("a-met", "Tell us about {name}'s relationship", "How and where they met, their first date, wedding memories, their habits and what has kept them close over the years.", "For example: They met on a bus 30 years ago, got married in the rain and still leave each other notes on the kitchen counter."),
-    p("a-taste", "What are {name}'s favorite things?", "Favorite movies, shows, songs, food, places and things they do together. Include the favorites they disagree about.", "For example: Friday pizza, old jazz records and beach walks. Pat loves detective shows while Lee always votes for a musical."),
-    p("a-family", "Who will be celebrating with {name}?", "Children, grandchildren, siblings and friends, and how they know the couple. First names are enough and only people who will be happy to be in the game.", "For example: Kids Amy and Jo, grandkids Max and Ella, and Lin and Mark, who have been their neighbors for 25 years."),
-    p("a-memories-plans", "Their biggest moments and what comes next", "A move, a family milestone, an unusual win, a memorable trip, a shared wish or something they keep planning together.", "For example: They moved to Denver, became grandparents, finally visited Japan and are now planning to learn ballroom dancing."),
-  ] },
-  family: { namePlaceholder: "For example: The Miller family", extraPlaceholder: "For example: Thanksgiving", prompts: [
-    p("g-roots", "Tell us a little about {name}", "Where the family comes from, what everyone is known for, shared hobbies, talents and things you love doing together.", "For example: The Millers grew up in Ohio, love camping and board games, and everyone claims to make the best apple pie."),
-    p("g-food", "What are the family's favorite things?", "Favorite food, recipes, songs, movies, teams, games and places. Who loves what, and what does everyone choose together?", "For example: Aunt Sue's lasagna, old Disney movies, the Cubs, Monopoly and summers at the lake."),
-    p("g-who", "Who will be at the gathering?", "How everyone is related, nicknames and familiar family roles. First names are enough and only people who will be happy to be in the game.", "For example: Grandma Rose, her kids Amy and Mark, cousins Ben and Mia, and Uncle Bob, who always arrives with three desserts."),
-    p("g-memory", "What family moments should be in the game?", "A new baby, a wedding, a move, a graduation, an unusual win, a memorable trip or a story everyone still tells.", "For example: Sam graduated, Mia had baby Leo, and everyone still laughs about the camping trip when the tent blew away."),
-    p("g-tradition", "Family traditions and what comes next", "What happens whenever you get together, what everyone talks about, a coming celebration, a shared plan or a wish for the family.", "For example: Football after Thanksgiving lunch, Grandma's yearly photo, and plans to rent a beach house together next summer."),
-  ] },
-  reunion: { namePlaceholder: "For example: Class of 04'", extraPlaceholder: "For example: 20 years reunion!", prompts: [
-    p("r-class", "Tell us a little about {name}", "The school and graduation year, what the class was known for, favorite subjects, clubs, hobbies and talents.", "For example: Lincoln High, class of 2004. Half the class was in the school play, everyone loved art, and the soccer team made the finals."),
-    p("r-trends", "What were everyone's favorite things back then?", "Favorite songs, movies, TV shows, food, teams, games, clothes and places to hang out.", "For example: Friends, pop-punk playlists, flip phones, cafeteria fries and the diner across from school."),
-    p("r-who", "Who will be at the reunion, and who was who at school?", "Friend groups, teammates, classmates and teachers you remember. First names are enough and only people who will be happy to be in the game.", "For example: Jamie organized every trip, Mia and Ben ran the school paper, and Coach Pat is joining us too."),
-    p("r-events", "Which school moments does everyone remember?", "A class trip, a big game, prom, a school play, an unusual win or a funny mishap people can laugh about now.", "For example: The senior trip when the bus got lost, winning the regional final and the surprise teacher dance at prom."),
-    p("r-now", "What has happened since, and what's next?", "New jobs, families, moves, surprising hobbies, dreams and plans people are happy to share.", "For example: Kevin became a chef, Jo moved to Canada, Maya runs marathons and the old band wants to play together again."),
-  ] },
-  teambuilding: { nameLabel: "What is the company or team called?", namePlaceholder: "For example: Apple", extraPlaceholder: "For example: Team building", prompts: [
-    p("t-what", "Tell us a little about {name}", "What the team does, what everyone is known for, shared interests, talents and what people come to you for.", "For example: We build the mobile app, solve impossible support tickets and take our lunchtime puzzle competition very seriously."),
-    p("t-culture", "Team favorites and habits", "Favorite lunch spots, snacks, shows, games, meeting rituals, running jokes and things everyone talks about.", "For example: Thursday tacos, Mario Kart after demos, a debate about the best coffee and the phrase 'one tiny change' in every meeting."),
-    p("t-who", "Who will be at the team day?", "Roles, who works closest with whom, nicknames and what people enjoy doing together. First names are enough.", "For example: Dana designs, Ben builds, and Jo tests. Dana and Jo run together, while Ben is the unofficial office barista."),
-    p("t-win", "Which team moments does everyone remember?", "A big project, a launch, a new teammate, an unusual win, a crisis you solved or a celebration.", "For example: Shipping the app in eight weeks, rescuing the big demo and celebrating our first thousand users with homemade cake."),
-    p("t-next", "What is the team looking forward to?", "A goal, a new project, a trip, a skill people want to learn or something the team keeps planning together.", "For example: Launching our new feature, learning to make better presentations and finally organizing the team camping weekend."),
-  ] },
-  toast: { namePlaceholder: "For example: Apple", extraPlaceholder: "For example: End-of-year party", prompts: [
-    p("c-history", "Tell us a little about {name}", "What the company does, how it started, what people are best known for and what makes this workplace special.", "For example: We started with three people in one room, now design apps for small businesses and still celebrate every new customer with a bell."),
-    p("c-office", "Office favorites and habits", "Favorite lunch spots, snacks, music, office objects, meeting rituals, running jokes and things everyone talks about.", "For example: Friday bagels, the plant named Kevin, the meeting room nobody can book and a very competitive office playlist."),
-    p("c-who", "Who will be at the office party?", "Teams, roles, work friendships, nicknames and what people do together. First names are enough and only people who will be happy to be in the game.", "For example: Dana from design brings cakes, Mike from sales organizes soccer, and Jo and Ben have lunch together every day."),
-    p("c-year", "Which moments from this year should be in the game?", "A big project, a promotion, new colleagues, an unusual win, a crisis someone saved or a celebration.", "For example: We launched a new product, welcomed five colleagues, moved upstairs and won a client after a last-minute presentation rescue."),
-    p("c-next", "What is everyone looking forward to?", "Next year's plans, new projects, a move, team wishes, a trip or something people keep talking about.", "For example: Opening a second office, bringing back the summer picnic and finally replacing the temperamental coffee machine."),
-  ] },
+  "round-birthday": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 60", prompts: MILESTONE },
+  "bar-bat": { extraLabel: "Celebrated age (optional)", extraPlaceholder: "For example: 12", prompts: MITZVAH },
+  farewell: { extraLabel: "Role or position (optional)", extraPlaceholder: "For example: Head of finance", prompts: FAREWELL },
+  bachelor: { extraLabel: "Future spouse name (optional)", extraPlaceholder: "For example: Sam", prompts: BACHELOR },
+  shower: { extraLabel: "Parents name (optional)", extraPlaceholder: "For example: Emma and Sam", prompts: SHOWER },
+  wedding: { prompts: WEDDING },
+  anniversary: { prompts: ANNIVERSARY },
+  family: { namePlaceholder: "For example: The Miller family", extraPlaceholder: "For example: Thanksgiving", prompts: FAMILY },
+  reunion: { namePlaceholder: "For example: Class of 04'", extraPlaceholder: "For example: 20 years reunion!", prompts: REUNION },
+  teambuilding: { nameLabel: "What is the company or team called?", namePlaceholder: "For example: Apple", extraPlaceholder: "For example: Team building", prompts: TEAM },
+  toast: { namePlaceholder: "For example: Apple", extraPlaceholder: "For example: End-of-year party", prompts: COMPANY_QUESTIONS },
 };
 for (const event of EVENTS) event.override = { ...event.override, ...eventDetails[event.id] };
 HOSTS.sort((a, b) => Number(a.id === "custom") - Number(b.id === "custom"));

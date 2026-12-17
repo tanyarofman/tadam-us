@@ -17,7 +17,6 @@ gameCard:
     - "Tom, at dinner"
   correct: 0
   bubble: "Tom still has the receipt!"
-gameCardAfter: 2
 faq:
   - q: "How many Valentine's Day trivia questions do you need?"
     a: "Ten to fifteen questions fill about 15 minutes, which suits most parties. For a full quiz night, plan two or three rounds of ten."

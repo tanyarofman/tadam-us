@@ -17,6 +17,7 @@ export type TrackEvent =
   | "blog_contact_click"
   /* the "try one question" game card in blog articles: the reader picked an answer */
   | "blog_game_answer"
+  | "blog_game_name"
   | "launch_list_submit"
   /* the game creator at /create */
   | "create_start"

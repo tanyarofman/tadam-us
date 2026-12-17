@@ -1,6 +1,7 @@
 ---
 /** /party-trivia-game/: search landing page for "party trivia game" and "how to make a trivia game" (research: docs/seo/data/*-trivia-maker-2026-11-28.*). No prices on this page. */
 import LandingPage from "../components/pages/LandingPage.astro";
+import QuestionSwap from "../components/landing/QuestionSwap.astro";
 
 const faq = [
   {
@@ -43,6 +44,8 @@ const faq = [
   <h2 id="what-is-it">What is a personalized party trivia game?</h2>
   <p><strong>It's a trivia game where every question is about the people in the room.</strong> Instead of general knowledge, guests answer questions about the guest of honor's life, habits and stories, and a leaderboard shows who knows them best.</p>
   <p>That's the same idea behind the classic <a href="/blog/how-well-do-you-know-me-questions/">how well do you know me questions</a> and the <a href="/blog/newlywed-game-questions/">newlywed game</a>, turned into a game show on the big screen. The laughs come from the answers nobody expected, like the moment someone who "knows everything" gets the first question wrong.</p>
+
+  <QuestionSwap general="In which year did the Titanic sink?" personal="Which song does Grandma refuse to sit down for?" />
 
   <h2 id="how-to-make">How do you make a trivia game about someone?</h2>
   <p><strong>Gather stories about the person, turn them into multiple-choice questions, and choose who will host.</strong> With Tadam, you do it online in three steps and the host on the screen runs the game for you.</p>

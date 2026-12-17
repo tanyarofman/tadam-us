@@ -17,7 +17,6 @@ gameCard:
     - "In a tent"
   correct: 3
   bubble: "Fifty years of stories. Who knew?"
-gameCardAfter: 2
 faq:
   - q: "Should a 50th birthday party be a surprise?"
     a: "Only if you're sure the birthday person enjoys surprises. Many people want a say in a milestone party, so a semi-surprise works well: they know about the party, but not about the guests flying in or the game."

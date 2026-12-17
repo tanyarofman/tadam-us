@@ -17,7 +17,6 @@ gameCard:
     - "Cereal"
   correct: 1
   bubble: "Think you know Josh? Now prove it!"
-gameCardAfter: 2
 faq:
   - q: "How many questions should a how well do you know me quiz have?"
     a: "15 to 20 questions are enough for a party, about 15 minutes. For a quick quiz in a group chat, 10 questions keep people answering to the end."

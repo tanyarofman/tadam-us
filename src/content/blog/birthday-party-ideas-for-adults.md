@@ -17,7 +17,6 @@ gameCard:
     - "Camp counselor"
   correct: 2
   bubble: "Bet nobody saw that coming!"
-gameCardAfter: 2
 faq:
   - q: "How many people should you invite to an adult birthday party?"
     a: "Invite as many people as the place and the budget allow comfortably. A dinner works best with 6 to 12, a house party with 15 to 40, and a rented room or restaurant with more."

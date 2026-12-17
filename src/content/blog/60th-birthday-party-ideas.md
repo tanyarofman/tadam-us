@@ -17,7 +17,6 @@ gameCard:
     - "Ice cream scooper"
   correct: 3
   bubble: "Sixty years of stories. Who knew?"
-gameCardAfter: 1
 faq:
   - q: "What symbolizes turning 60?"
     a: "Diamonds are the usual symbol, because a 60th anniversary is called a diamond jubilee. Many 60th parties use silver, white or diamond decor for that reason."

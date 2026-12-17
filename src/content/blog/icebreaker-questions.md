@@ -18,7 +18,6 @@ gameCard:
     - "Leah"
   correct: 2
   bubble: "Only this team knows that one!"
-gameCardAfter: 3
 faq:
   - q: "How long should an icebreaker take?"
     a: "Five to ten minutes at the start of a meeting is enough. With more than ten people, ask one question and give each person 30 seconds, or split into small groups."

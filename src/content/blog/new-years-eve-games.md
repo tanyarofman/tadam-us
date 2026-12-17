@@ -18,7 +18,6 @@ gameCard:
     - "Eat less cake"
   correct: 2
   bubble: "Only this family knows that one!"
-gameCardAfter: 3
 faq:
   - q: "When is New Year's Eve 2026?"
     a: "New Year's Eve 2026 is on Thursday, December 31. At midnight, 2027 begins."

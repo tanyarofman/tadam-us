@@ -17,7 +17,6 @@ gameCard:
     - "A snow globe"
   correct: 0
   bubble: "The family never forgets!"
-gameCardAfter: 2
 faq:
   - q: "How many questions should a Christmas trivia game have?"
     a: "About 20 to 30 questions in three or four rounds fill 30 to 45 minutes. For a short game between dinner and dessert, one round of 10 is enough."

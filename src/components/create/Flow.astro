@@ -61,6 +61,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <!-- 1: event -->
     <section class="in-step" data-step="1" aria-labelledby="h1" hidden>
       <h2 class="display h-card" id="h1" tabindex="-1">{c.event.title}</h2>
+      <p class="in-from">{c.start.from} {packages[0].price} {c.start.priceNote}</p>
       <div class="in-tiles" role="radiogroup" aria-labelledby="h1">
         {
           EVENTS.map((e, i) => (
@@ -248,7 +249,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <footer class="in-bar" data-bar hidden>
       <div class="in-meter" role="status" aria-live="polite" data-bar-meter hidden>
         <p class="in-meter__text"><span>{c.stories.meterLabel}</span> <strong data-meter-text></strong></p>
-        <div class="in-meter__bar" aria-hidden="true"><i data-meter-bar></i></div>
+        <button class="in-meter__enough" type="button" data-enough hidden>{c.stories.enough}</button>
       </div>
       <div class="in-bar__row">
         <span class="in-save in-bar__save" data-save role="status" aria-live="polite"></span>
@@ -459,7 +460,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   }
   @keyframes in-tile-in {
     from {
-      opacity: 0;
       transform: translateY(14px) scale(0.96);
     }
   }
@@ -693,6 +693,88 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   }
   .in-meter__text strong {
     color: var(--game-yellow);
+  }
+  .in-bar .in-meter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .in-bar .in-meter[hidden] {
+    display: none;
+  }
+  .in-meter__enough {
+    background: none;
+    border: 0;
+    padding: 6px 0;
+    color: var(--game-yellow);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .in-need[data-blocking="false"] {
+    color: var(--text-muted);
+  }
+  .in-meter__enough[hidden] {
+    display: none;
+  }
+  .in-from {
+    margin: -12px 0 -6px;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .in-q {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .in-q__hint {
+    margin: -4px 0 8px;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+  .intake .in-step[data-step="3"] .in-prompt + .in-prompt {
+    margin-top: 26px;
+  }
+  .intake .in-step[data-step="3"] .in-prompt .in-textarea {
+    min-height: 96px;
+    height: auto;
+    field-sizing: content;
+  }
+  .in-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .in-chip {
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--in-line);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: var(--fs-small);
+    cursor: pointer;
+  }
+  .in-chip:hover,
+  .in-chip:focus-visible {
+    border-color: var(--game-yellow);
+  }
+  .in-nudge:empty {
+    display: none;
+  }
+  .in-nudge {
+    margin: 8px 0 0;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
   }
   .in-nav {
     display: flex;
@@ -1147,6 +1229,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       opacity: 0;
       transform: translateY(12px);
     }
+  }
+  /* the first screen is the one people land on: it must be readable at once, so it moves but never fades in */
+  .in-step[data-step="1"]:not([hidden]) > * {
+    animation: none;
   }
   @keyframes in-print {
     from {

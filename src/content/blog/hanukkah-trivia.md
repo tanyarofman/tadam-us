@@ -18,7 +18,6 @@ gameCard:
     - "Little Lily"
   correct: 0
   bubble: "Only this family knows that one!"
-gameCardAfter: 3
 faq:
   - q: "How many questions do you need for Hanukkah trivia?"
     a: "Between 15 and 25 questions, which takes about 15 minutes. Mix about half holiday questions with half questions about the family."

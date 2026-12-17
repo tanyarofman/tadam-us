@@ -17,7 +17,6 @@ gameCard:
     - "Dyeing his hair"
   correct: 2
   bubble: "Moms always know!"
-gameCardAfter: 3
 faq:
   - q: "Are you supposed to bring a gift to a rehearsal dinner?"
     a: "Guests don't need to, since they'll give a wedding gift. The couple often uses the dinner to thank the wedding party and their parents with small gifts."

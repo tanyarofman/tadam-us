@@ -17,7 +17,6 @@ gameCard:
     - "Two left shoes"
   correct: 0
   bubble: "Only Ethan's family knows that one!"
-gameCardAfter: 1
 faq:
   - q: "Is an 18th birthday special?"
     a: "Yes. In most of the US and in the UK, 18 is the age of becoming a legal adult in most respects, so many families mark it with a bigger celebration than other birthdays."

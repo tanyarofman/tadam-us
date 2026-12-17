@@ -17,7 +17,6 @@ gameCard:
     - "Ate all the wings"
   correct: 3
   bubble: "Only this crew knows that one!"
-gameCardAfter: 1
 faq:
   - q: "What do you bring to a Super Bowl party?"
     a: "A dish to share, like wings, dip or a dessert, and something to drink. Ask the host if they need a game supply too, like printed bingo cards or a prize for the winner."

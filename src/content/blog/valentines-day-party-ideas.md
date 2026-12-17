@@ -17,7 +17,6 @@ gameCard:
     - "At prom"
   correct: 2
   bubble: "Only their people know that one!"
-gameCardAfter: 3
 faq:
   - q: "When should you have a Valentine's Day party?"
     a: "The weekend before February 14 works best, because many couples keep the day itself for a dinner for two. In 2027, Valentine's Day falls on a Sunday, so Saturday the 13th or Friday the 12th are good choices."

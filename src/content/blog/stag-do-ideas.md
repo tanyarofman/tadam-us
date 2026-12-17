@@ -17,7 +17,6 @@ gameCard:
     - "Fell in a lake"
   correct: 0
   bubble: "Only the lads knew that one!"
-gameCardAfter: 2
 faq:
   - q: "When should a stag do be?"
     a: "Usually one to three months before the wedding. That leaves time to recover, and it avoids the final weeks, when the groom is busy with suppliers and seating plans."

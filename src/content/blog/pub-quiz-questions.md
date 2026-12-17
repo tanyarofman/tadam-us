@@ -17,7 +17,6 @@ gameCard:
     - "The fruit machine"
   correct: 0
   bubble: "No quiz book knows that one!"
-gameCardAfter: 3
 faq:
   - q: "How long does a pub quiz take?"
     a: "Around two hours for 60 to 80 questions, including marking and a break. Allow about 10 minutes a round, plus time to swap and mark the answer sheets."

@@ -18,7 +18,6 @@ gameCard:
     - "At a bus stop"
   correct: 3
   bubble: "No search engine knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How many questions do you need for a trivia night?"
     a: "Plan 25 to 40 questions for an evening of about an hour. Split them into four or five rounds of eight to ten questions, with a short break after each round to score and refill drinks."

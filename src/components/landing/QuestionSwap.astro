@@ -1,0 +1,81 @@
+---
+/** One toggle, two questions: a general quiz question and a Tadam! one. CSS only, both texts are in the HTML. */
+interface Props {
+  general: string;
+  personal: string;
+}
+const { general, personal } = Astro.props;
+---
+
+<fieldset class="swap">
+  <legend>Which question would your guests talk about?</legend>
+  <label><input type="radio" name="swap" value="general" checked /> A general quiz question</label>
+  <label><input type="radio" name="swap" value="personal" /> A Tadam! question</label>
+  <div class="swap-general">
+    <p class="swap-q">{general}</p>
+    <p class="swap-note">Anyone can answer it, or look it up.</p>
+  </div>
+  <div class="swap-personal">
+    <p class="swap-q">{personal}</p>
+    <p class="swap-note">Only their people know. Then the stories start.</p>
+  </div>
+</fieldset>
+
+<style>
+  .swap {
+    margin: 32px 0;
+    padding: 22px 24px;
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-l);
+    background: var(--surface-solid);
+  }
+  .swap legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .swap label {
+    clear: both;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0 10px 10px 0;
+    padding: 6px 18px;
+    border: 2px solid var(--surface-border);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1.05rem;
+  }
+  .swap label:has(input:checked) {
+    border-color: var(--game-yellow);
+    background: var(--game-yellow);
+    color: var(--pill-ink);
+    font-weight: 700;
+  }
+  .swap label:has(input:focus-visible) {
+    outline: 3px solid #fff;
+  }
+  .swap input {
+    accent-color: var(--pill-ink);
+  }
+  .swap .swap-q {
+    margin: 12px 0 4px;
+    color: var(--game-yellow);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+  .swap .swap-note {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .swap-personal,
+  .swap:has(input[value="personal"]:checked) .swap-general {
+    display: none;
+  }
+  .swap:has(input[value="personal"]:checked) .swap-personal {
+    display: block;
+  }
+</style>

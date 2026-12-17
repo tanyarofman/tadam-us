@@ -18,7 +18,6 @@ gameCard:
     - "Diplodocus"
   correct: 2
   bubble: "Only Oliver's mates know that one!"
-gameCardAfter: 3
 faq:
   - q: "How many layers does pass the parcel need?"
     a: "One layer per player, plus two or three spare. With more than 20 players, wrap two parcels and play in two circles."

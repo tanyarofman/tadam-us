@@ -17,7 +17,6 @@ gameCard:
     - "Open a café"
   correct: 2
   bubble: "Only Chris's people know that one!"
-gameCardAfter: 1
 faq:
   - q: "When should invitations go out for a 30th birthday?"
     a: "About four weeks ahead for a house party or a dinner, and six weeks for a formal party. For a weekend away, send a save-the-date two to three months ahead."

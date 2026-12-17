@@ -354,6 +354,23 @@ export const COPY = {
       steps: ["Type in stories and photos", "Pick your host", "Play on the TV, guests answer by phone"],
       emailPrefix: "Questions?",
       emailLink: "Email us",
+      /** One line under the short answer, above the article. */
+      early: "Want one about your own people?",
+      /** "Try it with their name": the card's question turns into one about the name the reader types. */
+      nameLabel: "Try it with their name",
+      namePlaceholder: "Type a first name",
+      mineBubble: "You'd know if that's right!",
+      mineNext: "Now finish the game for",
+      mineCreate: "Finish the game",
+      /** {name} is what the reader typed. The category picks the question. */
+      mine: {
+        Birthdays: { question: "What did {name} want to be at age ten?", answers: ["A vet", "A pop star", "An astronaut", "A chef"] },
+        "Weddings and events": { question: "Where did {name} go on a first date?", answers: ["A bowling alley", "A food truck", "A museum", "A karaoke bar"] },
+        "Holidays and family": { question: "What does {name} always do after dinner?", answers: ["Falls asleep", "Starts a game", "Eats leftovers", "Tells that story"] },
+        "Companies and teams": { question: "What does {name} say in every meeting?", answers: ["Quick question", "Let's circle back", "You're on mute", "Can you see this?"] },
+        Trivia: { question: "What was {name}'s first job?", answers: ["Paper route", "Lifeguard", "Barista", "Babysitter"] },
+        "Bar and bat mitzvah": { question: "What did {name} want to be at age six?", answers: ["A firefighter", "A chef", "A pilot", "A zookeeper"] },
+      },
     },
     /** The game card for articles without their own `gameCard` in the frontmatter, by category. */
     gameCardDefaults: {

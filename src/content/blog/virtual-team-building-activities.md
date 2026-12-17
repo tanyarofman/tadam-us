@@ -18,7 +18,6 @@ gameCard:
     - "Dee's"
   correct: 2
   bubble: "Only this team knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How long should a virtual team building activity be?"
     a: "Five to 15 minutes at the start of a regular call works best. A dedicated session can run 30 to 60 minutes, but screen fatigue sets in fast, so shorter is usually better."

@@ -116,6 +116,11 @@ const jsonLd = [
         <p>{d.answer}</p>
       </aside>
 
+      <p class="early-cta">
+        {gc.early}{" "}
+        <a href={createHref} data-track="cta_create_click" data-source={`article:${post.id}:top`}>{gc.sticky} {card.subject} →</a>
+      </p>
+
       {
         toc.length > 2 && (
           <nav class="toc" aria-label={t.toc}>
@@ -135,7 +140,7 @@ const jsonLd = [
         <Content />
       </div>
 
-      <GameCard card={card} slug={post.id} after={d.gameCardAfter} createHref={createHref} />
+      <GameCard card={card} slug={post.id} after={d.gameCardAfter} createHref={createHref} category={d.category} />
 
       <aside class="article-cta">
         <p class="article-cta-title display">
@@ -250,7 +255,8 @@ const jsonLd = [
     }
   }
   .article-wrap {
-    max-width: 820px;
+    /* about 100 characters a line at 22px in the condensed Almoni */
+    max-width: 700px;
     padding-block: 28px 72px;
   }
   .crumbs {
@@ -278,7 +284,7 @@ const jsonLd = [
     border-radius: var(--radius-m);
     background: var(--pill-white);
     color: var(--ink);
-    font-size: var(--fs-lead);
+    font-size: 1.375rem;
     line-height: 1.45;
   }
   .answer-label {
@@ -286,6 +292,15 @@ const jsonLd = [
     font-size: var(--fs-small);
     margin-bottom: 6px;
     color: var(--stage-blue);
+  }
+  .early-cta {
+    margin: -14px 0 30px;
+    font-size: 1.15rem;
+  }
+  .early-cta a {
+    color: var(--sky-cyan);
+    font-weight: 700;
+    text-underline-offset: 4px;
   }
   .toc {
     margin-bottom: 36px;
@@ -311,8 +326,8 @@ const jsonLd = [
   }
 
   .prose {
-    font-size: 1.25rem;
-    line-height: 1.7;
+    font-size: 1.375rem;
+    line-height: 1.55;
   }
   .prose :global(h2) {
     font-family: var(--font-display);
@@ -357,7 +372,7 @@ const jsonLd = [
     width: 100%;
     border-collapse: collapse;
     margin: 0 0 20px;
-    font-size: 1.1rem;
+    font-size: 1.1875rem;
     display: block;
     overflow-x: auto;
   }

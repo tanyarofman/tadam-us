@@ -17,7 +17,6 @@ gameCard:
     - "A penguin caper"
   correct: 3
   bubble: "Don't mention the penguin!"
-gameCardAfter: 2
 faq:
   - q: "How many questions should a film quiz have?"
     a: "Twenty to thirty questions is enough for an evening, split into rounds of five to ten. Leave time between rounds for drinks and arguments."

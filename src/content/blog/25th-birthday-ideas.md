@@ -17,7 +17,6 @@ gameCard:
     - "His grandma's basement"
   correct: 3
   bubble: "Grandma's basement, the legend begins!"
-gameCardAfter: 1
 faq:
   - q: "What is a 25th birthday called?"
     a: "It's often called a quarter century birthday, since 25 is a quarter of 100. Some people also call it a silver birthday, borrowing the 25th wedding anniversary theme."

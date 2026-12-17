@@ -5,15 +5,17 @@ async function start(page: any, event='birthday') {
   await page.goto('/create/?new');
   await expect(page.locator('section[data-step="1"]')).toBeVisible();
   await page.locator(`[data-event="${event}"]`).click();
-  await expect(page.locator('[data-step-count]')).toHaveText('Step 1 of 10');
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 1 of 6');
   await page.locator('#f-name').fill('Alex');
 }
+const STORY = 'Alex loves painting on weekends, plays basketball every Tuesday, collects old postcards and makes the best pancakes.';
+const fillAll = async (page: any, text=STORY) => { for (const box of await page.locator('.in-textarea').all()) await box.fill(text); };
 async function media(page: any) {
   await next(page);
-  for(let i=0;i<6;i++) await next(page);
-  await expect(page.locator('[data-step-count]')).toHaveText('Step 8 of 10');
+  for(let i=0;i<2;i++) { await fillAll(page); await next(page); }
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
 }
-test('all events start directly, use event titles and allow empty stories through review', async ({page}) => {
+test('all events start directly, use event titles and reach review with enough material', async ({page}) => {
   const errors:string[]=[]; page.on('pageerror', e=>errors.push(e.message));
   const titles:Record<string,string>={birthday:'Alex Birthday Party Quiz!','round-birthday':'Alex Birthday Party Quiz!','bar-bat':"Alex's Mitzvah Party Quiz!",farewell:"Alex's Retirement Party Quiz!",bachelor:'Alex Is Getting Married Party Quiz!',shower:"Alex's Baby Shower Quiz!",wedding:'Alex Wedding Party Quiz!',anniversary:'Alex Anniversary Quiz!',family:'Alex Quiz!',reunion:'Alex Quiz!',teambuilding:'Alex Quiz!',toast:'Alex Quiz!'};
   for(const [id,title] of Object.entries(titles)) {
@@ -31,7 +33,7 @@ test('all events start directly, use event titles and allow empty stories throug
   await expect(page.locator('[data-host]')).toHaveCount(6);
   await expect(page.getByText('Pick for me',{exact:true})).toHaveCount(0);
   await next(page);
-  await expect(page.locator('[data-step-count]')).toHaveText('Step 10 of 10');
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 6 of 6');
   await expect(page.locator('[data-pkg][value="vip"]')).toBeChecked();
   await expect(page.locator('[data-pkg][value="basic"]')).toBeDisabled();
   await expect(page.locator('[data-agree]')).toBeHidden();
@@ -107,8 +109,8 @@ test('older saved stories and multiple-choice answers remain editable', async({p
   await page.goto('/create/'); await next(page);
   await expect(page.locator('[data-pswitch]')).toHaveCount(0);
   await expect(page.locator('[data-attach]')).toHaveCount(0);
-  await expect(page.locator('[data-bar-meter]')).toBeHidden();
-  for(let i=0;i<5;i++) await next(page);
+  await expect(page.locator('[data-bar-meter]')).toBeVisible();
+  await next(page);
   await expect(page.locator('#pt-extra')).toHaveValue(/Grandpa gave Alex a telescope/);
   await expect(page.locator('#pt-extra')).toHaveValue(/Correct: Chocolate/);
 });
@@ -117,7 +119,7 @@ test('age prompts update on back navigation; shared media controls and Basic req
   await start(page);
   for (const [age, hint, example] of [['17','school','School'],['18','major','majors'],['23','major','majors'],['24','title/position','designer']]) {
     await page.locator('#f-extra').fill(age); await next(page);
-    await expect(page.locator('[data-story-lead]')).toContainText(hint);
+    await expect(page.locator('.in-q__hint')).toContainText(hint);
     await expect(page.locator('#pt-b-about')).toHaveAttribute('placeholder',new RegExp(example));
     await page.locator('[data-bar-back]').click();
   }
@@ -144,37 +146,35 @@ test('age prompts update on back navigation; shared media controls and Basic req
 });
 
 test('older drafts keep extra photos visible until the user removes them', async ({page}) => {
-  await page.addInitScript(() => localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:6,step:3,sub:6,eventId:'birthday',name:'Alex',photos:{one:'one.webp',two:'two.webp',three:'three.webp',four:'four.webp'}})));
+  await page.addInitScript(() => localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:6,step:3,sub:2,eventId:'birthday',name:'Alex',answers:{extra:'One, two, three, four, five, six, seven, eight, nine, ten.','b-about':'One, two, three, four, five, six.'},photos:{one:'one.webp',two:'two.webp',three:'three.webp',four:'four.webp'}})));
   await page.goto('/create/');
   await expect(page.locator('[data-gallery-count]')).toHaveText('4/3');
   await expect(page.locator('#question-count')).toHaveValue('8');
   await expect(page.locator('[data-media-error]')).toContainText('Please remove 1 photo');
-  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 8 of 10');
+  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
   await page.getByRole('button',{name:'Remove media 4',exact:true}).click();
   await expect(page.locator('[data-gallery-count]')).toHaveText('3/3');
-  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 9 of 10');
+  await next(page); await expect(page.locator('[data-step-count]')).toHaveText('Step 5 of 6');
 });
 
 
 test('event prompts personalize names and retain retired stories from current drafts', async ({page}) => {
   await start(page, 'bachelor');
   await page.locator('#f-extra').fill('Sam');
-  await next(page); await next(page);
-  await expect(page.locator('[data-story-title]')).toHaveText("Tell us about Alex and Sam's relationship");
+  await next(page);
+  await expect(page.locator('label[for="pt-h-partner"]')).toHaveText("Tell us about Alex and Sam's relationship");
   await page.locator('#pt-h-partner').fill('We met on a hiking trip.');
-  await page.locator('[data-bar-back]').click(); await page.locator('[data-bar-back]').click();
+  await page.locator('[data-bar-back]').click();
   await page.locator('#f-extra').fill('');
-  await next(page); await next(page);
-  await expect(page.locator('[data-story-title]')).toHaveText('Who is Alex marrying, and how did they meet?');
+  await next(page);
+  await expect(page.locator('label[for="pt-h-partner"]')).toHaveText('Who is Alex marrying, and how did it start?');
   await expect(page.locator('#pt-h-partner')).toHaveValue('We met on a hiking trip.');
   await start(page, 'bar-bat');
   await page.locator('#f-extra').fill('13'); await next(page);
-  await expect(page.locator('[data-story-lead]')).toContainText("what's the name of their school");
-  await next(page);
-  await expect(page.locator('[data-story-title]')).toHaveText("What are Alex's favorite things?");
+  await expect(page.locator('.in-q__hint')).toContainText("school, collections");
+  await expect(page.locator('label[for="pt-y-favs"]')).toHaveText('Their current obsessions');
   await page.locator('#pt-y-favs').fill('Soccer and sushi.');
-  await next(page);
-  await expect(page.locator('[data-story-title]')).toHaveText('Who will be at the party, and how do they know Alex?');
+  await expect(page.locator('label[for="pt-y-guests"]')).toHaveText('Who is in the crew?');
   await page.locator('#pt-y-guests').fill('School friends Ben and Mia.');
   await page.reload();
   await expect(page.locator('#pt-y-guests')).toHaveValue('School friends Ben and Mia.');
@@ -184,7 +184,7 @@ test('event prompts personalize names and retain retired stories from current dr
     state.answers['y-prep']='Practiced with Grandpa.';
     state.answers['y-favorites-more']='Percy Jackson and PlayStation.';
     state.answers.extra='A funny camping story.';
-    state.step=3;state.sub=5;
+    state.step=3;state.sub=1;
     localStorage.setItem('tadam-create-v1',JSON.stringify(state));
   });
   await page.reload();
@@ -214,11 +214,12 @@ test('speech stays in the answer box without changing its size and survives relo
     expect(footer!.height).toBeLessThan(90);
   }
   await next(page);
-  const answer=page.locator('.in-prompt:not([hidden]) .in-answer');
+  const card=page.locator('[data-prompt="b-about"]');
+  const answer=card.locator('.in-answer');
   const input=page.locator('#pt-b-about');
   await input.fill('Alex likes soccer.');
   const before=await answer.boundingBox();
-  await page.getByRole('button',{name:'Record your answer',exact:true}).click();
+  await card.getByRole('button',{name:'Record your answer',exact:true}).click();
   await expect(page.getByRole('button',{name:'Stop recording',exact:true})).toBeVisible();
   const status=page.locator('[data-rec="b-about"]');
   await expect(status).toContainText('Recording…');
@@ -238,4 +239,26 @@ test('speech stays in the answer box without changing its size and survives relo
   await page.reload();
   await expect(input).toHaveValue('Alex likes soccer. And plays guitar.');
   await expect(status).toBeHidden();
+});
+
+test('no game without material for 8 questions; chips and a shortcut help get there', async ({page}) => {
+  await start(page);
+  await next(page);
+  await expect(page.locator('.in-textarea')).toHaveCount(3);
+  await expect(page.locator('[data-meter-text]')).toHaveText('0 of the 8 questions we need');
+  await expect(page.locator('[data-enough]')).toBeHidden();
+  await page.getByRole('button',{name:'+ Hobby'}).click();
+  await expect(page.locator('#pt-b-about')).toHaveValue('Hobby: ');
+  await expect(page.locator('[data-meter-text]')).toHaveText('0 of the 8 questions we need');
+  await next(page); await next(page);
+  await expect(page.locator('[data-more-need-text]')).toContainText('at least 8 questions');
+  await expect(page.locator('[data-bar-next]')).toHaveAttribute('aria-disabled','true');
+  await page.goto('/create/#s5-0');
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
+  await page.locator('[data-first-empty]').click();
+  await fillAll(page,'Painting, basketball, postcards, pancakes, hiking, sushi, karaoke.');
+  await expect(page.locator('[data-nudge="b-about"]')).toHaveText('🔥 Good for 3 questions');
+  await page.locator('[data-enough]').click();
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
+  await expect(page.locator('[data-bar-next]')).toHaveAttribute('aria-disabled','false');
 });

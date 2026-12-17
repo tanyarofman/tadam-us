@@ -18,7 +18,6 @@ gameCard:
     - "Mom"
   correct: 1
   bubble: "Only this family knows that one!"
-gameCardAfter: 3
 faq:
   - q: "How do you play dreidel?"
     a: "Each player puts one piece of gelt in the pot, then players take turns spinning the dreidel. Nun means nothing, gimel means take the whole pot, hei means take half, and shin means add one to the pot."

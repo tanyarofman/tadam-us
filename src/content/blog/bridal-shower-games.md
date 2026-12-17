@@ -17,7 +17,6 @@ gameCard:
     - "At home"
   correct: 1
   bubble: "Only her people know that one!"
-gameCardAfter: 1
 faq:
   - q: "Who plans the bridal shower games?"
     a: "The host plans them, usually the maid of honor, the bridesmaids or a mother of the couple. Check the plan with the bride, or with someone close to her if the shower is a surprise, so no game makes her uncomfortable."

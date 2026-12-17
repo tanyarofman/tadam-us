@@ -17,7 +17,6 @@ gameCard:
     - "Old sitcoms"
   correct: 1
   bubble: "Who knows the bride best? You?"
-gameCardAfter: 2
 faq:
   - q: "How many bridal shower trivia questions should you ask?"
     a: "15 to 25 questions, about 20 minutes. Fewer than 15 doesn't separate the winners, and more than 25 starts to compete with the meal and the gifts."

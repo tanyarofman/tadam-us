@@ -17,7 +17,6 @@ gameCard:
     - "A bus driver"
   correct: 2
   bubble: "Only Maya's people know that one!"
-gameCardAfter: 1
 faq:
   - q: "What color is for a 21st birthday?"
     a: "There is no official color. Gold, black and white are the most common party colors for a 21st, and many people simply use the birthday person's favorite."

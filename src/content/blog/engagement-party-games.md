@@ -17,7 +17,6 @@ gameCard:
     - "A whole year"
   correct: 2
   bubble: "Even she didn't know that!"
-gameCardAfter: 2
 faq:
   - q: "Who hosts the engagement party?"
     a: "Traditionally the bride's parents, but today it's often the couple themselves, the other set of parents, both families together or close friends. Some couples have more than one, for example one in each hometown."

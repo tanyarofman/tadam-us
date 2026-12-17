@@ -17,7 +17,6 @@ gameCard:
     - "Tom, the new CTO"
   correct: 3
   bubble: "Now that's an onboarding fact!"
-gameCardAfter: 2
 faq:
   - q: "How many questions should a virtual trivia game have?"
     a: "About 10 to 12 questions fit a 20 to 30 minute game, with time for scores and laughs. For a 10-minute warm-up, five questions are enough."

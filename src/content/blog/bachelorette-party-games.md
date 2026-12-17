@@ -18,7 +18,6 @@ gameCard:
     - "Ate tacos"
   correct: 1
   bubble: "Only the bridesmaids knew that!"
-gameCardAfter: 2
 faq:
   - q: "How many games should you plan for a bachelorette party?"
     a: "Two or three games are enough for an evening, and one is fine for a weekend packed with activities. Keep each game under 20 minutes so there's time to eat, talk and go out."

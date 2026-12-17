@@ -17,7 +17,6 @@ gameCard:
     - "Lily"
   correct: 2
   bubble: "The group chat never forgets!"
-gameCardAfter: 3
 faq:
   - q: "When is Friendsgiving held?"
     a: "Most groups pick a weekend in November, before or after Thanksgiving, so nobody has to choose between friends and family. Some hold it on the Friday after Thanksgiving with the leftovers."

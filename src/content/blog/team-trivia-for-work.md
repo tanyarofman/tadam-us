@@ -17,7 +17,6 @@ gameCard:
     - "Ellen"
   correct: 2
   bubble: "Only this team knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How long should team trivia last at work?"
     a: "Thirty to 45 minutes is enough for three or four rounds and a scoreboard. A 10-minute round of 10 questions also works on its own at the start of a meeting."

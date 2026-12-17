@@ -18,7 +18,6 @@ gameCard:
     - "Kim from HR"
   correct: 2
   bubble: "Only this team knows that one!"
-gameCardAfter: 1
 faq:
   - q: "How long should a team building activity last?"
     a: "Five to 15 minutes is enough inside a regular meeting. A dedicated session works well at 60 to 90 minutes, and a full day out only makes sense once or twice a year."

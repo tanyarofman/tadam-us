@@ -17,7 +17,6 @@ gameCard:
     - "Little Zoe"
   correct: 0
   bubble: "Only this family knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How many questions do you need for a family trivia night?"
     a: "Thirty to 50 questions fill about an hour, in rounds of 10. For a short game after dinner, one or two rounds are enough."

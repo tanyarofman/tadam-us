@@ -18,7 +18,6 @@ gameCard:
     - "The boss"
   correct: 3
   bubble: "Only this team knows that one!"
-gameCardAfter: 3
 faq:
   - q: "How do you play White Elephant at an office party?"
     a: "Everyone brings one wrapped gift within a set spending limit and draws a number. In order, each person either opens a new gift or steals one already opened, and a gift can be stolen only three times."

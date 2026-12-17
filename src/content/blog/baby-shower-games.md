@@ -17,7 +17,6 @@ gameCard:
     - "No"
   correct: 1
   bubble: "Her mom knew. Did you?"
-gameCardAfter: 2
 faq:
   - q: "Who usually hosts a baby shower?"
     a: "Traditionally a close friend or relative of the parents-to-be, often several of them together. Today almost anyone close to the family can host, and coworkers often throw a second, smaller shower at work."

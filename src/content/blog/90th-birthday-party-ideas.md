@@ -17,7 +17,6 @@ gameCard:
     - "On roller skates"
   correct: 1
   bubble: "Ninety years of stories, and that's just one!"
-gameCardAfter: 2
 faq:
   - q: "Should a 90th birthday party be a surprise?"
     a: "Usually not. A surprise can be too much at 90, and knowing ahead lets them rest, choose an outfit and look forward to seeing family and friends."

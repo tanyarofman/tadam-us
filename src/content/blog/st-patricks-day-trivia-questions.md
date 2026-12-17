@@ -18,7 +18,6 @@ gameCard:
     - "Morgan"
   correct: 1
   bubble: "Even the shoelaces!"
-gameCardAfter: 2
 faq:
   - q: "When is St. Patrick's Day?"
     a: "It's on March 17 every year. It's a public holiday in Ireland and is celebrated in many other countries."

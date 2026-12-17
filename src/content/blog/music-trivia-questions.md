@@ -17,7 +17,6 @@ gameCard:
     - "A 2000s club hit"
   correct: 0
   bubble: "Shoes off by the chorus!"
-gameCardAfter: 2
 faq:
   - q: "How do you make a music trivia game fun?"
     a: "Play a few seconds of a song before some questions and let teams shout the title. Keep rounds short and add a round about your own guests."

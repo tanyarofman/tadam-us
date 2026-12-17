@@ -17,7 +17,6 @@ gameCard:
     - "Neither"
   correct: 0
   bubble: "Only the couple's people knew!"
-gameCardAfter: 3
 faq:
   - q: "Can engaged couples play the newlywed game?"
     a: "Yes. Most couples play it before the wedding, at the bridal shower, the couples shower or the rehearsal dinner, so the game works the same for engaged couples. Just swap questions about married life for questions about the engagement."

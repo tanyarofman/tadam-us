@@ -17,7 +17,6 @@ gameCard:
     - "Big Blue"
   correct: 1
   bubble: "Only Mike's people know that one!"
-gameCardAfter: 2
 faq:
   - q: "When should invitations go out for a 40th birthday party?"
     a: "About four weeks ahead for a casual party, and six weeks for a formal party or one that guests travel to. For a weekend away, send a save-the-date two to three months ahead."

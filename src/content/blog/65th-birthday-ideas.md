@@ -17,7 +17,6 @@ gameCard:
     - "Her dad's pickup truck"
   correct: 1
   bubble: "And it still had an 8-track player!"
-gameCardAfter: 1
 faq:
   - q: "Should a 65th birthday party be a surprise?"
     a: "Only if you're sure they would enjoy it, so ask their partner or a close friend first. A half surprise works well: they know about a dinner, but not who is coming."

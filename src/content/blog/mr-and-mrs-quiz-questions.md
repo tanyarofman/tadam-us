@@ -17,7 +17,6 @@ gameCard:
     - "A pie"
   correct: 2
   bubble: "Only the bride's mates knew that!"
-gameCardAfter: 3
 faq:
   - q: "Is Mr and Mrs the same as the newlywed game?"
     a: "Yes, it's the same game with a British name. In the US it's called the newlywed game, and in the UK and Ireland it's Mr and Mrs, after a long-running TV game show."

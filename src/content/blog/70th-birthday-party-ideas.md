@@ -17,7 +17,6 @@ gameCard:
     - "Baker"
   correct: 2
   bubble: "Seventy years of surprises!"
-gameCardAfter: 2
 faq:
   - q: "Should a 70th birthday party be a surprise?"
     a: "Only if you know they love surprises, so ask their partner or closest friend first. Many people turning 70 prefer to know, so they can invite old friends and dress for the occasion."

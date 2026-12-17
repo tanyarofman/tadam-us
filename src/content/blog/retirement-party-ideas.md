@@ -17,7 +17,6 @@ gameCard:
     - "Nothing"
   correct: 3
   bubble: "Thirty years and the team knew!"
-gameCardAfter: 2
 faq:
   - q: "How long should a retirement party be?"
     a: "An office party usually runs one to two hours, often over lunch or at the end of the day. A dinner or a party at home can run three to four hours."

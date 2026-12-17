@@ -17,7 +17,6 @@ gameCard:
     - "A drum kit"
   correct: 3
   bubble: "Her friends knew. Did you?"
-gameCardAfter: 3
 faq:
   - q: "Can a sweet 16 be for boys?"
     a: "Yes. The name comes from girls' parties, but many boys celebrate 16 with a party too. Some families just call it a 16th birthday and plan around his interests, like a game night, a sports day or a trip."

@@ -18,7 +18,6 @@ gameCard:
     - "A football match"
   correct: 0
   bubble: "Only the hens knew that one!"
-gameCardAfter: 2
 faq:
   - q: "Is a hen do the same as a bachelorette party?"
     a: "Yes, it's the same celebration with a different name. People in the UK and Ireland say hen do, hen party or hen night, Australians and New Zealanders say hens party or hens night, and Americans say bachelorette party."

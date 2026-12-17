@@ -16,7 +16,8 @@ test('titles use event details and English age endings',()=>{
   assert.equal(gameTitle('family','The Miller family','Thanksgiving'),"The Miller family's Thanksgiving Quiz!");
   for(const event of EVENTS) {
     const prompts=event.override?.prompts || SHAPES[event.shape].prompts;
-    assert.equal(prompts.length,5,event.id); assert.ok(prompts.every(p=>p?.label && p?.hint && p?.placeholder),event.id);
+    assert.equal(prompts.length,6,event.id); assert.ok(prompts.every(p=>p?.label && p?.placeholder && p?.chips?.length),event.id);
+    assert.equal(prompts.filter(p=>p.spicy).length,3,event.id);
     const labels = prompts.map(p => p.label.toLowerCase().replace(/[^a-z0-9]/g, ''));
     assert.equal(new Set(labels).size, prompts.length, `${event.id} must not repeat a question`);
   }
@@ -37,7 +38,7 @@ test('birthday prompts cover age boundaries and omitted ages', () => {
   for (const age of ['8', '17']) assert.match(birthdayAbout(age).hint, /school/);
   for (const age of ['18', '23']) assert.match(birthdayAbout(age).hint, /major/);
   for (const age of ['24', '60']) assert.match(birthdayAbout(age).hint, /title\/position/);
-  for (const age of ['', 'unknown']) assert.match(birthdayAbout(age).hint, /study or do for a living/);
+  for (const age of ['', 'unknown']) assert.match(birthdayAbout(age).hint, /studies or job/);
   assert.match(birthdayAbout('12').placeholder, /School/);
   assert.match(birthdayAbout('18').placeholder, /majors/);
   assert.match(birthdayAbout('24').placeholder, /designer/);

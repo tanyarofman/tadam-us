@@ -17,7 +17,6 @@ gameCard:
     - "Myrtle Beach"
   correct: 0
   bubble: "Fifty years of stories. Who knew?"
-gameCardAfter: 3
 faq:
   - q: "Do you bring gifts to a 50th anniversary party?"
     a: "A card is always welcome, and a small gift is optional. Many couples ask for no gifts, so a written memory, an old photo or a donation to a cause they care about is a good choice."

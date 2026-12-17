@@ -17,7 +17,6 @@ gameCard:
     - "Neither yet"
   correct: 0
   bubble: "Only their people know that one!"
-gameCardAfter: 2
 faq:
   - q: "Who hosts a couples shower?"
     a: "Usually a friend, a member of the wedding party or a relative, often two people together, one from each side. It's best not hosted by the couple themselves, because a shower is a gift-giving event."

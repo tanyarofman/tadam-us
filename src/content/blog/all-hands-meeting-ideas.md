@@ -17,7 +17,6 @@ gameCard:
     - "Engineering"
   correct: 1
   bubble: "Only your company knows that one!"
-gameCardAfter: 3
 faq:
   - q: "What does all hands mean?"
     a: "All hands means everyone in the group. An all hands meeting is one that the whole company or the whole department is invited to, not only the managers."

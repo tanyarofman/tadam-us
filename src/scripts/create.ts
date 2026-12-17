@@ -128,6 +128,17 @@ function init(root: HTMLElement, data: Data) {
     history.replaceState(null, "", location.pathname);
   }
   let state = load();
+  // a first name typed in a blog article's game card (src/scripts/blog.ts) opens the wizard already filled in
+  try {
+    const typed = sessionStorage.getItem("tadam-name");
+    if (typed && !state.name) {
+      state.name = typed.slice(0, 40);
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+    sessionStorage.removeItem("tadam-name"); // used once: a later new game starts empty
+  } catch {
+    /* blocked storage: the name field starts empty */
+  }
   // /create?event=<id> (from a blog article's button) picks that event, unless the visitor already has a draft with one
   const linkedEvent = new URLSearchParams(location.search).get("event");
   if (linkedEvent) {
@@ -194,34 +205,54 @@ function init(root: HTMLElement, data: Data) {
     const ch = state.choices[id];
     return !!ch && (id !== c.more.extra.id || !!ch.q.trim()) && ch.answers.length === 4 && ch.answers.every((a) => a.trim()) && ch.correct >= 0;
   };
-  /** A story is usable when it has text (free mode) or a complete question with four answers (choice mode). */
+  /** Text that says nothing: it must not count towards the game. */
+  const NOTHING = /^(i )?(do ?n['’]?t know|idk|not sure|skip|none|nothing|no idea|n\/a)\W*$/i;
+  /** The answer as written, without idea starters that were tapped and left empty. */
+  const cleaned = (id: string) => {
+    const starters = (shape().prompts.find((p) => p.id === id)?.chips || []).map((chip) => `${chip}:`);
+    return (state.answers[id] || "").split("\n").filter((line) => !starters.includes(line.trim())).join("\n").trim();
+  };
+  /** Only the visitor's own words count towards the game, not the starter in front of them. */
+  const written = (id: string) =>
+    (shape().prompts.find((p) => p.id === id)?.chips || []).reduce((text, chip) => text.split(`${chip}:`).join(""), cleaned(id)).trim();
+  /** A story is usable when it says something (free mode) or is a complete question with four answers (choice mode). */
   const isDone = (id: string) =>
-    modeOf(id) === "choice" ? choiceDone(id) : (state.answers[id] || "").trim().length >= data.material.minChars;
-  function questionsReady(): number {
+    modeOf(id) === "choice" ? choiceDone(id) : written(id).length >= data.material.minChars && !NOTHING.test(written(id));
+  /** Questions one answer can feed: by length, or by the number of separate facts in a list. */
+  function points(id: string): number {
+    if (!isDone(id)) return 0;
+    if (modeOf(id) === "choice") return 1;
+    const text = written(id);
+    const facts = text.split(/[,;.!?\n]+/).filter((part) => part.trim().length >= 3).length;
     const m = data.material;
-    let n = 0;
-    for (const p of shape().prompts) {
-      if (modeOf(p.id) === "choice") {
-        if (choiceDone(p.id)) n += 1;
-        continue;
-      }
-      const len = (state.answers[p.id] || "").trim().length;
-      if (len >= m.minChars) n += Math.min(m.maxPerPrompt, Math.max(1, Math.round(len / m.charsPerQuestion)));
-    }
-    n += Object.keys(state.photos).length * m.perPhoto;
-    return Math.min(target(), n);
+    return Math.min(m.maxPerPrompt, Math.max(1, Math.round(text.length / m.charsPerQuestion), Math.floor(facts / 2)));
   }
+  /** Everything collected so far, in questions (stories and photos). */
+  function material(): number {
+    const m = data.material;
+    const stories = shape().prompts.reduce((n, p) => n + points(p.id), 0);
+    return Math.min(m.maxQuestions, stories + Object.keys(state.photos).length * m.perPhoto);
+  }
+  const questionsReady = () => Math.min(target(), material());
+  const tooLittle = () => material() < data.material.minQuestions;
+
+  const MEDIA = c.stories.pages.length;
+  const pageOf = (p: { spicy?: boolean }) => (p.spicy ? 1 : 0);
 
   // ---------- navigation ----------
-  /** Step 3: one screen per story question (the last one is "anything else?"). Every other step is one screen. */
+  /** Step 3 has three screens: the easy questions, the juicy ones, then photos. Every other step is one screen. */
   /** Step 4 has a second screen, the preview before payment, when it is on for this deploy. */
-  const subCount = (step: number) => (step === 3 ? shape().prompts.length + 1 : step === 4 && data.preview ? 2 : 1);
+  const subCount = (step: number) => (step === 3 ? MEDIA + 1 : step === 4 && data.preview ? 2 : 1);
   const onPreview = () => state.step === 4 && state.sub === 1;
   function show(step: number, sub = 0, push = true) {
     activeRec?.stop();
     step = Math.max(1, Math.min(MAX_STEP, step));
     if (step >= 2 && !state.eventId) step = 1;
     if (step === 6 && !state.orderId) step = 5;
+    if ((step === 4 || step === 5) && tooLittle()) {
+      step = 3;
+      sub = subCount(3) - 1;
+    }
     sub = Math.max(0, Math.min(subCount(step) - 1, sub));
     state.step = step;
     state.sub = sub;
@@ -276,13 +307,15 @@ function init(root: HTMLElement, data: Data) {
     let done = 0;
     let total = 0;
     for (let i = 2; i <= 5; i++) {
-      if (i < step) done += subCount(i);
-      total += subCount(i);
+      // the preview is a second look at the host step, not a step of its own
+      const screens = i === 4 ? 1 : subCount(i);
+      if (i < step) done += screens;
+      total += screens;
     }
     const count = $<HTMLElement>("[data-step-count]")!;
     count.hidden = step < 2 || step > 5;
-    count.textContent = `Step ${done + state.sub + 1} of ${total}`;
-    const pct = step === 1 ? 0 : Math.round(((done + state.sub + 1) / total) * 100);
+    count.textContent = `Step ${done + (step === 4 ? 0 : state.sub) + 1} of ${total}`;
+    const pct = step === 1 ? 0 : Math.round(((done + (step === 4 ? 0 : state.sub) + 1) / total) * 100);
     nav.setAttribute("aria-valuenow", String(pct));
     $<HTMLElement>("[data-progress-bar]")!.style.width = `${pct}%`;
   }
@@ -411,85 +444,65 @@ function init(root: HTMLElement, data: Data) {
       shape().prompts.forEach((p) => hasText(p.id) && committed.add(p.id));
       committedInit = true;
     }
-    const all = shape().prompts;
-    const media = state.sub === all.length;
+    const media = state.sub === MEDIA;
+    const name = subjectName();
     $<HTMLElement>("[data-media-step]")!.hidden = !media;
     promptsEl.hidden = media;
-    if (media) {
-      $("[data-story-title]")!.textContent = state.eventId === "shower"
-        ? "Add a few family and pregnancy pictures/videos"
-        : event()?.shape === "group" ? `Add a few pictures/videos of ${subjectName()}` : `Add a few pictures/videos from ${subjectName()}'s past`;
-      $("[data-story-lead]")!.textContent = "Favorite memories, familiar faces and moments your guests will recognize.";
-      $<HTMLElement>("[data-story-tip]")!.hidden = true;
-      renderGallery();
-      return;
-    }
-    const cur = all[state.sub];
-    const isExtra = cur.id === c.more.extra.id;
-    const hub = false;
-    $<HTMLElement>("[data-more-need]")!.hidden = true;
-    const name = subjectName();
-    $("[data-story-count]")!.textContent = isExtra
-      ? fill(c.more.unlocked, { n: questionsReady(), name })
-      : fill(c.more.count, { i: state.sub + 1, n: all.length - 1 });
-    $("[data-story-title]")!.textContent = fill(cur.label, { name, partner: state.extra.trim() });
-    $("[data-story-lead]")!.textContent = fill(cur.hint, { name });
+    const page = c.stories.pages[state.sub];
+    $("[data-story-title]")!.textContent = media ? c.stories.mediaTitle : page.title;
+    $("[data-story-lead]")!.textContent = media ? c.stories.mediaLead : fill(page.lead, { name });
     const tip = $<HTMLElement>("[data-story-tip]")!;
     tip.textContent = shape().storiesLead;
     tip.hidden = state.sub !== 0;
     promptsEl.innerHTML = "";
-    for (const p of hub ? [] : [cur]) {
-      const answered = committed.has(p.id);
-      const open = true;
+    if (media) {
+      renderGallery();
+      return;
+    }
+    $<HTMLElement>("[data-more-need]")!.hidden = true;
+    for (const p of shape().prompts.filter((p) => pageOf(p) === state.sub)) {
       const box = document.createElement("div");
       box.className = "in-prompt";
-      box.dataset.answered = String(answered);
+      box.dataset.answered = String(committed.has(p.id));
       box.dataset.prompt = p.id;
-      const label = fill(p.label, { name: subjectName(), partner: state.extra.trim() });
-      const choice = false;
-      const cv = state.choices[p.id] || { q: "", answers: ["", "", "", ""], correct: -1 };
-      // the suggested question is only a grey hint: an older draft that stored it as text shows it as a hint too
-      const typedQ = cv.q.trim() === label ? "" : cv.q;
-      const photoLabel = photoFiles.has(p.id) ? c.stories.photoReplace : state.photos[p.id] ? c.stories.photosAgain : c.stories.photoAttach;
-      const attach = `<label class="in-tool in-attach" title="${esc(photoLabel)}"><span aria-hidden="true">📷</span><span class="sr-only">${esc(photoLabel)}</span><input type="file" accept="image/*" class="sr-only" data-attach="${p.id}" /></label>
-            ${photoFiles.has(p.id) ? `<span class="in-attached"><img src="${photoFiles.get(p.id)!.url}" alt="" /><button type="button" data-attach-remove="${p.id}" aria-label="${c.stories.photoRemove}">✕</button></span>` : ""}`;
+      const label = fill(p.label, { name, partner: state.extra.trim() });
       box.innerHTML = `
-        <span class="in-prompt__mark" hidden></span>
-        <div class="in-prompt__body" id="pb-${p.id}" ${open ? "" : "hidden"}>
-          ${
-            choice
-              ? `<label class="in-help" for="cq-${p.id}">${c.stories.choiceQuestion}</label>
-                 <input id="cq-${p.id}" class="in-input" type="text" maxlength="120" value="${esc(typedQ)}" placeholder="${esc(p.id === c.more.extra.id ? c.more.extraQuestion : label)}" aria-label="${c.stories.choiceQuestion}" data-cq="${p.id}" />
-                 <p class="in-help">${c.stories.choiceHelp}</p>
-                 <div class="in-own-answers">${[0, 1, 2, 3]
-                   .map(
-                     (k) => `<div class="in-own-row"><input class="in-input" type="text" maxlength="60" value="${esc(cv.answers[k] || "")}" data-cans="${p.id}:${k}" aria-label="${c.stories.answer} ${k + 1}" placeholder="${c.stories.answer} ${k + 1}" />
-                       <label class="in-own-correct"><input type="radio" name="pcor-${p.id}" value="${k}" data-ccor="${p.id}" ${cv.correct === k ? "checked" : ""} /><span>${c.stories.correctShort}</span></label></div>`,
-                   )
-                   .join("")}</div>
-                 <div class="in-prompt__row">${attach}</div>`
-              : `<div class="in-answer">
-            <textarea class="in-textarea" id="pt-${p.id}" placeholder="${esc(p.placeholder)}" aria-label="${esc(label)}">${esc(state.answers[p.id] || "")}</textarea>
-            <div class="in-answer__tools">
-              <div class="in-rec" data-rec="${p.id}" role="status" hidden>
-                <span class="in-rec__dot" aria-hidden="true"></span>
-                <span>${c.stories.recording}</span>
-                <span class="in-rec__time" data-mic-time="${p.id}" aria-live="off">0:00</span>
-              </div>
-              <button type="button" class="in-tool in-mic" aria-pressed="false" data-mic="${p.id}" hidden></button>
-
+        <label class="in-q" for="pt-${p.id}">${esc(label)}</label>
+        ${p.hint ? `<p class="in-q__hint">${esc(fill(p.hint, { name }))}</p>` : ""}
+        <div class="in-answer">
+          <textarea class="in-textarea" id="pt-${p.id}" rows="2" placeholder="${esc(p.placeholder)}">${esc(state.answers[p.id] || "")}</textarea>
+          <div class="in-answer__tools">
+            <div class="in-rec" data-rec="${p.id}" role="status" hidden>
+              <span class="in-rec__dot" aria-hidden="true"></span>
+              <span>${c.stories.recording}</span>
+              <span class="in-rec__time" data-mic-time="${p.id}" aria-live="off">0:00</span>
             </div>
-          </div>`
-          }
-          <p class="in-err" role="alert" data-attach-err hidden></p>
-          ${choice ? "" : `<p class="in-err" role="alert" data-mic-err="${p.id}" hidden></p>`}
-
-        </div>`;
+            <button type="button" class="in-tool in-mic" aria-pressed="false" data-mic="${p.id}" hidden></button>
+          </div>
+        </div>
+        <div class="in-chips">${(p.chips || []).map((chip) => `<button type="button" class="in-chip" data-chip="${esc(chip)}" data-for="${p.id}">+ ${esc(chip)}</button>`).join("")}</div>
+        <p class="in-nudge" data-nudge="${p.id}"></p>
+        <p class="in-err" role="alert" data-mic-err="${p.id}" hidden></p>`;
       promptsEl.append(box);
-      if (!choice) setupMic(box, p.id);
+      setupMic(box, p.id);
     }
     renderMeter();
   }
+  // an idea chip puts a starter line in the box, ready to be finished
+  promptsEl.addEventListener("click", (e) => {
+    const chip = (e.target as HTMLElement).closest<HTMLElement>("[data-chip]");
+    if (!chip) return;
+    const ta = promptsEl.querySelector<HTMLTextAreaElement>(`#pt-${chip.dataset.for}`)!;
+    const starter = `${chip.dataset.chip}: `;
+    if (!ta.value.includes(starter.trim())) {
+      ta.value = (ta.value.trim() ? `${ta.value.trimEnd()}\n` : "") + starter;
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    ta.focus();
+    const at = ta.value.indexOf(starter.trim()) + starter.length;
+    const end = ta.value.indexOf("\n", at);
+    ta.setSelectionRange(end < 0 ? ta.value.length : end, end < 0 ? ta.value.length : end);
+  });
   // a photo attached to the question: opened once to make sure the browser can read it, sent with the order
   promptsEl.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
@@ -607,11 +620,25 @@ function init(root: HTMLElement, data: Data) {
   });
 
   function renderMeter() {
-    $<HTMLElement>("[data-bar-meter]")!.hidden = true;
+    const meter = $<HTMLElement>("[data-bar-meter]")!;
+    meter.hidden = state.step !== 3;
     if (state.step !== 3) return;
-    barNext.setAttribute("aria-disabled", "false");
-    barSkip.hidden = state.sub === shape().prompts.length;
+    const m = data.material;
+    const n = material();
+    const media = state.sub === MEDIA;
+    const vars = { n, min: m.minQuestions, max: m.maxQuestions, total: target() };
+    $("[data-meter-text]")!.textContent = fill(n < m.minQuestions ? c.stories.meterShort : n < m.maxQuestions ? c.stories.meterReady : c.stories.meterFull, vars);
+    $<HTMLElement>("[data-enough]")!.hidden = media || tooLittle();
+    promptsEl.querySelectorAll<HTMLElement>("[data-nudge]").forEach((el) => (el.textContent = c.stories.nudge[points(el.dataset.nudge!)]));
+    barNext.setAttribute("aria-disabled", String(media && tooLittle()));
+    barSkip.hidden = true;
+    // the photos screen says what is missing: below the minimum it blocks, below the chosen count it only advises
+    const need = $<HTMLElement>("[data-more-need]")!;
+    need.hidden = !media || n >= target();
+    need.dataset.blocking = String(tooLittle());
+    if (!need.hidden) $("[data-more-need-text]")!.textContent = fill(tooLittle() ? c.stories.needMore : c.stories.needFull, vars);
   }
+  $<HTMLElement>("[data-enough]")!.addEventListener("click", () => show(3, MEDIA));
 
   // voice input (Web Speech API). Hidden where the browser does not support it.
   let activeRec: Rec | null = null;
@@ -737,7 +764,7 @@ function init(root: HTMLElement, data: Data) {
   const previewStories = () =>
     shape()
       .prompts.filter((p) => modeOf(p.id) === "free" && isDone(p.id))
-      .map((p) => ({ prompt: fill(p.label, { name: subjectName(), partner: state.extra.trim() }), text: state.answers[p.id].trim() }));
+      .map((p) => ({ prompt: fill(p.label, { name: subjectName(), partner: state.extra.trim() }), text: cleaned(p.id) }));
   function fingerprint(v: unknown): string {
     let h = 5381;
     for (const ch of JSON.stringify(v)) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
@@ -927,7 +954,7 @@ function init(root: HTMLElement, data: Data) {
       subject: { name: state.name.trim(), ageOrRole: state.extra.trim() },
       title: state.title,
       stories: shape().prompts
-        .filter((p) => (modeOf(p.id) === "choice" ? choiceDone(p.id) : (state.answers[p.id] || "").trim()))
+        .filter((p) => (modeOf(p.id) === "choice" ? choiceDone(p.id) : cleaned(p.id)))
         .map((p) =>
           modeOf(p.id) === "choice"
             ? { promptId: p.id, prompt: state.choices[p.id].q.trim() || fill(p.label, { name: subjectName(), partner: state.extra.trim() }), type: "choice", answers: state.choices[p.id].answers.map((a) => a.trim()), correct: state.choices[p.id].correct }
@@ -978,7 +1005,7 @@ function init(root: HTMLElement, data: Data) {
   orderForm.addEventListener("submit", (e) => { e.preventDefault(); void submitOrder(); });
   async function submitOrder(complimentary = false) {
     if (sending) return;
-    if (Object.keys(state.photos).length > data.material.maxPhotos) { show(3, shape().prompts.length); return; }
+    if (Object.keys(state.photos).length > data.material.maxPhotos) { show(3, MEDIA); return; }
     if (state.host === "custom" && !customPhotoFile) { orderErr.textContent = "Please choose your host photo again before paying."; orderErr.hidden = false; return; }
     const badEmail = !emailIn.value.trim() || !emailIn.validity.valid;
     const noConsent = false;
@@ -1162,10 +1189,9 @@ function init(root: HTMLElement, data: Data) {
         return;
       }
       if (nx.getAttribute("aria-disabled") === "true") return;
-      if (from === 3 && state.sub === shape().prompts.length && Object.keys(state.photos).length > data.material.maxPhotos) { renderGallery(); return; }
+      if (from === 3 && state.sub === MEDIA && Object.keys(state.photos).length > data.material.maxPhotos) { renderGallery(); return; }
       if (from === 3) {
-        const id = shape().prompts[state.sub]?.id;
-        if (id && isDone(id)) commit(id);
+        shape().prompts.filter((p) => pageOf(p) === state.sub && isDone(p.id)).forEach((p) => commit(p.id));
       }
       if (from === 2 && !state.name.trim()) {
         nameIn.setAttribute("aria-invalid", "true");
@@ -1181,8 +1207,8 @@ function init(root: HTMLElement, data: Data) {
       return;
     }
     if (t.closest("[data-first-empty]")) {
-      const i = shape().prompts.findIndex((p) => !isDone(p.id));
-      show(3, Math.max(0, i));
+      const open = shape().prompts.find((p) => !isDone(p.id)) || shape().prompts.find((p) => points(p.id) < data.material.maxPerPrompt);
+      show(3, open ? pageOf(open) : 0);
       return;
     }
     if (t.closest("[data-restart]")) {
@@ -1238,6 +1264,7 @@ function init(root: HTMLElement, data: Data) {
     $<HTMLElement>("[data-gallery-add]")!.hidden = count >= data.material.maxPhotos;
     $("[data-media-error]")!.textContent = count > data.material.maxPhotos ? `Please remove ${count - data.material.maxPhotos} photo${count - data.material.maxPhotos === 1 ? "" : "s"} to continue with up to ${data.material.maxPhotos}.` : "";
     renderCount();
+    renderMeter();
   }
   function renderCustomHost() {
     const tile = $<HTMLElement>('[data-host="custom"]');
@@ -1257,7 +1284,7 @@ function init(root: HTMLElement, data: Data) {
     $<HTMLButtonElement>('[data-count-change="1"]')!.disabled = target() >= 12;
   }
   const countInput = $<HTMLInputElement>("#question-count")!;
-  function setCount(n: number) { state.questionCount = Math.max(8, Math.min(12, Math.round(n) || 8)); renderCount(); autoPackage(); save(); }
+  function setCount(n: number) { state.questionCount = Math.max(8, Math.min(12, Math.round(n) || 8)); renderCount(); renderMeter(); autoPackage(); save(); }
   countInput.addEventListener("change", () => setCount(Number(countInput.value)));
   root.addEventListener("click", e => {
     const t = e.target as HTMLElement;

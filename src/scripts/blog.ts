@@ -7,24 +7,78 @@ document.querySelectorAll<HTMLAnchorElement>(".prose a[href^='http']").forEach((
   a.rel = "noopener";
 });
 
-/** "Try one question": the reader picks first; only then the right answer and the host's bubble show. */
+/** "Try one question": the reader picks first; only then the right answer and the host's bubble show.
+ * Typing a first name swaps in a question about that person: nothing is "right" there, the pick just lights up.
+ * The name stays in this browser (sessionStorage) so /create can open with it; it is never sent to analytics. */
 document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
-  const buttons = card.querySelectorAll<HTMLButtonElement>("[data-gc-answer]");
+  const buttons = [...card.querySelectorAll<HTMLButtonElement>("[data-gc-answer]")];
   const bubble = card.querySelector<HTMLElement>("[data-gc-bubble]");
+  const question = card.querySelector<HTMLElement>(".gc-q");
+  const input = card.querySelector<HTMLInputElement>("[data-gc-name]");
+  const next = card.querySelector<HTMLElement>(".gc-next");
+  const create = card.querySelector<HTMLElement>("[data-gc-create]");
+  const mine = JSON.parse(card.dataset.mine || "null") as { question: string; answers: string[]; bubble: string } | null;
+  const original = {
+    question: question?.textContent ?? "",
+    answers: buttons.map((b) => b.querySelector("[data-gc-text]")?.textContent ?? ""),
+    bubble: bubble?.textContent ?? "",
+    next: next?.innerHTML ?? "",
+    create: create?.textContent ?? "",
+  };
+  let name = "";
+  let named = false;
+
+  const reset = () => {
+    card.classList.remove("is-answered");
+    buttons.forEach((b) => {
+      b.disabled = false;
+      b.classList.remove("is-correct", "is-wrong", "is-dim", "is-picked");
+    });
+    if (bubble) bubble.hidden = true;
+  };
+
+  input?.addEventListener("input", () => {
+    if (!mine) return;
+    name = input.value.trim();
+    reset();
+    if (question) question.textContent = name ? mine.question.replace("{name}", name) : original.question;
+    buttons.forEach((b, i) => {
+      const text = b.querySelector("[data-gc-text]");
+      if (text) text.textContent = name ? mine.answers[i] : original.answers[i];
+    });
+    if (bubble) bubble.textContent = name ? mine.bubble : original.bubble;
+    if (next) {
+      if (name) next.textContent = `${next.dataset.mineLabel} ${name}.`;
+      else next.innerHTML = original.next;
+    }
+    if (create) create.textContent = name ? create.dataset.mineLabel! : original.create;
+    try {
+      if (name) sessionStorage.setItem("tadam-name", name);
+      else sessionStorage.removeItem("tadam-name");
+    } catch {
+      /* blocked storage: /create just starts empty */
+    }
+    if (name && !named) {
+      named = true;
+      track("blog_game_name", { source: buttons[0]?.dataset.source });
+    }
+  });
+
   buttons.forEach((picked) =>
     picked.addEventListener("click", () => {
       if (card.classList.contains("is-answered")) return;
       const right = picked.hasAttribute("data-correct");
       buttons.forEach((b) => {
         b.disabled = true;
-        if (b.hasAttribute("data-correct")) b.classList.add("is-correct");
+        if (name) b.classList.add(b === picked ? "is-picked" : "is-dim");
+        else if (b.hasAttribute("data-correct")) b.classList.add("is-correct");
         else if (b === picked) b.classList.add("is-wrong");
         else b.classList.add("is-dim");
       });
       if (bubble) bubble.hidden = false;
       // next frame, so the bubble animates in instead of appearing at once
       requestAnimationFrame(() => card.classList.add("is-answered"));
-      track("blog_game_answer", { source: picked.dataset.source, correct: right });
+      track("blog_game_answer", { source: picked.dataset.source, correct: name ? undefined : right });
     }),
   );
 });

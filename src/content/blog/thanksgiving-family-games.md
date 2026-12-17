@@ -17,7 +17,6 @@ gameCard:
     - "Cousin Jen"
   correct: 1
   bubble: "Only this family knows that one!"
-gameCardAfter: 2
 faq:
   - q: "How do you make Thanksgiving fun for a small family?"
     a: "Pick games that work with three or four players, like the gratitude ABC, a blind pie taste test, a question jar and a family photo guessing game. A small table makes it easier for everyone to talk."

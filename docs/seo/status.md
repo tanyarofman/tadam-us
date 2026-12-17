@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-12-17 (organic read and five new articles; see `../history/2026-12-17-next-content-batch.md`).
+Last updated: 2026-12-17 (six new articles live, hen party refresh, themed hosts; St. Patrick's Day trivia waits as a draft until late January; see `../history/2026-12-17-trends-batch.md`).
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 

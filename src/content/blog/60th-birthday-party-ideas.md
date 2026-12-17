@@ -94,7 +94,7 @@ At home, choose a format your space can hold: a family dinner for a dozen, a gar
 - **Garden party (3).** Daytime, easy for older guests and grandchildren, with lawn games on the side.
 - **Potluck of family recipes (6).** Guests bring a dish that reminds them of the birthday person, with a card saying why.
 - **"60 reasons we love you" (9).** Guests each write a reason on a card. Read some aloud and give all 60 in a box.
-- **Trivia night about them (7).** Guests answer questions about their life. Start from our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/) and add a round from our [100 trivia questions for adults](/blog/general-knowledge-trivia-questions/).
+- **Trivia night about them (7).** Guests answer questions about their life. Start from our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/), then add a round of general trivia.
 - **A grandchildren's show (30).** The grandchildren sing, read a poem or act out a story from their grandparent's life.
 
 ## What are 60th birthday ideas for mom, dad, a husband or a wife?
@@ -153,4 +153,4 @@ Put their six decades on the screen: photos from every one of them, short videos
 
 [Toastmasters suggests keeping a toast to two or three minutes](https://www.toastmasters.org/resources/public-speaking-tips/how-to-give-a-toast), which matters more with several speakers. Pick three speakers from different decades, and let the game do the rest.
 
-That's what [Tadam!](/) is for. Type in stories and inside jokes from all six decades, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo), and for a younger sibling or friend, see our [50th birthday party ideas](/blog/50th-birthday-party-ideas/).
+That's what [Tadam!](/) is for. Type in stories and inside jokes from all six decades, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo), and for a younger sibling or friend, see our [50th birthday party ideas](/blog/50th-birthday-party-ideas/), and for the next milestone, our [65th birthday ideas](/blog/65th-birthday-ideas/).

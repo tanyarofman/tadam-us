@@ -54,7 +54,7 @@ Our [icebreaker questions for work](/blog/icebreaker-questions/) have 100 more p
 
 The most fun Zoom activities use the screen and breakout rooms: trivia, a scavenger hunt at home or a guessing game with photos. Small groups in breakout rooms make quieter people more likely to speak.
 
-6. **Team trivia in breakout rooms.** Teams discuss in their own rooms, then return for the answers. Our [team trivia for work](/blog/team-trivia-for-work/) guide has a round plan and 40 questions.
+6. **Team trivia in breakout rooms.** Teams discuss in their own rooms, then return for the answers. Our [virtual trivia games for work](/blog/virtual-trivia-games-for-work/) guide shows how to run it on Zoom, Teams or Google Meet.
 7. **Home scavenger hunt.** The host calls out an item ("something older than you", "something blue"); first to show it on camera wins.
 8. **Baby photo guess.** People send baby photos ahead, and the team guesses who is who.
 9. **Two truths and a lie.** Each person shares three facts; the team votes on the lie.

@@ -116,7 +116,7 @@ Charades, draw and guess, scavenger hunts, musical chairs and backyard games wor
 Milestone birthdays suit games about the decades: guess the year, name that tune from their birth year, baby photo guessing and a trivia game about their life. The bigger the number, the more stories you have to play with.
 
 - **30th.** Fast and funny: "most likely to", never have I ever and a karaoke battle.
-- **40th.** Nostalgia from their teens. See our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) for 1987 themes and more games.
+- **40th.** Nostalgia: songs, photos and pop culture from the year they were born and from their teenage years.
 - **50th.** Half a century of stories. Our [50th birthday party ideas](/blog/50th-birthday-party-ideas/) have games and themes for every taste.
 - **60th.** Family and old friends together. A trivia game about six decades works well, and our [60th birthday party ideas](/blog/60th-birthday-party-ideas/) have more.
 
@@ -152,4 +152,4 @@ Questions about real stories bring people closer, not only laughs. Research desc
 
 > **Example scenario (not a real event):** A 35th birthday for 40 guests in a backyard. The quiz asks what the birthday woman's first car was. Her coworkers guess "a pickup truck". Her college roommates say "a minivan". Her sister knows the real answer, a yellow hatchback with no reverse gear, and the whole yard hears the story of how she parked it.
 
-That's what [Tadam!](/) is for. Type in stories and inside jokes from their friends and family, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo) to see a game in action.
+That's what [Tadam!](/) is for. Type in stories and inside jokes from their friends and family, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo) to see a game in action, and for themes, budget tips and 35 party formats, see our [birthday party ideas for adults](/blog/birthday-party-ideas-for-adults/).

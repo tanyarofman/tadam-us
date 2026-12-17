@@ -129,4 +129,4 @@ Keep toasts short: [Toastmasters suggests two to three minutes](https://www.toas
 
 Collect stories from every decade: childhood, school, their first job, how they met their partner, the children, the grandchildren. Put them on the screen as photos, short videos and a game in which every guest answers questions about their life.
 
-That's what [Tadam!](/) is for. Add stories, inside jokes and photos from all seven decades, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo), and for a younger sibling or friend, see our [60th birthday party ideas](/blog/60th-birthday-party-ideas/).
+That's what [Tadam!](/) is for. Add stories, inside jokes and photos from all seven decades, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo), and for the next milestone, see our [75th birthday ideas](/blog/75th-birthday-ideas/).

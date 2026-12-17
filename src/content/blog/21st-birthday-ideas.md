@@ -156,4 +156,4 @@ Play games about the birthday person: 21 questions about their life, a baby phot
 
 Collect stories and photos from the people who know them at every age, and turn them into questions that every guest answers. Parents know the early years, friends know the recent ones, and the game puts both in one room.
 
-That's what [Tadam!](/) is for. You add stories, inside jokes and photos about the birthday person, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard shows who knows them best. [Watch the demo](/#demo), and for the next big one, see our [30th birthday ideas](/blog/30th-birthday-ideas/).
+That's what [Tadam!](/) is for. You add stories, inside jokes and photos about the birthday person, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard shows who knows them best. [Watch the demo](/#demo), and for the next big one, see our [25th birthday ideas](/blog/25th-birthday-ideas/).

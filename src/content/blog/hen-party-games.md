@@ -1,13 +1,14 @@
 ---
 title: "Hen Party Games: 25 Hen Do Games for Every Group, Plus 30 Questions About the Bride"
 seoTitle: "Hen Party Games: 25 Hen Do Games Everyone Enjoys"
-description: "25 hen party games for every group: games with the groom, icebreakers, classy games for all ages, pub and night-in games, and 30 bride quiz questions."
+description: "25 hen party and hens night games: with the groom, icebreakers, classy ones for all ages, pub and night-in games, and 30 bride quiz questions."
 targetKeyword: "hen party games"
 answer: "The hen party games people enjoy most are about the bride: Mr and Mrs with the groom's answers on video, a quiz on how well the hens know her, and two truths and a lie to break the ice. Plan two or three games, include at least one without drinking, and keep each one under 20 minutes. Below are 25 hen do games for every kind of group, plus 30 ready-made questions about the bride."
 date: 2026-11-24
+updated: 2026-12-17
 category: "Weddings and events"
 gameCard:
-  host: "noa"
+  host: "hen"
   subject: "the bride"
   question: "Where did Sophie and James have their first date?"
   answers:
@@ -20,7 +21,7 @@ gameCard:
 gameCardAfter: 2
 faq:
   - q: "Is a hen do the same as a bachelorette party?"
-    a: "Yes, it's the same celebration with a different name. People in the UK and Ireland say hen do, hen party or hen night, and Americans say bachelorette party."
+    a: "Yes, it's the same celebration with a different name. People in the UK and Ireland say hen do, hen party or hen night, Australians and New Zealanders say hens party or hens night, and Americans say bachelorette party."
   - q: "How many games should you plan for a hen do?"
     a: "Two or three games are plenty for an afternoon or an evening, and one a day is enough for a weekend away. Keep each game under 20 minutes so there's still time to eat, talk and go out."
   - q: "Who organises the hen do?"
@@ -31,9 +32,11 @@ faq:
 
 A hen do mixes school friends, uni friends, colleagues, her sister and maybe both mums, some of whom have never met. Here are 25 hen party games for every group, plus 30 ready-made questions about the bride.
 
-## What games do you play at a hen party?
+## What games do you play at a hen party or hens night?
 
 The most popular hen party games are about the bride: Mr and Mrs, a quiz about her, and two truths and a lie. Add a game that suits where you are, like bingo in a pub or "What am I" on a night in.
+
+In [Australia and New Zealand it's usually called a hens party or hens night](https://en.wikipedia.org/wiki/Bachelorette_party), and every game below works just as well there.
 
 A plan that works:
 

@@ -19,6 +19,6 @@ Tanya asked what Pinterest Trends can teach us that ends in people creating and 
 - Pins: `../pinterest/new-pins-2026-12-18.md`.
 
 ## Open
-- Publish the pins after the release; OK for the checklist format.
-- Request indexing for the two new URLs.
+- Pins: three published 2026-12-18, the 2000s pin is scheduled for January 5, 2027. Add them to the weekly automation ledger.
+- Indexing: Bing done by Tanya on 2026-12-18. Google quota ran out before `new-years-eve-games` and `christmas-games-for-family`; request both again.
 - October 2027: refresh the Christmas games article with new Pinterest and search data. Update "2026" questions in the New Year's trivia every December.

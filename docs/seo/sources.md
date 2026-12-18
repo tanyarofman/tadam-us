@@ -238,6 +238,28 @@ Rule: link only a source that was checked (by search or by reading it) and that 
 | [Wikipedia: Video Killed the Radio Star](https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star) | First music video on MTV (checked 2026-12-17) | music-trivia-questions |
 | [Wikipedia: St. Patrick's Day](https://en.wikipedia.org/wiki/St._Patrick%27s_Day) | March 17; born in Roman Britain; public holiday in the Republic of Ireland (checked 2026-12-17) | st-patricks-day-trivia-questions |
 | [Wikipedia: St. Patrick's blue](https://en.wikipedia.org/wiki/St._Patrick%27s_blue) | Blue associated with the saint from the 1780s (checked 2026-12-17) | st-patricks-day-trivia-questions |
+| [Wikipedia: Times Square Ball](https://en.wikipedia.org/wiki/Times_Square_Ball) | First drop 1907; none in 1942 and 1943 (wartime lighting); over 12,300 lb (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Auld Lang Syne](https://en.wikipedia.org/wiki/Auld_Lang_Syne) | Burns 1788; meaning of the title (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: January](https://en.wikipedia.org/wiki/January) | Named after Janus (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Rose Parade](https://en.wikipedia.org/wiki/Rose_Parade) | Pasadena; moves to Monday when January 1 is a Sunday (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Twelve Grapes](https://en.wikipedia.org/wiki/Twelve_Grapes) | Twelve grapes, one per strike, one per month (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Hogmanay](https://en.wikipedia.org/wiki/Hogmanay) | Scots name; first-foot (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: 2026 FIFA World Cup](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup) | Spain won; US, Canada and Mexico hosted (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Joya no Kane](https://en.wikipedia.org/wiki/Joya_no_Kane) | 108 rings at most temples (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: New Year's Day](https://en.wikipedia.org/wiki/New_Year%27s_Day) | Julian calendar from January 1, 45 BC (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Line Islands](https://en.wikipedia.org/wiki/Line_Islands) | Kiribati, UTC+14 (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Dick Clark's New Year's Rockin' Eve](https://en.wikipedia.org/wiki/Dick_Clark%27s_New_Year%27s_Rockin%27_Eve) | First aired December 31, 1972; Ryan Seacrest (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Super Bowl LX](https://en.wikipedia.org/wiki/Super_Bowl_LX) | Seattle Seahawks, February 8, 2026 (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: 2026 Winter Olympics](https://en.wikipedia.org/wiki/2026_Winter_Olympics) | Italy; ski mountaineering debut (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Artemis II](https://en.wikipedia.org/wiki/Artemis_II) | April 2026, crew of four, Moon flyby (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: United States Semiquincentennial](https://en.wikipedia.org/wiki/United_States_Semiquincentennial) | 250th, July 4, 2026 (not linked) (checked 2026-12-18) | new-years-trivia-questions |
+| [Wikipedia: Year 2000 problem](https://en.wikipedia.org/wiki/Year_2000_problem) | Meaning of Y2K (checked 2026-12-18) | 2000s-theme-party |
+| [Wikipedia: Last Friday Night (T.G.I.F.)](https://en.wikipedia.org/wiki/Last_Friday_Night_(T.G.I.F.)) | Katy Perry single, June 2011 (checked 2026-12-18) | 2000s-theme-party |
+| [Wikipedia: Mean Girls](https://en.wikipedia.org/wiki/Mean_Girls) | 2004, Lindsay Lohan, written by Tina Fey (checked 2026-12-18) | 2000s-theme-party |
+| [Wikipedia: Shrek](https://en.wikipedia.org/wiki/Shrek) | First Academy Award for Best Animated Feature (checked 2026-12-18) | 2000s-theme-party |
+| [Wikipedia: Tom Anderson (entrepreneur)](https://en.wikipedia.org/wiki/Tom_Anderson_(entrepreneur)) | First friend of new Myspace users (checked 2026-12-18) | 2000s-theme-party |
+| Wikipedia pages for the other 2000s trivia answers (American Idol season 1, The Last One, The Office, Finding Nemo, High School Musical, Avatar, Oops!... I Did It Again, Crazy in Love, Hey Ya!, iPod, Motorola Razr V3, Facebook, YouTube, Wii, iPhone) | Trivia answers, not linked (checked 2026-12-18) | 2000s-theme-party |
+
 - 90th birthday (2026-12-07): left out the White House birthday greetings for older Americans; whitehouse.gov/greetings/ offers "Birthday" but the page did not show the age rule.
 
 - 2026-12-11 (all hands, 21st, 18th): Merriam-Webster's "all hands" pages returned 403, so the "all hands on deck" origin is stated as a common idiom with no link. The Harvard Business Review meeting statistic could not be confirmed (paywall) and is not used. Reused, already checked: Gallup hybrid indicator, Zoom breakout rooms, Microsoft Teams Share, SHRM on required social events, Toastmasters on toast length, Paperless Post on invitations. "Legal adult at 18" is written as "most of the US", since a few states set a different age of majority.

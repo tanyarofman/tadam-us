@@ -22,6 +22,6 @@ Choices to know about:
 - `valentines-day-trivia-questions`: fewer objects than the square, where some
   are cut off at the edge.
 
-Open: Tanya's approval of the contact sheet, then push, PR and one release.
+Tanya approved all 19 images on 2026-12-18. Open: push, PR and one release.
 After the release, refresh links already shared with the Facebook Sharing
 Debugger and LinkedIn Post Inspector, which cache the old image.

@@ -5,6 +5,7 @@ description: "25 Christmas games for the whole family, from gift swaps and candy
 targetKeyword: "christmas games for family"
 answer: "The best Christmas games for family mix ages and need almost no supplies: a white elephant gift swap, a gift-wrap relay in oven mitts, carol charades, candy cane and cup challenges, and a trivia round about the family itself. Pick one game with gifts, one active game for the kids and one that gets the adults talking. Below are 25 games with ages and supplies."
 date: 2026-11-24
+updated: 2026-12-18
 category: "Holidays and family"
 gameCard:
   host: "santa"
@@ -64,9 +65,9 @@ Choose games that mix ages and need little setup: a gift swap, a relay, a guessi
 
 Plan one game from each group: gifts, getting the kids moving, talking and guessing, and a quick challenge. That fills an hour.
 
-## What are Christmas family games with gifts and prizes?
+## What are good Christmas gift exchange games?
 
-Gift games work best when every gift is small and everyone brings one: a white elephant swap, a dice game where a six lets you steal, or a ball of plastic wrap with prizes inside. Set a spending limit so nobody feels awkward.
+Gift exchange games work best when every gift is small and everyone brings one: a white elephant swap, a dice game where a six lets you steal, or a ball of plastic wrap with prizes inside. Set a spending limit so nobody feels awkward.
 
 **2. Dice gift steal.** Wrapped gifts go in the middle. Roll a die in turns: a 6 takes a gift from the pile, and once it's empty, a 6 steals from anyone. When the 10-minute timer rings, you keep what you hold.
 
@@ -101,7 +102,7 @@ Kids want to move, so pick active games with short rounds: a reindeer ring toss,
 - **9. Ornament hunt.** Hide one special ornament in the tree. The first child to spot it opens the first gift.
 - **21. Candy cane hunt.** Hide candy canes like Easter eggs, with a few hard ones for older kids.
 
-## What are Christmas games for family with adults?
+## What are Christmas party games for adults and large groups?
 
 Adults want games that make them laugh at each other: a gift-wrap race in oven mitts, carol charades, guessing baby photos and naming the year of an old family photo. Mixed teams let grandparents and teenagers win together.
 
@@ -112,11 +113,13 @@ Adults want games that make them laugh at each other: a gift-wrap race in oven m
 - **14. Christmas trivia.** Ten questions between dinner and dessert, from our [60 Christmas trivia questions](/blog/christmas-trivia-questions/).
 - **15. Who knows the family best.** Ten questions about the people at the table, like who cried at their own birthday party. Start from our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/).
 
+With more than 12 people, choose games where everyone plays at once. Split into teams of four or five for the wrap race and charades, and let the whole room answer the trivia and family questions together.
+
 > **Example scenario (not a real event):** Fourteen people at a grandmother's house, ages 4 to 81. The oven mitt wrap race goes to the grandfather and his 9 year old grandson, who wins on neatness. In "name that year", nobody beats the aunt who remembers every Christmas sweater since 1994.
 
-## What are Christmas games with candy canes and cups?
+## What are Minute to Win It Christmas games?
 
-Quick 60 second challenges are the easiest family games: hook candy canes with a candy cane held in your mouth, stack 36 cups into a tree, or scoop cotton balls blindfolded. Each round takes a minute, so everyone gets several turns.
+Minute to Win It games are 60 second challenges, the easiest kind for a family party: hook candy canes with a candy cane held in your mouth, stack 36 cups into a tree, or scoop cotton balls blindfolded. Each round takes a minute, so everyone gets several turns.
 
 - **17. Candy cane hook race.** With a candy cane in your mouth, hook other candy canes off the table, no hands.
 - **18. Cup tower.** Stack plastic cups into a tree-shaped pyramid (8, 7, 6 down to 1 makes 36 cups) in 60 seconds.

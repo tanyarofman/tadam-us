@@ -36,17 +36,34 @@ MARKETS = {"il": (2376, "he"), "us": (2840, "en"), "uk": (2826, "en"), "ie": (23
            "de": (2276, "en"), "nl": (2528, "en"), "ca": (2124, "en"),
            # Local-language markets (added 2026-12-18): Spain, Mexico, Brazil, Germany in German.
            "es": (2724, "es"), "mx": (2484, "es"), "br": (2076, "pt"), "de-de": (2276, "de")}
+SPEND = {"attempts": 0, "reported": 0.0}  # per run: requests sent (retries included) and the cost the API reports
 QUESTION_WORDS_HE = ["איך", "מה", "כמה", "למה", "מתי", "איפה", "האם", "אילו"]
+
+
+def _auth(req):
+    login, password = os.environ.get("DATAFORSEO_LOGIN"), os.environ.get("DATAFORSEO_PASSWORD")
+    if login and password:
+        req.add_header("Authorization", "Basic " + base64.b64encode(f"{login}:{password}".encode()).decode())
+
+
+def balance():
+    """Account balance in USD (free call), or None if it can't be read."""
+    try:
+        req = urllib.request.Request(API + "appendix/user_data")
+        _auth(req)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)["tasks"][0]["result"][0]["money"]["balance"]
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return None
 
 
 def post(endpoint: str, task: dict) -> dict:
     req = urllib.request.Request(
         API + endpoint, data=json.dumps([task]).encode(), headers={"Content-Type": "application/json"}, method="POST"
     )
-    login, password = os.environ.get("DATAFORSEO_LOGIN"), os.environ.get("DATAFORSEO_PASSWORD")
-    if login and password:
-        req.add_header("Authorization", "Basic " + base64.b64encode(f"{login}:{password}".encode()).decode())
+    _auth(req)
     for attempt in range(3):  # retry dropped connections (the proxy sometimes closes a tunnel mid-request)
+        SPEND["attempts"] += 1
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 data = json.load(r)
@@ -57,6 +74,7 @@ def post(endpoint: str, task: dict) -> dict:
             print(f"{endpoint}: {e}, retrying", file=sys.stderr)
             time.sleep(5 * (attempt + 1))
     t = data["tasks"][0]
+    SPEND["reported"] += t.get("cost") or 0
     print(f"{endpoint}: {t['status_code']} {t['status_message']} cost ${t.get('cost')}", file=sys.stderr)
     if t["status_code"] == 40102:  # "No Search Results": a valid empty answer (common for autocomplete seeds)
         t["result"] = None
@@ -159,6 +177,19 @@ def questions(keywords, loc, lang):
     return [{"seed": a, "source": b, "question": c} for a, b, c in sorted(rows)]
 
 
+def report_spend(start):
+    """Compare the balance drop with the cost the API reported (billing can post a few seconds late)."""
+    time.sleep(10)
+    end = balance()
+    msg = f"spend: {SPEND['attempts']} request(s) sent, API reported ${SPEND['reported']:.4f}"
+    if start is not None and end is not None:
+        drop = start - end
+        msg += f", balance ${start:.4f} -> ${end:.4f} (drop ${drop:.4f})"
+        if drop > SPEND["reported"] + 0.005:
+            msg += "  <-- MORE than reported; check retries and other sessions"
+    print(msg, file=sys.stderr)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["volume", "suggestions", "serp", "questions"])
@@ -177,8 +208,10 @@ def main():
         p.error("give keywords with --kw or --file")
     loc, lang = MARKETS["us" if a.us else a.market]
 
+    start = balance()
     rows = {"volume": lambda: volume(kws, loc), "suggestions": lambda: suggestions(kws, loc, lang),
             "serp": lambda: serp(kws, loc, lang), "questions": lambda: questions(kws, loc, lang)}[a.command]()
+    report_spend(start)
     if not rows:
         print("no results", file=sys.stderr)
         return

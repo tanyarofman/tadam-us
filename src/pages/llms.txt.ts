@@ -48,6 +48,11 @@ ${faq}
 - [Family reunion game](${abs("/family-reunion-game/")}): a trivia game built from family stories
 - [Anniversary game](${abs("/anniversary-game/")}): a trivia game about the couple's story
 - [Tadam vs Jackbox vs Kahoot](${abs("/compare/jackbox-kahoot/")}): a fair comparison of the three and which fits which event
+- [Kahoot alternative for weddings and parties](${abs("/compare/kahoot-alternative/")}): Kahoot and Tadam compared for celebrations
+- [Jackbox alternative for big groups](${abs("/compare/jackbox-alternative/")}): Jackbox and Tadam compared on players, hosting and personal content
+- [Mentimeter, Slido or Tadam](${abs("/compare/mentimeter-slido/")}): presenter tools versus a hosted celebration game
+- [DIY trivia vs Tadam](${abs("/compare/diy-trivia-vs-tadam/")}): making your own party trivia or using a hosted game
+- [Hire a trivia host or use Tadam](${abs("/compare/hire-a-trivia-host/")}): a live host versus an on-screen host
 - [Blog](${abs("/blog/")}): party ideas, games and trivia for birthdays, weddings and showers, teams and holidays
 - [Terms of Service](${abs("/terms")}), [Privacy Policy](${abs("/privacy")}), [Refund Policy](${abs("/refunds")})
 

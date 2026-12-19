@@ -1,0 +1,96 @@
+---
+/**
+ * /compare/kahoot-alternative/: Tadam as a Kahoot alternative for weddings and parties.
+ * Kahoot facts checked on its own sites on 2026-12-19 (docs/seo/sources.md). No Kahoot prices on purpose:
+ * its offers change often and its own pages disagree. Re-check before changing any claim.
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+import QuestionSwap from "../../components/landing/QuestionSwap.astro";
+import TadamPrice from "../../components/landing/TadamPrice.astro";
+
+const faq = [
+  {
+    q: "What is a good Kahoot alternative for a party?",
+    a: "If you want to keep writing and running a quiz yourself, other quiz tools work too. If you want a game made about your guest of honor that a host runs for you, Tadam is built for that.",
+  },
+  {
+    q: "Is there a free way to play Kahoot at a party?",
+    a: "Kahoot has a free plan, Kahoot! Go, which on its personal pricing page lets you add up to 10 participants. Paid plans raise the player limit, so check Kahoot's own pricing page before a bigger party.",
+  },
+  {
+    q: "Do guests need an app to play Tadam?",
+    a: "No. Guests scan the code on the big screen and play in their phone's browser, at the party or from home on a video call.",
+  },
+  {
+    q: "Can I use Kahoot for a wedding or birthday anyway?",
+    a: "Yes, many people do. You write every question and run the game yourself, so it works best when someone enjoys hosting and the questions can be general.",
+  },
+  {
+    q: "How many guests can play Tadam at once?",
+    a: "Basic supports up to 100 players at once and VIP up to 600.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Kahoot Alternative for Weddings and Parties | Tadam!"
+  description="Looking for a Kahoot alternative for a wedding or party? Compare Kahoot and Tadam: who writes the questions, who hosts, and which fits your guests."
+  eyebrow="Compare party games"
+  h1="What Is the Best Kahoot Alternative for Weddings and Parties?"
+  answer="If you want the game to be about the people you're celebrating and don't want to host it yourself, Tadam is the alternative: a host on the screen asks questions built from your stories, and guests play from their phones."
+  faq={faq}
+  gameCard={{
+    host: "football",
+    subject: "your guest of honor",
+    question: "Where did the couple have their first date?",
+    answers: ["A bowling alley", "A noodle bar", "A mini golf course", "A rooftop movie night"],
+    correct: 1,
+    bubble: "A general quiz tool can't ask that one!",
+  }}
+  gameCardAfter={1}
+  source="compare-kahoot-alternative"
+>
+  <h2 id="difference">How is Tadam different from Kahoot?</h2>
+  <p><strong>Kahoot is a quiz platform you operate. Tadam is a finished trivia game show made for one event.</strong> Both put questions on a shared screen while players answer on their own devices.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Kahoot</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What it is</th><td>A game-based learning platform where you create quizzes</td><td class="ours">A personal live trivia game show for your event</td></tr>
+      <tr><th scope="row">Who writes the questions</th><td>You do</td><td class="ours">Built from your stories, photos and inside jokes about the guest of honor</td></tr>
+      <tr><th scope="row">Who runs the game</th><td>You, as the host with a big screen</td><td class="ours">A host character on the screen, so nobody has to host</td></tr>
+      <tr><th scope="row">How players join</th><td>A game PIN, on their own devices</td><td class="ours">Scan the code, play in the phone's browser, no app</td></tr>
+      <tr><th scope="row">Free plan</th><td>Yes, Kahoot! Go, up to 10 participants on its personal pricing page</td><td class="ours">No free plan, but you can play live demos first</td></tr>
+      <tr><th scope="row">Players per game</th><td>Higher limits on paid plans (50 to 800 on the personal plans)</td><td class="ours">Up to 100 (Basic) or 600 (VIP)</td></tr>
+      <tr><th scope="row">Best for</th><td>Classrooms, training and general quizzes</td><td class="ours">Weddings, birthdays, showers, retirements and team parties</td></tr>
+    </tbody>
+  </table>
+  <p>Sources: <a href="https://kahoot.com/what-is-kahoot/" rel="noopener" target="_blank">Kahoot, What is Kahoot!</a> and <a href="https://kahoot.com/register/pricing-personal/" rel="noopener" target="_blank">Kahoot personal plans</a> (checked December 2026). Kahoot changes its plans often, so check its page before you decide.</p>
+
+  <QuestionSwap general="Which planet is closest to the sun?" personal="Who always falls asleep first at family movie night?" />
+
+  <h2 id="weddings-parties">Is Tadam better than Kahoot for weddings and parties?</h2>
+  <p><strong>It is when you want the guests laughing about the couple or the birthday person, not about general knowledge.</strong> Guests who don't know each other still compete fairly, because everyone hears the story behind each answer from the host.</p>
+  <ul>
+    <li><strong>Weddings:</strong> a game about the couple fills the gap between courses or during cocktail hour. See <a href="/blog/wedding-reception-games/">wedding reception games</a> and the <a href="/blog/rehearsal-dinner-ideas/">rehearsal dinner</a> ideas.</li>
+    <li><strong>Showers and parties:</strong> a <a href="/blog/bridal-shower-trivia-questions/">bridal shower</a> or milestone birthday game works for mixed ages, since everyone answers on a phone.</li>
+    <li><strong>Teams:</strong> a game about the person being celebrated or the team's own story, played in the room or on a video call.</li>
+  </ul>
+
+  <h2 id="kahoot">When is Kahoot the better choice?</h2>
+  <p><strong>Pick Kahoot when you want to write your own quiz on any topic.</strong> It supports many question types, can be played live or at each player's own pace, and has a free plan, which makes it hard to beat for classrooms, training and quick general-knowledge rounds.</p>
+  <p>If you enjoy hosting and don't need the questions to be personal, Kahoot is a fine party choice too.</p>
+
+  <h2 id="tadam">What makes Tadam different?</h2>
+  <ul>
+    <li><strong>A host on the screen who tells the story</strong> behind each answer, so you can enjoy the party.</li>
+    <li><strong>Built from the celebrated person's stories</strong> and photos, so the questions can only be about them.</li>
+    <li><strong>Guests play from their phones</strong> with no app to install.</li>
+    <li><strong>One game for one celebration</strong>, ready on a private link.</li>
+  </ul>
+  <p>How it works is on the <a href="/party-trivia-game/">party trivia game</a> page, and you can <a href="#try-demo">play a demo</a> first.</p>
+
+  <TadamPrice />
+  <p>Tadam costs more than a free quiz tool because someone has built, written and hosted the game for you. If a free general quiz is enough, use one.</p>
+</LandingPage>

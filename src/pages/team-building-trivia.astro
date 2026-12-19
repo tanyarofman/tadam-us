@@ -1,0 +1,197 @@
+---
+/**
+ * /team-building-trivia/: B2B landing page (organic plan section 3, P1). Primary URL chosen over /corporate-events/ because the saved
+ * DataForSEO data has "team building trivia" (US ~110 a month, CPC $3 to $5) and no corporate-event trivia phrase;
+ * "corporate event ideas" (390) is a broader intent that the blog articles cover. See docs/history/2026-12-19-team-building-trivia-page.md.
+ * Claims limited to what the product, /privacy, /terms and /refunds say. Prices come from src/config/pricing.ts.
+ */
+import LandingPage from "../components/pages/LandingPage.astro";
+import { PACKAGES, PRICING, CREATE_URL, money } from "../config/pricing";
+import { SITE } from "../config/site";
+
+// Planned pages from sibling streams: linked only once the file exists, so nothing 404s whichever PR merges first.
+const pageFiles = Object.keys(import.meta.glob("/src/pages/**/*.astro"));
+const exists = (path: string) => pageFiles.some((f) => f === `/src/pages${path.replace(/\/$/, "")}.astro`);
+const related = [
+  { href: "/office-holiday-party-game/", label: "Office holiday party game" },
+  { href: "/retirement-party-game/", label: "Retirement party game" },
+  { href: "/anniversary-game/", label: "Anniversary game" },
+  { href: "/compare/kahoot-alternative/", label: "Kahoot alternative for parties and teams" },
+  { href: "/compare/jackbox-alternative/", label: "Jackbox alternative for large groups" },
+  { href: "/examples/", label: "Example questions by event" },
+].filter((l) => exists(l.href));
+
+const [basic, vip] = PACKAGES;
+const mail = SITE.email;
+const createLink = `${CREATE_URL}/?event=teambuilding`;
+
+const faq = [
+  {
+    q: "Does team building trivia work on Zoom, Google Meet and Microsoft Teams?",
+    a: "Yes. One person shares the game screen in the call, everyone sees it full screen, and each person scans the QR code with a phone to answer. Nobody installs anything.",
+  },
+  {
+    q: "How many people can play?",
+    a: `Basic allows up to ${basic.participants} players at once and VIP up to ${vip.participants}. The price is the same for every team, whatever the company.`,
+  },
+  {
+    q: "How long does a game take?",
+    a: "About 10 to 15 minutes, which fits the start of a meeting, a break in an offsite or the gap between the food and the toasts.",
+  },
+  {
+    q: "Do employees need an account or an app?",
+    a: "No. Players type a nickname and answer in their phone's browser, without an email address or an account.",
+  },
+  {
+    q: "What do you need from us to build the game?",
+    a: "Stories, details and photos about your team or the person being celebrated, such as a new hire's introduction, a retiree's career or a team's inside jokes. You review and edit the drafted questions before you play.",
+  },
+  {
+    q: "Can a company buy it for an internal event?",
+    a: "Yes. Tadam is made for your own people: a team, a department or the whole company playing together. Checkout is self-serve through Paddle, our merchant of record, which emails a receipt.",
+  },
+  {
+    q: "What happens to our data?",
+    a: `Players only give a nickname. The stories and photos you add are used to make your game and are deleted after ${PRICING.linkDays} days with Basic or ${PRICING.vipLinkDays} days with VIP, or sooner if you ask. Please don't add sensitive details such as health or ID numbers. The full list of providers is in the privacy policy.`,
+  },
+  {
+    q: "Can we talk to someone before we order?",
+    a: `We answer by email only, at ${mail}. Ask before you buy and you'll hear back from us there.`,
+  },
+  {
+    q: "What if we don't like the game?",
+    a: `You can ask for a full refund within ${PRICING.refundDays} days of purchase. Your game link arrives by email, usually within ${PRICING.deliveryHours} hours, so order ahead of your event.`,
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Team Building Trivia Made From Your Team's Stories | Tadam!"
+  description="Team building trivia for in-person, remote and hybrid teams. A host runs a live game about your people on screen and everyone plays from their phone."
+  eyebrow="Team building trivia"
+  h1="Team Building Trivia Made From Your Team's Own Stories"
+  answer="Tadam! turns your team's stories, photos and inside jokes into a live trivia game show. A host runs it on the big screen or in a Zoom, Google Meet or Teams call, and everyone answers from their phone, so nobody has to run the quiz."
+  faq={faq}
+  gameCard={{
+    host: "superhero",
+    subject: "your team",
+    question: "Which teammate once presented a quarterly review from a car?",
+    answers: ["Priya", "Marcus", "Dana", "Leo"],
+    correct: 2,
+    bubble: "That's team trivia about your people!",
+  }}
+  gameCardAfter={1}
+  source="team-building-trivia"
+>
+  <ul class="facts" role="list">
+    <li><strong>10 to 15</strong><span>minutes per game</span></li>
+    <li><strong>No app</strong><span>players use a phone browser</span></li>
+    <li><strong>Up to {vip.participants}</strong><span>players at once with VIP</span></li>
+    <li><strong>{PRICING.deliveryHours} hours</strong><span>usually, to your game link</span></li>
+  </ul>
+
+  <h2 id="what-is-it">What is team building trivia about your own team?</h2>
+  <p><strong>It's a quiz where every question is about the people in the room, not about general knowledge.</strong> Coworkers guess who did what, who said what and who knows the team best, which is how a group gets to know each other faster than with a generic quiz.</p>
+  <p>If you want to run a classic quiz yourself, our guides to <a href="/blog/team-trivia-for-work/">team trivia for work</a> and <a href="/blog/team-building-activities-for-work/">team building activities for work</a> have ready-made rounds. Tadam is for the version you don't want to host.</p>
+
+  <h2 id="events">Which work events is it good for?</h2>
+  <p><strong>Any work event where people share stories, from a holiday party to a new hire's first week.</strong> The format stays the same, and only the stories change.</p>
+  <ul class="cases" role="list">
+    <li><h3>Office holiday party</h3><p>The team's year: launches, mishaps, running jokes.</p><a href="/blog/office-christmas-party-games/">Office Christmas party games</a></li>
+    <li><h3>New hire welcome</h3><p>The new person's own stories, so the team learns who joined.</p><a href="/blog/virtual-team-building-activities/">Virtual team building activities</a></li>
+    <li><h3>All hands</h3><p>The company's year, its teams and its people.</p><a href="/blog/all-hands-meeting-ideas/">All hands meeting ideas</a></li>
+    <li><h3>Anniversaries and retirements</h3><p>A career or a work anniversary told by the people who were there.</p><a href="/blog/retirement-party-ideas/">Retirement party ideas</a></li>
+    <li><h3>Remote and hybrid meetings</h3><p>Any of the above, played from a shared screen on a video call.</p><a href="/blog/virtual-trivia-games-for-work/">Virtual trivia games for work</a></li>
+  </ul>
+
+  <h2 id="remote">How does it work with remote and hybrid teams?</h2>
+  <p><strong>One person shares the game screen on Zoom, Google Meet or Microsoft Teams, and everyone plays from their phone.</strong> People in the office and people at home join the same game by scanning the same QR code.</p>
+  <p>For a hybrid event, put the game on the meeting room screen and share it in the call as well. Everyone answers from a phone, so remote players are not second-class guests.</p>
+
+  <h2 id="how">How do you set it up?</h2>
+  <p><strong>You send the stories, the game is built around them, and you get a private link by email.</strong> After you order, the link usually arrives within {PRICING.deliveryHours} hours, so plan ahead of your event.</p>
+  <ol class="steps">
+    <li><strong>Add your team's stories and photos</strong><span>Tell the game creator about the team or the person being celebrated. Colleagues can help with questions too.</span></li>
+    <li><strong>Pick a host and review the questions</strong><span>Choose a ready-made host, read the drafted questions and edit anything before the event.</span></li>
+    <li><strong>Play it live</strong><span>Open the link on a screen or share it in your video call. People scan the code and answer while the host tells the story behind each answer.</span></li>
+  </ol>
+
+  <h2 id="questions">What do the questions look like?</h2>
+  <p><strong>Short, multiple choice and about real people.</strong> These are made-up examples to show the style, not real events:</p>
+  <ul class="qs" role="list">
+    <li>Which team member once presented a quarterly review from a parked car?</li>
+    <li>What did our newest teammate do before joining the company?</li>
+    <li>Which meeting did the whole team join by accident with the camera on?</li>
+    <li>Whose desk snack drawer is the unofficial office pantry?</li>
+  </ul>
+  <p>Your game uses your own stories. Keep them kind: a good question makes the person laugh, not wince.</p>
+
+  <h2 id="price">How much does it cost?</h2>
+  <p><strong>{basic.name} is {money(basic.price)} and {vip.name} is {money(vip.price)}, each a one-time payment for one game.</strong> There is no subscription, and the price is the same for every team.</p>
+  <div class="plans">
+    <section>
+      <h3>{basic.name}</h3>
+      <p class="plan-price">{money(basic.price)}</p>
+      <ul role="list">
+        <li>Up to {basic.participants} players</li>
+        <li>{basic.questions} questions</li>
+        <li>{basic.edits} edits after delivery</li>
+        <li>Game link works {basic.linkDays} days</li>
+        <li>Ready-made host</li>
+      </ul>
+    </section>
+    <section class="plan-vip">
+      <h3>{vip.name}</h3>
+      <p class="plan-price">{money(vip.price)}</p>
+      <ul role="list">
+        <li>Up to {vip.participants} players</li>
+        <li>{vip.questions} questions</li>
+        <li>{vip.edits} edits after delivery</li>
+        <li>Game link works {vip.linkDays} days</li>
+        <li>Custom host, with the person's permission</li>
+      </ul>
+    </section>
+  </div>
+  <p>Payments go through Paddle, our merchant of record, and you can ask for a full refund within {PRICING.refundDays} days. Details are in the <a href="/refunds">refund policy</a>. <a href={createLink} data-track="cta_create_click" data-source="team-building-trivia:price">Start your game</a>.</p>
+
+  <h2 id="company">What should a company know before ordering?</h2>
+  <p><strong>It's made for your own people, checkout is self-serve, and players need no account.</strong> Paddle emails the receipt, players only type a nickname, and your stories and photos are deleted after {PRICING.linkDays} or {PRICING.vipLinkDays} days (or sooner on request).</p>
+  <p>Read the <a href="/privacy">privacy policy</a> and <a href="/terms">terms</a>, and get colleagues' permission before you add anything about them. We answer questions by email only: <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+  <h2 id="compare">How is this different from a quiz platform?</h2>
+  <p><strong>Quiz platforms give you a blank form; Tadam gives you a finished game about your people with a host.</strong> See the comparison with <a href="/compare/jackbox-kahoot/">Jackbox and Kahoot</a>, or read about <a href="/party-trivia-game/">how a personalized party trivia game works</a>.</p>
+
+  {related.length > 0 && (
+    <>
+      <h2 id="more">Where to go next</h2>
+      <ul>{related.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </>
+  )}
+</LandingPage>
+
+<style>
+  /* Work look: a fact strip, flat cards and a two-plan row, so the page reads differently from the party pages. */
+  .facts { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .facts li { margin: 0; padding: 16px 14px; border-radius: var(--radius-m); background: var(--surface-solid); border: 2px solid var(--surface-border); display: grid; gap: 2px; text-align: center; }
+  .facts strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; color: var(--game-yellow); }
+  .facts span { font-size: 1rem; line-height: 1.3; color: var(--text-muted); }
+  .cases { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cases li { margin: 0; padding: 20px 22px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--surface-border); border-inline-start: 6px solid var(--sky-cyan); display: grid; gap: 6px; align-content: start; }
+  .cases h3 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.15; color: var(--white); }
+  .cases p { margin: 0; font-size: 1.1875rem; }
+  .cases a { font-size: 1.0625rem; }
+  .cases li:last-child { grid-column: 1 / -1; }
+  .qs li { padding: 12px 16px; border-radius: 12px; background: var(--surface); list-style: none; margin-inline-start: -26px; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .plans section { padding: 22px; border-radius: var(--radius-l); background: var(--surface-solid); border: 2px solid var(--surface-border); display: grid; gap: 8px; align-content: start; }
+  .plans .plan-vip { border-color: var(--game-yellow); }
+  .plans h3 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; color: var(--white); }
+  .plans .plan-price { margin: 0; font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--game-yellow); }
+  .plans ul { list-style: none; padding: 0; margin: 0; font-size: 1.1875rem; }
+  .plans ul li { margin: 0 0 6px; padding-inline-start: 24px; position: relative; }
+  .plans ul li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--game-yellow); }
+  @media (max-width: 720px) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cases, .plans { grid-template-columns: 1fr; }
+  }
+</style>

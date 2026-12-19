@@ -21,6 +21,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 ## Off-site promotion kit (2026-12-19)
 Drafts for Tanya, documents only, nothing posted: community answers and rules checklist, AlternativeTo and SaaSHub copy, Product Hunt checklist, partner outreach templates, press request template, 10 short-video scripts, the weekly routine with UTM table. Start with `offsite/README.md`; record `../history/2026-12-19-offsite-promotion-drafts.md`. Decided 2026-12-19: no commission or referral of any kind, no guest loop, Tanya posts.
 
+## Post-event thank-you email (2026-12-19, in review)
+Daily scheduled function mails the organizer 1 day after the event date (reply-based review, optional guest video), off until `POST_EVENT_EMAIL_ENABLED=true`. Record: `../history/2026-12-19-post-event-email.md`.
+
 ## Event landing pages (2026-12-19)
 Twelve commercial pages (wedding, birthday, bar/bat mitzvah, retirement, bachelorette/hen, bridal shower, family reunion, anniversary, plus 30th/40th/50th/60th birthday) built from one template, awaiting review in a PR; request indexing after merge. See `../history/2026-12-19-usecase-landing-pages.md`.
 

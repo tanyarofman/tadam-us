@@ -21,4 +21,4 @@ Tanya approved building only this item from the guest-loop proposal. No end-scre
 Tests `tests/post-event.test.mjs` (70 tests pass), `npm run build` passes. Preview: `docs/seo/offsite/post-event-email-preview.html` (logo loads from the live site, so it is blank offline). Test send, not yet done: `RESEND_API_KEY=... node tools/email/post-event-preview.mjs --send <test address>` (sample order only).
 
 ## Open
-- Tanya: a test address, then the switch. Should complimentary orders get it? (answered: 30 days)
+- Tanya: set the switch when real orders exist. Complimentary orders: none exist, so they stay skipped. No test send was made; the preview was reviewed instead.

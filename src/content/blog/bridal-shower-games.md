@@ -166,4 +166,6 @@ Choose one shared activity instead: a workshop, a brunch with toasts, or a live 
 - **A tea party or brunch** with a long table and no agenda.
 - **A live game on the screen.** Guests answer questions about the bride from their phones, and the screen shows who knows her best.
 
+Hosting a baby shower too? See our [baby shower games](/blog/baby-shower-games/).
+
 That last one is what [Tadam!](/) does. You add stories, answers and photos about the bride, pick a host, and review the questions of your personal trivia game on the big screen. Guests scan a code and play from their phones with no app, and the leaderboard reveals who knows her best. [Watch the demo](/#demo) to see a full game.

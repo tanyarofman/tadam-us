@@ -102,4 +102,6 @@ Pick a host, set a time limit of about 30 seconds per question and reveal answer
 - **Remote groups:** our [virtual trivia games for work](/blog/virtual-trivia-games-for-work/) explains how to play over video.
 - **British films:** try our [film quiz questions](/blog/film-quiz-questions/).
 
+Want a soundtrack round? Try our [music trivia questions](/blog/music-trivia-questions/).
+
 If you want the quiz to run itself, [Tadam!](/) turns your stories and photos into a live game show on the big screen, with every guest answering from their phone. [Watch the demo](/#demo) to see one.

@@ -149,4 +149,6 @@ Hosting a dinner with friends too? See our [Friendsgiving games](/blog/friendsgi
 
 Collect stories, photos and inside jokes from the family ahead of time and turn them into questions everyone answers together. It's the game the family remembers long after the leftovers are gone.
 
+Looking for the next gathering after the holidays? Our [Super Bowl party games](/blog/super-bowl-party-games/) work for family and friends.
+
 Do it on paper, starting from our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/), or put it on the TV with [Tadam!](/). Add the stories, nicknames and photos, and Tadam turns them into a live trivia game with a host on the big screen. Everyone plays from their phone with no app, and the leaderboard shows who really knows the family best. [Watch the demo](/#demo) to see a full game.

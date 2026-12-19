@@ -15,6 +15,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
+## Trust, hubs and measurement (2026-12-19)
+`/about/`, event hubs at `/events/`, article bylines, an expanded footer, a homepage eyebrow, GA4 `page` and `entry_*` parameters, `docs/seo/utm.md` and `npm run check:links` (orphans fixed). Waits on the use-case, compare, examples and corporate pages from the sibling branches (merge after them) and on Tanya's answers: `../history/2026-12-19-trust-hubs-footer.md`.
+
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.
 

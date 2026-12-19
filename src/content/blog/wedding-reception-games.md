@@ -132,4 +132,6 @@ For something quieter the night before, see our [rehearsal dinner ideas](/blog/r
 
 Collect stories, photos and answers from both partners before the wedding, and turn them into a game every guest plays at once. A game that everyone plays together beats one that six volunteers play on stage.
 
+Earlier in the engagement? Our [engagement party ideas](/blog/engagement-party-ideas/) cover the party before the wedding.
+
 That's what [Tadam!](/) is for. Type in stories and inside jokes about the couple, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, the couple stays at their table, and the leaderboard reveals who knows them best. [Watch the demo](/#demo) to see a full game.

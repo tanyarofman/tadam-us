@@ -1,0 +1,86 @@
+---
+/**
+ * /about/: what Tadam! is and how it works, from facts already on the site. No founder names, bios, photos, numbers or
+ * addresses (CLAUDE.md: the legal name is on /terms and /privacy only; contact is email only; nothing about Israel).
+ * Open questions for Tanya: docs/history/2026-12-19-trust-hubs-footer.md.
+ */
+import InfoShell from "../components/pages/InfoShell.astro";
+import { SITE } from "../config/site";
+import { CREATE_URL } from "../config/pricing";
+
+const site = Astro.site!;
+const home = new URL("/", site).href;
+const url = new URL("/about/", site).href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${url}#page`,
+    url,
+    name: "About Tadam!",
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: "Tadam!", url: home },
+    about: { "@id": `${home}#org` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${home}#org`,
+    name: "Tadam!",
+    alternateName: "Tadam",
+    url: home,
+    logo: new URL("/favicon-512.png", site).href,
+    email: SITE.email,
+    description: "Tadam! turns the stories, photos and inside jokes of the person being celebrated into a live trivia game show with a host on the big screen, played by every guest from their phone.",
+    sameAs: ["https://www.pinterest.com/heytadam/"],
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SITE.email, availableLanguage: "English" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Tadam!", item: home },
+      { "@type": "ListItem", position: 2, name: "About", item: url },
+    ],
+  },
+];
+---
+
+<InfoShell
+  seoTitle="About Tadam! | Personal Live Trivia Game Shows"
+  description="Tadam! makes a live trivia game show about the person you are celebrating, hosted on the big screen and played by every guest from a phone."
+  eyebrow="About Tadam!"
+  h1="About Tadam!"
+  answer="Tadam! is a personal live trivia game show for events. You share stories, photos and inside jokes about the person being celebrated, and we turn them into a game with a host on the big screen that every guest plays from their phone."
+  jsonLd={jsonLd}
+  source="about"
+>
+  <h2>Why a game about your own people?</h2>
+  <p>Generic trivia is about strangers. The funniest moment at a party is when the whole room finds out who really ate the last slice, which friend got lost on the way to the wedding, or what Grandpa's first car was. Tadam! is built around that moment.</p>
+
+  <h2>How a Tadam! game works</h2>
+  <ul class="plain">
+    <li><strong>You tell us the stories.</strong> Add memories, photos and inside jokes in the game creator.</li>
+    <li><strong>We draft the questions.</strong> You review them, pick a host and make it yours.</li>
+    <li><strong>You get a private link by email.</strong> Open it on a TV or laptop at the event.</li>
+    <li><strong>Everyone plays from their phone.</strong> Guests scan a code on the big screen. No app, no account.</li>
+  </ul>
+  <p>A game takes about 10 to 15 minutes, and you do not need to host anything: the host on the screen does it. Guests on a video call can join the same way, so it works remotely on Zoom, Meet and Teams too.</p>
+
+  <h2>What we make, and what we do not</h2>
+  <p>Tadam! is a one-time purchase for one event, not a subscription and not a free quiz maker. Hosts are invented characters, or a custom host when the person has given explicit permission for their face and voice. Prices and what each package includes are on the <a href="/#pricing">pricing section</a>, and the rules are in the <a href="/terms">terms</a>, <a href="/privacy">privacy policy</a> and <a href="/refunds">refund policy</a>.</p>
+
+  <h2>What guests and customers say</h2>
+  <p>Read the reviews customers have shared on the <a href="/#testimonials">homepage</a>, or <a href="/#demo">watch a full game</a> recorded at a 13th birthday.</p>
+
+  <h2>Who writes the blog?</h2>
+  <p>Every article on the <a href="/blog/">blog</a> is written by the Tadam! team and links to the sources it relies on. We say so on the page when an example is made up.</p>
+
+  <h2>Contact</h2>
+  <p>Email is the only way to reach us: <a href={`mailto:${SITE.email}`} data-track="cta_contact_click" data-source="about">{SITE.email}</a>.</p>
+
+  <div class="info-actions">
+    <a class="btn btn-buzzer" href={CREATE_URL} data-track="cta_create_click" data-source="about:cta"><span class="btn-dot" aria-hidden="true"></span>Create yours</a>
+    <a class="info-link" href="/events/">Browse ideas by event</a>
+  </div>
+</InfoShell>

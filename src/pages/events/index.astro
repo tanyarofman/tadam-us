@@ -1,0 +1,51 @@
+---
+/** /events/: the hub of hubs. One card per kind of event, linking to /events/<hub>/. */
+import InfoShell from "../../components/pages/InfoShell.astro";
+import { CREATE_URL } from "../../config/pricing";
+import { HUBS } from "../../config/hubs";
+const site = Astro.site!;
+const url = new URL("/events/", site).href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Party and event ideas by occasion",
+    url,
+    inLanguage: "en-US",
+    hasPart: HUBS.map((h) => ({ "@type": "CollectionPage", name: h.h1, url: new URL(`/events/${h.id}/`, site).href })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Tadam!", item: new URL("/", site).href },
+      { "@type": "ListItem", position: 2, name: "Events", item: url },
+    ],
+  },
+];
+---
+
+<InfoShell
+  seoTitle="Party Games and Ideas by Event | Tadam!"
+  description="Find party ideas, games and trivia by event: weddings, birthdays, bar and bat mitzvahs, work events, family gatherings and holidays."
+  eyebrow="Events"
+  h1="Party Games and Ideas by Event"
+  answer="Choose your event to find the ideas, games and trivia questions we have written for it, and the personalized live trivia game that fits it."
+  jsonLd={jsonLd}
+  source="events"
+>
+  <ul class="cards">
+    {HUBS.map((h) => (
+      <li>
+        <a href={`/events/${h.id}/`}>
+          <span class="card-title">{h.name}</span>
+          <span class="card-sub">{h.articles.length} {h.articles.length === 1 ? "article" : "articles"}{h.pages.length > 0 && ` and ${h.pages.length} ${h.pages.length === 1 ? "game page" : "game pages"}`}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="info-actions">
+    <a class="btn btn-buzzer" href={CREATE_URL} data-track="cta_create_click" data-source="events:cta"><span class="btn-dot" aria-hidden="true"></span>Create yours</a>
+    <a class="info-link" href="/#demo">Watch the demo</a>
+  </div>
+</InfoShell>

@@ -210,4 +210,6 @@ Ideas for a birthday, retirement or team party:
 
 For more, see our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/). For a work crowd, open with our [icebreaker questions for work](/blog/icebreaker-questions/) or build an afternoon from our [30 team building activities](/blog/team-building-activities-for-work/).
 
+Running a full evening? Our [pub quiz questions](/blog/pub-quiz-questions/) are built in rounds.
+
 For a round like that on a big screen, use [Tadam!](/). Add stories, answers and photos about the guest of honor, pick a host, and review the questions of your personal trivia game. Everyone plays from their phone with no app, and the leaderboard shows who knows them best. [Watch the demo](/#demo) to see a full game.

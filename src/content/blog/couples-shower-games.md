@@ -139,4 +139,6 @@ More ideas for any shower: [bridal shower games guests actually enjoy](/blog/bri
 
 Put their story on a screen: photos from the first date to the proposal, and a game in which every guest answers questions about the two of them. It gives both sides of the guest list something to laugh about together.
 
+Planning a shower for new parents? Our [baby shower games](/blog/baby-shower-games/) cover the same ideas for the parents-to-be.
+
 That's what [Tadam!](/) is for. Type in stories and inside jokes about the couple, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard shows which side knows the couple best. [Watch the demo](/#demo) to see a full game.

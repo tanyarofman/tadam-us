@@ -6,6 +6,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:links": "node scripts/check-links.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:sharing": "npm run build && node --test tests/build/pinterest-social-images.test.mjs",
     "test:browser": "playwright test"

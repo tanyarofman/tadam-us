@@ -116,3 +116,16 @@ export function describe(saved: Saved, canStore = true): string {
 export function orderSource(): string {
   return describe(read(), allowed());
 }
+
+/**
+ * Where this browser's buyer came in, as GA4 event parameters (only when storage is allowed and a touch was recorded):
+ * entry_page = the landing page of the last non-direct visit, entry_source / entry_medium / entry_campaign = its utm or referrer.
+ * Sent with the create_* and purchase events so a sale can be tied to the money page that started it (docs/seo/utm.md).
+ */
+export function entryParams(): Record<string, string> {
+  const t = read().last ?? read().first;
+  if (!t || !allowed()) return {};
+  const out: Record<string, string> = { entry_page: t.l, entry_source: t.s, entry_medium: t.m };
+  if (t.c) out.entry_campaign = t.c;
+  return out;
+}

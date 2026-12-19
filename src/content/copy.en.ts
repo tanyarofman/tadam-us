@@ -22,6 +22,8 @@ export const COPY = {
   },
 
   hero: {
+    /** Small keyword line above the H1 (organic plan, 2026-12-19): says what the product is without changing the brand headline. */
+    eyebrow: "Personalized live trivia game show for parties",
     headline: "The moment everyone will remember.",
     /** The headline word that gets the magenta swoosh, and the word count before the line break (wide screens, 0 = none). */
     highlight: "remember",
@@ -268,12 +270,38 @@ export const COPY = {
       { label: "Pricing", href: "/#pricing" },
       { label: "FAQ", href: "/#faq" },
       { label: "Party trivia game", href: "/party-trivia-game/" },
-      { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
+      { label: "Examples", href: "/examples/" },
       { label: "Blog", href: "/blog/" },
+      { label: "About", href: "/about/" },
+    ],
+    /** Money pages by event (use-case pages). Built in separate branches; see docs/history/2026-12-19-trust-hubs-footer.md. */
+    eventsLabel: "Games by event",
+    eventsLinks: [
+      { label: "Wedding trivia game", href: "/wedding-trivia-game/" },
+      { label: "Birthday trivia game", href: "/birthday-trivia-game/" },
+      { label: "Bar and bat mitzvah game", href: "/bar-bat-mitzvah-game/" },
+      { label: "Retirement party game", href: "/retirement-party-game/" },
+      { label: "Bachelorette party game", href: "/bachelorette-party-game/" },
+      { label: "Bridal shower game", href: "/bridal-shower-game/" },
+      { label: "Family reunion game", href: "/family-reunion-game/" },
+      { label: "Anniversary game", href: "/anniversary-game/" },
+      { label: "Corporate events", href: "/corporate-events/" },
+    ],
+    compareLabel: "Compare",
+    compareLinks: [
+      { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
+      { label: "Kahoot alternative", href: "/compare/kahoot-alternative/" },
+      { label: "Jackbox alternative", href: "/compare/jackbox-alternative/" },
+      { label: "DIY trivia vs Tadam", href: "/compare/diy-trivia-vs-tadam/" },
+      { label: "Hire a trivia host?", href: "/compare/hire-a-trivia-host/" },
     ],
     /** Popular articles: a link from every page helps the ones closest to Google's first page (organic report, 2026-12-02). */
     ideasLabel: "Party ideas",
     ideasLinks: [
+      { label: "All events and ideas", href: "/events/" },
+      { label: "Wedding and shower ideas", href: "/events/weddings/" },
+      { label: "Birthday ideas by age", href: "/events/birthdays/" },
+      { label: "Work and team ideas", href: "/events/work/" },
       { label: "60th birthday party ideas", href: "/blog/60th-birthday-party-ideas/" },
       { label: "40th birthday party ideas", href: "/blog/40th-birthday-party-ideas/" },
       { label: "30th birthday ideas", href: "/blog/30th-birthday-ideas/" },

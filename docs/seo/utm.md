@@ -41,7 +41,7 @@ Parameters:
 - `page` (added 2026-12-19, every event): the path the event happened on, so every event can be split by landing or money page.
 - `entry_page`, `entry_source`, `entry_medium`, `entry_campaign` (added 2026-12-19, on `create_*` and `purchase` events, only when the browser allows storage): the page and channel the visitor first came in through, so a sale can be tied to the page that started it.
 
-Open step for Tanya (GA4 admin, 2 minutes): register `page`, `placement`, `entry_page`, `entry_source`, `entry_medium` and `entry_campaign` as event-scoped custom dimensions (Admin, Custom definitions, [Create custom dimension](https://analytics.google.com/analytics/web/#/a/p/admin/customdefinitions)). Until then the values are collected but do not show in reports. `page` and `placement` may already be registered; check first.
+Registered in GA4 on 2026-12-19 (property tadamevents.com, Admin, Custom definitions, event scope): `page` as "Event page", `entry_page`, `entry_source`, `entry_medium`, `entry_campaign`. `placement` ("Placement") and `status` ("Preview status") were already there. Data appears in reports 24 to 48 hours after the PR is live.
 
 ## Reading it
 - Which page starts games: `create_start` by `entry_page`.

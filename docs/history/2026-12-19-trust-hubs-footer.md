@@ -15,9 +15,9 @@ Stream P0 "trust, hubs, hero, schema and measurement" of Tanya's organic plan (`
 ## Merge order
 Links point at pages built in other branches, so this PR must merge after them, or those links 404 until they land: `/wedding-trivia-game/`, `/birthday-trivia-game/`, `/bar-bat-mitzvah-game/`, `/retirement-party-game/`, `/bachelorette-party-game/`, `/bridal-shower-game/`, `/family-reunion-game/`, `/anniversary-game/`, `/corporate-events/`, `/examples/`, `/compare/kahoot-alternative/`, `/compare/jackbox-alternative/`, `/compare/diy-trivia-vs-tadam/`, `/compare/hire-a-trivia-host/`. They are marked `pending: true` in `src/config/hubs.ts`. A possible conflict with the sibling branches: the footer copy in `copy.en.ts` and the "Pages" list in `llms.txt.ts`.
 
-## Open questions for Tanya
-1. About page: may we name the people behind Tadam (first names, roles, a photo, a two-line story)? Today the page says "the Tadam! team" only.
-2. Real numbers (events, guests, countries) to put on About, if any. None are shown.
-3. Which named author, if any, for the blog (the plan asks for bylines; a company byline is what we can support honestly).
-4. GA4: register the new custom dimensions (`docs/seo/utm.md`).
-5. A `bar-bat-mitzvah-game` hub is not a hub yet: `bar-mitzvah-attractions` is still a hidden draft, so that page sits under "Family and holidays". `st-patricks-day-trivia-questions` joins the holidays hub when published.
+## Tanya's answers (2026-12-19)
+Company "Tadam team" byline and About (no named people), no real numbers yet, GA4 dimensions registered by Claude the same day (`docs/seo/utm.md`). While registering, two dimensions were created with mangled names by mistake and archived at once; no data had been sent to them.
+
+## Still open
+- `bar-mitzvah-attractions` is a hidden draft, so the bar and bat mitzvah game page sits under "Family and holidays"; `st-patricks-day-trivia-questions` joins the holidays hub when published.
+- Add real numbers to `/about/` when they exist.

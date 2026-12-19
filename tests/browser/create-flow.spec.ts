@@ -106,7 +106,7 @@ test('gallery and custom host uploads survive reload and travel with the order',
 
 test('older saved stories and multiple-choice answers remain editable', async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,step:2,sub:0,eventId:'birthday',name:'Alex',extra:'12',host:'auto',answers:{'b-gift':'Grandpa gave Alex a telescope.'},modes:{'b-age':'choice'},choices:{'b-age':{q:'Favorite cake?',answers:['Chocolate','Vanilla','Lemon','Carrot'],correct:0}},photos:{}})));
-  await page.goto('/create/'); await next(page);
+  await page.goto('/create/#s2-0'); await next(page);
   await expect(page.locator('[data-pswitch]')).toHaveCount(0);
   await expect(page.locator('[data-attach]')).toHaveCount(0);
   await expect(page.locator('[data-bar-meter]')).toBeVisible();
@@ -147,7 +147,7 @@ test('age prompts update on back navigation; shared media controls and Basic req
 
 test('older drafts keep extra photos visible until the user removes them', async ({page}) => {
   await page.addInitScript(() => localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:6,step:3,sub:2,eventId:'birthday',name:'Alex',answers:{extra:'One, two, three, four, five, six, seven, eight, nine, ten.','b-about':'One, two, three, four, five, six.'},photos:{one:'one.webp',two:'two.webp',three:'three.webp',four:'four.webp'}})));
-  await page.goto('/create/');
+  await page.goto('/create/#s3-2');
   await expect(page.locator('[data-gallery-count]')).toHaveText('4/3');
   await expect(page.locator('#question-count')).toHaveValue('8');
   await expect(page.locator('[data-media-error]')).toContainText('Please remove 1 photo');

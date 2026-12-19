@@ -127,3 +127,28 @@ test('demo and closing sections pause before the next section', async ({ page })
     }
   }
 });
+
+for (const id of ['pricing', 'faq', 'demos', 'hosts', 'scene-4', 'testimonials']) {
+  test(`opening /#${id} from another page never shows the top of the homepage first`, async ({ page }) => {
+    // Every frame: is the hero on screen without the loading screen fully covering it?
+    await page.addInitScript(() => {
+      const w = window as unknown as { heroFrames: number };
+      w.heroFrames = 0;
+      const watch = () => {
+        const hero = document.getElementById('top');
+        if (hero && hero.getBoundingClientRect().bottom > innerHeight / 2) {
+          const cover = document.querySelector('[data-preloader]');
+          const covered = cover && getComputedStyle(cover).opacity === '1' && getComputedStyle(cover.querySelector('.pre-bg')!).opacity === '1';
+          if (!covered) w.heroFrames++;
+        }
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+    });
+    await page.goto('/about/');
+    await page.goto(`/#${id}`);
+    await ready(page);
+    await arrived(page, `#${id}`);
+    expect(await page.evaluate(() => (window as unknown as { heroFrames: number }).heroFrames)).toBe(0);
+  });
+}

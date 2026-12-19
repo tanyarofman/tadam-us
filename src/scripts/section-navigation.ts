@@ -8,7 +8,8 @@ export function registerSectionReveal(id: string, reveal: () => void) {
   revealers.set(id, reveal);
 }
 
-export function initSectionNavigation(ready: Promise<void>) {
+/** Returns a promise when the page was opened at a section: it resolves once the page is there. */
+export function initSectionNavigation(ready: Promise<void>): Promise<void> | undefined {
   let request = 0;
   const navigate = async (hash: string, updateHistory: boolean) => {
     const id = hash.slice(1);
@@ -43,5 +44,5 @@ export function initSectionNavigation(ready: Promise<void>) {
   });
   window.addEventListener("hashchange", () => void navigate(location.hash, false));
   // Cross-page header/footer links must wait for fonts, the intro and pin measurements.
-  if (location.hash) void navigate(location.hash, false);
+  if (sectionIds.has(location.hash.slice(1))) return navigate(location.hash, false);
 }

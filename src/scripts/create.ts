@@ -80,6 +80,8 @@ interface State {
 }
 
 const KEY = "tadam-create-v1";
+/** An unfinished game from an earlier visit, set aside when a Create link starts a new one. */
+const SAVED_KEY = "tadam-create-saved-v1";
 const MAX_STEP = 6;
 const ORDER_KEY = "tadam-order";
 const root = document.querySelector<HTMLElement>("[data-intake]");
@@ -122,10 +124,27 @@ function init(root: HTMLElement, data: Data) {
     try {
       localStorage.removeItem(KEY);
       localStorage.removeItem(ORDER_KEY);
+      localStorage.removeItem(SAVED_KEY);
     } catch {
       /* ignore */
     }
     history.replaceState(null, "", location.pathname);
+  }
+  // Every Create link starts a clean game at step 1. Only a refresh, the back button or an address with a step
+  // in it (#s3-0) reopens the draft. Real work is set aside first, and step 1 offers to continue it.
+  const visit = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  let setAside = false;
+  if (visit?.type === "navigate" && !/^#s\d/.test(location.hash)) {
+    try {
+      const old = load();
+      if (old.step < MAX_STEP && hasWork(old)) {
+        localStorage.setItem(SAVED_KEY, JSON.stringify(old));
+        setAside = true;
+      }
+      localStorage.removeItem(KEY);
+    } catch {
+      /* blocked storage: there is no draft to reopen */
+    }
   }
   let state = load();
   // a first name typed in a blog article's game card (src/scripts/blog.ts) opens the wizard already filled in
@@ -150,6 +169,17 @@ function init(root: HTMLElement, data: Data) {
   const photoFiles = new Map<string, { file: File; url: string }>();
   const tracked = new Set<string>();
 
+  /** Stories or uploads, not just a name or an event that takes a second to enter again. */
+  function hasWork(s: State) {
+    return Object.values(s.answers).some((a) => a.trim()) || Object.keys(s.photos).length > 0 || !!s.customPhoto || !!s.customVoice;
+  }
+  function savedDraft(): State | null {
+    try {
+      return JSON.parse(localStorage.getItem(SAVED_KEY) || "null");
+    } catch {
+      return null;
+    }
+  }
   function load(): State {
     try {
       const raw = localStorage.getItem(KEY);
@@ -257,6 +287,7 @@ function init(root: HTMLElement, data: Data) {
     state.step = step;
     state.sub = sub;
     $$<HTMLElement>("[data-step]").forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
+    $<HTMLElement>("[data-resume]")!.hidden = step !== 1 || hasWork(state) || !savedDraft();
     renderBar(step);
     renderStep(step);
     renderProgress(step);
@@ -1352,6 +1383,28 @@ function init(root: HTMLElement, data: Data) {
       if (state.step === 3) renderStories(); if (state.step === 4) renderHosts();
     } catch {}
   }
+  /** Moves the draft's uploads between the current game and the one set aside. */
+  function moveMedia(from: string, to: string) {
+    mediaWrites = mediaWrites.then(async () => {
+      const db = await dbPromise;
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction("draft", "readwrite"), store = tx.objectStore("draft"), read = store.get(from);
+        read.onsuccess = () => { if (read.result) store.put(read.result, to); else store.delete(to); store.delete(from); };
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+      });
+    }).catch(() => { /* no upload storage: the cards ask to choose the files again */ });
+    return mediaWrites;
+  }
+  $<HTMLElement>("[data-resume]")!.addEventListener("click", async () => {
+    const saved = savedDraft();
+    if (!saved) return;
+    await moveMedia("media-saved", "media");
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    localStorage.removeItem(SAVED_KEY);
+    history.replaceState(null, "", `${location.pathname}#s${saved.step}-${saved.sub}`);
+    location.reload();
+  });
+  if (setAside) void moveMedia("media", "media-saved");
   void restoreMedia();
   show(state.step, state.sub, false);
 }

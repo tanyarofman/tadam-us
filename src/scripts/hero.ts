@@ -3,6 +3,9 @@
  * 1. The logo sits alone in the middle of the screen and pulses while the site loads.
  * 2. When ready (or the visitor taps it) the stage opens and the logo flies up into its place in the hero.
  * 3. The headline and the rest of the hero come in.
+ *
+ * Opened at a section (`/#pricing` from another page): no intro. The loading screen stays up until the
+ * page is at that section, so the visitor never sees the top of the homepage first.
  */
 import { gsap, prefersReducedMotion, lockScroll } from "../lib/scroll";
 import { animateWords } from "./motion";
@@ -15,7 +18,8 @@ function waitForImage(img: HTMLImageElement) {
   });
 }
 
-export function initHero(onDone?: () => void) {
+/** `arrival`: set when the page was opened at a section; resolves once the page is there. */
+export function initHero(onDone?: () => void, arrival?: Promise<void>) {
   const hero = document.querySelector<HTMLElement>("[data-scene='hero']");
   const pre = document.querySelector<HTMLElement>("[data-preloader]");
   if (!hero) return;
@@ -30,6 +34,20 @@ export function initHero(onDone?: () => void) {
     lockScroll(false);
     onDone?.();
   };
+
+  if (arrival && pre) {
+    hero.classList.remove("intro-pending");
+    // Fonts change section heights, so the jump is measured after them (capped, like the intro).
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    void Promise.race([document.fonts?.ready ?? Promise.resolve(), wait(3800)]).then(() => {
+      onDone?.();
+      // Never leave the loading screen up if a scene fails to load.
+      return Promise.race([arrival, wait(4000)]);
+    }).then(() => {
+      gsap.to(pre, { opacity: 0, duration: prefersReducedMotion() ? 0 : 0.25, onComplete: () => pre.remove() });
+    });
+    return;
+  }
 
   if (prefersReducedMotion() || !pre) {
     pre?.remove();

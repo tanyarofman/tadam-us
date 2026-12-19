@@ -12,12 +12,13 @@ Stream P1 B2B of Tanya's organic plan (`Desktop/תוכנית קידום אורג
 ## Not claimed (no proof in the product or legal pages)
 Invoices, purchase orders, security certifications, company data agreements, bulk packages above 600, sales calls, any customer, logo, number or review. The page says: self-serve checkout via Paddle; for anything else email hey@tadamevents.com before buying. Privacy wording reuses `/privacy` (nickname only, content deleted after 30 or 120 days, no sensitive data).
 
-## Open questions for Tanya and Ilan
-1. **Terms say "personal, non-commercial use"** (section 7). A company buying for a team event may not fit. Allow business use? If yes, the terms need a change (lawyer review pending anyway).
-2. Invoices or purchase orders: does Paddle's receipt satisfy companies, or do we need a manual path?
-3. More than 600 participants: a bigger package, or custom quote by email?
-4. Sales or demo calls: who answers, or stay email only?
-5. Security or privacy facts companies ask for (SSO, retention proof, DPA): none exist; the AI processor list in `/privacy` still has TODOs from Ilan.
-6. Is 100 or 600 a concurrent or total limit? The page says "up to".
-7. Any real company usage, quote or logo with permission, for the trust section.
-8. Internal links from the five work articles and the footer to this page were not added (not in this brief).
+## Tanya's answers (2026-12-19) and what changed
+1. Business use: still personal use, it's for a company's internal teams, nothing is resold. No lawyer or terms change needed. The page says "made for your own people".
+2. Paddle's receipt is enough for companies; no purchase order or invoice path.
+3. Same price for everyone; no bulk package or custom quote.
+4. Email only for now.
+5. No security or privacy extras (SSO, DPA) needed now.
+6. 100 and 600 are players at once.
+7. No real company usage, quote or logo yet.
+8. Yes to links from the work articles (done: team-trivia-for-work, all-hands, virtual-trivia, office Christmas, team-building activities, virtual team building and retirement point to the page). The footer link belongs to PR 138 (it points to `/corporate-events/`; must change to `/team-building-trivia/`).
+- Redesign: the body now has its own "work" look (fact strip, five use-case cards, two plan cards) instead of the party-page table layout. The hero and demo block are shared with the other landing pages.

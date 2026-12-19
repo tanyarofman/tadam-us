@@ -153,4 +153,4 @@ In Microsoft Teams, the quizmaster [presents slides or a window from the Share b
 
 Collect stories, photos and facts from the team, turn them into questions, and play them on a big screen with a host and a live scoreboard. It takes more preparation than general trivia, but people remember it.
 
-That's what [Tadam!](/party-trivia-game/) is for: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live team trivia game on the big screen, for the office party, the offsite or a farewell. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. [Watch the demo](/#demo) to see a round.
+That's what [Tadam!](/team-building-trivia/) is for: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live team trivia game on the big screen, for the office party, the offsite or a farewell. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. [Watch the demo](/#demo) to see a round.

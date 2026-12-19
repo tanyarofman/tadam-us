@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-12-18 (Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
+Last updated: 2026-12-19 (five new comparison pages under /compare/, PR open, see `../history/2026-12-19-compare-pages.md`; earlier: Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 
@@ -14,6 +14,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Verified sources | `sources.md` |
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
+
+## Comparison pages (2026-12-19, in review)
+`/compare/kahoot-alternative/`, `/jackbox-alternative/`, `/mentimeter-slido/`, `/diy-trivia-vs-tadam/`, `/hire-a-trivia-host/` next to `/jackbox-kahoot/`. Competitor facts logged in `sources.md`. After merge: request indexing for the five URLs. Re-check competitor facts before any edit.
 
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.

@@ -15,6 +15,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
+## Off-site promotion kit (2026-12-19)
+Drafts for Tanya, documents only, nothing posted: community answers and rules checklist, AlternativeTo and SaaSHub copy, Product Hunt checklist, partner outreach templates, press request template, 10 short-video scripts, the weekly routine with UTM table, and a post-event guest loop proposal. Start with `offsite/README.md`; record `../history/2026-12-19-offsite-promotion-drafts.md`. Waiting for Tanya: affiliate option, who posts, guest loop approval.
+
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.
 

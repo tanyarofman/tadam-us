@@ -16,6 +16,8 @@ import type { UseCase } from "../../content/usecases";
 
 interface Props { page: UseCase }
 const { page } = Astro.props;
+/** "a wedding..." but "an anniversary..." and "an office...". */
+const a = /^[aeiou]/i.test(page.noun) ? "an" : "a";
 const { copy, home } = useCopy(Astro.url);
 const demos = copy.demos;
 const source = page.slug;
@@ -41,7 +43,7 @@ const facts = [
 
 const faq = [
   ...page.faq,
-  { q: `How much does a ${page.noun} cost?`, a: `Tadam! costs ${money(basic.price)} for the Basic package and ${money(vip.price)} for VIP, as a one-time purchase for one event with no subscription. Taxes are calculated at checkout.` },
+  { q: `How much does ${a} ${page.noun} cost?`, a: `Tadam! costs ${money(basic.price)} for the Basic package and ${money(vip.price)} for VIP, as a one-time purchase for one event with no subscription. Taxes are calculated at checkout.` },
   { q: "Do guests need an app?", a: "No. Guests scan the code on the big screen and answer in their phone's browser. Guests on a video call can join the same way." },
 ];
 
@@ -130,7 +132,7 @@ const jsonLd = [
         {page.extra.html.map((p) => <p set:html={p} />)}
       </>}
 
-      <h2 id="facts">What do you get with a {page.noun}?</h2>
+      <h2 id="facts">What do you get with {a} {page.noun}?</h2>
       <p><strong>A finished game for one event, with a host on the screen, delivered by email within {PRICING.deliveryHours} hours.</strong> Here are the facts in one place.</p>
       <table class="compare">
         <thead><tr><th>Detail</th><th class="ours">Tadam!</th></tr></thead>

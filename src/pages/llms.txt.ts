@@ -42,6 +42,7 @@ ${faq}
 - [Wedding trivia game](${abs("/wedding-trivia-game/")}): a trivia game about the couple for a wedding reception
 - [Birthday trivia game](${abs("/birthday-trivia-game/")}): a trivia game about the birthday person, with pages for the 30th, 40th, 50th and 60th
 - [Bar and bat mitzvah game](${abs("/bar-bat-mitzvah-game/")}): a party game about the celebrant for all ages
+- [Office holiday party game](${abs("/office-holiday-party-game/")}): a trivia game about your own team for an office holiday party, in the room or remote
 - [Retirement party game](${abs("/retirement-party-game/")}): a trivia game about the retiree's career and stories
 - [Bachelorette party game](${abs("/bachelorette-party-game/")}): a trivia game about the bride, also for hen parties
 - [Bridal shower game](${abs("/bridal-shower-game/")}): a trivia game about the bride for a shower

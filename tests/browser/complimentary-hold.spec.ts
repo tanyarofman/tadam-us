@@ -1,11 +1,11 @@
 import {test,expect} from '@playwright/test';
 async function ready(page:any,email='leibov@gmail.com') {
-  await page.addInitScript(()=>localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:8,step:5,sub:0,eventId:'birthday',name:'Alex',title:'Alex Birthday Party Quiz!',host:'ido',photos:{}})));
+  await page.addInitScript(()=>{const story='Painting, basketball, postcards, pancakes, hiking, sushi, karaoke.';localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:8,step:5,sub:0,eventId:'birthday',name:'Alex',title:'Alex Birthday Party Quiz!',host:'ido',answers:{'b-about':story,'b-favorites':story,'b-people':story,'b-quirk':story,extra:story},photos:{}}))});
   let orders=0,comps=0;
   await page.route('**/api/order',async(route:any)=>{orders++;await route.fulfill({json:{ok:true}})});
   await page.route('**/api/complimentary-order',async(route:any)=>{comps++;await route.fulfill({json:{ok:true}})});
   await page.route('https://cdn.paddle.com/**',async(route:any)=>route.fulfill({contentType:'text/javascript',body:'window.Paddle={Environment:{set(){}},Initialize(){},Checkout:{open(){document.body.dataset.checkoutOpened="true"}}};'}));
-  await page.goto('/create/'); await page.locator('#o-email').fill(email);
+  await page.goto('/create/#s5-0'); await page.locator('#o-email').fill(email);
   const button=page.locator('[data-order-pay]:visible, [data-bar-next]:visible').last();
   await expect(button).toContainText('Pay');
   const now=new Date('2026-11-29T12:00:00Z');await page.clock.install({time:now});await page.clock.pauseAt(new Date(+now+1000));
@@ -44,6 +44,6 @@ test('failed complimentary completion stays on review without opening Paddle',as
   const t=await ready(page);
   await page.route('**/api/complimentary-order',async route=>route.fulfill({status:503,json:{error:'unavailable'}}));
   await t.down();await page.clock.runFor(10000);await page.mouse.up();
-  await expect(page.locator('[data-order-err]')).toBeVisible();await expect(page.locator('[data-step-count]')).toHaveText('Step 10 of 10');
+  await expect(page.locator('[data-order-err]')).toBeVisible();await expect(page.locator('[data-step-count]')).toHaveText('Step 6 of 6');
   expect(await page.locator('body').getAttribute('data-checkout-opened')).toBeNull();
 });

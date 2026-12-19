@@ -62,6 +62,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <section class="in-step" data-step="1" aria-labelledby="h1" hidden>
       <h2 class="display h-card" id="h1" tabindex="-1">{c.event.title}</h2>
       <p class="in-from">{c.start.from} {packages[0].price} {c.start.priceNote}</p>
+      <button class="in-resume" type="button" data-resume hidden>{c.start.resume}</button>
       <div class="in-tiles" role="radiogroup" aria-labelledby="h1">
         {
           EVENTS.map((e, i) => (
@@ -722,6 +723,23 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-meter__enough[hidden] {
     display: none;
   }
+  .in-resume {
+    justify-self: start;
+    align-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-size: var(--fs-small);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    cursor: pointer;
+  }
+  .in-resume[hidden] { display: none; }
+  .in-resume:hover { color: var(--game-yellow); }
+  .in-resume:focus-visible { outline: 2px solid var(--game-yellow); outline-offset: 3px; }
   .in-from {
     margin: -12px 0 -6px;
     color: var(--text-muted);

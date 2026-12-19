@@ -354,6 +354,8 @@ export const CREATE = {
     priceNote: "for a complete game. You pay only at the end.",
     from: "From",
     cta: "Let's start",
+    /** Step 1, only when an unfinished game from an earlier visit was set aside. */
+    resume: "Continue your saved game",
   },
 
   event: {

@@ -54,7 +54,7 @@ function boot() {
   initScroll();
   let navigationReady!: () => void;
   const ready = new Promise<void>((resolve) => { navigationReady = resolve; });
-  initSectionNavigation(ready);
+  const arrival = initSectionNavigation(ready);
   initLinks();
   initDemoModal();
   initScrollProgress();
@@ -92,7 +92,7 @@ function boot() {
   initHero(() => {
     startPreview();
     void start().then(navigationReady);
-  });
+  }, arrival);
   // Safety net: if the visitor scrolls before the intro ends, set the scenes up right away.
   window.addEventListener("scroll", start, { once: true, passive: true });
 }

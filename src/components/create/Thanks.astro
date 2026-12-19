@@ -49,7 +49,11 @@ const confetti = Array.from({ length: 18 }, (_, i) => i);
     let order: { id?: string } = {};
     try {
       order = JSON.parse(localStorage.getItem("tadam-order") || "{}");
-      if (order.id) localStorage.removeItem("tadam-create-v1");
+      if (order.id) {
+        localStorage.removeItem("tadam-create-v1");
+        const saved = JSON.parse(localStorage.getItem("tadam-create-saved-v1") || "null");
+        if (saved?.orderId === order.id) localStorage.removeItem("tadam-create-saved-v1");
+      }
     } catch {
       /* blocked storage: the page still confirms the payment */
     }

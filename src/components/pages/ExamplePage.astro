@@ -207,6 +207,7 @@ const jsonLd = [
   .prose :global(.compare) { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 1.0625rem; display: block; overflow-x: auto; }
   .prose :global(.compare th), .prose :global(.compare td) { padding: 12px 14px; border-bottom: 1px solid var(--surface-border); text-align: start; vertical-align: top; min-width: 150px; }
   .prose :global(.compare thead th) { color: var(--game-yellow); }
+  @media (max-width: 600px) { .prose :global(.compare) { font-size: 1rem; } .prose :global(.compare th), .prose :global(.compare td) { padding: 10px 8px; min-width: 118px; } .prose :global(.compare th:first-child), .prose :global(.compare td:first-child) { min-width: 96px; } }
 
   .ex-faq { margin-top: 48px; }
   .ex-faq details { border-bottom: 1px solid var(--surface-border); padding-block: 14px; }

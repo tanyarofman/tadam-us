@@ -129,7 +129,7 @@ export const USE_CASES: Record<string, UseCase> = {
     problemH2: "How do you keep both kids and grandparents involved at a bar or bat mitzvah party?",
     problem: [
       "<strong>Play one game that all ages can win.</strong> The dance floor belongs to the kids, the tables belong to the adults, and the celebrant's grandparents often watch from the side.",
-      "A trivia game about the celebrant mixes the crowd: school friends know the inside jokes, cousins know the family stories, and grandparents know the baby photos. Nobody needs to be good at games, only to know the celebrant. See our <a href=\"/blog/bar-mitzvah-attractions/\">bar mitzvah attractions</a> guide for other ideas to pair it with.",
+      "A trivia game about the celebrant mixes the crowd: school friends know the inside jokes, cousins know the family stories, and grandparents know the baby photos. Nobody needs to be good at games, only to know the celebrant.",
     ],
     step1: "Share the celebrant's hobbies, funny stories, favorite things and photos. Family and friends can send questions too.",
     questionsH2: "What are good bar and bat mitzvah trivia questions?",
@@ -148,7 +148,6 @@ export const USE_CASES: Record<string, UseCase> = {
       { q: "Can the celebrant see the questions beforehand?", a: "Only if you share the link. The organizer gets the private game link and can keep it secret until the party." },
     ],
     blog: [
-      { slug: "bar-mitzvah-attractions", text: "Bar mitzvah attractions and party ideas" },
       { slug: "family-trivia-questions", text: "Family trivia questions" },
       { slug: "how-well-do-you-know-me-questions", text: "How well do you know me questions" },
       { slug: "birthday-party-games-for-adults", text: "Party games for adults" },

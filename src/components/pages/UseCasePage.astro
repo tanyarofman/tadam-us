@@ -199,6 +199,7 @@ const jsonLd = [
   .prose :global(.compare thead th) { color: var(--game-yellow); }
   .prose :global(.compare .ours) { background: color-mix(in srgb, var(--game-yellow) 14%, transparent); }
   .prose :global(.compare thead .ours) { background: var(--game-yellow); color: var(--ink); border-radius: 12px 12px 0 0; }
+  @media (max-width: 600px) { .prose :global(.compare) { font-size: 1rem; } .prose :global(.compare th), .prose :global(.compare td) { padding: 10px 8px; min-width: 118px; } .prose :global(.compare th:first-child), .prose :global(.compare td:first-child) { min-width: 96px; } }
 
   .landing-demos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .landing-demos p { color: var(--text-muted); margin-bottom: 20px; }

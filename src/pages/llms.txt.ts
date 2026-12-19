@@ -54,6 +54,8 @@ ${faq}
 - [DIY trivia vs Tadam](${abs("/compare/diy-trivia-vs-tadam/")}): making your own party trivia or using a hosted game
 - [Hire a trivia host or use Tadam](${abs("/compare/hire-a-trivia-host/")}): a live host versus an on-screen host
 - [Blog](${abs("/blog/")}): party ideas, games and trivia for birthdays, weddings and showers, teams and holidays
+- [About Tadam!](${abs("/about/")}): what Tadam is, how a game works and how to contact the team
+- [Events](${abs("/events/")}): ideas, games and trivia by kind of event, with the matching game pages
 - [Terms of Service](${abs("/terms")}), [Privacy Policy](${abs("/privacy")}), [Refund Policy](${abs("/refunds")})
 
 ## Articles

@@ -25,6 +25,7 @@ const c = COPY.hero;
   </header>
   <div class="hero-inner container hero-wide">
     <div class="hero-copy">
+      <p class="hero-eyebrow" data-hero-fade>{c.eyebrow}</p>
       <SplitHeading as="h1" id="hero-title" class="h-hero hero-title" text={c.headline} highlight={c.highlight} breakAfter={c.breakAfter} />
       <p class="lead hero-sub" data-hero-fade>{c.sub}</p>
       <div class="hero-ctas" data-hero-fade>
@@ -93,6 +94,7 @@ const c = COPY.hero;
   :global([dir="ltr"] .hero-title) { text-wrap: balance; font-size: clamp(2.85rem, 5vw, 4.3rem); }
   .hero-sub { max-width: 42ch; font-size: clamp(1.5rem, 2.45vw, 2rem); line-height: 1.6; }
   :global(.hero-title) { position: relative; top: calc(-1 * clamp(20px, 3vh, 30px)); }
+  .hero-eyebrow { position: relative; top: calc(-1 * clamp(20px, 3vh, 30px)); margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: 0.02em; color: var(--game-yellow); }
   .hero-sub { position: relative; top: calc(-1 * clamp(30px, 4.5vh, 44px)); }
   .hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 4px; }
   .hero-ctas .btn { font-size: 1.8rem; }

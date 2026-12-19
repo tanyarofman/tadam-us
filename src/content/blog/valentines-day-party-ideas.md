@@ -135,4 +135,6 @@ Make the night about the couples and friends in the room: their stories, how the
 
 > **Example scenario (not a real event):** Six couples and four single friends at a dinner party. The quiz asks which couple met at a laundromat. Most guests guess the newlyweds. It was the couple married for 25 years, and the husband still has the sock that started it all. The single friends' team wins the night.
 
+Want questions for the night? See our [Valentine's Day trivia questions](/blog/valentines-day-trivia-questions/).
+
 That's what [Tadam!](/) is for. Type in stories about your guests, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests scan a code and play from their phones, no app needed, and the leaderboard reveals who knows the couples best. For more questions to start from, see our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/), and [watch the demo](/#demo).

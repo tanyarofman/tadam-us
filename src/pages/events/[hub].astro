@@ -1,0 +1,70 @@
+---
+/** /events/<hub>/: one event hub (src/config/hubs.ts) with its game pages, its blog articles and the demo. */
+import { getCollection } from "astro:content";
+import InfoShell from "../../components/pages/InfoShell.astro";
+import { CREATE_URL } from "../../config/pricing";
+import { HUBS, COMPARE_PAGES } from "../../config/hubs";
+
+export function getStaticPaths() {
+  return HUBS.map((hub) => ({ params: { hub: hub.id }, props: { hub } }));
+}
+const { hub } = Astro.props;
+const site = Astro.site!;
+const url = new URL(`/events/${hub.id}/`, site).href;
+const posts = await getCollection("blog", (p) => !p.data.draft);
+const bySlug = new Map(posts.map((p) => [p.id, p]));
+const articles = hub.articles.map((s) => bySlug.get(s)).filter((p) => p !== undefined);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: hub.h1,
+    description: hub.description,
+    url,
+    inLanguage: "en-US",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: articles.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: new URL(`/blog/${p.id}/`, site).href, name: p.data.title })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Tadam!", item: new URL("/", site).href },
+      { "@type": "ListItem", position: 2, name: "Events", item: new URL("/events/", site).href },
+      { "@type": "ListItem", position: 3, name: hub.name, item: url },
+    ],
+  },
+];
+---
+
+<InfoShell seoTitle={hub.seoTitle} description={hub.description} eyebrow={hub.name} h1={hub.h1} answer={hub.answer} jsonLd={jsonLd} source={`events-${hub.id}`}>
+  {hub.pages.length > 0 && (
+    <>
+      <h2>Make it a game about your guest of honor</h2>
+      <ul class="cards">
+        {hub.pages.map((p) => (
+          <li><a href={p.href}><span class="card-title">{p.label}</span><span class="card-sub">{p.blurb}</span></a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <div class="info-actions">
+    <a class="btn btn-buzzer" href={CREATE_URL} data-track="cta_create_click" data-source={`events-${hub.id}:cta`}><span class="btn-dot" aria-hidden="true"></span>Create yours</a>
+    <a class="info-link" href="/#demo">Watch the demo</a>
+  </div>
+
+  <h2>Ideas and guides</h2>
+  <ul class="cards">
+    {articles.map((p) => (
+      <li><a href={`/blog/${p.id}/`}><span class="card-title">{p.data.title}</span><span class="card-sub">{p.data.description}</span></a></li>
+    ))}
+  </ul>
+
+  <h2>Not sure it is the right fit?</h2>
+  <ul class="plain">
+    {COMPARE_PAGES.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+    <li><a href="/events/">All events</a></li>
+  </ul>
+</InfoShell>

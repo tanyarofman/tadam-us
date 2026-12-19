@@ -15,16 +15,17 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
-<<<<<<< HEAD
+## Trust, hubs and measurement (2026-12-19)
+`/about/`, event hubs at `/events/`, article bylines, an expanded footer, a homepage eyebrow, GA4 `page` and `entry_*` parameters, `docs/seo/utm.md` and `npm run check:links` (orphans fixed). Waits on the use-case, compare, examples and corporate pages from the sibling branches (merge after them) and on Tanya's answers: `../history/2026-12-19-trust-hubs-footer.md`.
+
 ## Off-site promotion kit (2026-12-19)
 Drafts for Tanya, documents only, nothing posted: community answers and rules checklist, AlternativeTo and SaaSHub copy, Product Hunt checklist, partner outreach templates, press request template, 10 short-video scripts, the weekly routine with UTM table, and a post-event guest loop proposal. Start with `offsite/README.md`; record `../history/2026-12-19-offsite-promotion-drafts.md`. Waiting for Tanya: affiliate option, who posts, guest loop approval.
-=======
+
 ## Event landing pages (2026-12-19)
 Twelve commercial pages (wedding, birthday, bar/bat mitzvah, retirement, bachelorette/hen, bridal shower, family reunion, anniversary, plus 30th/40th/50th/60th birthday) built from one template, awaiting review in a PR; request indexing after merge. See `../history/2026-12-19-usecase-landing-pages.md`.
 
 ## Comparison pages (2026-12-19, in review)
 `/compare/kahoot-alternative/`, `/jackbox-alternative/`, `/mentimeter-slido/`, `/diy-trivia-vs-tadam/`, `/hire-a-trivia-host/` next to `/jackbox-kahoot/`. Competitor facts logged in `sources.md`. After merge: request indexing for the five URLs. Re-check competitor facts before any edit.
->>>>>>> origin/main
 
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.
@@ -237,4 +238,4 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
 - **A weekly article task** for this site, like the Israeli one. Only if Tanya wants it.
 
 ## B2B landing page (2026-12-19)
-- New `/team-building-trivia/` (PR open, not merged). URL picked from data: "team building trivia" US ~110 a month vs no volume for corporate event trivia; `/corporate-events/` not built. After merge, request indexing: https://tadamevents.com/team-building-trivia/ . Open product questions (business use in the terms, invoices, 600+ players) are in `../history/2026-12-19-team-building-trivia-page.md`.
+- New `/team-building-trivia/` (PR open, not merged). URL picked from data: "team building trivia" US ~110 a month vs no volume for corporate event trivia; `/team-building-trivia/` not built. After merge, request indexing: https://tadamevents.com/team-building-trivia/ . Open product questions (business use in the terms, invoices, 600+ players) are in `../history/2026-12-19-team-building-trivia-page.md`.

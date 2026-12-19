@@ -133,4 +133,6 @@ Wording matters. A [study of more than 1,000 people in PLOS ONE](https://pmc.ncb
 
 Put the questions on the TV and let everyone answer from their own phone. The score updates on the screen, so nobody has to keep track, and everyone plays every question.
 
+Hosting a big game day party in February? See our [Super Bowl party games](/blog/super-bowl-party-games/).
+
 That's what [Tadam!](/) is for. Add stories, moments and photos from the group's year, pick a host, and review the questions of your live trivia game. On the night it plays on the big screen, everyone answers from their phone with no app, and the leaderboard shows who remembers the year best, just in time for the countdown. For questions with answers to mix in, see our [New Year's trivia](/blog/new-years-trivia-questions/), or [watch the demo](/#demo) to see a full game.

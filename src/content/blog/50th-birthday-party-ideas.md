@@ -127,4 +127,6 @@ A good 50th toast tells one specific story, says what the person means to the ro
 
 Collect stories from guests before the party, and turn them into a slideshow, a memory book or a game in which everyone guesses which story belongs to which decade. Friends who can't come can send a video.
 
+Celebrating a couple's golden milestone instead? See our [50th anniversary party ideas](/blog/50th-anniversary-party-ideas/).
+
 A game is the liveliest, since everyone plays and the birthday person reacts to every story. That's what [Tadam!](/) is for: you add stories, inside jokes and photos from all five decades, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard reveals who knows the birthday person best. [Watch the demo](/#demo), and see our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) for younger friends and our [60th birthday party ideas](/blog/60th-birthday-party-ideas/) for the next milestone.

@@ -4,6 +4,8 @@
  * Base.astro). `track()` only queues an event; GA4 sends it once gtag.js has loaded, and respects the visitor's consent.
  * Event names show up as-is in GA4 (Reports > Engagement > Events). Mark the ones that matter as key events in GA4.
  */
+import { entryParams } from "./attribution";
+
 export type TrackEvent =
   | "demo_modal_open"
   | "demo_modal_close"
@@ -49,6 +51,9 @@ export function track(event: TrackEvent, props: Record<string, unknown> = {}) {
   for (const [k, v] of Object.entries(props)) {
     if (v !== undefined && v !== null && v !== "") params[PARAM_NAMES[k] ?? k] = typeof v === "string" ? v.slice(0, 100) : v;
   }
+  // The page the event happened on, so every event can be broken down by landing or money page in GA4.
+  params.page = location.pathname.slice(0, 100);
+  if (event.startsWith("create_")) Object.assign(params, entryParams());
   window.gtag?.("event", event, params);
   if (import.meta.env.DEV) console.debug("[track]", event, params);
 }
@@ -64,6 +69,7 @@ export function trackPurchase(p: { id: string; value: number; currency: string; 
     value: p.value,
     currency: p.currency.toUpperCase(),
     items: [{ item_id: p.item.id, item_name: p.item.name, price: p.value, quantity: 1 }],
+    ...entryParams(),
   };
   window.gtag?.("event", "purchase", params);
   if (import.meta.env.DEV) console.debug("[track]", "purchase", params);

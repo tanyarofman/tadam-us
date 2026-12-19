@@ -12,6 +12,7 @@ import { join } from "node:path";
 import Footer from "../Footer.astro";
 import { emailLink } from "../../config/site";
 import { useCopy, localPath } from "../../content/copy";
+import { hubForArticle } from "../../config/hubs";
 
 type Post = CollectionEntry<"blog">;
 interface Props {
@@ -33,6 +34,8 @@ const articleImage = existsSync(join(process.cwd(), "public", articleImagePath))
 const fmt = (date: Date) => date.toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric" });
 const suffixed = `${d.seoTitle ?? d.title} | ${copy.brand}`;
 const pageTitle = suffixed.length <= 60 ? suffixed : (d.seoTitle ?? d.title);
+const hub = hubForArticle(post.id);
+const aboutUrl = new URL("/about/", Astro.site).href;
 const isTeam = d.category === t.teamCategory;
 const gc = t.gameCard;
 /** This article's game card, or its category's default (copy.en.ts, blog.gameCardDefaults). */
@@ -59,7 +62,7 @@ const jsonLd = [
     url,
     image: new URL(articleImage?.path ?? "/brand/og-image-en-v1.jpg", Astro.site).href,
     keywords: d.targetKeyword,
-    author: { "@type": "Organization", name: copy.brand, url: new URL(home, Astro.site).href },
+    author: { "@type": "Organization", "@id": `${new URL(home, Astro.site).href}#org`, name: copy.brand, url: aboutUrl },
     publisher: {
       "@type": "Organization",
       name: copy.brand,
@@ -98,7 +101,7 @@ const jsonLd = [
   <main class="container article-wrap">
     <nav class="crumbs" aria-label={t.crumbs}>
       <a href={home}>{copy.brand}</a> <span aria-hidden="true">›</span> <a href={blogHome}>{t.name}</a> <span aria-hidden="true">›</span>{" "}
-      <span>{d.category}</span>
+      {hub ? <a href={`/events/${hub.id}/`}>{hub.name}</a> : <span>{d.category}</span>}
     </nav>
 
     <article class="article">
@@ -106,6 +109,7 @@ const jsonLd = [
         <span class="eyebrow">{d.category}</span>
         <h1 class="display article-title">{d.title}</h1>
         <p class="article-meta">
+          By <a href="/about/" rel="author">the Tadam! team</a> ·{" "}
           <time datetime={d.date.toISOString()}>{fmt(d.date)}</time>
           {d.updated && <> · {t.updated} <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time></>}
         </p>
@@ -273,6 +277,10 @@ const jsonLd = [
     color: var(--game-yellow);
     text-wrap: balance;
     margin-bottom: 14px;
+  }
+  .article-meta a {
+    color: inherit;
+    text-underline-offset: 4px;
   }
   .article-meta {
     color: var(--text-muted);

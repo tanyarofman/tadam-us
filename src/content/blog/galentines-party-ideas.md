@@ -127,4 +127,6 @@ Put your friends' stories at the center of the night: how you met, your trips, y
 
 > **Example scenario (not a real event):** Eight friends at a Saturday brunch. The quiz asks which friend once drove four hours with a cake on her lap. Everyone guesses the organized one. It was the friend who never cooks, and the cake was for the friend sitting across the table. The table goes quiet, then everyone laughs.
 
+Want questions for the night? See our [Valentine's Day trivia questions](/blog/valentines-day-trivia-questions/).
+
 That's what [Tadam!](/) is for. Type in stories and inside jokes about your friends, add photos, pick a host and review the questions of your live trivia game for the TV. Guests play from their phones with no app, and the leaderboard reveals who knows the group best. Planning for couples too? See our [Valentine's Day party ideas](/blog/valentines-day-party-ideas/), and [watch the demo](/#demo).

@@ -3,7 +3,7 @@
 Stream P1 B2B of Tanya's organic plan (`Desktop/תוכנית קידום אורגני Tadam.md`, section 3).
 
 ## Decisions
-- **Primary URL: `/team-building-trivia/`.** Saved DataForSEO data (US): "team building trivia" about 110 a month (CPC $3 to $5); "corporate event ideas" 390 but it is an ideas intent the blog already serves; no "corporate trivia" or "corporate event trivia" phrase has volume. `/corporate-events/` is not built, so there is nothing to redirect. Revisit if the work-event articles show demand for a company page.
+- **Primary URL: `/team-building-trivia/`.** Saved DataForSEO data (US): "team building trivia" about 110 a month (CPC $3 to $5); "corporate event ideas" 390 but it is an ideas intent the blog already serves; no "corporate trivia" or "corporate event trivia" phrase has volume. `/team-building-trivia/` is not built, so there is nothing to redirect. Revisit if the work-event articles show demand for a company page.
 - **Positioning:** remote and hybrid work events are a target again (reversed 2026-12-10, see `2026-12-10-remote-play-and-long-tail.md`). The page says it works on Zoom, Google Meet and Teams, as Tanya confirmed.
 - Built on `LandingPage.astro` (demos, FAQPage and BreadcrumbList schema, game card). Prices read from `src/config/pricing.ts`. Linked to the five work articles, `/party-trivia-game/` and the Jackbox/Kahoot comparison.
 - Sibling pages (office holiday party, retirement, anniversary, Kahoot and Jackbox alternatives, `/examples/`) appear in a "Where to go next" list only when their file exists at build time, so nothing 404s whichever PR merges first.
@@ -20,5 +20,5 @@ Invoices, purchase orders, security certifications, company data agreements, bul
 5. No security or privacy extras (SSO, DPA) needed now.
 6. 100 and 600 are players at once.
 7. No real company usage, quote or logo yet.
-8. Yes to links from the work articles (done: team-trivia-for-work, all-hands, virtual-trivia, office Christmas, team-building activities, virtual team building and retirement point to the page). The footer link belongs to PR 138 (it points to `/corporate-events/`; must change to `/team-building-trivia/`).
+8. Yes to links from the work articles (done: team-trivia-for-work, all-hands, virtual-trivia, office Christmas, team-building activities, virtual team building and retirement point to the page). The footer link belongs to PR 138 (it points to `/team-building-trivia/`; must change to `/team-building-trivia/`).
 - Redesign: the body now has its own "work" look (fact strip, five use-case cards, two plan cards) instead of the party-page table layout. The hero and demo block are shared with the other landing pages.

@@ -119,4 +119,6 @@ Collect stories from both sides before the party: how they met, the first trip, 
 
 Start from our [100 how well do you know me questions](/blog/how-well-do-you-know-me-questions/), adapted to the two of them.
 
+For the whole party plan, from the guest list to the toast, see our [engagement party ideas](/blog/engagement-party-ideas/).
+
 That's what [Tadam!](/) is for. Add stories, inside jokes and photos of the couple, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard reveals which side knows the couple best. [Watch the demo](/#demo) to see a full game.

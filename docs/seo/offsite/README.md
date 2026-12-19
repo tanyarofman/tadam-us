@@ -29,7 +29,7 @@ The plan's sample reply says "What worked for us". We have no real events to cla
 
 ## Decisions (Tanya, 2026-12-19)
 1. **No commission, discount, referral code or reward of any kind.** Every game costs the same for everyone. Partners get demos and a walkthrough only.
-2. **Who posts:** a real person's account, Tanya, who writes "I'm on the Tadam team" in every mention. Drafts are signed "Tanya".
+2. **Who posts:** a real person's account, Tanya, who writes "I'm on the Tadam team" in every mention. Drafts are signed "Tanya Rofman".
 3. **No guest loop:** no end-screen QR, no post-event email, no referral code. The proposal file was removed.
 4. **No real numbers or reviews exist,** so the drafts leave them out.
 5. **Product Hunt:** only when there is a real new feature or version to announce; none is planned.

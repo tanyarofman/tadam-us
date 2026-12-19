@@ -23,14 +23,14 @@ Subject: `A 12-minute game for the slow moment at your events`
 >
 > I saw [recent event, for example "the Saturday wedding at [venue] you posted on [date]"] and liked [one specific, true detail, for example "how you handled the toast transitions"].
 >
-> I'm Tanya, and I make Tadam!, a live trivia game show built from the guest of honor's own stories. A host on the big screen asks the questions and tells the story behind each answer, guests play from their phones (nothing to install), and it takes about 12 minutes. It's meant to fill the dead moments (photos, cocktail hour, a long gap between courses), not to replace you. You stay in charge of the room; the game is another tool in your set.
+> I'm Tanya Rofman, and I make Tadam!, a live trivia game show built from the guest of honor's own stories. A host on the big screen asks the questions and tells the story behind each answer, guests play from their phones (nothing to install), and it takes about 12 minutes. It's meant to fill the dead moments (photos, cocktail hour, a long gap between courses), not to replace you. You stay in charge of the room; the game is another tool in your set.
 >
 > I'd be glad to walk you through it in 15 minutes, or you can try the demos yourself. If it fits your clients, you're welcome to mention it; there's nothing to sign up for and no strings attached.
 >
 > Would a quick look at the demo be useful? https://tadamevents.com/?utm_source=partner-outreach&utm_medium=email&utm_campaign=dj-mc
 >
 > Thanks, and no worries at all if it's not a fit.
-> [Name], Tadam! | hey@tadamevents.com
+> Tanya Rofman, Tadam! | hey@tadamevents.com
 > (If you'd rather not hear from me, reply "no" and I won't write again.)
 
 ## Template 2: Venues
@@ -41,13 +41,13 @@ Subject: `A guest activity your couples can add, with no staff needed`
 >
 > [Recent event or true detail from their site or social page, for example "I saw the garden reception you posted from [month]".] Your [space feature, for example "terrace"] looks like a place where cocktail hour runs long.
 >
-> I'm Tanya from Tadam!, a personal live trivia game show for celebrations. Guests scan a QR code on the screen and play from their phones, a host on the big screen runs it, and it takes 10 to 15 minutes, so your staff doesn't have to run anything. It needs a screen or projector and wifi. [Check with the venue: ask what AV they have.]
+> I'm Tanya Rofman from Tadam!, a personal live trivia game show for celebrations. Guests scan a QR code on the screen and play from their phones, a host on the big screen runs it, and it takes 10 to 15 minutes, so your staff doesn't have to run anything. It needs a screen or projector and wifi. [Check with the venue: ask what AV they have.]
 >
 > If it looks useful, you could add one line to your couples' guide ("Optional add-on: a personal trivia game, one-time purchase per game"). There's no cost and nothing to sign.
 >
 > Happy to send a short description for your coordinators or jump on a 15-minute call. Demo link: https://tadamevents.com/?utm_source=partner-outreach&utm_medium=email&utm_campaign=venue
 >
-> [Name], Tadam! | hey@tadamevents.com
+> Tanya Rofman, Tadam! | hey@tadamevents.com
 > (Reply "no" and I won't write again.)
 
 ## Template 3: Wedding planners and photographers
@@ -58,13 +58,13 @@ Subject: `Something for the photo-hour gap (and your clients' timeline)`
 >
 > I've been looking at [recent work, for example "the [venue] wedding gallery from [month] on your site"]. [One specific true compliment, for example "the candid shots during the toasts".]
 >
-> I'm Tanya from Tadam!. Many photographers and planners deal with the same thing: while the couple is at photos, guests stand around. Tadam is a personal live trivia game about the couple, run by a host on the big screen, played on guests' phones, 10 to 15 minutes. [Photographers: do not promise better photos or any outcome you have not seen. Say only that guests are busy and together while the couple is away.]
+> I'm Tanya Rofman from Tadam!. Many photographers and planners deal with the same thing: while the couple is at photos, guests stand around. Tadam is a personal live trivia game about the couple, run by a host on the big screen, played on guests' phones, 10 to 15 minutes. [Photographers: do not promise better photos or any outcome you have not seen. Say only that guests are busy and together while the couple is away.]
 >
 > You're welcome to try the demos, and I'm happy to do a short walkthrough. If you think it would suit a couple, you can simply tell them about it; there's nothing else to arrange.
 >
 > Demo: https://tadamevents.com/?utm_source=partner-outreach&utm_medium=email&utm_campaign=planner-photographer
 >
-> [Name], Tadam! | hey@tadamevents.com
+> Tanya Rofman, Tadam! | hey@tadamevents.com
 > (Reply "no" and I won't write again.)
 
 ## Follow-up (7 days, once)

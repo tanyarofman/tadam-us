@@ -91,7 +91,7 @@ Product Hunt is free and suits a **launch of a feature or new version**, not an 
 - Tagline: `A personal trivia game show for your party`
 - Description (under 260 characters): `Turn your stories, photos and inside jokes into a live trivia game show. A host on the big screen runs it, guests play from their phones with nothing to download. About 10 to 15 minutes. Try the demo first.`
 - Maker first comment (fill brackets with true statements only):
-  > Hi, I'm Tanya, one of the people behind Tadam. [One true sentence on why you made it. Do not invent it; leave blank if unsure.] You can play a demo game without signing up. Questions about how it works, what it needs on the night or what's coming next are welcome, and I'll answer every one today. If you try the demo, tell us which part felt clunky.
+  > Hi, I'm Tanya Rofman, one of the people behind Tadam. [One true sentence on why you made it. Do not invent it; leave blank if unsure.] You can play a demo game without signing up. Questions about how it works, what it needs on the night or what's coming next are welcome, and I'll answer every one today. If you try the demo, tell us which part felt clunky.
 
 **Supporters:** a short list of real people who already know the product and will leave honest comments. Send no scripts and ask for no upvotes.
 

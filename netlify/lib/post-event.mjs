@@ -15,7 +15,7 @@ const DAY = 86400000;
 export const SEND_AFTER_DAYS = 1;
 export const SEND_UNTIL_DAYS = 7;
 /** An order with no valid event date falls back to the payment date plus this many days. */
-export const FALLBACK_DAYS_AFTER_PAYMENT = 14;
+export const FALLBACK_DAYS_AFTER_PAYMENT = 30;
 
 export const postEventEnabled = (env = process.env) => env.POST_EVENT_EMAIL_ENABLED === 'true';
 

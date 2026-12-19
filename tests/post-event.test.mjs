@@ -28,10 +28,10 @@ test('skips complimentary, unpaid, test-like, too early and too late orders',()=
   assert.equal(skipReason(order({'event-date':'2027-01-01'}),now),'too-late');
   assert.equal(skipReason(order(),now),'');
 });
-test('falls back to payment date plus 14 days when there is no event date',()=>{
+test('falls back to payment date plus 30 days when there is no event date',()=>{
   const o=order({'event-date':''});assert.equal(eventDay(o).source,'paid-at');
-  assert.equal(skipReason(o,new Date('2027-02-04T15:00:00Z')),'');
-  assert.equal(skipReason(o,new Date('2027-01-25T15:00:00Z')),'too-early');
+  assert.equal(skipReason(o,new Date('2027-02-20T15:00:00Z')),'');
+  assert.equal(skipReason(o,new Date('2027-02-10T15:00:00Z')),'too-early');
   assert.equal(skipReason(order({'event-date':'',paidAt:''}),now),'no-date');
 });
 test('a failed send releases the claim so the next run retries',async()=>{

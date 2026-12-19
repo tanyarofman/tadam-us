@@ -111,7 +111,7 @@ const jsonLd = [
           ))}
         </dl>
 
-        <h2 id="types">Which question types work for a {event.name}?</h2>
+        <h2 id="types">Which question types work for {/^[aeiou]/i.test(event.name) ? "an" : "a"} {event.name}?</h2>
         <p><strong>Mostly story questions, with photo, movie and song questions as variety.</strong> A short game uses a few of the non-story types, and your own material decides which are possible.</p>
         <table class="compare">
           <thead>
@@ -124,7 +124,7 @@ const jsonLd = [
           </tbody>
         </table>
 
-        <h2 id="timing">When should you play it during a {event.name}?</h2>
+        <h2 id="timing">When should you play it during {/^[aeiou]/i.test(event.name) ? "an" : "a"} {event.name}?</h2>
         <p><strong>Play it when guests are seated, fed and ready to laugh, for about 10 to 15 minutes.</strong> A few tips for this event:</p>
         <ul>
           {event.timing.map((t) => <li>{t}</li>)}

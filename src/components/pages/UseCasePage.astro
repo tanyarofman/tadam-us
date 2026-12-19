@@ -1,0 +1,221 @@
+---
+/**
+ * Template for the event landing pages (/wedding-trivia-game/, /birthday-trivia-game/, ...). Plan: section 3 P0 of the
+ * organic promotion plan. Page content lives in src/content/usecases.ts; every number comes from src/config/pricing.ts.
+ * Frame and styles follow LandingPage.astro (kept separate so the two can change independently).
+ * Schema: WebPage, BreadcrumbList, Product with Basic and VIP offers, FAQPage.
+ */
+import Base from "../../layouts/Base.astro";
+import BlogHeader from "../blog/BlogHeader.astro";
+import Footer from "../Footer.astro";
+import { useCopy } from "../../content/copy";
+import GameCard from "../blog/GameCard.astro";
+import DemoModal from "../DemoModal.astro";
+import { CREATE_URL, PACKAGES, PRICING, money } from "../../config/pricing";
+import type { UseCase } from "../../content/usecases";
+
+interface Props { page: UseCase }
+const { page } = Astro.props;
+const { copy, home } = useCopy(Astro.url);
+const demos = copy.demos;
+const source = page.slug;
+const createHref = `${CREATE_URL}/?event=${page.event}`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const [basic, vip] = PACKAGES;
+
+const steps = [
+  { t: "Tell us about the event", d: page.step1 },
+  { t: "Pick a host and review the questions", d: "Choose a ready-made host, or a custom host with VIP. Read the drafted questions and edit anything before you play." },
+  { t: "Play it on the big screen", d: `Your private game link arrives by email within ${PRICING.deliveryHours} hours. Open it on a TV or projector, and guests scan the code and answer from their phones.` },
+];
+const facts = [
+  ["Price", `${money(basic.price)} Basic or ${money(vip.price)} VIP, one-time purchase`],
+  ["Game length", "About 10 to 15 minutes"],
+  ["Guests", `Up to ${basic.participants} with Basic, up to ${vip.participants} with VIP`],
+  ["Questions", `${basic.questions} with Basic, ${vip.questions} with VIP`],
+  ["App needed", "None. Guests scan the code and play in their phone's browser"],
+  ["Delivery", `Private game link by email within ${PRICING.deliveryHours} hours of payment`],
+  ["Link works for", `${basic.linkDays} days with Basic, ${vip.linkDays} days with VIP`],
+  ["Refunds", `Ask within ${PRICING.refundDays} days for a full refund`],
+];
+
+const faq = [
+  ...page.faq,
+  { q: `How much does a ${page.noun} cost?`, a: `Tadam! costs ${money(basic.price)} for the Basic package and ${money(vip.price)} for VIP, as a one-time purchase for one event with no subscription. Taxes are calculated at checkout.` },
+  { q: "Do guests need an app?", a: "No. Guests scan the code on the big screen and answer in their phone's browser. Guests on a video call can join the same way." },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org", "@type": "WebPage", name: page.h1, description: page.description, url, inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: copy.brand, url: new URL(home, Astro.site).href },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: copy.brand, item: new URL(home, Astro.site).href },
+      { "@type": "ListItem", position: 2, name: page.h1, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org", "@type": "Product",
+    name: `Tadam! personalized trivia game: ${page.eyebrow.toLowerCase()}`,
+    description: page.description,
+    brand: { "@type": "Brand", name: copy.brand },
+    url,
+    offers: PACKAGES.map((p) => ({
+      "@type": "Offer", name: `Tadam! ${p.name}`, price: String(p.price), priceCurrency: PRICING.currencyCode,
+      availability: "https://schema.org/InStock", url: new URL(CREATE_URL, Astro.site).href,
+    })),
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+
+<Base title={page.seoTitle} description={page.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <BlogHeader createHref={createHref} source={`${source}:header`} />
+  <main class="container landing">
+    <header class="landing-head">
+      <span class="eyebrow">{page.eyebrow}</span>
+      <h1 class="display landing-title">{page.h1}</h1>
+      <p class="landing-answer">{page.answer}</p>
+      <div class="landing-actions">
+        <a class="btn btn-buzzer" href={createHref} data-track="cta_create_click" data-source={`${source}:hero`}>
+          <span class="btn-dot" aria-hidden="true"></span>Create yours
+        </a>
+        <a class="landing-link" href="#try-demo">Play a demo first ↓</a>
+      </div>
+    </header>
+
+    <div class="prose">
+      <h2 id="dead-moment">{page.problemH2}</h2>
+      {page.problem.map((p) => <p set:html={p} />)}
+
+      <h2 id="how-it-works">How does the {page.noun} work?</h2>
+      <p><strong>You add the stories, a host runs the game on the big screen, and every guest plays from their phone.</strong> It takes three steps.</p>
+      <ol class="steps">
+        {steps.map((s) => <li><strong>{s.t}</strong><span>{s.d}</span></li>)}
+      </ol>
+    </div>
+
+    <section class="landing-demos" id="try-demo" aria-labelledby="try-demo-title">
+      <h2 id="try-demo-title" class="display">Try a demo game</h2>
+      <p>{demos.sub} Open one on a computer or TV and join from your phone.</p>
+      <ul role="list">
+        {demos.items.map((d, i) => (
+          <li>
+            <a href={d.href} target="_blank" rel="noopener noreferrer" data-track="demo_open_big_screen" data-source={`${source}:demo-${i + 1}`}>
+              <img src={d.image} alt={d.alt} width="856" height="534" loading="lazy" decoding="async" />
+              <span class="demo-tag">{d.event}</span>
+              <span class="demo-name">{d.title}</span>
+              <span class="sr-only">{demos.newTab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="prose">
+      <h2 id="sample-questions">{page.questionsH2}</h2>
+      <p><strong>{page.questionsLead}</strong> These are made-up examples, not from a real event; yours come from your own stories.</p>
+      <ol class="qlist">
+        {page.questions.map((q) => <li>{q}</li>)}
+      </ol>
+      {page.extra && <>
+        <h2 id={page.extra.id}>{page.extra.h2}</h2>
+        {page.extra.html.map((p) => <p set:html={p} />)}
+      </>}
+
+      <h2 id="facts">What do you get with a {page.noun}?</h2>
+      <p><strong>A finished game for one event, with a host on the screen, delivered by email within {PRICING.deliveryHours} hours.</strong> Here are the facts in one place.</p>
+      <table class="compare">
+        <thead><tr><th>Detail</th><th class="ours">Tadam!</th></tr></thead>
+        <tbody>
+          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td class="ours">{v}</td></tr>)}
+        </tbody>
+      </table>
+
+      <h2 id="read-more">Where can you get more ideas?</h2>
+      <p><strong>These guides have ready-to-use ideas and questions for the same event.</strong></p>
+      <ul>
+        {(page.related ?? []).map((r) => <li><a href={r.href}>{r.text}</a></li>)}
+        {page.blog.map((b) => <li><a href={`/blog/${b.slug}/`}>{b.text}</a></li>)}
+      </ul>
+      <p>Weighing other party games? See <a href="/compare/jackbox-kahoot/">Tadam vs Jackbox vs Kahoot</a>, or read about the general <a href="/party-trivia-game/">party trivia game</a>.</p>
+    </div>
+    <GameCard card={page.gameCard} slug={source} after={1} source={source} createHref={createHref} />
+
+    <aside class="landing-cta">
+      <p class="display landing-cta-title">{page.ctaTitle}</p>
+      <p>Add your stories and photos, pick a host, and play it on the big screen while everyone answers from their phone. From {money(basic.price)}, one time.</p>
+      <a class="btn btn-buzzer" href={createHref} data-track="cta_create_click" data-source={`${source}:closing`}>
+        <span class="btn-dot" aria-hidden="true"></span>Create yours
+      </a>
+    </aside>
+
+    <section class="landing-faq" aria-labelledby="landing-faq-title">
+      <h2 id="landing-faq-title" class="display">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <Footer />
+  <DemoModal />
+</Base>
+
+<script>
+  import "../../scripts/blog";
+</script>
+
+<style>
+  .landing { max-width: 700px; padding-block: 40px 72px; }
+  .landing-head { display: grid; gap: 18px; justify-items: start; margin-bottom: 40px; }
+  .landing-title { font-size: clamp(2.3rem, 6.4vw, 3.8rem); color: var(--game-yellow); text-shadow: 0 4px 0 var(--purple-ink); text-wrap: balance; line-height: 1.05; }
+  .landing-answer { margin: 0; padding: 20px 24px; border-radius: var(--radius-m); background: var(--pill-white); color: var(--ink); font-size: 1.375rem; line-height: 1.45; }
+  .landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .landing-link { color: var(--text); text-underline-offset: 5px; }
+
+  .prose { font-size: 1.375rem; line-height: 1.55; }
+  .prose :global(h2), .landing h2 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.15; color: var(--game-yellow); margin: 48px 0 14px; scroll-margin-top: 24px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; }
+  .prose :global(ul), .prose :global(ol) { padding-inline-start: 26px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(a) { color: var(--sky-cyan); text-underline-offset: 4px; }
+  .prose :global(strong) { color: var(--white); }
+  .prose :global(.steps) { list-style: none; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+  .prose :global(.steps li) { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; padding: 18px 22px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--surface-border); margin: 0; }
+  .prose :global(.steps li::before) { content: counter(step, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--game-yellow); }
+  .prose :global(.steps strong) { font-size: 1.3rem; }
+  .prose :global(.compare) { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 1.1875rem; display: block; overflow-x: auto; }
+  .prose :global(.compare th), .prose :global(.compare td) { padding: 12px 14px; border-bottom: 1px solid var(--surface-border); text-align: start; vertical-align: top; min-width: 150px; }
+  .prose :global(.compare thead th) { color: var(--game-yellow); }
+  .prose :global(.compare .ours) { background: color-mix(in srgb, var(--game-yellow) 14%, transparent); }
+  .prose :global(.compare thead .ours) { background: var(--game-yellow); color: var(--ink); border-radius: 12px 12px 0 0; }
+
+  .landing-demos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .landing-demos p { color: var(--text-muted); margin-bottom: 20px; }
+  .landing-demos a { position: relative; display: grid; text-decoration: none; border-radius: 12px 28px 12px 28px; overflow: hidden; border: 2px solid var(--surface-border); background: linear-gradient(145deg, #173b92, #0b205f); }
+  .landing-demos a:hover { border-color: var(--game-yellow); }
+  .landing-demos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .demo-tag { position: absolute; top: 12px; left: 12px; padding: 3px 12px; background: var(--game-yellow); border-radius: 99px; color: var(--ink); font-weight: 700; font-size: var(--fs-small); }
+  .demo-name { padding: 14px 18px; font-weight: 700; font-size: 1.2rem; }
+  @media (max-width: 720px) { .landing-demos ul { grid-template-columns: 1fr; } }
+
+  .landing-cta { margin-block: 48px; padding: 28px; border-radius: var(--radius-l); background: var(--surface-solid); border: 2px solid var(--game-yellow); display: grid; gap: 14px; justify-items: start; }
+  .landing-cta-title { font-size: var(--fs-h3); color: var(--game-yellow); line-height: 1.1; }
+  .landing-cta p { margin: 0; }
+
+  .landing-faq details { border-bottom: 1px solid var(--surface-border); padding-block: 14px; }
+  .landing-faq summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; }
+  .landing-faq details p { margin-top: 10px; color: var(--text-muted); }
+  .prose :global(.qlist) { padding-inline-start: 30px; }
+  .prose :global(.compare th[scope="row"]) { color: var(--white); font-weight: 700; min-width: 120px; }
+</style>

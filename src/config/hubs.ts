@@ -72,7 +72,8 @@ export const HUBS: Hub[] = [
     answer: "Ideas for teams and workplaces: team building, office parties, all-hands meetings, remote and hybrid trivia, and retirement parties. A personalized Tadam! game works on one big screen or on a video call.",
     pages: [
       { href: "/team-building-trivia/", label: "Corporate events", blurb: "Live trivia for company events, in person or remote.", pending: true },
-      { href: "/retirement-party-game/", label: "Retirement party game", blurb: "A game built from the retiree's career and stories.", pending: true },
+      { href: "/office-holiday-party-game/", label: "Office holiday party game", blurb: "A trivia game about your own team for any holiday party." },
+      { href: "/retirement-party-game/", label: "Retirement party game", blurb: "A game built from the retiree's career and stories." },
     ],
     articles: [
       "team-building-activities-for-work", "team-trivia-for-work", "virtual-team-building-activities", "virtual-trivia-games-for-work",

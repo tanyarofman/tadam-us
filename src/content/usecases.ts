@@ -156,6 +156,52 @@ export const USE_CASES: Record<string, UseCase> = {
     ctaTitle: "Make the game about your celebrant",
   },
 
+  office: {
+    slug: "office-holiday-party-game",
+    event: "toast",
+    noun: "office holiday party game",
+    seoTitle: "Office Holiday Party Game About Your Team | Tadam!",
+    description: "An office holiday party game built from your team's own stories. A host runs it on the big screen and everyone plays from their phone. No app needed.",
+    eyebrow: "Office holiday party game",
+    h1: "An Office Holiday Party Game About Your Own Team",
+    answer: "Tadam! is an office holiday party game built from your team's stories and photos: a host runs it on the big screen, and everyone, in the room or on a video call, answers from their phone, with no app to download.",
+    problemH2: "How do you make an office holiday party fun for the whole team?",
+    problem: [
+      "<strong>Give the whole team one thing to do together.</strong> At most office parties people drift into the same small groups, new hires stand near the snacks, and remote coworkers watch from a video tile. Gift swaps and games that need acting skills leave some of the team out.",
+      "A trivia game about the team works because nobody has to perform. Everyone knows a different piece of the year: the launch that went late, the running joke from the group chat, the person who always arrives first. Our <a href=\"/blog/office-christmas-party-games/\">office party games</a> guide has more ideas to pair it with, and the game is not tied to one holiday, so it fits any end-of-year or seasonal party.",
+    ],
+    step1: "Share the team's inside jokes, milestones from the year, favorite office legends and photos. Coworkers can send questions too.",
+    questionsH2: "What are good questions for an office holiday party trivia game?",
+    questionsLead: "Keep them friendly and about the whole team, never about one person's mistakes.",
+    questions: [
+      "Which coworker brings snacks to every meeting?",
+      "Who has been on the team the longest?",
+      "What was the name of the project that finally shipped this year?",
+      "Whose desk has the most plants?",
+      "Which team member once joined a video call from a car?",
+      "What was the most used phrase in this year's meetings?",
+      "Who is most likely to answer \"you're on mute\" first?",
+    ],
+    faq: [
+      { q: "Can remote coworkers join the party game?", a: "Yes. Share the big screen on Zoom, Google Meet or Teams, and coworkers at home join from their phones on the same leaderboard as the people in the room." },
+      { q: "Does the game fit any holiday, or only Christmas?", a: "It fits any of them. The questions are about your team, so the game works for an end-of-year party, a Christmas or Hanukkah celebration, or a summer party, and you choose the host and the tone." },
+      { q: "How far ahead should we create the game?", a: `Create it at least two days before the party. The game link arrives by email within ${PRICING.deliveryHours} hours of payment, and you can edit the questions afterward.` },
+    ],
+    blog: [
+      { slug: "office-christmas-party-games", text: "Office Christmas party games" },
+      { slug: "team-trivia-for-work", text: "Team trivia for work" },
+      { slug: "virtual-trivia-games-for-work", text: "Virtual trivia games for work" },
+      { slug: "all-hands-meeting-ideas", text: "All-hands meeting ideas" },
+      { slug: "team-building-activities-for-work", text: "Team building activities for work" },
+    ],
+    related: [
+      { href: "/team-building-trivia/", text: "Team building trivia" },
+      { href: "/retirement-party-game/", text: "Retirement party game" },
+    ],
+    gameCard: { host: "santa", subject: "your team", question: "Who on the team has never once said \"you're on mute\"?", answers: ["Nobody", "The newest hire", "The manager", "The one who always mutes"], correct: 0, bubble: "That's a personalized office party game!" },
+    ctaTitle: "Make the game about your team",
+  },
+
   retirement: {
     slug: "retirement-party-game",
     event: "farewell",

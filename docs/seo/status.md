@@ -27,6 +27,9 @@ Daily scheduled function mails the organizer 1 day after the event date (reply-b
 ## Event landing pages (2026-12-19)
 Twelve commercial pages (wedding, birthday, bar/bat mitzvah, retirement, bachelorette/hen, bridal shower, family reunion, anniversary, plus 30th/40th/50th/60th birthday) built from one template, merged and live 2026-12-19. Google indexing: wedding and birthday requested; the rest is queued in scheduled tasks from 2026-12-20 (the daily quota is small). The bar/bat mitzvah blog article stays hidden, so the page no longer links to it. See `../history/2026-12-19-usecase-landing-pages.md`.
 
+## Office holiday party page (2026-12-19)
+`/office-holiday-party-game/` (wedding-style template, wizard tile "Office party"): peak search is November and December ("holiday party games for work" about 1,900 a month in the US, "office christmas party games" about 2,400), so request indexing now and refresh it each October. Linked from the work hub, the footer, `/team-building-trivia/` and `llms.txt`. Record: `../history/2026-12-19-office-holiday-party-page.md`.
+
 ## Comparison pages (2026-12-19, merged)
 `/compare/kahoot-alternative/`, `/jackbox-alternative/`, `/mentimeter-slido/`, `/diy-trivia-vs-tadam/`, `/hire-a-trivia-host/` next to `/jackbox-kahoot/`. Competitor facts logged in `sources.md`. Indexing: kahoot and jackbox requested, the other three queued for 2026-12-20. Re-check competitor facts before any edit.
 

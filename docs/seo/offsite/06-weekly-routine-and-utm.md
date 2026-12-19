@@ -26,7 +26,7 @@ Next week: [one change]
 ```
 
 ## KPI (plan section 8)
-Organic traffic to money pages, rankings, demo plays, create starts, paid orders by source and UTM, partner referral rate, new reviews, mentions and inbound links. Do not judge a channel on traffic alone. Remember (from `docs/seo/status.md`) that earlier funnel events were our own tests; only count real purchases.
+Organic traffic to money pages, rankings, demo plays, create starts, paid orders by source and UTM, new reviews, mentions and inbound links. Do not judge a channel on traffic alone. Remember (from `docs/seo/status.md`) that earlier funnel events were our own tests; only count real purchases.
 
 ## UTM naming table
 Rules: all lowercase, hyphens not spaces, no personal data, no accents. The site lowercases and truncates each value to 60 characters when it records the visit (`src/lib/attribution.ts`), and it saves the first and last entry as the order "Source" (only after cookie consent where the banner applies, so some orders will say "unknown"). Treat UTM as a strong hint, not a guarantee.
@@ -44,13 +44,9 @@ Pattern: `https://tadamevents.com/<page>/?utm_source=<source>&utm_medium=<medium
 | Product Hunt | `producthunt` | `launch` | `<launch-name>` | `maker-comment` or `post` |
 | Indie Hackers / BetaList | `indiehackers`, `betalist` | `community` | `build-story` | |
 | Partner outreach email | `partner-outreach` | `email` | `dj-mc`, `venue`, `planner-photographer` | `t1`, `t2`, `t3` |
-| Partner referral link | `partner-<slug>` | `referral` | `dj`, `venue`, `planner`, `photographer` | |
 | Press (HARO and others) | `press` | `earned` | `<outlet-slug>` | |
 | Newsletter / podcast pitch | `<name-slug>` | `newsletter` | `pitch` | |
 | Short video | `instagram`, `tiktok`, `youtube` | `social` | `video-<n>` | script number |
-| Post-event email (proposal, file 7) | `post-event` | `email` | `review-request` or `referral` | |
-| Game end-screen QR (proposal, file 7) | `game-end` | `qr` | `guest-loop` | |
-| Referral code (proposal, file 7) | `referral` | `code` | `<code>` | |
 
 Notes
 - The plan's example `utm_source=reddit&utm_medium=community&utm_campaign=wedding-thread` matches the first row.

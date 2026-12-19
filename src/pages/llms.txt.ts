@@ -38,6 +38,7 @@ ${faq}
 - [Demo video](${abs("/#demo")}): a recording of a real game
 - [Playable demo](${abs("/tom-demo")}): open it on a computer and join from your phone
 - [Party trivia game](${abs("/party-trivia-game/")}): how a personalized party trivia game works and how to make one about someone
+- [Team building trivia](${abs("/team-building-trivia/")}): a live trivia game about your own team for offices, remote and hybrid events, with pricing and FAQ
 - [Tadam vs Jackbox vs Kahoot](${abs("/compare/jackbox-kahoot/")}): a fair comparison of the three and which fits which event
 - [Blog](${abs("/blog/")}): party ideas, games and trivia for birthdays, weddings and showers, teams and holidays
 - [Terms of Service](${abs("/terms")}), [Privacy Policy](${abs("/privacy")}), [Refund Policy](${abs("/refunds")})

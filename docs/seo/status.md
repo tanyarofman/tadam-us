@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-12-18 (Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
+Last updated: 2026-12-19 (B2B page `/team-building-trivia/` added, see `../history/2026-12-19-team-building-trivia-page.md`; earlier: Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 
@@ -221,3 +221,6 @@ Every article now has a "try one question" game card after the 3rd H2 (host on t
 - **A second demo** (a wedding or a 40th) to match the main US searches. Optional.
 - **Demo video:** the home page hero shows "Play GTA VI" as an answer (a real game title). Consider re-recording that question.
 - **A weekly article task** for this site, like the Israeli one. Only if Tanya wants it.
+
+## B2B landing page (2026-12-19)
+- New `/team-building-trivia/` (PR open, not merged). URL picked from data: "team building trivia" US ~110 a month vs no volume for corporate event trivia; `/corporate-events/` not built. After merge, request indexing: https://tadamevents.com/team-building-trivia/ . Open product questions (business use in the terms, invoices, 600+ players) are in `../history/2026-12-19-team-building-trivia-page.md`.

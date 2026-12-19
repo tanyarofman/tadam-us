@@ -1,0 +1,81 @@
+---
+/**
+ * /compare/mentimeter-slido/: Mentimeter and Slido (audience-engagement tools) vs Tadam. One page: the two tools serve
+ * the same buyer (a presenter or team) and the same comparison. Facts checked on their own sites on 2026-12-19
+ * (docs/seo/sources.md). No prices stated: Slido's pricing page could not be read, Mentimeter's vary by billing.
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+import QuestionSwap from "../../components/landing/QuestionSwap.astro";
+import TadamPrice from "../../components/landing/TadamPrice.astro";
+
+const faq = [
+  {
+    q: "Is Tadam like Mentimeter or Slido?",
+    a: "They share a shared-screen, phones-as-remotes format. Mentimeter and Slido are tools for presenters who run polls, quizzes and Q&A. Tadam is one finished trivia game show about a person or couple, hosted by a character on the screen.",
+  },
+  {
+    q: "Can Mentimeter or Slido run a trivia quiz at a party?",
+    a: "Both offer quizzes. You build the questions and run the session yourself, which suits a meeting or a presentation more than a celebration.",
+  },
+  {
+    q: "Do guests need to sign in to play Tadam?",
+    a: "No. Guests scan the code and play in their phone's browser with no app and no account.",
+  },
+  {
+    q: "Is Tadam good for company events?",
+    a: "Yes, for celebrations such as a retirement, a team milestone or a holiday party, in the room or on a video call. For polls and Q&A in a meeting, a tool like Mentimeter or Slido fits better.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Mentimeter vs Slido vs Tadam for Parties | Tadam!"
+  description="Mentimeter and Slido run polls, quizzes and Q&A for presenters. Tadam is a hosted trivia game show about your people. See which fits your event."
+  eyebrow="Compare party games"
+  h1="Mentimeter, Slido or Tadam: Which Is Right for Your Event?"
+  answer="Mentimeter and Slido are tools for presenters running polls, quizzes and Q&A in meetings. Tadam is for celebrations: a finished trivia game show about your guest of honor, hosted by a character on the screen."
+  faq={faq}
+  gameCard={{
+    host: "football",
+    subject: "your teammate",
+    question: "What was Sam's first job before joining the team?",
+    answers: ["Lifeguard", "Paperboy", "Pizza delivery", "Dog walker"],
+    correct: 0,
+    bubble: "A poll tool can't ask that one!",
+  }}
+  gameCardAfter={1}
+  source="compare-mentimeter-slido"
+>
+  <h2 id="difference">What is the difference between Mentimeter, Slido and Tadam?</h2>
+  <p><strong>Mentimeter and Slido help a presenter engage an audience; Tadam is a game show you hand to the room.</strong> All three use the big screen with phones as the controllers.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Mentimeter</th><th scope="col">Slido</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What it is</th><td>Live polls, quizzes and Q&A for meetings, classes and events</td><td>Live polls, Q&A, quizzes and word clouds for meetings and events</td><td class="ours">One trivia game show made for your event</td></tr>
+      <tr><th scope="row">Who writes the questions</th><td>You do</td><td>You do</td><td class="ours">Built from your stories and photos about the guest of honor</td></tr>
+      <tr><th scope="row">Who runs it</th><td>The presenter</td><td>The presenter</td><td class="ours">A host character on the screen</td></tr>
+      <tr><th scope="row">How participants join</th><td>On any device, no login required</td><td>No logins or downloads</td><td class="ours">Scan the code, no app</td></tr>
+      <tr><th scope="row">Free plan</th><td>Yes, 50 participants per month</td><td>Yes, a free Basic plan</td><td class="ours">No, but you can play live demos first</td></tr>
+      <tr><th scope="row">Best for</th><td>Meetings, classes and trainings</td><td>Team calls, trainings and all-hands</td><td class="ours">Celebrations: birthdays, weddings, retirements, team milestones</td></tr>
+    </tbody>
+  </table>
+  <p>Sources: <a href="https://www.mentimeter.com/" rel="noopener" target="_blank">Mentimeter home page</a>, <a href="https://www.mentimeter.com/plans" rel="noopener" target="_blank">Mentimeter plans</a> and <a href="https://www.slido.com/" rel="noopener" target="_blank">Slido home page</a> (checked December 2026). Plans change, so check their pages before you decide.</p>
+
+  <QuestionSwap general="What does HTML stand for?" personal="Who on this team has never once been on time for the Monday meeting?" />
+
+  <h2 id="menti-slido">When are Mentimeter or Slido the better choice?</h2>
+  <p><strong>Pick one of them when you're presenting and want live answers from the audience.</strong> Polls, word clouds, Q&A and quizzes are their strength, and both have a free plan to start with.</p>
+  <p>They fit all-hands meetings, trainings, workshops and webinars, where you control the session and the content is about the topic, not a person.</p>
+
+  <h2 id="tadam">When is Tadam the better choice?</h2>
+  <p><strong>Pick Tadam when the point is a shared laugh about the people in the room.</strong> There's no deck to prepare and no one to present, because the host on the screen asks each question and tells the story behind the answer.</p>
+  <p>It works for a <a href="/blog/retirement-party-ideas/">retirement party</a>, a team milestone or a holiday party, and in the room or over video. For more ideas, see <a href="/blog/team-trivia-for-work/">team trivia for work</a> and <a href="/blog/virtual-trivia-games-for-work/">virtual trivia games for work</a>.</p>
+
+  <h2 id="together">Can you use them together?</h2>
+  <p><strong>Yes.</strong> Run your agenda and Q&A in Mentimeter or Slido, then close the event with a Tadam game about the person or team being celebrated.</p>
+
+  <TadamPrice />
+  <p>You can <a href="#try-demo">play a demo</a> before you decide.</p>
+</LandingPage>

@@ -146,4 +146,4 @@ The same [Gallup data](https://fortune.com/2022/08/24/work-bff-more-important-th
 
 It's a live trivia game made from your team's stories, played on the big screen with everyone answering from their phone. The prep is collecting a few stories and photos from the team.
 
-With [Tadam!](/), type in your team's stories and fun facts, add photos, pick a host and review every question before it reaches the screen. At the party, everyone scans a code and answers from their phone, no app needed, and in about 15 minutes there's a winning team and a whole room laughing. For general questions to mix in, see our [trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo).
+With [Tadam!](/team-building-trivia/), type in your team's stories and fun facts, add photos, pick a host and review every question before it reaches the screen. At the party, everyone scans a code and answers from their phone, no app needed, and in about 15 minutes there's a winning team and a whole room laughing. For general questions to mix in, see our [trivia questions for adults](/blog/general-knowledge-trivia-questions/), or [watch the demo](/#demo).

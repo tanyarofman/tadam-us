@@ -1,0 +1,25 @@
+---
+/**
+ * "What does Tadam cost?" block for the /compare/ pages. Numbers come from src/config/pricing.ts only.
+ * Framed as the cost of a produced experience, never as a per-question price.
+ */
+import { PACKAGES, PRICING, money } from "../../config/pricing";
+const [basic, vip] = PACKAGES;
+---
+
+<h2 id="price">What does Tadam cost?</h2>
+<p><strong>Tadam is a one-time purchase per game: {money(basic.price)} for Basic or {money(vip.price)} for VIP, with no subscription.</strong> You're paying for a finished, hosted game made for your event, not for a tool you operate.</p>
+<table class="compare">
+  <thead>
+    <tr><th scope="col"></th><th scope="col" class="ours">Basic</th><th scope="col" class="ours">VIP</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td class="ours">{money(basic.price)}</td><td class="ours">{money(vip.price)}</td></tr>
+    <tr><th scope="row">Host</th><td class="ours">Ready-made host from the cast</td><td class="ours">Custom host</td></tr>
+    <tr><th scope="row">Questions</th><td class="ours">{basic.questions}</td><td class="ours">{vip.questions}</td></tr>
+    <tr><th scope="row">Players at once</th><td class="ours">Up to {basic.participants}</td><td class="ours">Up to {vip.participants}</td></tr>
+    <tr><th scope="row">Edits</th><td class="ours">{basic.edits}</td><td class="ours">{vip.edits}</td></tr>
+    <tr><th scope="row">Game link works for</th><td class="ours">{basic.linkDays} days</td><td class="ours">{vip.linkDays} days</td></tr>
+  </tbody>
+</table>
+<p>You get your game link within {PRICING.deliveryHours} hours of ordering, and there's a {PRICING.refundDays}-day refund window. Details are on the <a href="/refunds/">refunds page</a>.</p>

@@ -1,0 +1,85 @@
+---
+/**
+ * /compare/hire-a-trivia-host/: a live trivia host or entertainer vs Tadam.
+ * No third-party figures: hire costs vary too much by city and provider, so none are quoted.
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+import QuestionSwap from "../../components/landing/QuestionSwap.astro";
+import TadamPrice from "../../components/landing/TadamPrice.astro";
+
+const faq = [
+  {
+    q: "Is it worth hiring a trivia host for a party?",
+    a: "A live host brings energy, improvises and works the room, which is valuable at a large event with a budget for it. A hosted game like Tadam covers the same trivia moment without booking and scheduling a person.",
+  },
+  {
+    q: "Does a hired trivia host know my guest of honor?",
+    a: "Only what you tell them. Many hosts run a generic quiz, while a personal game needs briefing time. Tadam is built from your stories from the start.",
+  },
+  {
+    q: "Can I use Tadam and a live host together?",
+    a: "Yes. A DJ, an MC or a host can introduce the Tadam game on the big screen and keep the evening moving around it.",
+  },
+  {
+    q: "How far ahead do I need to order Tadam?",
+    a: "Your game link arrives within 24 hours of ordering, so it's easy to add late. Allow time to gather stories and photos, and for edits.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Hire a Trivia Host or Use Tadam? Compared | Tadam!"
+  description="Should you hire a live trivia host or use Tadam? Compare a person in the room with an on-screen host built from your stories, plus who each is best for."
+  eyebrow="Compare party games"
+  h1="Should You Hire a Trivia Host or Use Tadam?"
+  answer="Hire a live host when you want a person to work the room and you have the budget and a date to book. Use Tadam when you want trivia about your guest of honor with no one to book, brief or host."
+  faq={faq}
+  gameCard={{
+    host: "football",
+    subject: "your guest of honor",
+    question: "Which song did they always sing in the car?",
+    answers: ["Dancing Queen", "Sweet Caroline", "Livin' on a Prayer", "Take Me Home, Country Roads"],
+    correct: 1,
+    bubble: "I've heard all about it, trust me!",
+  }}
+  gameCardAfter={1}
+  source="compare-hire-a-trivia-host"
+>
+  <h2 id="difference">What is the difference between a live trivia host and Tadam?</h2>
+  <p><strong>A live host is a person who runs your night; Tadam is a host on the screen who runs a game built about your guest of honor.</strong> Both can make the room laugh, but they work very differently.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">A live trivia host</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What you get</th><td>A person with a mic, running a quiz or an evening of games</td><td class="ours">A finished game show with a host on the screen</td></tr>
+      <tr><th scope="row">Questions</th><td>Often a general quiz, or a custom one if you brief them</td><td class="ours">Built from your stories, photos and inside jokes</td></tr>
+      <tr><th scope="row">Booking</th><td>Find, book and pay a person for a date and time</td><td class="ours">Order online, get a link within 24 hours</td></tr>
+      <tr><th scope="row">Adapting live</th><td>Improvises and reads the room</td><td class="ours">Follows a script you reviewed</td></tr>
+      <tr><th scope="row">Venue and travel</th><td>The host has to be there</td><td class="ours">Anywhere with a screen, or on a video call</td></tr>
+      <tr><th scope="row">Players answer on</th><td>Paper, or a tool the host brings</td><td class="ours">Their phones, no app</td></tr>
+      <tr><th scope="row">Cost</th><td>Varies by host, city and length</td><td class="ours">One-time price per game, shown below</td></tr>
+    </tbody>
+  </table>
+
+  <QuestionSwap general="What is the capital of Canada?" personal="What did the groom say on the first date that he still regrets?" />
+
+  <h2 id="live-host">When is a live host the better choice?</h2>
+  <p><strong>Hire a person when you want energy in the room that no screen can match.</strong> A good host or MC reads the crowd, improvises, handles a whole evening and can carry a large event that has the budget for it.</p>
+  <p>That also makes sense for pub-style quiz nights with many rounds, and for events that need someone to introduce speakers and fill gaps.</p>
+
+  <h2 id="tadam">When is Tadam the better choice?</h2>
+  <p><strong>Pick Tadam when one personal trivia moment is enough and you don't want to find, brief or pay a host.</strong> The on-screen host tells the story behind each answer, and you can play it on the day, at your venue or over a video call.</p>
+  <ul>
+    <li><strong>Nobody has to host.</strong></li>
+    <li><strong>Personal from the first question</strong>, because it's built from your stories.</li>
+    <li><strong>Guests play from their phones</strong> with no app.</li>
+  </ul>
+  <p>Planning an event? See <a href="/blog/wedding-reception-games/">wedding reception games</a> and <a href="/blog/50th-birthday-party-ideas/">50th birthday party ideas</a>.</p>
+
+  <h2 id="together">Can an MC and Tadam work together?</h2>
+  <p><strong>Yes.</strong> A DJ or MC can introduce the game, and Tadam gives them a ready-made moment that's about the guest of honor.</p>
+
+  <TadamPrice />
+  <p>You can <a href="#try-demo">play a demo</a> to see how the host sounds.</p>
+</LandingPage>

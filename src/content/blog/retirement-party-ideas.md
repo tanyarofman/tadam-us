@@ -142,4 +142,4 @@ Collect stories, photos and answers from colleagues past and present, and turn t
 
 For more ways to bring a team together, see our [team building activities for work](/blog/team-building-activities-for-work/).
 
-That's what [Tadam!](/) is for. Type in stories and inside jokes about the retiree, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard shows who knows the retiree best. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/team-building-trivia/) is for. Type in stories and inside jokes about the retiree, add photos, pick a host, and review the questions of your live trivia game on the big screen. Guests play from their phones with no app, and the leaderboard shows who knows the retiree best. [Watch the demo](/#demo) to see a full game.

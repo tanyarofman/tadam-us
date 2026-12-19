@@ -1,0 +1,114 @@
+---
+/** /examples/: hub of the examples library. Cards link to /examples/<event>/ (data: src/content/examples.ts). */
+import Base from "../../layouts/Base.astro";
+import BlogHeader from "../blog/BlogHeader.astro";
+import Footer from "../Footer.astro";
+import { useCopy } from "../../content/copy";
+import { EXAMPLE_EVENTS, createLinkFor } from "../../content/examples";
+import { PRICING } from "../../config/pricing";
+
+const { copy, home } = useCopy(Astro.url);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const h1 = "Personal Trivia Questions for Every Event: Examples and Host Scripts";
+const description = "Example personal trivia questions for weddings, birthdays, retirements, showers and more, with sample host scripts, timing tips and printable sheets.";
+const faq = [
+  { q: "What are personal trivia questions?", a: "Personal trivia questions are about the people at your event, not general knowledge. A guest of honor's nickname, first job or the story everyone retells makes a better question than a capital city." },
+  { q: "Are these the questions guests will get in my game?", a: "No. Every question here is a fictional example scenario (not a real event) that shows the style. Your game uses your own stories, photos and inside jokes." },
+  { q: "Can I print these example questions?", a: "Yes. Each event page has a print button that gives a clean sheet with an answer key. No sign-up is needed." },
+  { q: "How long does a personal trivia game take?", a: "About 10 to 15 minutes. Basic has 8 questions and VIP has 12, and a host on the screen runs the game for you." },
+  { q: "What if I do not see my event?", a: "Personal trivia works for any event where guests know the guest of honor. Pick the closest page for ideas, or read the guides on the blog." },
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: h1,
+    description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: copy.brand, url: new URL(home, Astro.site).href },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: EXAMPLE_EVENTS.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.h1, url: new URL(`/examples/${e.slug}/`, Astro.site).href })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: copy.brand, item: new URL(home, Astro.site).href },
+      { "@type": "ListItem", position: 2, name: "Examples", item: url },
+    ],
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+];
+---
+
+<Base title="Personal Trivia Question Examples by Event | Tadam!" description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <BlogHeader source="examples:hub:header" />
+  <main class="container hub">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={home}>{copy.brand}</a> <span aria-hidden="true">›</span> <span>Examples</span></nav>
+    <header class="hub-head">
+      <span class="eyebrow">Examples library</span>
+      <h1 class="display hub-title">{h1}</h1>
+      <p class="hub-answer">Personal trivia asks about the people in the room, such as a nickname, a first job or the story everyone retells. Pick your event for example questions, a sample host script, timing tips and a printable sheet.</p>
+    </header>
+
+    <ul class="cards" role="list">
+      {EXAMPLE_EVENTS.map((e) => (
+        <li>
+          <a href={`/examples/${e.slug}/`}>
+            <span class="card-label">{e.label}</span>
+            <span class="card-title">{e.h1.split(":")[0]}</span>
+            <span class="card-meta">{e.questions.length} example questions</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prose">
+      <h2>What is a personal trivia game?</h2>
+      <p><strong>It is a trivia game where every question is about the guest of honor and the people playing.</strong> A host on the big screen tells the story behind each answer, and guests answer from their phones in about 10 to 15 minutes.</p>
+      <p>The examples here are fictional scenarios (not real events). They show the style, so you can write your own or <a href="/create/">create yours</a> with your own stories. See how it compares with other options on <a href="/party-trivia-game/">party trivia game</a>.</p>
+      <h2>Where do you start?</h2>
+      <p><strong>Choose the closest event, read the sample questions and print the sheet if you want to play on paper.</strong> Then collect your own stories and photos. The blog has longer guides for each kind of event, linked from every page above.</p>
+      <p>Guests need no app, and refunds are available for {PRICING.refundDays} days. <a href="/create/" data-track="cta_create_click" data-source="examples:hub:body">Create yours</a> when you are ready.</p>
+    </div>
+
+    <section class="hub-faq" aria-labelledby="hub-faq-title">
+      <h2 id="hub-faq-title" class="display">Frequently asked questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hub { max-width: 860px; padding-block: 28px 72px; }
+  .crumbs { font-size: var(--fs-small); color: var(--text-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--text-muted); }
+  .hub-head { display: grid; gap: 18px; justify-items: start; margin-bottom: 36px; }
+  .hub-title { font-size: clamp(2.1rem, 5.8vw, 3.4rem); color: var(--game-yellow); text-shadow: 0 4px 0 var(--purple-ink); text-wrap: balance; line-height: 1.05; }
+  .hub-answer { margin: 0; padding: 20px 24px; border-radius: var(--radius-m); background: var(--pill-white); color: var(--ink); font-size: 1.25rem; line-height: 1.45; }
+  .cards { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cards a { display: grid; gap: 6px; height: 100%; padding: 20px 22px; text-decoration: none; border-radius: 12px 28px 12px 28px; border: 2px solid var(--surface-border); background: linear-gradient(145deg, #173b92, #0b205f); }
+  .cards a:hover { border-color: var(--game-yellow); }
+  .card-label { justify-self: start; padding: 2px 12px; background: var(--game-yellow); border-radius: 99px; color: var(--ink); font-weight: 700; font-size: var(--fs-small); }
+  .card-title { font-weight: 700; font-size: 1.2rem; line-height: 1.25; }
+  .card-meta { color: var(--text-muted); font-size: 1rem; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  .prose { font-size: 1.25rem; line-height: 1.55; }
+  .prose :global(h2), .hub-faq h2 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.15; color: var(--game-yellow); margin: 40px 0 14px; }
+  .prose :global(p) { margin: 0 0 16px; }
+  .prose :global(a) { color: var(--sky-cyan); text-underline-offset: 4px; }
+  .prose :global(strong) { color: var(--white); }
+  .hub-faq details { border-bottom: 1px solid var(--surface-border); padding-block: 14px; }
+  .hub-faq summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; }
+  .hub-faq details p { margin-top: 10px; color: var(--text-muted); }
+</style>

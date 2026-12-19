@@ -1,6 +1,6 @@
 # Blog and SEO status (US and Europe site)
 
-Last updated: 2026-12-19 (five new comparison pages under /compare/, see `../history/2026-12-19-compare-pages.md`; B2B page `/team-building-trivia/` added, see `../history/2026-12-19-team-building-trivia-page.md`; earlier: Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
+Last updated: 2026-12-19, evening (all organic-plan PRs merged, see `../history/2026-12-19-organic-plan-merge-and-qa.md`; five new comparison pages under /compare/, see `../history/2026-12-19-compare-pages.md`; B2B page `/team-building-trivia/` added, see `../history/2026-12-19-team-building-trivia-page.md`; earlier: Pinterest Trends batch: New Year's trivia and 2000s theme party written, New Year's Eve and Christmas games refreshed, released 2026-12-18; see `../history/2026-12-18-pinterest-trends.md`). St. Patrick's Day trivia waits as a draft until late January. In October 2027, refresh the Christmas games article.
 
 This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli blog history and its plans are in `tadam-il` (and in this repository's git history). The older Hebrew research files in `docs/seo/` (`keyword-research-2026-11*.md`, `keywords-il.csv` and the `-il` data files) describe the Israeli market and are kept only for reference.
 
@@ -16,25 +16,25 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
 ## Trust, hubs and measurement (2026-12-19)
-`/about/`, event hubs at `/events/`, article bylines, an expanded footer, a homepage eyebrow, GA4 `page` and `entry_*` parameters, `docs/seo/utm.md` and `npm run check:links` (orphans fixed). Waits on the use-case, compare, examples and corporate pages from the sibling branches (merge after them) and on Tanya's answers: `../history/2026-12-19-trust-hubs-footer.md`.
+`/about/`, event hubs at `/events/`, article bylines, an expanded footer, a homepage eyebrow, GA4 `page` and `entry_*` parameters, `docs/seo/utm.md` and `npm run check:links` (orphans fixed). Merged and live 2026-12-19. Open: Tanya's answers on named people and photos for `/about/` and a named blog author (all bylines are still "By the Tadam! team"): `../history/2026-12-19-trust-hubs-footer.md`.
 
 ## Off-site promotion kit (2026-12-19)
-Drafts for Tanya, documents only, nothing posted: community answers and rules checklist, AlternativeTo and SaaSHub copy, Product Hunt checklist, partner outreach templates, press request template, 10 short-video scripts, the weekly routine with UTM table. Start with `offsite/README.md`; record `../history/2026-12-19-offsite-promotion-drafts.md`. Decided 2026-12-19: no commission or referral of any kind, no guest loop, Tanya posts.
+Drafts for Tanya, documents only, nothing posted: community answers and rules checklist, AlternativeTo and SaaSHub copy, Product Hunt checklist, partner outreach templates, press request template, 10 short-video scripts, the weekly routine with UTM table. Start with `offsite/README.md`; record `../history/2026-12-19-offsite-promotion-drafts.md`. Decided 2026-12-19: no commission or referral of any kind, no end-screen QR or referral code, Tanya posts from her own account. Open: read each community's rules before the first post; the press bio still has a `[title]` slot.
 
-## Post-event thank-you email (2026-12-19, in review)
-Daily scheduled function mails the organizer 1 day after the event date (reply-based review, optional guest video), off until `POST_EVENT_EMAIL_ENABLED=true`. Record: `../history/2026-12-19-post-event-email.md`.
+## Post-event thank-you email (2026-12-19, merged, switched off)
+Daily scheduled function mails the organizer 1 day after the event date (reply-based review, optional guest video), off until `POST_EVENT_EMAIL_ENABLED=true` (set it when real orders exist; no test send has been made yet). Record: `../history/2026-12-19-post-event-email.md`.
 
 ## Event landing pages (2026-12-19)
-Twelve commercial pages (wedding, birthday, bar/bat mitzvah, retirement, bachelorette/hen, bridal shower, family reunion, anniversary, plus 30th/40th/50th/60th birthday) built from one template, awaiting review in a PR; request indexing after merge. See `../history/2026-12-19-usecase-landing-pages.md`.
+Twelve commercial pages (wedding, birthday, bar/bat mitzvah, retirement, bachelorette/hen, bridal shower, family reunion, anniversary, plus 30th/40th/50th/60th birthday) built from one template, merged and live 2026-12-19. Google indexing: wedding and birthday requested; the rest is queued in scheduled tasks from 2026-12-20 (the daily quota is small). The bar/bat mitzvah blog article stays hidden, so the page no longer links to it. See `../history/2026-12-19-usecase-landing-pages.md`.
 
-## Comparison pages (2026-12-19, in review)
-`/compare/kahoot-alternative/`, `/jackbox-alternative/`, `/mentimeter-slido/`, `/diy-trivia-vs-tadam/`, `/hire-a-trivia-host/` next to `/jackbox-kahoot/`. Competitor facts logged in `sources.md`. After merge: request indexing for the five URLs. Re-check competitor facts before any edit.
+## Comparison pages (2026-12-19, merged)
+`/compare/kahoot-alternative/`, `/jackbox-alternative/`, `/mentimeter-slido/`, `/diy-trivia-vs-tadam/`, `/hire-a-trivia-host/` next to `/jackbox-kahoot/`. Competitor facts logged in `sources.md`. Indexing: kahoot and jackbox requested, the other three queued for 2026-12-20. Re-check competitor facts before any edit.
 
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.
 
 ## Examples library (2026-12-19)
-`/examples/` and eight event pages (wedding, birthday, retirement, bachelorette, bridal shower, bar and bat mitzvah, anniversary, family reunion): fictional example questions, host script, timing tips and a printable sheet, in PR `feat/examples-library`. Not linked from the nav or footer yet, and the use-case links wait for the use-case pages. Request indexing after the merge. Details and open questions: `../history/2026-12-19-examples-library.md`.
+`/examples/` and eight event pages (wedding, birthday, retirement, bachelorette, bridal shower, bar and bat mitzvah, anniversary, family reunion): fictional example questions, host script, timing tips and a printable sheet, merged 2026-12-19. Indexing: `/examples/`, wedding and birthday requested, six pages queued for 2026-12-20. Details and open questions: `../history/2026-12-19-examples-library.md`.
 
 ## Homepage updates, November 25 and 26, 2026
 

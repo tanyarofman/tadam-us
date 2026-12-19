@@ -74,7 +74,7 @@ Free listing. Third-party guides say verifying the listing gives control of desc
 Product Hunt is free and suits a **launch of a feature or new version**, not an ongoing channel (plan section 6). The official guide says the one hard rule is not to ask people directly to upvote ([Product Hunt launch guide](https://www.producthunt.com/launch/guide)); ask them to visit and comment. Blogs disagree about account age thresholds and vote weighting, so use an established personal account and check the current guide.
 
 **Before choosing a date**
-- [ ] A real launch hook exists (a new feature or version; candidates: the post-event guest loop in file 7, once built, or the create preview). No hook, no launch.
+- [ ] A real launch hook exists (a new feature or version; candidate: the AI preview before payment on /create, if it is still new; no other feature is planned). No hook, no launch.
 - [ ] A personal account that is more than a few weeks old and has real activity. No brand-only account. Decide the maker's real name and photo.
 - [ ] Hunter decision: self-hunt is fine. Do not pay for hunting or votes.
 - [ ] Pick a day with a full day to reply to every comment. Launches go live at 12:01 am Pacific.
@@ -91,7 +91,7 @@ Product Hunt is free and suits a **launch of a feature or new version**, not an 
 - Tagline: `A personal trivia game show for your party`
 - Description (under 260 characters): `Turn your stories, photos and inside jokes into a live trivia game show. A host on the big screen runs it, guests play from their phones with nothing to download. About 10 to 15 minutes. Try the demo first.`
 - Maker first comment (fill brackets with true statements only):
-  > Hi, I'm [your name], one of the people behind Tadam. [One true sentence on why you made it. Do not invent it; leave blank if unsure.] You can play a demo game without signing up. Questions about how it works, what it needs on the night or what's coming next are welcome, and I'll answer every one today. If you try the demo, tell us which part felt clunky.
+  > Hi, I'm Tanya, one of the people behind Tadam. [One true sentence on why you made it. Do not invent it; leave blank if unsure.] You can play a demo game without signing up. Questions about how it works, what it needs on the night or what's coming next are welcome, and I'll answer every one today. If you try the demo, tell us which part felt clunky.
 
 **Supporters:** a short list of real people who already know the product and will leave honest comments. Send no scripts and ask for no upvotes.
 

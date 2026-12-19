@@ -7,11 +7,10 @@ Prepared 2026-12-19 from Tanya's organic promotion plan (sections 4 to 8). **Eve
 |---|---|---|
 | 1 | `01-community-answer-kit.md` | 10 answer drafts (Reddit, Quora, Facebook groups) and the per-community rules checklist |
 | 2 | `02-directories-and-launch.md` | AlternativeTo and SaaSHub copy, Product Hunt checklist, Indie Hackers and BetaList outline |
-| 3 | `03-partner-outreach.md` | 3 email templates (DJs and MCs, venues, planners and photographers), 2 commission options, tracking sheet |
+| 3 | `03-partner-outreach.md` | 3 email templates (DJs and MCs, venues, planners and photographers), tracking sheet |
 | 4 | `04-press-requests.md` | HARO, Source of Sources and Connectively response template and 5 expert angles |
 | 5 | `05-short-video-scripts.md` | 10 hooks of 15 seconds each, built only from demo footage and labeled examples |
 | 6 | `06-weekly-routine-and-utm.md` | The 3 to 4 hour weekly routine and the UTM naming table |
-| 7 | `07-guest-loop-proposal.md` | Product proposal for the post-event guest loop (needs Tanya's approval, no code written) |
 
 ## Rules every draft follows
 - American English, no em-dashes or en-dashes, plain and warm, "you".
@@ -28,11 +27,9 @@ The plan's sample reply says "What worked for us". We have no real events to cla
 - The site records the first and last entry point per buyer in `tadam-src` and saves it as "Source" on each order (`src/lib/attribution.ts`). UTM tags from this kit show up there.
 - Nothing here duplicates Pinterest. The plan's Pinterest item is already running.
 
-## Decisions needed from Tanya
-1. **Affiliate commission** (plan section 9, question 3): option A (cash commission) or option B (customer discount plus a free game for the partner). See `03-partner-outreach.md`.
-2. **Who posts, under which name** (plan question 7). Every community draft has a `[your name]` slot.
-3. **Guest loop** (`07-guest-loop-proposal.md`): approve building it, and decide on the referral reward. It touches the game player, which today runs partly on the older game backend.
-4. **Real numbers and reviews for press and directories** (plan questions 1 and 2): until Tanya supplies verified counts, every draft leaves them out.
-5. **Free taste version** (plan question 4): the drafts never promise one. A free demo exists (3 demos on the homepage).
-6. **Product Hunt**: wait for a real feature or version to launch around? The checklist assumes yes.
-7. **Which short-video format** to shoot first (see file 5).
+## Decisions (Tanya, 2026-12-19)
+1. **No commission, discount, referral code or reward of any kind.** Every game costs the same for everyone. Partners get demos and a walkthrough only.
+2. **Who posts:** a real person's account, Tanya, who writes "I'm on the Tadam team" in every mention. Drafts are signed "Tanya".
+3. **No guest loop:** no end-screen QR, no post-event email, no referral code. The proposal file was removed.
+4. **No real numbers or reviews exist,** so the drafts leave them out.
+5. **Product Hunt:** only when there is a real new feature or version to announce; none is planned.

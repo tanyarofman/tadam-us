@@ -15,7 +15,7 @@ Plan section 6. Journalists post requests for expert quotes; we answer only the 
 
 ## Response template
 
-Subject: `[Journalist's exact subject line] | Expert response from [your name]`
+Subject: `[Journalist's exact subject line] | Expert response from Tanya`
 
 > Hi [journalist's name],
 >
@@ -29,7 +29,7 @@ Subject: `[Journalist's exact subject line] | Expert response from [your name]`
 >
 > Quote you can use: "[One or two sentences, in your voice, attributable to you.]"
 >
-> **About me:** I'm [your name], [title] at Tadam!, a personal live trivia game show for celebrations (tadamevents.com). [One honest sentence on what you do. No numbers unless verified.]
+> **About me:** I'm Tanya, [title] at Tadam!, a personal live trivia game show for celebrations (tadamevents.com). [One honest sentence on what you do. No numbers unless verified.]
 >
 > Happy to answer follow-ups or jump on a quick call. You can reach me at hey@tadamevents.com.
 >
@@ -45,7 +45,7 @@ Rules: never exaggerate credentials; never claim customer counts, events hosted 
 4. **Retirement and send-off ideas for teams.** How to honor someone with stories rather than speeches, collect memories ahead of time, and include remote colleagues.
 5. **Party games that don't embarrass anyone.** A short guide to choosing optional, low-pressure activities for mixed-age, mixed-comfort crowds, and what to avoid (forced stage moments, humiliating prompts).
 
-For each angle keep a short "bio line" ready: `[your name], [title] at Tadam!, a personal trivia game show for events`. Pull any statistic from a named, verified source and cite it; never from memory.
+For each angle keep a short "bio line" ready: `Tanya, [title] at Tadam!, a personal trivia game show for events`. Pull any statistic from a named, verified source and cite it; never from memory.
 
 ## Newsletters and podcasts (plan section 6, last bullet)
 Pitch a story, a data point or an insight, not the product. One short email per target, personalized, with a one-line "why this fits your audience". Targets to research (do not invent contacts): wedding and event-industry newsletters, HR and people-ops newsletters, trivia-host communities. Log them in the partner tracking sheet's format (file 3).

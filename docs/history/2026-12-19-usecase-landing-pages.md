@@ -20,3 +20,8 @@ Stream P0 of Tanya's organic promotion plan: commercial pages per event, one reu
 ## Open
 - Not touched on purpose: footer, nav, homepage.
 - After merge: request indexing for all twelve in Search Console and Bing, and add them to the indexing list in status.md. Not done: `/team-building-trivia/`, `/office-holiday-party-game/` (corporate session).
+
+## Indexing (2026-12-19, after merge)
+- Bing: all 12 pages submitted (12 URLs, success).
+- Google (Search Console, the /u/0/ profile for tadamevents.com): requested `/wedding-trivia-game/` and `/birthday-trivia-game/`; the daily quota then ran out on `/bridal-shower-game/`.
+- Queued for Google tomorrow, in this order: bridal shower, bachelorette, retirement, anniversary, family reunion, bar/bat mitzvah, then 30th, 40th, 50th, 60th birthday pages.

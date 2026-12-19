@@ -18,6 +18,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 ## International markets (2026-12-18)
 Search demand measured in Spain, Mexico, Brazil and Germany (German): `../history/2026-12-18-intl-market-volume.md`. Germany is the strongest (wedding games, JGA ideas, teambuilding); a SERP check and suggestions run followed: `../history/2026-12-18-germany-serp-and-suggestions.md`. No site changes; a German section is waiting for Tanya's decision.
 
+## Examples library (2026-12-19)
+`/examples/` and eight event pages (wedding, birthday, retirement, bachelorette, bridal shower, bar and bat mitzvah, anniversary, family reunion): fictional example questions, host script, timing tips and a printable sheet, in PR `feat/examples-library`. Not linked from the nav or footer yet, and the use-case links wait for the use-case pages. Request indexing after the merge. Details and open questions: `../history/2026-12-19-examples-library.md`.
+
 ## Homepage updates, November 25 and 26, 2026
 
 PR #54 was merged and published on November 25: Basic/VIP packages, custom hosts,

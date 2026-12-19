@@ -1,0 +1,81 @@
+---
+/**
+ * /compare/diy-trivia-vs-tadam/: making your own trivia (slides, paper, a free quiz tool) vs Tadam.
+ * No third-party facts to verify: the comparison is about effort and format only.
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+import QuestionSwap from "../../components/landing/QuestionSwap.astro";
+import TadamPrice from "../../components/landing/TadamPrice.astro";
+
+const faq = [
+  {
+    q: "Is it hard to make your own party trivia game?",
+    a: "Writing the questions is the fun part. The harder parts are collecting photos and stories, building the slides or sheets, keeping score and hosting live while you're also a guest.",
+  },
+  {
+    q: "How long does a Tadam game take to play?",
+    a: "Usually 10 to 15 minutes, so it fits between courses, before a toast or as a short main moment.",
+  },
+  {
+    q: "What do I need to send to get a Tadam game?",
+    a: "Your stories, photos and inside jokes about the guest of honor. You get your private game link within 24 hours of ordering.",
+  },
+  {
+    q: "Can I still write some of the questions myself?",
+    a: "Yes. The game is built from what you share, and the package includes edits so you can adjust it before the party.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="DIY Party Trivia vs Tadam: Which Is Easier? | Tadam!"
+  description="Making party trivia yourself costs time, not money. Compare DIY trivia with a hosted Tadam game: effort, hosting, scoring and the guest experience."
+  eyebrow="Compare party games"
+  h1="Should You Make Your Own Party Trivia or Use Tadam?"
+  answer="Make it yourself if you love writing and hosting and the stakes are low. Use Tadam if you'd rather enjoy the party: you share the stories, and a host on the screen runs a finished game."
+  faq={faq}
+  gameCard={{
+    host: "football",
+    subject: "your guest of honor",
+    question: "What did Grandma always keep in her purse?",
+    answers: ["Butterscotch candies", "A deck of cards", "Safety pins", "Crossword puzzles"],
+    correct: 0,
+    bubble: "Your own questions, hosted for you!",
+  }}
+  gameCardAfter={1}
+  source="compare-diy-trivia-vs-tadam"
+>
+  <h2 id="difference">What is the difference between DIY trivia and Tadam?</h2>
+  <p><strong>Both use your stories. With DIY you do all the work; with Tadam you share the stories and the production is done for you.</strong> The trade is your time against the price of the game.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">DIY trivia</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Cost</th><td>Free, plus your time</td><td class="ours">One-time price per game</td></tr>
+      <tr><th scope="row">Questions</th><td>You write them</td><td class="ours">Built from your stories and photos</td></tr>
+      <tr><th scope="row">Slides and design</th><td>You build them</td><td class="ours">Done for you</td></tr>
+      <tr><th scope="row">Hosting</th><td>You or a volunteer host live</td><td class="ours">A host character on the screen</td></tr>
+      <tr><th scope="row">Scoring</th><td>Paper, a spreadsheet or a free quiz tool</td><td class="ours">Automatic live leaderboard</td></tr>
+      <tr><th scope="row">Guests answer on</th><td>Paper or a tool you set up</td><td class="ours">Their phones, no app</td></tr>
+      <tr><th scope="row">Your role at the party</th><td>Often the host</td><td class="ours">A guest</td></tr>
+    </tbody>
+  </table>
+
+  <QuestionSwap general="Who painted the Mona Lisa?" personal="Which of us once drove two hours to the wrong wedding?" />
+
+  <h2 id="diy">When is DIY the better choice?</h2>
+  <p><strong>DIY is the better choice when you enjoy the making and the group is small.</strong> It costs nothing, you control every question, and a handwritten quiz for a dinner of eight can be charming.</p>
+  <p>Our own guides help if you go that way: try <a href="/blog/family-trivia-questions/">family trivia questions</a> or <a href="/blog/mr-and-mrs-quiz-questions/">Mr and Mrs quiz questions</a>.</p>
+
+  <h2 id="tadam">When is Tadam the better choice?</h2>
+  <p><strong>Tadam is the better choice when the room is big, the event matters and you don't want to run it.</strong> It takes the slides, the pacing, the scoring and the live hosting off your plate, so the game feels like a show and you're sitting at the table.</p>
+  <ul>
+    <li><strong>Nobody has to host.</strong> A host on the screen tells the story behind each answer.</li>
+    <li><strong>Everyone plays.</strong> Up to 100 guests on Basic or 600 on VIP, each on a phone.</li>
+    <li><strong>It's personal.</strong> It's built from the celebrated person's stories, photos and inside jokes.</li>
+  </ul>
+  <p>See how it works on the <a href="/party-trivia-game/">party trivia game</a> page, or <a href="#try-demo">play a demo</a>.</p>
+
+  <TadamPrice />
+</LandingPage>

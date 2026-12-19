@@ -192,4 +192,4 @@ Ask the team what they'd enjoy before you book. Under the federal rule, time at 
 
 A trivia game about your team turns facts about colleagues into questions everyone answers at the same time. It works because every answer is a small story about someone in the room.
 
-That's what [Tadam!](/) does. You add stories, fun facts and photos about the team, pick a host, and review the questions of your personal trivia game on the big screen. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. It fits a quarterly meeting or holiday party. [Watch the demo](/#demo) to see a full game.
+That's what [Tadam!](/team-building-trivia/) does. You add stories, fun facts and photos about the team, pick a host, and review the questions of your personal trivia game on the big screen. Everyone plays from their phone with no app, and the leaderboard shows who knows the team best. It fits a quarterly meeting or holiday party. [Watch the demo](/#demo) to see a full game.

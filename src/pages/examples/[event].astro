@@ -1,0 +1,12 @@
+---
+/** /examples/<event>/: 15 to 25 fictional example questions, host script, timing tips and a printable sheet. Data: src/content/examples.ts. */
+import ExamplePage from "../../components/pages/ExamplePage.astro";
+import { EXAMPLE_EVENTS } from "../../content/examples";
+
+export function getStaticPaths() {
+  return EXAMPLE_EVENTS.map((event) => ({ params: { event: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+---
+
+<ExamplePage event={event} />

@@ -150,6 +150,6 @@ Whether attendance can be required, and whether the time is paid, depends on you
 
 Put one game on the main screen, let everyone answer from a phone, and build the questions from the company's own stories. Fifteen minutes is enough for ten to twelve questions and a leaderboard.
 
-[Tadam!](/) is made for that. You type in the year's stories, inside jokes and milestones, add photos, pick a host, and review the questions of your live trivia game. In the room, it runs on the big screen. On Zoom, Google Meet or Microsoft Teams, one person shares the game in full screen, and everyone scans the QR code with a phone and plays, with no app. People in the office and people at home play the same game.
+[Tadam!](/team-building-trivia/) is made for that. You type in the year's stories, inside jokes and milestones, add photos, pick a host, and review the questions of your live trivia game. In the room, it runs on the big screen. On Zoom, Google Meet or Microsoft Teams, one person shares the game in full screen, and everyone scans the QR code with a phone and plays, with no app. People in the office and people at home play the same game.
 
 Companies use it to open an all hands, welcome new hires, wrap up a quarter or a year, and mark a big milestone. [Watch the demo](/#demo).

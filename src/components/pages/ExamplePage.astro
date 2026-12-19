@@ -1,0 +1,234 @@
+---
+/**
+ * One page of the examples library, /examples/<event>/ (data: src/content/examples.ts).
+ * Every question is a fictional example scenario, labeled as such (CLAUDE.md). Print CSS turns the
+ * question list into a clean sheet (no email gate, no PDF generation: a lead magnet is a product decision).
+ * Prices come from src/config/pricing.ts only.
+ */
+import Base from "../../layouts/Base.astro";
+import BlogHeader from "../blog/BlogHeader.astro";
+import Footer from "../Footer.astro";
+import { useCopy } from "../../content/copy";
+import { PACKAGES, money } from "../../config/pricing";
+import { createLinkFor, type ExampleEvent } from "../../content/examples";
+
+interface Props {
+  event: ExampleEvent;
+}
+const { event } = Astro.props;
+const { copy, home } = useCopy(Astro.url);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const hubUrl = new URL("/examples/", Astro.site).href;
+const createHref = createLinkFor(event);
+const source = `examples:${event.slug}`;
+const letters = ["A", "B", "C", "D"];
+const [basic, vip] = PACKAGES;
+const typeLabel = { story: "Story", photo: "Photo", movie: "Movie", song: "Song" } as const;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: event.h1,
+    description: event.description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: copy.brand, url: new URL(home, Astro.site).href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: copy.brand, item: new URL(home, Astro.site).href },
+      { "@type": "ListItem", position: 2, name: "Examples", item: hubUrl },
+      { "@type": "ListItem", position: 3, name: event.label, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: event.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+
+<Base title={event.seoTitle.length <= 49 ? `${event.seoTitle} | ${copy.brand}` : event.seoTitle} description={event.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <BlogHeader createHref={createHref} source={`${source}:header`} />
+  <main class="container ex">
+    <nav class="crumbs no-print" aria-label="Breadcrumb">
+      <a href={home}>{copy.brand}</a> <span aria-hidden="true">›</span> <a href="/examples/">Examples</a> <span aria-hidden="true">›</span>
+      <span>{event.label}</span>
+    </nav>
+
+    <header class="ex-head no-print">
+      <span class="eyebrow">Example questions</span>
+      <h1 class="display ex-title">{event.h1}</h1>
+      <p class="ex-answer">{event.answer}</p>
+      <div class="ex-actions">
+        <a class="btn btn-buzzer" href={createHref} data-track="cta_create_click" data-source={`${source}:hero`}>
+          <span class="btn-dot" aria-hidden="true"></span>Create yours
+        </a>
+        <a class="ex-link" href="#printable">Jump to the printable sheet ↓</a>
+      </div>
+    </header>
+
+    <div class="prose">
+      <section id="printable" class="sheet" aria-labelledby="questions-title">
+        <h2 id="questions-title">What do {event.name} trivia questions look like?</h2>
+        <p class="no-print"><strong>Each question is about the people in the room, with four answer choices.</strong> They come from one fictional scenario, so you can see the style before you write your own.</p>
+        <p class="scenario"><strong>Example scenario (not a real event):</strong> {event.scenario}</p>
+        <ol class="qs">
+          {event.questions.map((q) => (
+            <li>
+              <p class="q"><span class="tag" data-type={q.type}>{typeLabel[q.type]}</span> {q.q}</p>
+              <ul class="opts" role="list">
+                {q.options.map((o, i) => (
+                  <li class={i === q.correct ? "right" : ""}><span class="letter">{letters[i]}</span> {o}{i === q.correct && <span class="mark no-print"> ✓</span>}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <p class="print-key">Answer key: {event.questions.map((q, i) => `${i + 1}${letters[q.correct]}`).join(", ")}.</p>
+        <p class="print-foot">Fictional example questions from tadamevents.com/examples/{event.slug}/. Make a game about your own guest of honor at tadamevents.com.</p>
+        <p class="sheet-actions no-print">
+          <button type="button" class="btn-print" data-print>Print this sheet</button>
+          <span>Prints the questions with an answer key on the last line. No sign-up needed.</span>
+        </p>
+      </section>
+
+      <div class="no-print">
+        <h2 id="host">What does the host say?</h2>
+        <p><strong>The on-screen host opens, reacts to the answers and closes.</strong> This sample script shows the voice, and nobody in the room has to run the game.</p>
+        <p class="scenario"><strong>Example scenario (not a real event):</strong> a host script for {event.hostName}. Your host tells your stories.</p>
+        <dl class="script">
+          {event.hostScript.map((h) => (
+            <>
+              <dt>{h.moment}</dt>
+              <dd>{h.line}</dd>
+            </>
+          ))}
+        </dl>
+
+        <h2 id="types">Which question types work for a {event.name}?</h2>
+        <p><strong>Mostly story questions, with photo, movie and song questions as variety.</strong> A short game uses a few of the non-story types, and your own material decides which are possible.</p>
+        <table class="compare">
+          <thead>
+            <tr><th>Type</th><th>Example</th><th>Why it works</th></tr>
+          </thead>
+          <tbody>
+            {event.typeTable.map((r) => (
+              <tr><td><strong>{r.type}</strong></td><td>{r.example}</td><td>{r.why}</td></tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2 id="timing">When should you play it during a {event.name}?</h2>
+        <p><strong>Play it when guests are seated, fed and ready to laugh, for about 10 to 15 minutes.</strong> A few tips for this event:</p>
+        <ul>
+          {event.timing.map((t) => <li>{t}</li>)}
+        </ul>
+
+        <h2 id="make-yours">How do you make one about your own {event.name}?</h2>
+        <p><strong>Add your stories and photos, pick a host, and play it on the big screen.</strong> Basic has {basic.questions} questions and up to {basic.participants} players at the same time ({money(basic.price)}). VIP has {vip.questions} questions and up to {vip.participants} players ({money(vip.price)}). Both are one-time purchases, and you get a private game link by email.</p>
+        <p>Read the full story on the <a href={event.useCase}>{event.useCaseLabel} page</a>, or <a href="/#demo">watch a demo</a> first.</p>
+        <p>
+          <a class="btn btn-buzzer" href={createHref} data-track="cta_create_click" data-source={`${source}:body`}>
+            <span class="btn-dot" aria-hidden="true"></span>Create yours
+          </a>
+        </p>
+
+        <h2 id="related">Where can you read more?</h2>
+        <p><strong>These guides go deeper on the same kind of event.</strong></p>
+        <ul>
+          {event.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+          <li><a href="/examples/">More example questions for other events</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="ex-faq no-print" aria-labelledby="ex-faq-title">
+      <h2 id="ex-faq-title" class="display">Frequently asked questions</h2>
+      {event.faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
+</script>
+
+<style>
+  .ex { max-width: 700px; padding-block: 28px 72px; }
+  .crumbs { font-size: var(--fs-small); color: var(--text-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--text-muted); }
+  .ex-head { display: grid; gap: 18px; justify-items: start; margin-bottom: 40px; }
+  .ex-title { font-size: clamp(2.1rem, 5.8vw, 3.4rem); color: var(--game-yellow); text-shadow: 0 4px 0 var(--purple-ink); text-wrap: balance; line-height: 1.05; }
+  .ex-answer { margin: 0; padding: 20px 24px; border-radius: var(--radius-m); background: var(--pill-white); color: var(--ink); font-size: 1.25rem; line-height: 1.45; }
+  .ex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .ex-link { color: var(--text); text-underline-offset: 5px; }
+
+  .prose { font-size: 1.25rem; line-height: 1.55; }
+  .prose :global(h2) { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.15; color: var(--game-yellow); margin: 48px 0 14px; scroll-margin-top: 24px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; }
+  .prose :global(a) { color: var(--sky-cyan); text-underline-offset: 4px; }
+  .prose :global(strong) { color: var(--white); }
+  .prose > :global(.no-print > ul) { padding-inline-start: 26px; }
+  .prose > :global(.no-print > ul li) { margin-bottom: 8px; }
+  .scenario { padding: 12px 16px; border-inline-start: 4px solid var(--game-yellow); background: var(--surface); border-radius: 0 var(--radius-m) var(--radius-m) 0; font-size: 1.125rem; }
+
+  .qs { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 14px; counter-reset: q; }
+  .qs > li { counter-increment: q; padding: 16px 20px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--surface-border); break-inside: avoid; }
+  .q { margin: 0 0 10px; font-weight: 700; }
+  .q::before { content: counter(q) ". "; color: var(--game-yellow); font-family: var(--font-display); }
+  .tag { display: inline-block; padding: 1px 10px; margin-inline-end: 6px; border-radius: 99px; background: var(--game-yellow); color: var(--ink); font-size: 0.8rem; font-weight: 700; vertical-align: middle; }
+  .qs .opts { list-style: none; margin: 0 !important; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 1.0625rem; }
+  .opts li { margin: 0; }
+  .opts .right { color: var(--game-yellow); font-weight: 700; }
+  .letter { display: inline-block; min-width: 1.4em; color: var(--text-muted); font-weight: 700; }
+  .mark { color: var(--game-yellow); }
+  @media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
+
+  .print-key, .print-foot { display: none; }
+  .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 1rem; color: var(--text-muted); }
+  .btn-print { cursor: pointer; font: inherit; font-weight: 700; padding: 10px 22px; border-radius: 99px; border: 2px solid var(--game-yellow); background: transparent; color: var(--game-yellow); }
+  .btn-print:hover { background: var(--game-yellow); color: var(--ink); }
+
+  .script { margin: 0 0 20px; display: grid; gap: 12px; }
+  .script dt { font-weight: 700; color: var(--game-yellow); margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .script dd { margin: 0 0 6px; padding: 14px 18px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--surface-border); font-style: italic; }
+  .prose :global(.compare) { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 1.0625rem; display: block; overflow-x: auto; }
+  .prose :global(.compare th), .prose :global(.compare td) { padding: 12px 14px; border-bottom: 1px solid var(--surface-border); text-align: start; vertical-align: top; min-width: 150px; }
+  .prose :global(.compare thead th) { color: var(--game-yellow); }
+
+  .ex-faq { margin-top: 48px; }
+  .ex-faq details { border-bottom: 1px solid var(--surface-border); padding-block: 14px; }
+  .ex-faq summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; }
+  .ex-faq details p { margin-top: 10px; color: var(--text-muted); }
+
+  @media print {
+    :global(body) { background: #fff !important; color: #000 !important; }
+    :global(header), :global(footer), :global(.no-print), :global(#consent), :global([class*="consent"]) { display: none !important; }
+    .ex { max-width: none; padding: 0; }
+    .prose { font-size: 12pt; line-height: 1.35; color: #000; }
+    .prose :global(h2) { color: #000; font-size: 18pt; margin: 0 0 8pt; }
+    .scenario { background: none; border-color: #000; color: #000; font-size: 11pt; }
+    .scenario :global(strong), .prose :global(strong) { color: #000; }
+    .qs { gap: 8pt; }
+    .qs > li { background: none; border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 6pt 0; }
+    .q::before, .tag { color: #000; }
+    .tag { background: none; border: 1px solid #000; font-size: 8pt; }
+    .opts { font-size: 11pt; }
+    .opts .right { color: #000; font-weight: 400; }
+    .letter { color: #000; }
+    .print-key { display: block; margin-top: 12pt; font-weight: 700; font-size: 10pt; }
+    .print-foot { display: block; font-size: 9pt; color: #444; }
+  }
+</style>

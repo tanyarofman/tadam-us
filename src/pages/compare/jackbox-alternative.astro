@@ -1,0 +1,86 @@
+---
+/**
+ * /compare/jackbox-alternative/: Tadam as a Jackbox alternative for big groups and celebrations.
+ * Jackbox facts checked on its own site on 2026-12-19 (docs/seo/sources.md). No Jackbox prices (not stated there).
+ */
+import LandingPage from "../../components/pages/LandingPage.astro";
+import QuestionSwap from "../../components/landing/QuestionSwap.astro";
+import TadamPrice from "../../components/landing/TadamPrice.astro";
+
+const faq = [
+  {
+    q: "What is a good Jackbox alternative for a big group?",
+    a: "Jackbox Party Packs list 1 to 8 players per game, with audience play-along in many games. For one celebration with a larger crowd, Tadam supports up to 100 players at once on Basic and 600 on VIP.",
+  },
+  {
+    q: "Does Tadam need a console or a game download?",
+    a: "No. You open a link on any computer or TV, and guests join from their phones in a browser, with no app.",
+  },
+  {
+    q: "Can you play Tadam with people on a video call?",
+    a: "Yes. Share the big screen on Zoom, Google Meet or Microsoft Teams, and remote guests join from their phones with the code.",
+  },
+  {
+    q: "Is Tadam a replacement for Jackbox game nights?",
+    a: "No, they do different jobs. Jackbox is for repeat game nights with many different games. Tadam is one game made for one celebration.",
+  },
+];
+---
+
+<LandingPage
+  seoTitle="Jackbox Alternative for Big Groups and Parties | Tadam!"
+  description="Need a Jackbox alternative for a big group or a celebration? See how Jackbox and Tadam differ on players, hosting and personal content."
+  eyebrow="Compare party games"
+  h1="What Is a Good Jackbox Alternative for a Big Group or a Celebration?"
+  answer="For a celebration with many guests, Tadam is the alternative: one trivia game show built from your stories, hosted by a character on the screen, played from phones by up to 100 or 600 guests at once."
+  faq={faq}
+  gameCard={{
+    host: "football",
+    subject: "your guest of honor",
+    question: "What did Dad cook every Sunday for twenty years?",
+    answers: ["Pancakes", "Chili", "Meatloaf", "Tacos"],
+    correct: 1,
+    bubble: "Ready-made games can't ask that one!",
+  }}
+  gameCardAfter={1}
+  source="compare-jackbox-alternative"
+>
+  <h2 id="difference">How is Tadam different from Jackbox?</h2>
+  <p><strong>Jackbox sells packs of original party games; Tadam makes one game about your people.</strong> Both are played on a shared screen with phones as controllers, and neither needs players to install an app.</p>
+  <table class="compare">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Jackbox</th><th scope="col" class="ours">Tadam!</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What it is</th><td>Party Packs, each with 5 different games</td><td class="ours">One trivia game show made for your event</td></tr>
+      <tr><th scope="row">Players</th><td>1 to 8 players per game, with audience play-along in many games</td><td class="ours">Up to 100 (Basic) or 600 (VIP) at once</td></tr>
+      <tr><th scope="row">Who needs to own it</th><td>One person buys a pack and hosts it from their device</td><td class="ours">Nobody installs anything; you open a link</td></tr>
+      <tr><th scope="row">How players join</th><td>Room code at jackbox.tv, no app</td><td class="ours">Scan the code, play in the phone's browser</td></tr>
+      <tr><th scope="row">Personal content</th><td>Ready-made games</td><td class="ours">Built from your stories, photos and inside jokes</td></tr>
+      <tr><th scope="row">Remote guests</th><td>Yes, by sharing the screen</td><td class="ours">Yes, on Zoom, Meet or Teams</td></tr>
+      <tr><th scope="row">Best for</th><td>Repeat game nights with friends</td><td class="ours">Birthdays, weddings, showers, retirements and team parties</td></tr>
+    </tbody>
+  </table>
+  <p>Sources: <a href="https://www.jackboxgames.com/" rel="noopener" target="_blank">Jackbox Games home page</a> and <a href="https://www.jackboxgames.com/how-to-play/" rel="noopener" target="_blank">How to Play</a> (checked December 2026).</p>
+
+  <QuestionSwap general="Which ocean is the largest?" personal="Who said 'I'll just have one drink' at the wedding and didn't?" />
+
+  <h2 id="jackbox">When is Jackbox the better choice?</h2>
+  <p><strong>Pick Jackbox for a game night where the games are the point.</strong> You get several different games in every pack, a lot of replay value, and a lively evening for a group of friends of up to eight players, with the rest of the room able to join in as an audience in many games.</p>
+  <p>If the same group plays every month, a Party Pack gives you more variety than any single trivia game can.</p>
+
+  <h2 id="big-groups">Why does Tadam suit big groups and celebrations?</h2>
+  <p><strong>Because everyone plays, not just eight people.</strong> A guest list of 40 or 150 all answer from their own phone on one leaderboard, and a host on the screen keeps the pace, so no one has to run it.</p>
+  <ul>
+    <li><strong>The host tells the story</strong> behind every answer.</li>
+    <li><strong>Built from the celebrated person's life</strong>, so grandparents and coworkers can win as easily as close friends.</li>
+    <li><strong>No console, no download.</strong> Open a link on a computer or TV.</li>
+  </ul>
+  <p>See it in action in a <a href="#try-demo">demo game</a>, or read about <a href="/blog/birthday-party-games-for-adults/">birthday games for adults</a> and <a href="/blog/family-reunion-games/">family reunion games</a>.</p>
+
+  <h2 id="together">Can you use both at one event?</h2>
+  <p><strong>Yes.</strong> Play the Tadam game as the main moment of the evening, then bring out a Jackbox pack for a smaller group later.</p>
+
+  <TadamPrice />
+  <p>Tadam is priced as a produced experience for one event, not as a game you can replay. If you want many games for repeated nights, a Party Pack gives you more.</p>
+</LandingPage>

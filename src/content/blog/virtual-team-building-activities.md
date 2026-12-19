@@ -147,6 +147,6 @@ Rules that keep it working:
 
 A live trivia game about the team works fully remote on Zoom, Google Meet or Microsoft Teams, in one room, or both at once. One person shares the game screen, and everyone plays from their phone.
 
-[Tadam!](/) is for that kind of game: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game. On the call, one person shares the game in full screen, everyone scans the QR code on the screen with their phone and plays, with no app to install. The leaderboard shows who knows the team best. In a hybrid meeting, people in the room and people at home scan the same code and play the same game.
+[Tadam!](/team-building-trivia/) is for that kind of game: type in stories and inside jokes about the team, add photos, pick a host, and review the questions of your live trivia game. On the call, one person shares the game in full screen, everyone scans the QR code on the screen with their phone and plays, with no app to install. The leaderboard shows who knows the team best. In a hybrid meeting, people in the room and people at home scan the same code and play the same game.
 
 Teams spread across countries use it for team building, for welcoming new hires, at an all hands, to wrap up a quarter or a year, and to mark a big milestone.

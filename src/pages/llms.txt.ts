@@ -38,6 +38,15 @@ ${faq}
 - [Demo video](${abs("/#demo")}): a recording of a real game
 - [Playable demo](${abs("/tom-demo")}): open it on a computer and join from your phone
 - [Party trivia game](${abs("/party-trivia-game/")}): how a personalized party trivia game works and how to make one about someone
+- [Team building trivia](${abs("/team-building-trivia/")}): a live trivia game about your own team for offices, remote and hybrid events, with pricing and FAQ
+- [Wedding trivia game](${abs("/wedding-trivia-game/")}): a trivia game about the couple for a wedding reception
+- [Birthday trivia game](${abs("/birthday-trivia-game/")}): a trivia game about the birthday person, with pages for the 30th, 40th, 50th and 60th
+- [Bar and bat mitzvah game](${abs("/bar-bat-mitzvah-game/")}): a party game about the celebrant for all ages
+- [Retirement party game](${abs("/retirement-party-game/")}): a trivia game about the retiree's career and stories
+- [Bachelorette party game](${abs("/bachelorette-party-game/")}): a trivia game about the bride, also for hen parties
+- [Bridal shower game](${abs("/bridal-shower-game/")}): a trivia game about the bride for a shower
+- [Family reunion game](${abs("/family-reunion-game/")}): a trivia game built from family stories
+- [Anniversary game](${abs("/anniversary-game/")}): a trivia game about the couple's story
 - [Tadam vs Jackbox vs Kahoot](${abs("/compare/jackbox-kahoot/")}): a fair comparison of the three and which fits which event
 - [Kahoot alternative for weddings and parties](${abs("/compare/kahoot-alternative/")}): Kahoot and Tadam compared for celebrations
 - [Jackbox alternative for big groups](${abs("/compare/jackbox-alternative/")}): Jackbox and Tadam compared on players, hosting and personal content

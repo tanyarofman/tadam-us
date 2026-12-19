@@ -142,6 +142,7 @@ const jsonLd = [
       <h2 id="read-more">Where can you get more ideas?</h2>
       <p><strong>These guides have ready-to-use ideas and questions for the same event.</strong></p>
       <ul>
+        {(page.related ?? []).map((r) => <li><a href={r.href}>{r.text}</a></li>)}
         {page.blog.map((b) => <li><a href={`/blog/${b.slug}/`}>{b.text}</a></li>)}
       </ul>
       <p>Weighing other party games? See <a href="/compare/jackbox-kahoot/">Tadam vs Jackbox vs Kahoot</a>, or read about the general <a href="/party-trivia-game/">party trivia game</a>.</p>

@@ -27,6 +27,8 @@ export interface UseCase {
   extra?: { id: string; h2: string; html: string[] };
   faq: { q: string; a: string }[];
   blog: { slug: string; text: string }[];
+  /** Other trivia game pages worth a link (path and text). */
+  related?: { href: string; text: string }[];
   gameCard: GameCardData;
   ctaTitle: string;
 }
@@ -110,6 +112,7 @@ export const USE_CASES: Record<string, UseCase> = {
       { slug: "50th-birthday-party-ideas", text: "50th birthday party ideas" },
       { slug: "60th-birthday-party-ideas", text: "60th birthday party ideas" },
     ],
+    related: [{"href": "/30th-birthday-trivia-game/", "text": "30th birthday trivia game"}, {"href": "/40th-birthday-trivia-game/", "text": "40th birthday trivia game"}, {"href": "/50th-birthday-trivia-game/", "text": "50th birthday trivia game"}, {"href": "/60th-birthday-trivia-game/", "text": "60th birthday trivia game"}],
     gameCard: { host: "football", subject: "the birthday person", question: "What was Sam's nickname in college?", answers: ["Sunshine", "The Professor", "Turbo", "Pancake"], correct: 3, bubble: "That's a personalized birthday game!" },
     ctaTitle: "Make the game about the birthday person",
   },
@@ -361,5 +364,116 @@ export const USE_CASES: Record<string, UseCase> = {
     ],
     gameCard: { host: "valentine", subject: "the couple", question: "Where was the couple's first date?", answers: ["A bowling alley", "A diner", "The beach", "A friend's wedding"], correct: 1, bubble: "That's a personalized anniversary game!" },
     ctaTitle: "Make the game about your couple",
+  },
+  birthday30: {
+    slug: "30th-birthday-trivia-game",
+    event: "round-birthday",
+    noun: "30th birthday trivia game",
+    seoTitle: "30th Birthday Trivia Game About the Guest of Honor | Tadam!",
+    description: "A 30th birthday trivia game built from the guest of honor's life stories. A host runs it on the big screen and every guest plays from a phone. No app needed.",
+    eyebrow: "30th birthday trivia game",
+    h1: "A 30th Birthday Trivia Game Built From Their Life Stories",
+    answer: "Tadam! is a 30th birthday trivia game: you add stories and photos from the guest of honor's life, a host runs it on the big screen, and every guest answers from their phone, with no app to download.",
+    problemH2: "How do you make a 30th birthday party feel like more than dinner and a toast?",
+    problem: [
+      "<strong>Turn the night into a shared look back at the person's twenties.</strong> A 30th mixes college friends, coworkers and family, and these groups rarely talk to each other.",
+      'A trivia game about the birthday person gives them a common topic. Our <a href="/blog/30th-birthday-ideas/">30th birthday ideas</a> cover the rest of the night, and the game fills the gap between dinner and the cake.',
+    ],
+    step1: "Share stories from each decade, nicknames, favorite things and photos. Friends and family can add questions too.",
+    questionsH2: "What are good 30th birthday trivia questions?",
+    questionsLead: 'Keep the questions in their twenties, with a few from childhood.',
+    questions: ['What was their very first apartment like?', 'Which show did they binge in college?', 'What was their first concert?', 'Which city did they swear they would move to?', 'What is their signature dance move?', 'Who was their college roommate?', 'Which dish do they cook for every date?'],
+    faq: [
+      { q: "Can it be a surprise 30th birthday?", a: "Yes. The organizer builds the game and only they get the link, so the guest of honor sees it for the first time at the party." },
+      { q: "Is it good for mixed ages?", a: 'Yes. College friends, coworkers and parents all play from their phones, and the questions mix inside jokes with family stories.' },
+    ],
+    blog: [{'slug': '30th-birthday-ideas', 'text': '30th birthday ideas'}, {'slug': 'birthday-party-games-for-adults', 'text': 'Birthday party games for adults'}, {'slug': 'birthday-party-ideas-for-adults', 'text': 'Birthday party ideas for adults'}],
+    related: [{"href": "/birthday-trivia-game/", "text": "Birthday trivia game"}, {"href": "/40th-birthday-trivia-game/", "text": "40th birthday trivia game"}, {"href": "/50th-birthday-trivia-game/", "text": "50th birthday trivia game"}, {"href": "/60th-birthday-trivia-game/", "text": "60th birthday trivia game"}],
+    gameCard: {'host': 'lian', 'subject': 'the birthday person', 'question': 'Which show did they binge all through college?', 'answers': ['Friends', 'The Office', 'Survivor', 'Anything with dragons'], 'correct': 1, 'bubble': "That's a personalized 30th game!"},
+    ctaTitle: "Make the game about your 30th-year-old",
+  },
+
+  birthday40: {
+    slug: "40th-birthday-trivia-game",
+    event: "round-birthday",
+    noun: "40th birthday trivia game",
+    seoTitle: "40th Birthday Trivia Game About the Guest of Honor | Tadam!",
+    description: "A 40th birthday trivia game built from the guest of honor's life stories. A host runs it on the big screen and every guest plays from a phone. No app needed.",
+    eyebrow: "40th birthday trivia game",
+    h1: "A 40th Birthday Trivia Game Built From Their Life Stories",
+    answer: "Tadam! is a 40th birthday trivia game: you add stories and photos from the guest of honor's life, a host runs it on the big screen, and every guest answers from their phone, with no app to download.",
+    problemH2: "How do you make a 40th birthday party feel like more than dinner and a toast?",
+    problem: [
+      '<strong>Let the room tell the story of two decades of friendship.</strong> A 40th gathers school friends, work friends and family, and the toasts can only cover so much.',
+      'A trivia game about the birthday person lets every group add its chapter. See our <a href="/blog/40th-birthday-party-ideas/">40th birthday party ideas</a> for more to pair with it.',
+    ],
+    step1: "Share stories from each decade, nicknames, favorite things and photos. Friends and family can add questions too.",
+    questionsH2: "What are good 40th birthday trivia questions?",
+    questionsLead: 'Mix school-days stories with the last decade.',
+    questions: ['What was their first car?', 'What did they want to be at age ten?', 'Which band could they see every year?', 'What is their most-told story at parties?', 'Where did they spend their first trip abroad?', 'Which dish is theirs and theirs alone?', 'Who was their best friend in high school?'],
+    faq: [
+      { q: "Can it be a surprise 40th birthday?", a: "Yes. The organizer builds the game and only they get the link, so the guest of honor sees it for the first time at the party." },
+      { q: "Is it good for mixed ages?", a: 'Yes. Friends from different decades and relatives of all ages play from their phones on the same leaderboard.' },
+    ],
+    blog: [{'slug': '40th-birthday-party-ideas', 'text': '40th birthday party ideas'}, {'slug': 'birthday-party-games-for-adults', 'text': 'Birthday party games for adults'}, {'slug': 'birthday-party-ideas-for-adults', 'text': 'Birthday party ideas for adults'}],
+    related: [{"href": "/birthday-trivia-game/", "text": "Birthday trivia game"}, {"href": "/30th-birthday-trivia-game/", "text": "30th birthday trivia game"}, {"href": "/50th-birthday-trivia-game/", "text": "50th birthday trivia game"}, {"href": "/60th-birthday-trivia-game/", "text": "60th birthday trivia game"}],
+    gameCard: {'host': 'ido', 'subject': 'the birthday person', 'question': 'What was their very first car?', 'answers': ['A rusty hatchback', 'A used minivan', 'A pickup truck', 'A bicycle, technically'], 'correct': 0, 'bubble': "That's a personalized 40th game!"},
+    ctaTitle: "Make the game about your 40th-year-old",
+  },
+
+  birthday50: {
+    slug: "50th-birthday-trivia-game",
+    event: "round-birthday",
+    noun: "50th birthday trivia game",
+    seoTitle: "50th Birthday Trivia Game About the Guest of Honor | Tadam!",
+    description: "A 50th birthday trivia game built from the guest of honor's life stories. A host runs it on the big screen and every guest plays from a phone. No app needed.",
+    eyebrow: "50th birthday trivia game",
+    h1: "A 50th Birthday Trivia Game Built From Their Life Stories",
+    answer: "Tadam! is a 50th birthday trivia game: you add stories and photos from the guest of honor's life, a host runs it on the big screen, and every guest answers from their phone, with no app to download.",
+    problemH2: "How do you make a 50th birthday party feel like more than dinner and a toast?",
+    problem: [
+      '<strong>Celebrate five decades with a game the whole room can play.</strong> A 50th mixes generations, from old friends to children and grandchildren, and a slideshow only holds attention for so long.',
+      'A trivia game about the guest of honor makes the stories interactive. See our <a href="/blog/50th-birthday-party-ideas/">50th birthday party ideas</a> for more ways to build the evening.',
+    ],
+    step1: "Share stories from each decade, nicknames, favorite things and photos. Friends and family can add questions too.",
+    questionsH2: "What are good 50th birthday trivia questions?",
+    questionsLead: 'Go back to childhood, the early career and family life.',
+    questions: ['What was their first job?', 'Which concert did they sneak out to?', 'Where did they spend their honeymoon?', 'What was their nickname as a kid?', 'Which song is theirs?', 'What did they cook for the first dinner party?', 'What did they want to be when they grew up?'],
+    faq: [
+      { q: "Can it be a surprise 50th birthday?", a: "Yes. The organizer builds the game and only they get the link, so the guest of honor sees it for the first time at the party." },
+      { q: "Is it good for mixed ages?", a: 'Yes. Grandchildren, old friends and colleagues all play from phones, and no account or app is needed.' },
+    ],
+    blog: [{'slug': '50th-birthday-party-ideas', 'text': '50th birthday party ideas'}, {'slug': 'birthday-party-games-for-adults', 'text': 'Birthday party games for adults'}, {'slug': 'birthday-party-ideas-for-adults', 'text': 'Birthday party ideas for adults'}],
+    related: [{"href": "/birthday-trivia-game/", "text": "Birthday trivia game"}, {"href": "/30th-birthday-trivia-game/", "text": "30th birthday trivia game"}, {"href": "/40th-birthday-trivia-game/", "text": "40th birthday trivia game"}, {"href": "/60th-birthday-trivia-game/", "text": "60th birthday trivia game"}],
+    gameCard: {'host': 'movie', 'subject': 'the birthday person', 'question': 'What was their very first job?', 'answers': ['Paper route', 'Lifeguard', 'Waiting tables', 'Selling ice cream'], 'correct': 3, 'bubble': "That's a personalized 50th game!"},
+    ctaTitle: "Make the game about your 50th-year-old",
+  },
+
+  birthday60: {
+    slug: "60th-birthday-trivia-game",
+    event: "round-birthday",
+    noun: "60th birthday trivia game",
+    seoTitle: "60th Birthday Trivia Game About the Guest of Honor | Tadam!",
+    description: "A 60th birthday trivia game built from the guest of honor's life stories. A host runs it on the big screen and every guest plays from a phone. No app needed.",
+    eyebrow: "60th birthday trivia game",
+    h1: "A 60th Birthday Trivia Game Built From Their Life Stories",
+    answer: "Tadam! is a 60th birthday trivia game: you add stories and photos from the guest of honor's life, a host runs it on the big screen, and every guest answers from their phone, with no app to download.",
+    problemH2: "How do you make a 60th birthday party feel like more than dinner and a toast?",
+    problem: [
+      '<strong>Give the guests a way to honor six decades together.</strong> A 60th gathers family, lifelong friends and colleagues, and a few speeches rarely let everyone take part.',
+      'A trivia game about the guest of honor puts every guest in the story. See our <a href="/blog/60th-birthday-party-ideas/">60th birthday party ideas</a> for more.',
+    ],
+    step1: "Share stories from each decade, nicknames, favorite things and photos. Friends and family can add questions too.",
+    questionsH2: "What are good 60th birthday trivia questions?",
+    questionsLead: 'Lean on stories only the family and old friends know.',
+    questions: ['Where did they grow up?', 'What was their first car?', 'Which song was playing at their first dance?', 'Who was their closest childhood friend?', 'What did they do on their first day of work?', 'Which family recipe is theirs?', 'What trip are they still planning?'],
+    faq: [
+      { q: "Can it be a surprise 60th birthday?", a: "Yes. The organizer builds the game and only they get the link, so the guest of honor sees it for the first time at the party." },
+      { q: "Is it good for mixed ages?", a: 'Yes. Grandchildren, siblings and friends of every age play from their phones, so nobody sits out.' },
+    ],
+    blog: [{'slug': '60th-birthday-party-ideas', 'text': '60th birthday party ideas'}, {'slug': '70th-birthday-party-ideas', 'text': '70th birthday party ideas'}, {'slug': 'birthday-party-games-for-adults', 'text': 'Birthday party games for adults'}],
+    related: [{"href": "/birthday-trivia-game/", "text": "Birthday trivia game"}, {"href": "/30th-birthday-trivia-game/", "text": "30th birthday trivia game"}, {"href": "/40th-birthday-trivia-game/", "text": "40th birthday trivia game"}, {"href": "/50th-birthday-trivia-game/", "text": "50th birthday trivia game"}],
+    gameCard: {'host': 'older-woman', 'subject': 'the birthday person', 'question': 'Where did they grow up?', 'answers': ['A small farm town', 'A big city', 'By the sea', 'On the road'], 'correct': 0, 'bubble': "That's a personalized 60th game!"},
+    ctaTitle: "Make the game about your 60th-year-old",
   },
 };

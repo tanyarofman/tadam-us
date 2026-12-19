@@ -14,6 +14,9 @@ Stream P0 of Tanya's organic promotion plan: commercial pages per event, one reu
 - Event ids: bridal shower uses `wedding` (as the blog does), family reunion uses `family` (the blog uses the class reunion tile), retirement uses `farewell`.
 - No price in the intro copy outside the table, the CTA ("From $99") and FAQ, all from pricing.ts.
 
+## Added after Tanya's answers (same day)
+- Event id choices approved. Age pages `/30th-`, `/40th-`, `/50th-`, `/60th-birthday-trivia-game/` (event `round-birthday`), cross-linked with the birthday page. Eight plus four llms.txt entries added (the age pages are mentioned on the birthday line).
+
 ## Open
-- Not touched on purpose: footer, nav, homepage, `llms.txt.ts` (add the eight pages there once the hubs session lands its footer work).
-- Add the pages to the indexing list in status.md after merge. Not done: age pages (30th to 60th) and `/team-building-trivia/`, `/office-holiday-party-game/` (corporate session).
+- Not touched on purpose: footer, nav, homepage.
+- After merge: request indexing for all twelve in Search Console and Bing, and add them to the indexing list in status.md. Not done: `/team-building-trivia/`, `/office-holiday-party-game/` (corporate session).

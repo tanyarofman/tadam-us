@@ -285,7 +285,7 @@ export const COPY = {
       { label: "Bridal shower game", href: "/bridal-shower-game/" },
       { label: "Family reunion game", href: "/family-reunion-game/" },
       { label: "Anniversary game", href: "/anniversary-game/" },
-      { label: "Corporate events", href: "/corporate-events/" },
+      { label: "Corporate events", href: "/team-building-trivia/" },
     ],
     compareLabel: "Compare",
     compareLinks: [

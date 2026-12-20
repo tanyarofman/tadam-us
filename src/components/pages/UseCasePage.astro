@@ -12,6 +12,8 @@ import { useCopy } from "../../content/copy";
 import GameCard from "../blog/GameCard.astro";
 import DemoModal from "../DemoModal.astro";
 import { CREATE_URL, PACKAGES, PRICING, money } from "../../config/pricing";
+import { demoMedia } from "../../config/site";
+import { offerTerms } from "../../lib/offer-terms";
 import type { UseCase } from "../../content/usecases";
 
 interface Props { page: UseCase }
@@ -65,9 +67,12 @@ const jsonLd = [
     description: page.description,
     brand: { "@type": "Brand", name: copy.brand },
     url,
+    // Google requires an image for merchant listings: the game on the big screen, then the branded share image.
+    image: [demoMedia().heroScreenPoster, "/brand/og-image-en-v1.jpg"].map((path) => new URL(path, Astro.site).href),
     offers: PACKAGES.map((p) => ({
       "@type": "Offer", name: `Tadam! ${p.name}`, price: String(p.price), priceCurrency: PRICING.currencyCode,
       availability: "https://schema.org/InStock", url: new URL(CREATE_URL, Astro.site).href,
+      ...offerTerms,
     })),
   },
   {

@@ -15,6 +15,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
+## Product structured data fix (2026-12-20)
+Search Console reported a missing product image (critical) and missing return policy and shipping details on the event landing pages. Fixed in the shared template, with a build test. Open: after the deploy, press "Validate fix" in Search Console. Record: `../history/2026-12-20-product-structured-data.md`.
+
 ## Trust, hubs and measurement (2026-12-19)
 `/about/`, event hubs at `/events/`, article bylines, an expanded footer, a homepage eyebrow, GA4 `page` and `entry_*` parameters, `docs/seo/utm.md` and `npm run check:links` (orphans fixed). Merged and live 2026-12-19. Open: Tanya's answers on named people and photos for `/about/` and a named blog author (all bylines are still "By the Tadam! team"): `../history/2026-12-19-trust-hubs-footer.md`.
 

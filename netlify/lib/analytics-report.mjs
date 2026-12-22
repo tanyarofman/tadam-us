@@ -131,7 +131,7 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     const s = (byName[r.sessionSource] ??= { name: r.sessionSource, group: groupOf(r.sessionDefaultChannelGroup), sessions: 0, engagedSessions: 0, userEngagementDuration: 0 });
     for (const key of VISIT) s[key] += r[key];
     return byName;
-  }, {})).map((s) => ({ name: s.name, group: s.group, ...visit(s), starts: starts ? starts.find((r) => r.sessionSource === s.name)?.totalUsers || 0 : null }))
+  }, Object.create(null))).map((s) => ({ name: s.name, group: s.group, ...visit(s), starts: starts ? starts.find((r) => r.sessionSource === s.name)?.totalUsers || 0 : null }))
     .sort((a, b) => b.sessions - a.sessions);
 
   // A page and its address without the last slash are one page.
@@ -143,7 +143,7 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     p.views += r.screenPageViews;
     p.seconds += r.userEngagementDuration;
     return byPath;
-  }, {})).filter((p) => !/^\/(create|editor|game|analytics)\//.test(p.path)).map((p) => ({
+  }, Object.create(null))).filter((p) => !/^\/(create|editor|game|analytics)\//.test(p.path)).map((p) => ({
     ...p,
     seconds: p.users ? Math.round(p.seconds / p.users) : 0,
     clicks: clicks ? clicks.filter((r) => path(r.pagePath) === p.path).reduce((n, r) => n + r.totalUsers, 0) : null,

@@ -137,3 +137,18 @@ test("Google sign-in uses a signed request, once", async () => {
   await google.report({});
   assert.equal(tokens, 1);
 });
+
+test("a visitor-made source name such as __proto__ is only a name", async () => {
+  const google = fakeGoogle();
+  const report = google.report;
+  google.report = async (body) => {
+    const result = await report(body);
+    if (body.dimensions?.[0]?.name === "sessionSource" && body.dimensions.length === 2) {
+      result.rows.push({ sessionSource: "__proto__", sessionDefaultChannelGroup: "Referral", sessions: 2, engagedSessions: 1, userEngagementDuration: 10 });
+    }
+    return result;
+  };
+  const r = await buildReport(google, { range: 7, segment: "all", orders: [], now: NOW });
+  assert.equal(r.sources.find((s) => s.name === "__proto__").sessions, 2);
+  assert.equal({}.sessions, undefined);
+});

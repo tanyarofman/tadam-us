@@ -21,6 +21,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# The private dashboard: never indexed, never framed.
+[[headers]]
+  for = "/analytics/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+
 # The site used to have an English copy under /en/; it is English-only at the root now.
 [[redirects]]
   from = "/itay-demo"

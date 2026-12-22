@@ -40,7 +40,7 @@ for (const [name, value] of [
   ["ANALYTICS_SESSION_SECRET", randomBytes(32).toString("hex")],
 ]) {
   try {
-    execFileSync("netlify", ["env:set", name, value, "--context", "production", "--secret", "--force"], { stdio: "pipe" });
+    execFileSync("netlify", ["env:set", name, value, "--site", "tadam-us", "--context", "production", "--secret", "--force"], { stdio: "pipe" });
   } catch {
     throw new Error(`Netlify did not save ${name}.`); // the original error would print the value
   }

@@ -30,11 +30,13 @@ Sent by `track()` in `src/lib/analytics.ts` (and `trackPurchase`). Funnel from t
 | Plan name | Event in the code | Where |
 |---|---|---|
 | demo_play | `demo_modal_open` (watch the recorded demo) and `demo_open_big_screen` (open the playable demo game) | homepage, blog articles, landing pages |
-| create_start | `create_start` (first "go" on /create) and `cta_create_click` (any Create button, with `placement`) | /create, all pages |
+| create_start | `create_start` (picked an event and moved on to the name screen) and `cta_create_click` (any Create button, with `placement`) | /create, all pages |
 | checkout | `create_checkout_open`, then `create_paid` when Paddle confirms | /create |
 | purchase | `purchase` (GA4 standard ecommerce event, with the order id, value and currency) | /create |
 
-Other events: `create_step`, `create_preview`, `create_order_submit`, `create_order_error`, `create_checkout_error`, `create_complimentary`, `pricing_view`, `faq_open`, `blog_game_answer`, `blog_game_name`, `cta_contact_click`, `blog_contact_click`, `pinterest_save_click`, `launch_list_submit`.
+Inside /create, one event per screen, sent the first time in a visit that the visitor moves on to it (since the PR of 2026-12-22; a page load, refresh, going back and a restored draft do not count): `create_start` (name), `create_reach_questions`, `create_reach_juicy`, `create_reach_photos`, `create_reach_host`, `create_preview` (preview, by `status`), `create_reach_payment`, `create_order_submit`. Compare users, not event counts. "That's enough" jumps from the questions to the photos, so photos can be higher than juicy. `create_start` was not sent by the six-step creator before this fix.
+
+Other events: `create_step` (every screen shown, page loads included), `create_preview`, `create_order_submit`, `create_order_error`, `create_checkout_error`, `create_complimentary`, `pricing_view`, `faq_open`, `blog_game_answer`, `blog_game_name`, `cta_contact_click`, `blog_contact_click`, `pinterest_save_click`, `launch_list_submit`.
 
 Parameters:
 - `placement` (set from `data-source`): where on the page the click was, like `wedding-trivia-game:hero` or `article:60th-birthday-party-ideas:end`.

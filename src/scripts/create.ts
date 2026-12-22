@@ -7,7 +7,7 @@
  */
 import { uploadMedia } from "./upload-media";
 import { bindHoldAction } from "../lib/hold-action";
-import { track, trackPurchase } from "../lib/analytics";
+import { track, trackPurchase, type TrackEvent } from "../lib/analytics";
 import { orderSource } from "../lib/attribution";
 import { fill, MATERIAL, gameTitle, personalizePrompt, preserveRetiredAnswers } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
@@ -274,6 +274,19 @@ function init(root: HTMLElement, data: Data) {
   /** Step 4 has a second screen, the preview before payment, when it is on for this deploy. */
   const subCount = (step: number) => (step === 3 ? MEDIA + 1 : step === 4 && data.preview ? 2 : 1);
   const onPreview = () => state.step === 4 && state.sub === 1;
+  /**
+   * The funnel: one event per screen, sent the first time in a visit that the visitor moves on to it. A page load, a
+   * refresh, going back and a restored draft do not count. The preview (4-1) has its own event, create_preview.
+   */
+  const REACHED: Record<string, TrackEvent> = {
+    "2-0": "create_start",
+    "3-0": "create_reach_questions",
+    "3-1": "create_reach_juicy",
+    "3-2": "create_reach_photos",
+    "4-0": "create_reach_host",
+    "5-0": "create_reach_payment",
+  };
+  const reached = new Set<TrackEvent>();
   function show(step: number, sub = 0, push = true) {
     activeRec?.stop();
     step = Math.max(1, Math.min(MAX_STEP, step));
@@ -284,6 +297,7 @@ function init(root: HTMLElement, data: Data) {
       sub = subCount(3) - 1;
     }
     sub = Math.max(0, Math.min(subCount(step) - 1, sub));
+    const advanced = push && (step > state.step || (step === state.step && sub > state.sub));
     state.step = step;
     state.sub = sub;
     $$<HTMLElement>("[data-step]").forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
@@ -298,6 +312,11 @@ function init(root: HTMLElement, data: Data) {
     window.scrollTo({ top: 0 });
     $<HTMLElement>(`[data-step="${step}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
     track("create_step", { step, sub, event: state.eventId });
+    const screen = REACHED[`${step}-${sub}`];
+    if (advanced && screen && !reached.has(screen)) {
+      reached.add(screen);
+      track(screen, { event: state.eventId });
+    }
   }
   function forward() {
     if (state.sub < subCount(state.step) - 1) return show(state.step, state.sub + 1);
@@ -1204,12 +1223,6 @@ function init(root: HTMLElement, data: Data) {
         delete tiles.dataset.picked;
         show(2);
       }, 380);
-      return;
-    }
-    const go = t.closest<HTMLElement>("[data-go]");
-    if (go) {
-      if (go.dataset.go === "1" && state.step === 0) track("create_start");
-      show(Number(go.dataset.go));
       return;
     }
     const nx = t.closest<HTMLElement>("[data-next]");

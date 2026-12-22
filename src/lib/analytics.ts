@@ -22,7 +22,13 @@ export type TrackEvent =
   | "blog_game_name"
   | "launch_list_submit"
   /* the game creator at /create */
+  /* create_start: picked an event and moved on. create_reach_*: first arrival at each later screen (create.ts, REACHED) */
   | "create_start"
+  | "create_reach_questions"
+  | "create_reach_juicy"
+  | "create_reach_photos"
+  | "create_reach_host"
+  | "create_reach_payment"
   | "create_step"
   | "create_prompt_answered"
   /* the preview before payment: status is shown, ready, short, unavailable or answered */

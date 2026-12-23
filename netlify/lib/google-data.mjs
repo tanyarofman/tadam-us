@@ -1,33 +1,27 @@
-// Read-only calls to Google Analytics (GA4 Data API) and Search Console with a service account.
-// GOOGLE_SERVICE_ACCOUNT_JSON is the key file Google gives, whole. The account is a Viewer in GA4 and a Restricted user
-// in Search Console, so the key cannot change anything.
-import { createSign } from "node:crypto";
+// Read-only calls to Google Analytics (GA4 Data API) and Search Console, as the Google user who approved the dashboard.
+// GOOGLE_ANALYTICS_TOKEN is saved by tools/connect-analytics.mjs: { client_id, client_secret, refresh_token }.
+// Google limits it to the two read-only scopes below, so it cannot change anything.
+export const TOKEN_URL = "https://oauth2.googleapis.com/token";
+export const SCOPES = ["https://www.googleapis.com/auth/analytics.readonly", "https://www.googleapis.com/auth/webmasters.readonly"];
 
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
-const SCOPES = "https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/webmasters.readonly";
-const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
-
-export function readAccount(raw) {
+export function readCredentials(raw) {
   if (!raw) return null;
   try {
-    const { client_email, private_key } = JSON.parse(raw);
-    return client_email && private_key ? { client_email, private_key } : null;
+    const { client_id, client_secret, refresh_token } = JSON.parse(raw);
+    return client_id && client_secret && refresh_token ? { client_id, client_secret, refresh_token } : null;
   } catch {
     return null;
   }
 }
 
-export function createGoogle({ account, propertyId, site, fetch = globalThis.fetch, now = Date.now }) {
+export function createGoogle({ credentials, propertyId, site, fetch = globalThis.fetch, now = Date.now }) {
   let token = null;
   async function accessToken() {
     if (token && token.until > now()) return token.value;
-    const issued = Math.floor(now() / 1000);
-    const claim = `${encode({ alg: "RS256", typ: "JWT" })}.${encode({ iss: account.client_email, scope: SCOPES, aud: TOKEN_URL, iat: issued, exp: issued + 3600 })}`;
-    const signature = createSign("RSA-SHA256").update(claim).sign(account.private_key, "base64url");
     const res = await fetch(TOKEN_URL, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${claim}.${signature}` }),
+      body: new URLSearchParams({ grant_type: "refresh_token", ...credentials }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`Google sign-in failed (HTTP ${res.status})`);

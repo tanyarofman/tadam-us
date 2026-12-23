@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateKeyPairSync, createVerify } from "node:crypto";
 import { allowAttempt, makeSession, MAX_PER_ADDRESS, MAX_TOTAL, readCookie, samePassword, sessionCookie, validSession } from "../netlify/lib/analytics-auth.mjs";
 import { buildLive, buildReport, orderCounts, segmentFilter } from "../netlify/lib/analytics-report.mjs";
-import { createGoogle, readAccount } from "../netlify/lib/google-data.mjs";
+import { createGoogle, readCredentials, SCOPES } from "../netlify/lib/google-data.mjs";
+import { approve } from "../tools/connect-analytics.mjs";
 import { fakeGoogle, NOW } from "./helpers/analytics-google.mjs";
 
 const keys = { password: "example", secret: "s".repeat(32) };
@@ -117,22 +117,21 @@ test("the live view has 30 minutes, oldest first", async () => {
   assert.deepEqual(l.actions, [{ name: "Clicked a Create button", count: 1 }]);
 });
 
-test("Google sign-in uses a signed request, once", async () => {
-  const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048, privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
-  assert.equal(readAccount("not json"), null);
-  const account = readAccount(JSON.stringify({ client_email: "robot@example.com", private_key: privateKey }));
+test("Google sign-in uses the saved approval, once", async () => {
+  assert.equal(readCredentials("not json"), null);
+  assert.equal(readCredentials(JSON.stringify({ client_id: "id", client_secret: "secret" })), null);
+  const credentials = readCredentials(JSON.stringify({ client_id: "id", client_secret: "secret", refresh_token: "refresh", other: "x" }));
   let tokens = 0;
   const fetch = async (url, options) => {
     if (url.includes("oauth2")) {
       tokens++;
-      const [head, claim, signature] = options.body.get("assertion").split(".");
-      assert.ok(createVerify("RSA-SHA256").update(`${head}.${claim}`).verify(publicKey, signature, "base64url"));
+      assert.deepEqual(Object.fromEntries(options.body), { grant_type: "refresh_token", client_id: "id", client_secret: "secret", refresh_token: "refresh" });
       return Response.json({ access_token: "t", expires_in: 3600 });
     }
     assert.equal(options.headers.Authorization, "Bearer t");
     return Response.json({ dimensionHeaders: [{ name: "country" }], metricHeaders: [{ name: "sessions" }], rows: [{ dimensionValues: [{ value: "Canada" }], metricValues: [{ value: "3" }] }], metadata: { timeZone: "America/New_York" } });
   };
-  const google = createGoogle({ account, propertyId: "1", site: "sc-domain:example.com", fetch });
+  const google = createGoogle({ credentials, propertyId: "1", site: "sc-domain:example.com", fetch });
   assert.deepEqual((await google.report({})).rows, [{ country: "Canada", sessions: 3 }]);
   await google.report({});
   assert.equal(tokens, 1);
@@ -151,4 +150,27 @@ test("a visitor-made source name such as __proto__ is only a name", async () => 
   const r = await buildReport(google, { range: 7, segment: "all", orders: [], now: NOW });
   assert.equal(r.sources.find((s) => s.name === "__proto__").sessions, 2);
   assert.equal({}.sessions, undefined);
+});
+
+test("connecting accepts only the answer to its own request, and asks for both read-only scopes", async () => {
+  const client = { client_id: "id", client_secret: "secret" };
+  const run = (answer, scope) => approve(client, {
+    open: async (link) => {
+      const url = new URL(link);
+      assert.ok(SCOPES.every((s) => s.endsWith(".readonly")));
+      assert.equal(url.searchParams.get("scope"), SCOPES.join(" "));
+      const back = url.searchParams.get("redirect_uri");
+      assert.match(back, /^http:\/\/127\.0\.0\.1:\d+$/);
+      assert.equal((await fetch(`${back}/?code=stolen&state=wrong`)).status, 404);
+      await (await fetch(`${back}/?${answer}&state=${url.searchParams.get("state")}`)).text();
+    },
+    fetch: async (_url, { body }) => {
+      assert.equal(body.get("code"), "good");
+      assert.ok(body.get("code_verifier").length >= 43);
+      return Response.json({ refresh_token: "refresh", scope });
+    },
+  });
+  assert.deepEqual(await run("code=good", SCOPES.join(" ")), { ...client, refresh_token: "refresh" });
+  await assert.rejects(run("code=good", SCOPES[0]), /Both boxes/);
+  await assert.rejects(run("error=access_denied", ""), /did not approve/);
 });

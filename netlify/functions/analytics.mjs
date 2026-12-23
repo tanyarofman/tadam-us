@@ -3,11 +3,11 @@
 //   POST logout
 //   GET  data?range=28&segment=people  Google Analytics, Search Console and order counts, cached for 10 minutes
 //   GET  live                          the last 30 minutes, cached for 25 seconds
-// Needs ANALYTICS_PASSWORD, ANALYTICS_SESSION_SECRET and GOOGLE_SERVICE_ACCOUNT_JSON (docs/analytics.md).
+// Needs ANALYTICS_PASSWORD, ANALYTICS_SESSION_SECRET and GOOGLE_ANALYTICS_TOKEN (docs/analytics.md).
 import { getStore } from "@netlify/blobs";
 import { allowAttempt, COOKIE, makeSession, readCookie, samePassword, sessionCookie, validSession } from "../lib/analytics-auth.mjs";
 import { buildLive, buildReport, RANGES, SEGMENTS } from "../lib/analytics-report.mjs";
-import { createGoogle, readAccount } from "../lib/google-data.mjs";
+import { createGoogle, readCredentials } from "../lib/google-data.mjs";
 import { ORDER_ID, ordersStore } from "../lib/orders.mjs";
 
 const PROPERTY_ID = "565812876";
@@ -66,9 +66,9 @@ export default async (req, context) => {
   if (req.method !== "GET") return json(405, { error: "method" });
   if (!validSession(readCookie(req.headers.get("cookie"), COOKIE), keys)) return json(401, { error: "signed-out" });
 
-  const account = readAccount(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-  if (!account) return json(503, { error: "not-connected" });
-  google ||= createGoogle({ account, propertyId: PROPERTY_ID, site: SEARCH_SITE });
+  const credentials = readCredentials(process.env.GOOGLE_ANALYTICS_TOKEN);
+  if (!credentials) return json(503, { error: "not-connected" });
+  google ||= createGoogle({ credentials, propertyId: PROPERTY_ID, site: SEARCH_SITE });
 
   if (action === "live") return json(200, await cached(store, "live", 25, () => buildLive(google)));
   if (action === "data") {

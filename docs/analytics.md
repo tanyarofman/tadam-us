@@ -27,13 +27,15 @@ For Tanya and Ilan only. In English, behind one shared password. Asked for by Ta
 
 ## Setup (once)
 
-1. In [Google Cloud](https://console.cloud.google.com/projectcreate) create a project, and turn on the [Google Analytics Data API](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com) and the [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com).
-2. Create a [service account](https://console.cloud.google.com/iam-admin/serviceaccounts) with no roles. Under Keys, add a JSON key. It downloads a file.
-3. Add the service account's email as Viewer in [GA4 property access](https://analytics.google.com/analytics/web/?authuser=1#/a417440298p565812876/admin/suiteusermanagement/property), and as a Restricted user in [Search Console users](https://search.google.com/u/1/search-console/users?resource_id=sc-domain%3Atadamevents.com).
-4. Run `node tools/connect-analytics.mjs ~/Downloads/<key file>.json`. It checks both, asks for the page's password, and saves everything in Netlify (production only).
+The dashboard reads Google with Tanya's own approval, limited to two read-only scopes. A service account was tried first; on 2026-12-23 both GA4 and Search Console refused to add a new one ("email not found"), an hour after it was created.
+
+1. The Google Cloud project is `tadam-analytics` (made 2026-12-23), with the [Google Analytics Data API](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com?project=tadam-analytics) and the [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com?project=tadam-analytics) turned on.
+2. In [Google Auth Platform](https://console.cloud.google.com/auth/overview?project=tadam-analytics): an external app, published ("In production"). While an app is in "Testing", Google ends the approval after 7 days.
+3. Under [Clients](https://console.cloud.google.com/auth/clients?project=tadam-analytics), a client of type Desktop app. Download its JSON file.
+4. Run `node tools/connect-analytics.mjs`. It finds the file, opens Google's approval page (tick both boxes), checks both sources, asks for the page's password, and saves everything in Netlify (production only).
 5. Deploy. Then delete the downloaded file.
 
-The key, the password and the session secret live only in Netlify. Never commit them.
+The approval, the password and the session secret live only in Netlify. Never commit them. The approval can read every Analytics and Search Console property of that Google account; the code asks only for tadamevents.com. To end it, remove the app in [Google Account connections](https://myaccount.google.com/connections). If the dashboard says Google is not answering, run step 4 again and deploy.
 
 ## Password
 

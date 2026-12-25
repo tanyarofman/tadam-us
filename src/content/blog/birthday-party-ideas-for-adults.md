@@ -133,6 +133,7 @@ In winter, bring the party inside or embrace the cold: a cabin weekend, ice skat
 
 A milestone birthday, like 30, 40, 50, 60 or beyond, deserves a bigger guest list and a moment that looks back on the decades. Invite people from every part of their life and plan one toast, slideshow or game about their story.
 
+- **25th:** a quarter century theme or a weekend with friends. See our [25th birthday ideas](/blog/25th-birthday-ideas/).
 - **30th:** a night out or a weekend away with friends. See our [30th birthday ideas](/blog/30th-birthday-ideas/).
 - **40th:** a decade party or a dinner that turns into a dance floor. See our [40th birthday party ideas](/blog/40th-birthday-party-ideas/).
 - **50th:** a big party with family and friends from every stage of life.

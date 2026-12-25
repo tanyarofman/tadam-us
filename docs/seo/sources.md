@@ -273,3 +273,10 @@ Rule: link only a source that was checked (by search or by reading it) and that 
 | [Slido home page](https://www.slido.com/) | Live polls, Q&A, quizzes and word clouds; "forever-free Basic plan"; attendees join without logins or downloads (checked 2026-12-19). Slido's pricing page did not load its plan cards, so no limits or prices are claimed | compare/mentimeter-slido |
 
 DIY trivia and hire-a-trivia-host pages (2026-12-19) make no third-party factual claims; no hire costs are quoted because they vary too much.
+
+| Source | What it supports | Used in |
+|---|---|---|
+| [NFL: Super Bowl LXI event info](https://www.nfl.com/news/super-bowl-lxi-event-info-overview) | Sunday, February 14, 2027, SoFi Stadium (checked 2026-12-25; replaces the Wikipedia link in the Super Bowl article) | super-bowl-party-games, valentines-day-party-ideas |
+| [Connecticut: How old must I be to participate in gaming?](https://portal.ct.gov/gaming/knowledge-base/articles/how-old-do-i-have-to-be) | At least 21 for casino gaming (checked 2026-12-25) | 21st-birthday-ideas |
+
+- 2026-12-25 (21st traditions): the "key to the house" tradition is left out, because Te Ara (the New Zealand encyclopedia) returned 403 and could not be checked.

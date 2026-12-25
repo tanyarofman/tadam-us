@@ -5,6 +5,7 @@ description: "20 Super Bowl party games for fans, non-fans and kids, plus footba
 targetKeyword: "super bowl party games"
 answer: "The best Super Bowl party games work for fans and non-fans at once: football squares played for snacks, commercial bingo, a prediction sheet filled in before kickoff and a short football trivia round at halftime. Plan one game for each stage of the night, keep bets to bragging rights, and give the non-fans a game of their own. Below are 20 games and 20 trivia questions."
 date: 2026-11-24
+updated: 2026-12-25
 category: "Holidays and family"
 gameCard:
   host: "football"
@@ -34,7 +35,7 @@ Half the room at a Super Bowl party watches every play; the other half is there 
 
 Choose one game for each part of the night: predictions before kickoff, squares or bingo during the quarters, and trivia at halftime. Make every game playable for people who don't follow football.
 
-The 2027 game is on [Sunday, February 14, 2027](https://en.wikipedia.org/wiki/Super_Bowl_LXI), which is also Valentine's Day, so plan at least one game couples can play as a pair.
+The 2027 game is on [Sunday, February 14, 2027](https://www.nfl.com/news/super-bowl-lxi-event-info-overview), which is also Valentine's Day, so plan at least one game couples can play as a pair.
 
 What to play at each stage:
 
@@ -140,6 +141,18 @@ Start predictions and the coin toss before kickoff, keep squares and bingo runni
 - **During the quarters:** squares and bingo run themselves; commercial breaks suit quick kids' games.
 - **Halftime:** the longest break, for trivia, cornhole or a game about your guests.
 - **After the game:** check predictions, hand out awards, and let the winners choose the leftovers.
+
+## How do you host a Super Bowl Valentine's Day party?
+
+Treat the game as the date: pair guests into couples or teams of friends, serve one sharing menu and keep the games short enough for commercials. Super Bowl LXI is on Sunday, February 14, 2027, so both celebrations fit in one evening.
+
+- **Prediction sheets for two.** Each couple or pair of friends fills in one sheet together. Arguing over the final score is half the fun.
+- **Red and pink against team colors.** Guests dress for the holiday or for the game, and the smaller side picks the first snack.
+- **Sharing food.** One big board per pair: wings and dip on one side, strawberries and chocolate on the other.
+- **Couples round at halftime.** Five questions about the pairs in the room: who said "I love you" first, and who fell asleep during last year's game?
+- **Singles welcome.** Play in teams of friends, so nobody needs a date to join.
+
+For food, themes and games beyond football, see our [Valentine's Day party ideas](/blog/valentines-day-party-ideas/).
 
 ## How do you make a game about your own guests?
 

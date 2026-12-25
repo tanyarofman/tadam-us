@@ -92,6 +92,8 @@ Get kids moving between plays: a backyard catch challenge, a football toss throu
 
 Ask about the rules and the history of the game, not about specific teams or players. That way fans can show off and newcomers learn something, and the questions stay right year after year.
 
+For teams, halftime shows and commercials, use our [Super Bowl trivia questions](/blog/super-bowl-trivia-questions/).
+
 Scoring answers come from Britannica's entries on the [touchdown](https://www.britannica.com/sports/touchdown), the [field goal](https://www.britannica.com/sports/field-goal) and the [safety](https://www.britannica.com/sports/safety-football-score).
 
 1. How many points is a touchdown worth? **6**

@@ -221,7 +221,7 @@ Pick a quizmaster who won't play, split guests into teams of four to six, and pr
 4. **Mark as you go.** Read answers aloud after each round and keep a scoreboard on a whiteboard.
 5. **Prepare a tie-break.** One numbers question, closest answer wins.
 
-For December, swap a round for our [Christmas quiz questions](/blog/christmas-quiz-questions/). For colleagues, see our [team trivia for work](/blog/team-trivia-for-work/).
+For December, swap a round for our [Christmas quiz questions](/blog/christmas-quiz-questions/), and in March try our [Mother's Day quiz](/blog/mothers-day-quiz-questions/). For colleagues, see our [team trivia for work](/blog/team-trivia-for-work/).
 
 > **Example scenario (not a real event):** A quiz night for 30 friends at a birthday party, six teams around the living room. After seven rounds, two teams are tied. The tie-break round is about the birthday girl: what was the name of her first pet? Her uni friends write "Biscuit". Her sister writes "Mr Whiskers", and she's right. The sister's team takes the prize, and the birthday girl gets to tell the story of Mr Whiskers.
 

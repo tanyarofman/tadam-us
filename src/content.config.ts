@@ -31,8 +31,8 @@ const article = <C extends [string, ...string[]]>(categories: C) =>
      */
     gameCard: z
       .object({
-        /** A 16:9 studio frame in public/blog-hosts/: the /create hosts, plus santa, superhero and older-woman from the homepage cast, and themed hosts (nineties, valentine, engagement, hen, movie, film, music, patrick). */
-        host: z.enum(["ido", "noa", "lian", "football", "cartoon", "santa", "superhero", "older-woman", "nineties", "valentine", "engagement", "hen", "movie", "film", "music", "patrick"]),
+        /** A 16:9 studio frame in public/blog-hosts/: the /create hosts, plus santa, superhero and older-woman from the homepage cast, and themed hosts (nineties, valentine, engagement, hen, movie, film, music, patrick, eighties, wedding, mothersday). */
+        host: z.enum(["ido", "noa", "lian", "football", "cartoon", "santa", "superhero", "older-woman", "nineties", "valentine", "engagement", "hen", "movie", "film", "music", "patrick", "eighties", "wedding", "mothersday"]),
         /** Who the party is about, used in the end box: "Make the party about <subject>". */
         subject: z.string(),
         question: z.string().max(70),

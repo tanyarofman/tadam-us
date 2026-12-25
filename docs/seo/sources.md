@@ -280,3 +280,30 @@ DIY trivia and hire-a-trivia-host pages (2026-12-19) make no third-party factual
 | [Connecticut: How old must I be to participate in gaming?](https://portal.ct.gov/gaming/knowledge-base/articles/how-old-do-i-have-to-be) | At least 21 for casino gaming (checked 2026-12-25) | 21st-birthday-ideas |
 
 - 2026-12-25 (21st traditions): the "key to the house" tradition is left out, because Te Ara (the New Zealand encyclopedia) returned 403 and could not be checked.
+
+Birthdays and trends batch, all checked 2026-12-25:
+
+| Source | What it supports | Used in |
+|---|---|---|
+| [Wikipedia: Vince Lombardi Trophy](https://en.wikipedia.org/wiki/Vince_Lombardi_Trophy) | Tiffany & Co. vice president sketched it on a napkin, 1966 | super-bowl-trivia-questions |
+| [Wikipedia: List of Super Bowl champions](https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions) | Bills lost four in a row | super-bowl-trivia-questions |
+| [Wikipedia: List of Super Bowl records](https://en.wikipedia.org/wiki/List_of_Super_Bowl_records) | Tom Brady, 7 wins | super-bowl-trivia-questions |
+| [Wikipedia: Super Bowl LX](https://en.wikipedia.org/wiki/Super_Bowl_LX) | Bad Bunny headlined the 2026 halftime show | super-bowl-trivia-questions |
+| [Wikipedia: 1984 (advertisement)](https://en.wikipedia.org/wiki/1984_(advertisement)) | Ridley Scott, Apple Macintosh | super-bowl-trivia-questions |
+| Wikipedia pages for Super Bowl I, LI, 50, Chuck Howley, Sarah Thomas, Budweiser Clydesdales and the halftime shows of XLI, LI, LVI, LVII, LIX | Trivia answers, not linked | super-bowl-trivia-questions |
+| [The Star (New York Times story), March 7, 2026](https://www.thestar.com.my/lifestyle/living/2026/03/07/why-some-couples-are-adding-games-and-trivia-to-their-weddings) | Couples adding trivia about their story; Minted: mentions up 57%; fact cards; charity prize | wedding-trivia-questions |
+| [Wikipedia: White wedding](https://en.wikipedia.org/wiki/White_wedding) | Queen Victoria, white dress, 1840 | wedding-trivia-questions |
+| [Wikipedia: Bridal Chorus](https://en.wikipedia.org/wiki/Bridal_Chorus) | Lohengrin, "Here Comes the Bride" | wedding-trivia-questions |
+| [Wikipedia: Vena amoris](https://en.wikipedia.org/wiki/Vena_amoris) | Fourth finger of the left hand | wedding-trivia-questions |
+| [Wikipedia: Goodbye, Farewell and Amen](https://en.wikipedia.org/wiki/Goodbye,_Farewell_and_Amen) | Most-watched US TV episode | 80s-theme-party |
+| [Wikipedia: Live Aid](https://en.wikipedia.org/wiki/Live_Aid) | July 13, 1985, London and Philadelphia | 80s-theme-party, 55th-birthday-ideas |
+| [Wikipedia: Pac-Man, DeLorean time machine, Sally Ride](https://en.wikipedia.org/wiki/Pac-Man) | Puck Man; 88 mph; first American woman in space, 1983 | 80s-theme-party |
+| Wikipedia pages for the other 80s trivia answers (The Breakfast Club, Cheers, The Simpsons, Thriller, Rubik's Cube, Cabbage Patch Kids, Tetris, Game Boy, Mac, Mount St. Helens, World Wide Web) | Trivia answers, not linked | 80s-theme-party |
+| [Wikipedia: Thriller (album)](https://en.wikipedia.org/wiki/Thriller_(album)) | Released November 29, 1982 | 45th-birthday-ideas |
+| [Wikipedia: 1972 Miami Dolphins season](https://en.wikipedia.org/wiki/1972_Miami_Dolphins_season) | Only perfect season in NFL history | 55th-birthday-ideas, super-bowl-trivia-questions |
+| [Wikipedia: Mothering Sunday](https://en.wikipedia.org/wiki/Mothering_Sunday) | Fourth Sunday in Lent; Constance Adelaide Smith, 1913 | mothers-day-quiz-questions, mothers-day-trivia-questions |
+| [Wikipedia: Simnel cake](https://en.wikipedia.org/wiki/Simnel_cake) | Eleven marzipan balls | mothers-day-quiz-questions |
+| [History.com: Mother's Day](https://www.history.com/articles/mothers-day) | Anna Jarvis, 1908; official in 1914; she tried to remove it | mothers-day-quiz-questions, mothers-day-trivia-questions |
+| [Wikipedia: Mother's Day (United States)](https://en.wikipedia.org/wiki/Mother%27s_Day_(United_States)) | Grafton, West Virginia; carnations; also Canada | mothers-day-trivia-questions |
+| [Wikipedia: Whistler's Mother](https://en.wikipedia.org/wiki/Whistler%27s_Mother) | Musée d'Orsay | both Mother's Day articles |
+| [timeanddate: Mother's Day UK and US 2027](https://www.timeanddate.com/holidays/uk/mothering-sunday) | March 7 and May 9, 2027, not linked | both Mother's Day articles |

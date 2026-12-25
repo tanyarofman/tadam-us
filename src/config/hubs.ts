@@ -41,7 +41,7 @@ export const HUBS: Hub[] = [
       { href: "/anniversary-game/", label: "Anniversary game", blurb: "A trivia game built from the couple's story.", pending: true },
     ],
     articles: [
-      "wedding-reception-games", "rehearsal-dinner-ideas", "mr-and-mrs-quiz-questions", "newlywed-game-questions", "wedding-shoe-game-questions",
+      "wedding-reception-games", "wedding-trivia-questions", "rehearsal-dinner-ideas", "mr-and-mrs-quiz-questions", "newlywed-game-questions", "wedding-shoe-game-questions",
       "bridal-shower-games", "bridal-shower-trivia-questions", "couples-shower-games", "engagement-party-ideas", "engagement-party-games",
       "bachelorette-party-games", "hen-party-games", "stag-do-ideas", "stag-and-doe-games", "50th-anniversary-party-ideas",
     ],
@@ -57,10 +57,10 @@ export const HUBS: Hub[] = [
       { href: "/birthday-trivia-game/", label: "Birthday trivia game", blurb: "A live trivia game about the birthday person.", pending: true },
     ],
     articles: [
-      "18th-birthday-ideas", "21st-birthday-ideas", "25th-birthday-ideas", "30th-birthday-ideas", "40th-birthday-party-ideas",
-      "50th-birthday-party-ideas", "60th-birthday-party-ideas", "65th-birthday-ideas", "70th-birthday-party-ideas", "75th-birthday-ideas",
+      "18th-birthday-ideas", "21st-birthday-ideas", "25th-birthday-ideas", "30th-birthday-ideas", "35th-birthday-ideas", "40th-birthday-party-ideas", "45th-birthday-ideas",
+      "50th-birthday-party-ideas", "55th-birthday-ideas", "60th-birthday-party-ideas", "65th-birthday-ideas", "70th-birthday-party-ideas", "75th-birthday-ideas",
       "80th-birthday-party-ideas", "90th-birthday-party-ideas", "sweet-16-party-ideas", "birthday-party-ideas-for-adults",
-      "birthday-party-games-for-adults", "90s-theme-party", "2000s-theme-party", "pass-the-parcel-tasks",
+      "birthday-party-games-for-adults", "80s-theme-party", "90s-theme-party", "2000s-theme-party", "pass-the-parcel-tasks",
     ],
   },
   {
@@ -95,7 +95,8 @@ export const HUBS: Hub[] = [
       "family-reunion-games", "graduation-party-games", "baby-shower-games", "christmas-games-for-family", "christmas-trivia-questions",
       "christmas-quiz-questions", "hanukkah-games", "hanukkah-trivia", "thanksgiving-family-games", "friendsgiving-games",
       "new-years-eve-games", "new-years-trivia-questions", "valentines-day-party-ideas", "valentines-day-trivia-questions",
-      "galentines-party-ideas", "super-bowl-party-games",
+      "galentines-party-ideas", "super-bowl-party-games", "super-bowl-trivia-questions",
+      "mothers-day-quiz-questions",
     ],
   },
   {

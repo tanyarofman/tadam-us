@@ -135,6 +135,7 @@ A milestone birthday, like 30, 40, 50, 60 or beyond, deserves a bigger guest lis
 
 - **25th:** a quarter century theme or a weekend with friends. See our [25th birthday ideas](/blog/25th-birthday-ideas/).
 - **30th:** a night out or a weekend away with friends. See our [30th birthday ideas](/blog/30th-birthday-ideas/).
+- **35th and 45th:** the in-between birthdays, with fewer expectations and more freedom. See our [35th birthday ideas](/blog/35th-birthday-ideas/).
 - **40th:** a decade party or a dinner that turns into a dance floor. See our [40th birthday party ideas](/blog/40th-birthday-party-ideas/).
 - **50th:** a big party with family and friends from every stage of life.
 - **60th and 65th:** a family celebration, often with grandchildren, and a look back on a career.

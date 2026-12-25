@@ -431,6 +431,9 @@ function enter() {
   void loadLive();
   void loadReport();
 }
+const show = $<HTMLInputElement>("[data-show-password]");
+const showPassword = () => { $<HTMLInputElement>("#password").type = show.checked ? "text" : "password"; };
+show.addEventListener("change", showPassword);
 $<HTMLFormElement>("[data-login]").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = $<HTMLInputElement>("#password");
@@ -442,6 +445,8 @@ $<HTMLFormElement>("[data-login]").addEventListener("submit", async (e) => {
     const res = await fetch("/api/analytics/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: input.value }) });
     if (res.ok) {
       input.value = "";
+      show.checked = false;
+      showPassword();
       enter();
     } else {
       message.textContent = res.status === 429 ? "Too many attempts. Try again in an hour." : res.status === 401 ? "Wrong password." : "Sign-in is not working right now.";

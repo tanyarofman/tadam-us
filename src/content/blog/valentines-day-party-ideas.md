@@ -5,6 +5,7 @@ description: "25 Valentine's Day party ideas for adults: games, food, themes, wo
 targetKeyword: "valentine's day party ideas"
 answer: "A good Valentine's Day party for adults mixes couples and singles, keeps the food easy to share and has one game everyone can play. Pick a format (a dinner party, a games night or an anti-Valentine's party), one theme, and one moment that's about the people in the room. Below are 25 ideas, with who each one suits and how much prep it takes."
 date: 2026-11-28
+updated: 2026-12-25
 category: "Holidays and family"
 gameCard:
   host: "noa"
@@ -129,6 +130,16 @@ An anti-Valentine's party is a night for singles, or for anyone tired of hearts 
 - **Bad date stories.** Everyone tells their worst first date; the room votes.
 - **Galentine's instead (23).** Women celebrating their friends? See our [Galentine's party ideas](/blog/galentines-party-ideas/).
 
+## Can you combine a Valentine's Day party with the Super Bowl?
+
+Yes: in 2027 both fall on [Sunday, February 14](https://www.nfl.com/news/super-bowl-lxi-event-info-overview). Start with food and a couples game before kickoff, then save dessert and a quick trivia round for halftime.
+
+- **Before kickoff:** dinner to share, and a round of questions about the couples and friends in the room.
+- **During the game:** a second room or corner for guests who came for Valentine's Day, with cards, dessert and music.
+- **Halftime:** trivia in mixed teams, football fans together with everyone else.
+
+If you'd rather keep them apart, hold the Valentine's party on Saturday the 13th. For game-day ideas, see our [Super Bowl party games](/blog/super-bowl-party-games/).
+
 ## How do you make a Valentine's party personal?
 
 Make the night about the couples and friends in the room: their stories, how they met and the inside jokes only they know. A quiz with questions about your guests turns a generic party into one they remember.
@@ -137,4 +148,4 @@ Make the night about the couples and friends in the room: their stories, how the
 
 Want questions for the night? See our [Valentine's Day trivia questions](/blog/valentines-day-trivia-questions/).
 
-That's what [Tadam!](/) is for. Type in stories about your guests, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests scan a code and play from their phones, no app needed, and the leaderboard reveals who knows the couples best. For more questions to start from, see our [how well do you know me questions](/blog/how-well-do-you-know-me-questions/), and [watch the demo](/#demo).
+That's what [Tadam!](/) is for. Type in stories about your guests, add photos, pick a host and review the questions of your live trivia game for the big screen. Guests scan a code and play from their phones, no app needed, and the leaderboard reveals who knows the couples best. [Watch the demo](/#demo) to see how it works.

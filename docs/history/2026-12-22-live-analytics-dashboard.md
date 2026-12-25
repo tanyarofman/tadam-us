@@ -6,4 +6,4 @@
 - Added beyond the snapshot: live visitors, the /create steps, AI assistants, visit times, pages read without a Create click, Create buttons by place, searches close to the first page, saved orders, and automatic plain-English findings.
 - Design references: 21st.dev Creator Dashboard, Realtime Visitors and Live Visitors Map; Mobbin screens of Plausible (funnel), Searchable (AI traffic) and Base44 (analytics).
 - 2026-12-23: Google refused to add a new service account to GA4 and Search Console, so Tanya chose to connect through her own Google account, read-only.
-- Open: Tanya runs the connect script (approve, password), and then one production deploy.
+- 2026-12-25: Tanya approved the connection and set the password; both sources answered. Released with PR 151.

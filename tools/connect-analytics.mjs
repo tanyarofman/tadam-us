@@ -61,11 +61,27 @@ export async function approve(client, { open, fetch = globalThis.fetch, wait = 5
   }
 }
 
+// The Netlify command can sit under another Node version than the one this terminal uses.
+function findNetlify() {
+  const versions = join(homedir(), ".nvm/versions/node");
+  const others = existsSync(versions) ? readdirSync(versions).map((v) => join(versions, v, "bin/netlify")).filter((f) => existsSync(f)) : [];
+  for (const command of ["netlify", ...others]) {
+    try {
+      execFileSync(command, ["env:list", "--site", "tadam-us", "--context", "production", "--json"], { stdio: "pipe" });
+      return command;
+    } catch {
+      // try the next one
+    }
+  }
+  throw new Error("No Netlify command with access to tadam-us was found. Run `netlify login` first. Nothing was saved.");
+}
+
 async function main() {
   const file = process.argv[2] || newestClientFile();
   if (!file) throw new Error("No client_secret_*.json file in Downloads or on the Desktop.");
   const client = JSON.parse(readFileSync(file, "utf8")).installed;
   if (!client?.client_id || !client.client_secret) throw new Error("This is not a Google desktop client file.");
+  const netlify = findNetlify(); // checked before anything is typed or approved
   // Asked first, so that nothing is left to type after the approval.
   const ask = createInterface({ input: process.stdin, output: process.stdout });
   const password = (await ask.question("Password for the page: ")).trim();
@@ -103,7 +119,7 @@ async function main() {
     ["ANALYTICS_SESSION_SECRET", randomBytes(32).toString("hex")],
   ]) {
     try {
-      execFileSync("netlify", ["env:set", name, value, "--site", "tadam-us", "--context", "production", "--secret", "--force"], { stdio: "pipe" });
+      execFileSync(netlify, ["env:set", name, value, "--site", "tadam-us", "--context", "production", "--secret", "--force"], { stdio: "pipe" });
     } catch {
       throw new Error(`Netlify did not save ${name}.`); // the original error would print the value
     }

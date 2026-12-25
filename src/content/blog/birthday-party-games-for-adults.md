@@ -118,6 +118,7 @@ Milestone birthdays suit games about the decades: guess the year, name that tune
 - **40th.** Nostalgia: songs, photos and pop culture from the year they were born and from their teenage years.
 - **50th.** Half a century of stories. Our [50th birthday party ideas](/blog/50th-birthday-party-ideas/) have games and themes for every taste.
 - **60th.** Family and old friends together. A trivia game about six decades works well, and our [60th birthday party ideas](/blog/60th-birthday-party-ideas/) have more.
+- **65th.** Often a birthday and a retirement party in one. Our [65th birthday ideas](/blog/65th-birthday-ideas/) cover both.
 
 **Guess the year (17)** works for any milestone: show a song, a toy, a car or a news headline, and teams guess the year. Use years from the birthday person's life, so every answer comes with a story.
 

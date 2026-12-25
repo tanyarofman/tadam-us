@@ -124,4 +124,4 @@ Serve finger food that brings back the decade, and build a playlist from several
 - **Drinks:** brightly colored punch and a few adult options.
 - **Cake:** bright frosting, or a photo of the guest of honor from the decade.
 
-If your crowd grew up a little later, try a [2000s theme party](/blog/2000s-theme-party/). For more ideas by age, see our [40th birthday party ideas](/blog/40th-birthday-party-ideas/) and [birthday party games for adults](/blog/birthday-party-games-for-adults/).
+If your crowd grew up a little later, try a [2000s theme party](/blog/2000s-theme-party/), and if they grew up earlier, an [80s theme party](/blog/80s-theme-party/). For more ideas by age, see our [40th birthday party ideas](/blog/40th-birthday-party-ideas/).

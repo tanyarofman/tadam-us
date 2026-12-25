@@ -32,6 +32,8 @@ main.wrap { padding-block: 20px 56px; }
 .gate form { width: min(100%, 340px); display: grid; gap: 10px; padding: 28px; }
 .gate h1 { font-size: 22px; margin-bottom: 8px; }
 .gate input { font-size: 16px; min-height: 46px; padding: 8px 12px; border: 1px solid var(--axis); border-radius: 8px; background: var(--page); width: 100%; }
+.gate .show { display: flex; align-items: center; gap: 8px; min-height: 32px; width: fit-content; font-size: 14px; cursor: pointer; }
+.gate .show input { width: 18px; min-height: 0; height: 18px; margin: 0; padding: 0; accent-color: var(--ink); }
 .error { color: var(--bad); font-size: 14px; }
 .error:empty { display: none; }
 .primary { min-height: 46px; border: 0; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 600; }

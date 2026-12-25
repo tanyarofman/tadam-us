@@ -22,7 +22,8 @@ import "../styles/analytics.css";
         <img src="/favicon.svg?v=20261207" alt="" width="40" height="40" />
         <h1>Tadam! analytics</h1>
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-error" />
+        <input id="password" name="password" type="password" autocomplete="current-password" required autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="login-error" />
+        <label class="show"><input type="checkbox" data-show-password /> Show password</label>
         <p class="error" id="login-error" role="alert" data-login-error></p>
         <button class="primary" type="submit">Open</button>
       </form>

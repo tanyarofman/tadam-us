@@ -30,15 +30,20 @@ test('the numbers show only after the right password, and sign out hides them', 
   await page.goto('/analytics/');
   await expect(page.locator('[data-gate]')).toBeVisible();
   await expect(page.locator('[data-app]')).toBeHidden();
-  await page.getByLabel('Password').fill('wrong');
+  await page.getByLabel('Password', { exact: true }).fill('wrong');
+  await expect(page.locator('#password')).toHaveAttribute('type', 'password');
+  await page.getByLabel('Show password').check();
+  await expect(page.locator('#password')).toHaveAttribute('type', 'text');
+  await expect(page.locator('#password')).toHaveValue('wrong');
   await page.getByRole('button', { name: 'Open' }).click();
   await expect(page.locator('[data-login-error]')).toHaveText('Wrong password.');
-  await page.getByLabel('Password').fill('example');
+  await page.getByLabel('Password', { exact: true }).fill('example');
   await page.getByRole('button', { name: 'Open' }).click();
   await expect(page.locator('[data-now]')).toHaveText('4');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.locator('[data-gate]')).toBeVisible();
   await expect(page.locator('[data-report]')).toBeEmpty();
+  await expect(page.locator('#password')).toHaveAttribute('type', 'password');
 });
 
 test('the dashboard draws, filters, stays inside the screen and treats page names as text', async ({ page }) => {

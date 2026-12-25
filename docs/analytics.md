@@ -32,7 +32,7 @@ The dashboard reads Google with Tanya's own approval, limited to two read-only s
 1. The Google Cloud project is `tadam-analytics` (made 2026-12-23), with the [Google Analytics Data API](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com?project=tadam-analytics) and the [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com?project=tadam-analytics) turned on.
 2. In [Google Auth Platform](https://console.cloud.google.com/auth/overview?project=tadam-analytics): an external app, published ("In production"). While an app is in "Testing", Google ends the approval after 7 days.
 3. Under [Clients](https://console.cloud.google.com/auth/clients?project=tadam-analytics), a client of type Desktop app. Download its JSON file.
-4. Run `node tools/connect-analytics.mjs`. It finds the file, opens Google's approval page (tick both boxes), checks both sources, asks for the page's password, and saves everything in Netlify (production only).
+4. Run `node tools/connect-analytics.mjs`. It asks for the page's password, finds the file, opens Google's approval page (tick both boxes), checks both sources, and saves everything in Netlify (production only).
 5. Deploy. Then delete the downloaded file.
 
 The approval, the password and the session secret live only in Netlify. Never commit them. The approval can read every Analytics and Search Console property of that Google account; the code asks only for tadamevents.com. To end it, remove the app in [Google Account connections](https://myaccount.google.com/connections). If the dashboard says Google is not answering, run step 4 again and deploy.

@@ -66,6 +66,11 @@ async function main() {
   if (!file) throw new Error("No client_secret_*.json file in Downloads or on the Desktop.");
   const client = JSON.parse(readFileSync(file, "utf8")).installed;
   if (!client?.client_id || !client.client_secret) throw new Error("This is not a Google desktop client file.");
+  // Asked first, so that nothing is left to type after the approval.
+  const ask = createInterface({ input: process.stdin, output: process.stdout });
+  const password = (await ask.question("Password for the page: ")).trim();
+  ask.close();
+  if (!password) throw new Error("A password is needed. Nothing was saved.");
   const credentials = await approve(client, {
     open: (url) => {
       console.log(`Approve in the browser, with the account that owns the site's Analytics. If no page opened, use this link:\n${url}\n`);
@@ -92,10 +97,6 @@ async function main() {
     }
   }
   if (!ok) throw new Error("Nothing was saved. Fix the line above (docs/analytics.md) and run this again.");
-  const ask = createInterface({ input: process.stdin, output: process.stdout });
-  const password = (await ask.question("Password for the page: ")).trim();
-  ask.close();
-  if (!password) throw new Error("A password is needed. Nothing was saved.");
   for (const [name, value] of [
     ["GOOGLE_ANALYTICS_TOKEN", JSON.stringify(credentials)],
     ["ANALYTICS_PASSWORD", password],

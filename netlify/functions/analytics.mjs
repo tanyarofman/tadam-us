@@ -75,7 +75,7 @@ export default async (req, context) => {
     const range = Number(url.searchParams.get("range") || 28);
     const segment = url.searchParams.get("segment") || "people";
     if (!RANGES.includes(range) || !SEGMENTS.includes(segment)) return json(400, { error: "filter" });
-    return json(200, await cached(store, `report-v1/${range}-${segment}`, 600, async () => {
+    return json(200, await cached(store, `report-v2/${range}-${segment}`, 600, async () => {
       const orders = await readOrders(context).catch((error) => {
         console.error("Analytics orders:", error.message);
         return null;

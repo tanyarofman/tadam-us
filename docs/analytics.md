@@ -24,6 +24,9 @@ For Tanya and Ilan only. In English, behind one shared password. Asked for by Ta
 - The steps inside /create are measured since 2026-12-22. Earlier periods show zeros for them.
 - Orders before 2026-12-04 were the team's tests and are not counted. GA4 purchase events up to 2026-12-03 were tests too.
 - Order counts carry no names, emails or stories.
+- "Before buttons had names (until Dec 7)": GA4 keeps a button's name only since `placement` was registered on 2026-12-06, and never fills in older clicks. The row leaves the 28-day view in early January 2027. "Unnamed button on /page/" means a button is missing `data-source`; a test checks that none is.
+- "Unknown (not recorded)" replaces GA4's "(not set)" for a source or first page that Google itself did not record. It cannot be recovered.
+- "Visits from AI assistants" counts clicks from an answer. Clicks from Google's AI answers count as google, and an assistant that hides where the visitor came from counts as Direct.
 
 ## Setup (once)
 

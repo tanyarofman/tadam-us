@@ -19,7 +19,8 @@ export function fakeGoogle({ broken = [], calls = [] } = {}) {
     const both = (rows) => (two ? rows.flatMap((r) => [{ ...r, dateRange: "current" }, { ...r, ...Object.fromEntries(Object.entries(r).filter(([, v]) => typeof v === "number").map(([k, v]) => [k, Math.round(v * 0.7)])), dateRange: "previous" }]) : rows);
     if (event === "cta_create_click") return dims === "pagePath"
       ? [{ pagePath: "/", totalUsers: 9 }, { pagePath: "/blog/christmas-trivia-questions/", totalUsers: 2 }]
-      : [{ "customEvent:placement": "hero", eventCount: 9 }, { "customEvent:placement": "article:christmas-trivia-questions:end", eventCount: 3 }];
+      : [["hero", "/", "20261210", 5], ["hero", "/", "20261212", 4], ["article:christmas-trivia-questions:end", "/blog/christmas-trivia-questions/", "20261211", 3], ["(not set)", "/", "20261130", 2], ["(not set)", "/about/", "20261215", 1]]
+        .map(([placement, pagePath, date, eventCount]) => ({ "customEvent:placement": placement, pagePath, date, eventCount }));
     if (event === "create_start") return [{ sessionSource: "google", totalUsers: 6 }];
     if (dims === "" && body.metrics[0].name === "totalUsers") return both([{ totalUsers: 21 }]);
     if (dims === "" && body.dateRanges[0].startDate === "today") return [{ sessions: 12, totalUsers: 11, engagedSessions: 7 }];
@@ -31,7 +32,7 @@ export function fakeGoogle({ broken = [], calls = [] } = {}) {
         return { date: iso(NOW - (count - i) * 864e5).replaceAll("-", ""), sessionDefaultChannelGroup: c, ...visit(sessions, Math.round(sessions / 2), 60) };
       })).flat();
     }
-    if (dims === "sessionSource+sessionDefaultChannelGroup") return [["google", "Organic Search", 107, 73, 100], ["pinterest", "Organic Social", 65, 33, 90], ["facebook.com", "Organic Social", 24, 4, 3], ["chatgpt.com", "Referral", 4, 3, 140], ["(direct)", "Direct", 317, 40, 4]]
+    if (dims === "sessionSource+sessionDefaultChannelGroup") return [["google", "Organic Search", 107, 73, 100], ["pinterest", "Organic Social", 65, 33, 90], ["facebook.com", "Organic Social", 24, 4, 3], ["chatgpt.com", "Referral", 4, 3, 140], ["chatgpt.com", "Organic Search", 1, 1, 60], ["thankyou.com", "Referral", 1, 0, 0], ["(not set)", "Unassigned", 2, 0, 5], ["(direct)", "Direct", 317, 40, 4]]
       .filter((r) => allowed(r[1], body.dimensionFilter)).map(([sessionSource, sessionDefaultChannelGroup, ...v]) => ({ sessionSource, sessionDefaultChannelGroup, ...visit(...v) }));
     if (dims === "landingPage") return [["/blog/christmas-trivia-questions", 67, 38, 90], ["/blog/pass-the-parcel-tasks", 43, 30, 139], ["/", 24, 11, 12], ["(not set)", 3, 0, 0]].map(([landingPage, ...v]) => ({ landingPage, ...visit(...v) }));
     if (dims === "country") return [["United States", 123, 66, 69], ["United Kingdom", 24, 18, 92], ["Canada", 15, 10, 101], ["Australia", 11, 8, 130]].map(([country, ...v]) => ({ country, ...visit(...v) }));

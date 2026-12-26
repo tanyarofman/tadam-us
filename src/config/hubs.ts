@@ -124,7 +124,7 @@ export const hubForArticle = (slug: string) => HUBS.find((h) => h.articles.inclu
 /** Planned money pages that other branches build; the footer and the hubs link to them. */
 export const COMPARE_PAGES = [
   { href: "/compare/jackbox-kahoot/", label: "Tadam vs Jackbox vs Kahoot" },
-  { href: "/compare/kahoot-alternative/", label: "Kahoot alternative", pending: true },
+  { href: "/compare/kahoot-alternative/", label: "Games like Kahoot", pending: true },
   { href: "/compare/jackbox-alternative/", label: "Jackbox alternative", pending: true },
   { href: "/compare/diy-trivia-vs-tadam/", label: "DIY trivia vs Tadam", pending: true },
   { href: "/compare/hire-a-trivia-host/", label: "Hire a trivia host?", pending: true },

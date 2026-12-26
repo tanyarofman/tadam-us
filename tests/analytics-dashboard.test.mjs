@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { allowAttempt, makeSession, MAX_PER_ADDRESS, MAX_TOTAL, readCookie, samePassword, sessionCookie, validSession } from "../netlify/lib/analytics-auth.mjs";
 import { buildLive, buildReport, orderCounts, segmentFilter } from "../netlify/lib/analytics-report.mjs";
 import { createGoogle, readCredentials, SCOPES } from "../netlify/lib/google-data.mjs";
@@ -68,7 +69,15 @@ test("the report reads Google's answers and compares complete days", async () =>
   assert.ok(r.daily.current.some((d) => d.search > 0) && r.daily.current.every((d) => d.direct === 0));
   assert.equal(r.funnel[0].users, 21);
   assert.equal(r.sources.find((s) => s.name === "google").starts, 6);
-  assert.deepEqual(r.ai.map((s) => s.name), ["chatgpt.com"]);
+  assert.deepEqual(r.ai.map((s) => [s.name, s.sessions]), [["ChatGPT", 5], ["Perplexity", 0], ["Gemini", 0], ["Claude", 0], ["Copilot", 0]]);
+  assert.match(r.insights.find((i) => /AI assistants/.test(i.title)).text, /^ChatGPT: 5 visits\.$/);
+  assert.deepEqual(r.buttons, [
+    { name: "hero", clicks: 9 },
+    { name: "article:christmas-trivia-questions:end", clicks: 3 },
+    { name: "Before buttons had names (until Dec 7)", clicks: 2 },
+    { name: "Unnamed button on /about/", clicks: 1 },
+  ]);
+  for (const list of [r.sources, r.landing, r.countries, r.buttons]) assert.doesNotMatch(JSON.stringify(list), /not set/);
   const parcel = r.pages.find((p) => p.path === "/blog/pass-the-parcel-tasks/");
   assert.deepEqual([parcel.users, parcel.clicks], [41, 0], "with and without the last slash is one page");
   assert.equal(r.quietPages[0].path, "/blog/pass-the-parcel-tasks/");
@@ -80,6 +89,13 @@ test("the report reads Google's answers and compares complete days", async () =>
   for (const call of calls) assert.match(JSON.stringify(call.dimensionFilter), /"notExpression"/, "every report is filtered");
   assert.equal(r.insights.find((i) => /biggest drop/.test(i.title)).title, 'The biggest drop is after "Opened /create"');
   assert.doesNotMatch(JSON.stringify(r.insights), /[–—]/);
+});
+
+test("every Create button on the site has a name for the dashboard", () => {
+  const files = readdirSync("src", { recursive: true }).filter((f) => f.endsWith(".astro"));
+  const buttons = files.flatMap((f) => (readFileSync(`src/${f}`, "utf8").match(/<a\b[^>]*data-track="cta_create_click"[^>]*>/g) || []).map((tag) => [f, tag]));
+  assert.ok(buttons.length > 15);
+  for (const [file, tag] of buttons) assert.match(tag, /data-source=("[^"]+"|\{)/, file);
 });
 
 test("one failed report leaves the others", async () => {

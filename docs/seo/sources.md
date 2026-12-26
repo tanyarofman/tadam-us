@@ -271,6 +271,13 @@ Rule: link only a source that was checked (by search or by reading it) and that 
 | [Mentimeter home page](https://www.mentimeter.com/) | Live polls, quizzes and Q&A for meetings, classes and trainings; works on any device, no login required (checked 2026-12-19) | compare/mentimeter-slido |
 | [Mentimeter plans](https://www.mentimeter.com/plans) | Free plan: 50 participants per month, quizzes among the slide types; paid plans are per presenter. Prices not quoted (checked 2026-12-19) | compare/mentimeter-slido |
 | [Slido home page](https://www.slido.com/) | Live polls, Q&A, quizzes and word clouds; "forever-free Basic plan"; attendees join without logins or downloads (checked 2026-12-19). Slido's pricing page did not load its plan cards, so no limits or prices are claimed | compare/mentimeter-slido |
+| [Crowdshow pricing](https://crowdshow.io/pricing) | Free: up to 8 players, 1 starter pack; party pass: up to 500 players, own questions, guest of honor quiz, ready-made packs, AI generator; autopilot (checked 2026-12-26) | compare/kahoot-alternative |
+| [Crowdshow birthday quiz](https://crowdshow.io/birthday-quiz) | Guests scan a QR code and play in the phone browser, no app or account; personal guest of honor rounds (checked 2026-12-26) | compare/kahoot-alternative |
+| [Crowdpurr pricing](https://www.crowdpurr.com/pricing) | Free Basic plan: 20 participants and 15 questions per experience; highest listed plan 15,000 participants; AI generator, trivia library, fully automatic mode (checked 2026-12-26) | compare/kahoot-alternative |
+| [AhaSlides pricing](https://ahaslides.com/pricing/) | Free: up to 50 participants, unlimited events and participants per month; Pro up to 2,500; Enterprise up to 100,000; template library (checked 2026-12-26) | compare/kahoot-alternative |
+| [Mentimeter plans](https://www.mentimeter.com/plans) | Free: 50 participants per month (plus unlimited participants once per month); paid plans unlimited; Menti AI question suggestions (checked 2026-12-26) | compare/kahoot-alternative |
+| [Kahoot wedding games](https://kahoot.com/home/wedding-games/) | Editable wedding templates, own questions or AI starting questions, the user hosts (checked 2026-12-26) | compare/kahoot-alternative |
+| [Kahoot: personal plans](https://kahoot.com/register/pricing-personal/) and [Jackbox: How to Play](https://www.jackboxgames.com/how-to-play/) | Re-checked 2026-12-26: Kahoot! Go up to 10 participants; only one person needs to own a Jackbox product to host | compare/kahoot-alternative |
 
 DIY trivia and hire-a-trivia-host pages (2026-12-19) make no third-party factual claims; no hire costs are quoted because they vary too much.
 

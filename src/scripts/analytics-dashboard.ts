@@ -217,12 +217,11 @@ function draw(r: Report) {
   sections.push(el("div", "grid2",
     card("Where visitors come from", "Starts: people who began making a game",
       r.sources ? table(["Source", "Visits", "Engaged", "Time", "Starts"], r.sources.map((s) => ({ size: s.sessions, cells: [s.name, num(s.sessions), share(s.engaged, s.sessions), time(s.seconds), s.starts == null ? "–" : num(s.starts)] }))) : missing()),
+    card("Visits from AI assistants", "People who clicked a link in an answer. Google's AI answers count as google.",
+      visits(r.ai?.map((a) => ({ ...a, label: a.name })), "Assistant")),
     card("First page of the visit", "", visits(r.landing?.map((l) => ({ ...l, label: pageLink(l.path) })), "Page")),
     card("Countries", "", visits(r.countries?.map((c) => ({ ...c, label: c.name })), "Country")),
-    el("div", "card",
-      el("h3", "", "Devices"), visits(r.devices?.map((d) => ({ ...d, label: devices[d.name] || d.name })), "Device"),
-      Object.assign(el("h3", "", "Visits from AI assistants"), { style: "margin-top:24px" }),
-      r.ai ? (r.ai.length ? visits(r.ai.map((a) => ({ ...a, label: a.name })), "Assistant") : el("p", "empty", "None in this period.")) : missing()),
+    card("Devices", "", visits(r.devices?.map((d) => ({ ...d, label: devices[d.name] || d.name })), "Device")),
     el("div", "card span", el("h3", "", "When people visit"), el("p", "sub", `Darker means more visits. Times are in ${r.timeZone.replaceAll("_", " ")}.`), r.heat ? heatmap(r.heat) : missing()),
   ));
 

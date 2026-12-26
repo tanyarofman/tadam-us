@@ -50,18 +50,18 @@ const faq = [
   <h2 id="best">What are the best games like Kahoot for parties?</h2>
   <p><strong>Tadam, Crowdshow, Crowdpurr, Jackbox, AhaSlides, Mentimeter and a homemade slide quiz all put a game on one screen for the whole room.</strong> The real difference is how much of the work is yours.</p>
   <p>We make Tadam, so it comes first here. Each of the others is a better pick for some parties, and we say which.</p>
-  <table class="compare">
+  <table class="compare seven">
     <thead>
-      <tr><th scope="col">Option</th><th scope="col">Where the questions come from</th><th scope="col">Who runs it</th><th scope="col">Free version</th><th scope="col">Most players</th><th scope="col">Best for</th></tr>
+      <tr><th scope="col">Option</th><th scope="col">Best for</th><th scope="col">Where the questions come from</th><th scope="col">Who runs it</th><th scope="col">Free version</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row" class="ours">Tadam!</th><td class="ours">Made for you from your stories and photos</td><td class="ours">A host character on the screen</td><td class="ours">No, but you can play demos</td><td class="ours">{vip.participants}</td><td class="ours">Celebrating one person, couple or team</td></tr>
-      <tr><th scope="row">Crowdshow</th><td>Yours, ready-made packs or an AI generator</td><td>You, or autopilot</td><td>Up to 8 players</td><td>500</td><td>Building a party quiz yourself</td></tr>
-      <tr><th scope="row">Crowdpurr</th><td>Yours, a trivia library or an AI generator</td><td>You, or automatic mode</td><td>Up to 20 participants</td><td>15,000</td><td>Large events and trivia nights</td></tr>
-      <tr><th scope="row">Jackbox</th><td>Ready-made party games</td><td>The game itself</td><td>No, one person buys a pack</td><td>Depends on the game</td><td>Game nights with friends</td></tr>
-      <tr><th scope="row">AhaSlides</th><td>Yours, or a template library</td><td>You, as the presenter</td><td>Up to 50 participants</td><td>2,500 on Pro</td><td>Quizzes inside a presentation</td></tr>
-      <tr><th scope="row">Mentimeter</th><td>Yours, with AI suggestions</td><td>You, as the presenter</td><td>50 participants a month, unlimited once a month</td><td>Unlimited on paid plans</td><td>Work events with polls and quizzes</td></tr>
-      <tr><th scope="row">Slides and paper</th><td>You write them all</td><td>You, or a friend</td><td>Yes</td><td>As many as you can score</td><td>Small parties with time to prepare</td></tr>
+      <tr><th scope="row" class="ours">Tadam!</th><td class="ours">Celebrating one person, couple or team</td><td class="ours">Made for you from your stories and photos</td><td class="ours">A host character on the screen</td><td class="ours">No, but you can play demos</td></tr>
+      <tr><th scope="row">Crowdshow</th><td>Building a party quiz yourself</td><td>Yours, ready-made packs or an AI generator</td><td>You, or autopilot</td><td>Up to 8 players</td></tr>
+      <tr><th scope="row">Crowdpurr</th><td>Large events and trivia nights</td><td>Yours, a trivia library or an AI generator</td><td>You, or automatic mode</td><td>Up to 20 participants</td></tr>
+      <tr><th scope="row">Jackbox</th><td>Game nights with friends</td><td>Ready-made party games</td><td>The game itself</td><td>No, one person buys a pack</td></tr>
+      <tr><th scope="row">AhaSlides</th><td>Quizzes inside a presentation</td><td>Yours, or a template library</td><td>You, as the presenter</td><td>Up to 50 participants</td></tr>
+      <tr><th scope="row">Mentimeter</th><td>Work events with polls and quizzes</td><td>Yours, with AI suggestions</td><td>You, as the presenter</td><td>50 participants a month, unlimited once a month</td></tr>
+      <tr><th scope="row">Slides and paper</th><td>Small parties with time to prepare</td><td>You write them all</td><td>You, or a friend</td><td>Yes</td></tr>
     </tbody>
   </table>
   <p>Limits come from each company's own pages, checked in December 2026: <a href="https://crowdshow.io/pricing" rel="noopener" target="_blank">Crowdshow</a>, <a href="https://www.crowdpurr.com/pricing" rel="noopener" target="_blank">Crowdpurr</a>, <a href="https://www.jackboxgames.com/how-to-play/" rel="noopener" target="_blank">Jackbox</a>, <a href="https://ahaslides.com/pricing/" rel="noopener" target="_blank">AhaSlides</a> and <a href="https://www.mentimeter.com/plans" rel="noopener" target="_blank">Mentimeter</a>. Plans change, so check before your party.</p>
@@ -88,9 +88,24 @@ const faq = [
 
   <h2 id="big-groups">Which ones work for big groups?</h2>
   <p><strong>For a party of 50 to 500 guests, Tadam, Crowdshow, Crowdpurr, AhaSlides and Mentimeter can all handle the room on a paid plan.</strong> Above 600 players, look at Crowdpurr, AhaSlides or Mentimeter.</p>
-  <p>Count the people who will actually play, not the whole guest list, and check the limit of the exact plan you're buying. With Tadam, Basic takes up to {basic.participants} players at once and VIP up to {vip.participants}. For a smaller circle of friends, compare it with a <a href="/compare/jackbox-alternative/">Jackbox game night</a>.</p>
+  <ul>
+    <li><strong>Crowdshow:</strong> up to 500 players.</li>
+    <li><strong>Tadam:</strong> up to {basic.participants} players at once with Basic and {vip.participants} with VIP.</li>
+    <li><strong>AhaSlides:</strong> up to 2,500 participants on its Pro plan.</li>
+    <li><strong>Crowdpurr:</strong> up to 15,000 on its largest listed plan.</li>
+    <li><strong>Mentimeter:</strong> no limit on paid plans.</li>
+  </ul>
+  <p>Count the people who will actually play, not the whole guest list, and check the limit of the exact plan you're buying. For a smaller circle of friends, compare it with a <a href="/compare/jackbox-alternative/">Jackbox game night</a>.</p>
 
   <h2 id="kahoot">When is Kahoot still the better choice?</h2>
   <p><strong>Pick Kahoot when you want to write a quiz on any topic and enjoy hosting it.</strong> Many guests already know how it works: they enter a PIN on their own device and watch the questions on the shared screen.</p>
   <p>It's also a natural fit for classrooms and training. If you'd rather sit with your guests than run the quiz, see how a <a href="/party-trivia-game/">party trivia game</a> works with a host on the screen.</p>
 </LandingPage>
+
+<style is:global>
+  /* five columns fit the text width on a computer; on a phone the table scrolls sideways */
+  @media (min-width: 700px) {
+    main.landing .prose .compare.seven { font-size: 1.0625rem; }
+    main.landing .prose .compare.seven th, main.landing .prose .compare.seven td { min-width: 0; padding: 12px 10px; }
+  }
+</style>

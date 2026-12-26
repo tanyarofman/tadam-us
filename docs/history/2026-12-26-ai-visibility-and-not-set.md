@@ -29,7 +29,8 @@ Branch `claude/modest-keller-8yzmbv`. Tanya asked why the dashboard shows "(not 
 - Headings approved by Tanya the same day. `/compare/kahoot-alternative/` was rewritten at the same address as "Games Like Kahoot for Parties: 7 Options Compared": Tadam, Crowdshow, Crowdpurr, Jackbox, AhaSlides, Mentimeter, and slides and paper. Facts read on the official sites that day, logged in `../seo/sources.md`.
 
 ## Open (Tanya)
-- Off-site mentions: the kit in `../seo/offsite/` (AlternativeTo, SaaSHub, community answers) is not posted as far as the records show.
-- After the merge: request Google indexing for `/compare/kahoot-alternative/` (Bing gets it through IndexNow).
-- Read Bing Site Explorer again in about two weeks.
+- AlternativeTo: submitted 2026-12-26 with Tanya's approval, free queue, status "Waiting for review". Future page: https://alternativeto.net/software/tadam-2/ (visible only to Tanya until approved, don't share or submit again). Alternatives added: Kahoot! and The Jackbox Party Pack. Listed price $99 to $149, release date 2026-11-26. The site says most apps in the free queue wait a very long time; paid review is $25 or $35 and was declined. Status check: scheduled task on 2027-01-26, 10:00.
+- The rest of the kit in `../seo/offsite/` (SaaSHub, community answers) is not posted as far as the records show.
+- Google indexing for `/compare/kahoot-alternative/`: requested 2026-12-26 in Search Console, added to the priority crawl queue.
+- Bing Site Explorer: scheduled task on 2027-01-09, 09:30.
 - Repeat the same questions in about a month.

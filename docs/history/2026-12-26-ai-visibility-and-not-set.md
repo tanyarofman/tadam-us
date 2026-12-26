@@ -13,13 +13,21 @@ Branch `claude/modest-keller-8yzmbv`. Tanya asked why the dashboard shows "(not 
 - Asked by name, ChatGPT and Perplexity describe the product correctly. AI Mode returned an error for that question.
 - Cited most: crowdpurr.com, crowdshow.io, triviaanywhere.com, kahoot.com, mentimeter.com. Often through their own "Kahoot alternatives" lists and pages per event.
 - Perplexity also cites the English page of the Israeli site (heytadam.com/en/) as Tadam, so the two compete.
-- A Bing search for "tadamevents.com trivia game" returned no results at all, so it says nothing about indexing. Last confirmed Bing reading: no pages indexed on 2026-12-07.
+- Bing indexing is unknown. Search checks from the cloud session are useless: Bing serves unrelated results there, also for competitors' sites. Last confirmed reading: no pages indexed on 2026-12-07.
 - Backlinks: 14 links from 8 domains.
-- Spend: about $0.26.
+- Spend: about $0.40 with the Bing checks and volumes below.
+
+## Bing, all pages sent (same day, at Tanya's request)
+- Live check as bingbot: all 112 sitemap pages answer 200, no `noindex`, correct canonical, IndexNow key file live.
+- All 112 addresses sent to IndexNow and to Bing's own IndexNow address; both answered 200. That means received, not indexed.
+
+## Comparison pages
+- Six exist under `/compare/`. All compare Tadam with one or two products. The pages assistants cite for "Kahoot alternatives" are lists of many options.
+- US searches a month: "games like kahoot" 2,900, "games like jackbox" 1,300, "kahoot alternative" 210, "jackbox alternatives" 110, "personalized trivia game" 30, "best party trivia games" 20.
+- Tanya decided to leave heytadam.com/en/ as it is.
 
 ## Open (Tanya)
-- Check Bing indexing in Bing Webmaster Tools.
+- Check in Bing Webmaster Tools (Site Explorer, URL Inspection) how many pages are indexed. Only that account shows it.
 - Off-site mentions: the kit in `../seo/offsite/` (AlternativeTo, SaaSHub, community answers) is not posted as far as the records show.
-- A "best personalized party trivia games" list article, headings first.
-- Whether heytadam.com/en/ should point to tadamevents.com (a change in the other repository).
+- Headings for a "games like Kahoot" list on the existing `/compare/kahoot-alternative/` page, before any writing.
 - Repeat the same questions in about a month.

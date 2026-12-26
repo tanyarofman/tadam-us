@@ -15,6 +15,9 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Session records (what was decided and why, by date) | `../history/` (start with `2026-11-24-us-site-setup.md`) |
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
+## AI search visibility, first check (2026-12-26)
+Asked ChatGPT, Perplexity and Google AI Mode 5 buyer questions (US). Tadam was cited once, by Perplexity, which named it "Best overall" for a personalized birthday trivia game. ChatGPT and Perplexity both describe the site correctly when asked by name, so they can read it; what is missing is Bing visibility and mentions on other sites. Record and next steps: `../history/2026-12-26-ai-visibility-and-not-set.md`.
+
 ## Product structured data fix (2026-12-20)
 Search Console reported a missing product image (critical) and missing return policy and shipping details on the event landing pages. Fixed in the shared template, with a build test. Open: after the deploy, press "Validate fix" in Search Console. Record: `../history/2026-12-20-product-structured-data.md`.
 

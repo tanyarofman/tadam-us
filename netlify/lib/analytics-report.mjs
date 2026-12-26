@@ -35,7 +35,30 @@ export const ACTIONS = [
   ["pinterest_save_click", "Saved to Pinterest"],
   ["cta_contact_click", "Clicked contact"],
 ];
-const AI = /chatgpt|openai|perplexity|claude|anthropic|gemini|copilot|deepseek|grok|meta\.ai|you\.com/i;
+/** AI assistants by the source name GA4 gives them. The first five are always listed, also with no visits. */
+const ASSISTANTS = [
+  ["ChatGPT", /chatgpt|openai/i],
+  ["Perplexity", /perplexity/i],
+  ["Gemini", /gemini|bard\.google/i],
+  ["Claude", /claude|anthropic/i],
+  ["Copilot", /copilot/i],
+  ["DeepSeek", /deepseek/i],
+  ["Grok", /(^|\.)grok\b/i],
+  ["Meta AI", /(^|\.)meta\.ai$/i],
+  ["You.com", /(^|\.)you\.com$/i],
+];
+const ALWAYS_LISTED = 5;
+
+const NOT_SET = "(not set)";
+/** GA4 keeps a button's name only since "placement" was registered (2026-12-06, up to 48 hours to take effect). It never fills in older clicks. */
+const BUTTON_NAMES_FROM = "20261208";
+const buttonName = (r) => {
+  const name = r["customEvent:placement"];
+  if (name && name !== NOT_SET) return name;
+  return r.date < BUTTON_NAMES_FROM ? "Before buttons had names (until Dec 7)" : `Unnamed button on ${r.pagePath}`;
+};
+/** GA4's own gaps: a visit with no recorded source or first page, for example a tab that wakes up after a long break. */
+const known = (name, instead) => (!name || name === NOT_SET ? instead : name);
 
 const is = (fieldName, value) => ({ filter: { fieldName, stringFilter: { matchType: "EXACT", value } } });
 const oneOf = (fieldName, values) => ({ filter: { fieldName, inListFilter: { values } } });
@@ -88,7 +111,7 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     createPage: ask([], ["totalUsers"], { dates: [current, previous], where: createPage }),
     pages: ask(["pagePath"], ["totalUsers", "screenPageViews", "userEngagementDuration"], { limit: 200 }),
     clicksByPage: ask(["pagePath"], ["totalUsers"], { where: is("eventName", "cta_create_click"), limit: 200 }),
-    clicksByButton: ask(["customEvent:placement"], ["eventCount"], { where: is("eventName", "cta_create_click"), limit: 10 }),
+    clicksByButton: ask(["customEvent:placement", "pagePath", "date"], ["eventCount"], { where: is("eventName", "cta_create_click"), limit: 1000 }),
     startsBySource: ask(["sessionSource"], ["totalUsers"], { where: is("eventName", "create_start"), limit: 50 }),
     search: () => searchReport(google, range, now),
   });
@@ -134,6 +157,16 @@ export async function buildReport(google, { range, segment, orders = [], now = n
   }, Object.create(null))).map((s) => ({ name: s.name, group: s.group, ...visit(s), starts: starts ? starts.find((r) => r.sessionSource === s.name)?.totalUsers || 0 : null }))
     .sort((a, b) => b.sessions - a.sessions);
 
+  const ai = sources && ASSISTANTS.map(([name, pattern]) => {
+    const found = rowsOf("sources").filter((r) => pattern.test(r.sessionSource));
+    return { name, ...visit(Object.fromEntries(VISIT.map((key) => [key, sum(found, key)]))) };
+  }).filter((a, i) => i < ALWAYS_LISTED || a.sessions).sort((a, b) => b.sessions - a.sessions);
+
+  const buttons = rowsOf("clicksByButton") && Object.entries(rowsOf("clicksByButton").reduce((byName, r) => {
+    byName[buttonName(r)] = (byName[buttonName(r)] || 0) + r.eventCount;
+    return byName;
+  }, Object.create(null))).map(([name, clicks]) => ({ name, clicks })).sort((a, b) => b.clicks - a.clicks).slice(0, 10);
+
   // A page and its address without the last slash are one page.
   const path = (value) => (value === "" || value === "(not set)" ? "(not set)" : value.endsWith("/") ? value : `${value}/`);
   const clicks = rowsOf("clicksByPage");
@@ -155,17 +188,17 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     range, segment, timeZone, from, to: addDays(today, -1), builtAt: now.toISOString(), failed,
     totals: totals && { current: readTotals("current"), previous: readTotals("previous") },
     daily: daily && { current: daily.slice(range), previous: daily.slice(0, range) },
-    sources: sources?.slice(0, 12) ?? null,
-    ai: sources && sources.filter((s) => AI.test(s.name)),
-    landing: rowsOf("landing")?.map((r) => ({ path: path(r.landingPage), ...visit(r) })).slice(0, 10) ?? null,
-    countries: rowsOf("countries")?.map((r) => ({ name: r.country, ...visit(r) })) ?? null,
+    sources: sources?.slice(0, 12).map((s) => ({ ...s, name: known(s.name, "Unknown (not recorded)") })) ?? null,
+    ai,
+    landing: rowsOf("landing")?.map((r) => ({ path: known(path(r.landingPage), "Unknown (not recorded)"), ...visit(r) })).slice(0, 10) ?? null,
+    countries: rowsOf("countries")?.map((r) => ({ name: known(r.country, "Unknown country"), ...visit(r) })) ?? null,
     devices: rowsOf("devices")?.map((r) => ({ name: r.deviceCategory, ...visit(r) })) ?? null,
     heat,
     funnel: events && rowsOf("createPage") ? steps(FUNNEL) : null,
     actions: events && steps(ACTIONS),
     pages: pages?.slice(0, 15) ?? null,
     quietPages: pages && clicks ? pages.filter((p) => p.users >= 10 && p.seconds >= 30 && p.clicks === 0 && p.path !== "/").slice(0, 8) : null,
-    buttons: rowsOf("clicksByButton")?.map((r) => ({ name: r["customEvent:placement"], clicks: r.eventCount })) ?? null,
+    buttons,
     search: out.search,
     orders: orderCounts(orders, from, addDays(today, -1), timeZone),
   };
@@ -254,6 +287,8 @@ export function insights(r) {
     if (best && best.seconds >= 30) add("good", `${best.name} brings the most attentive visitors`, `${plural(best.sessions, "visit")}, ${Math.floor(best.seconds / 60)}:${String(best.seconds % 60).padStart(2, "0")} on average.`);
     if (weak && weak !== best && weak.engaged / weak.sessions < 0.3) add("bad", `Most visitors from ${weak.name} leave at once`, `Only ${Math.round((weak.engaged / weak.sessions) * 100)}% of ${plural(weak.sessions, "visit")} engaged with the page.`);
   }
+  const assistants = r.ai?.filter((s) => s.sessions) || [];
+  if (assistants.length) add("good", "AI assistants are sending visitors", assistants.slice(0, 3).map((s) => `${s.name}: ${plural(s.sessions, "visit")}`).join(", ") + ".");
   if (r.quietPages?.length) {
     const p = r.quietPages[0];
     add("idea", "People read this page, but nobody clicks Create", `${p.path} had ${plural(p.users, "reader")} and no Create clicks.`);
@@ -262,7 +297,6 @@ export function insights(r) {
     const q = r.search.almost[0];
     add("idea", `"${q.name}" is close to the top of Google`, `Average position ${q.position}, shown ${plural(q.impressions, "time")}. A stronger page could bring visits.`);
   }
-  if (r.ai?.length) add("good", "AI assistants are sending visitors", r.ai.slice(0, 3).map((s) => `${s.name}: ${plural(s.sessions, "visit")}`).join(", ") + ".");
   return list.slice(0, 6);
 }
 
@@ -279,7 +313,7 @@ export async function buildLive(google, now = new Date()) {
     today: () => google.report({ dateRanges: [{ startDate: "today", endDate: "today" }], metrics: ["sessions", "totalUsers", "engagedSessions"].map((name) => ({ name })) }),
   });
   const names = (rows, key) => rows?.map((r) => ({ name: r[key], users: r.activeUsers })) ?? null;
-  const known = new Map([...ACTIONS, ...FUNNEL]);
+  const labels = new Map([...ACTIONS, ...FUNNEL]);
   const today = out.today?.rows[0];
   return {
     builtAt: now.toISOString(),
@@ -288,7 +322,7 @@ export async function buildLive(google, now = new Date()) {
     minutes: out.minutes && Array.from({ length: 30 }, (_, i) => out.minutes.find((r) => Number(r.minutesAgo) === 29 - i)?.activeUsers || 0),
     pages: names(out.pages, "unifiedScreenName"),
     countries: names(out.countries, "country"),
-    actions: out.events && out.events.filter((r) => known.has(r.eventName)).map((r) => ({ name: known.get(r.eventName), count: r.eventCount })).slice(0, 5),
+    actions: out.events && out.events.filter((r) => labels.has(r.eventName)).map((r) => ({ name: labels.get(r.eventName), count: r.eventCount })).slice(0, 5),
     today: out.today && { sessions: today?.sessions || 0, users: today?.totalUsers || 0, engaged: today?.engagedSessions || 0 },
   };
 }

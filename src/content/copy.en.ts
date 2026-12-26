@@ -291,7 +291,7 @@ export const COPY = {
     compareLabel: "Compare",
     compareLinks: [
       { label: "Tadam vs Jackbox vs Kahoot", href: "/compare/jackbox-kahoot/" },
-      { label: "Kahoot alternative", href: "/compare/kahoot-alternative/" },
+      { label: "Games like Kahoot", href: "/compare/kahoot-alternative/" },
       { label: "Jackbox alternative", href: "/compare/jackbox-alternative/" },
       { label: "DIY trivia vs Tadam", href: "/compare/diy-trivia-vs-tadam/" },
       { label: "Hire a trivia host?", href: "/compare/hire-a-trivia-host/" },

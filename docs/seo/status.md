@@ -16,7 +16,7 @@ This repository started on 2026-11-24 as a copy of the Israeli site. The Israeli
 | Paddle review checklist (website and account) | `../paddle/paddle-checklist.md` |
 
 ## AI search visibility, first check (2026-12-26)
-Asked ChatGPT, Perplexity and Google AI Mode 5 buyer questions (US). Tadam was cited once, by Perplexity, which named it "Best overall" for a personalized birthday trivia game. ChatGPT and Perplexity both describe the site correctly when asked by name, so they can read it; the likely gaps are Bing and mentions on other sites. All 112 pages were sent to Bing through IndexNow the same day (accepted); indexing still has to be read in Bing Webmaster Tools. Record and next steps: `../history/2026-12-26-ai-visibility-and-not-set.md`.
+Asked ChatGPT, Perplexity and Google AI Mode 5 buyer questions (US). Tadam was cited once, by Perplexity, which named it "Best overall" for a personalized birthday trivia game. ChatGPT and Perplexity both describe the site correctly when asked by name, so they can read it; the likely gaps are Bing and mentions on other sites. All 112 pages were sent to Bing through IndexNow the same day (accepted); Bing had 29 pages indexed that day, up from 0 on 2026-12-07. Record and next steps: `../history/2026-12-26-ai-visibility-and-not-set.md`.
 
 ## Product structured data fix (2026-12-20)
 Search Console reported a missing product image (critical) and missing return policy and shipping details on the event landing pages. Fixed in the shared template, with a build test. Open: after the deploy, press "Validate fix" in Search Console. Record: `../history/2026-12-20-product-structured-data.md`.

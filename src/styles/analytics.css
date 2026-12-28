@@ -108,6 +108,8 @@ summary { cursor: pointer; font-size: 13px; color: var(--ink2); padding: 12px 0 
 .empty { color: var(--ink2); font-size: 14px; padding: 16px 0 4px; }
 
 .funnel { display: grid; gap: 4px; margin-top: 14px; }
+.state { display: inline-block; margin-inline-start: 6px; padding: 2px 8px; border: 1px solid var(--axis); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink2); vertical-align: 2px; }
+.state.on { border-color: var(--good); color: var(--good); }
 .funnel li { display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px 128px; align-items: center; gap: 12px; min-height: 34px; font-size: 14px; }
 .funnel .track { height: 22px; border-radius: 4px; background: var(--wash); overflow: hidden; }
 .funnel .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--search); }

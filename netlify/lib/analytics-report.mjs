@@ -35,6 +35,21 @@ export const ACTIONS = [
   ["pinterest_save_click", "Saved to Pinterest"],
   ["cta_contact_click", "Clicked contact"],
 ];
+/** The exit offer (docs/exit-offer.md): what people did with the pop-up. Orders made with it are counted from the saved orders. */
+export const OFFER = [
+  ["exit_offer_shown", "Saw the offer"],
+  ["exit_offer_claim", "Took the offer"],
+  ["exit_offer_dismiss", "Closed it"],
+];
+/** Where the pop-up shows (`variant` in src/scripts/exit-offer.ts). GA4 keeps it since "variant" was registered on 2026-12-28. */
+export const OFFER_PLACES = [
+  ["site", "Site pages"],
+  ["blog", "Blog articles"],
+  ["create", "Game creator"],
+  ["checkout", "After closing the checkout"],
+];
+/** A purchase made with the exit offer carries this coupon, followed by the percent (src/scripts/create.ts). */
+const OFFER_COUPON = "exit-offer";
 /** AI assistants by the source name GA4 gives them. The first five are always listed, also with no visits. */
 const ASSISTANTS = [
   ["ChatGPT", /chatgpt|openai/i],
@@ -83,8 +98,12 @@ const round = (n, digits = 0) => Number(n.toFixed(digits));
 const VISIT = ["sessions", "engagedSessions", "userEngagementDuration"];
 const visit = (row) => ({ sessions: row.sessions, engaged: row.engagedSessions, seconds: row.sessions ? Math.round(row.userEngagementDuration / row.sessions) : 0 });
 
-/** Complete days only: the period ends yesterday, and is compared with the same number of days before it. */
-export async function buildReport(google, { range, segment, orders = [], now = new Date() }) {
+/**
+ * Complete days only: the period ends yesterday, and is compared with the same number of days before it.
+ * @param {any} google
+ * @param {{ range: any, segment: any, orders?: any[] | null, offer?: { on: boolean, percent: number }, now?: Date }} options
+ */
+export async function buildReport(google, { range, segment, orders = [], offer = { on: false, percent: 0 }, now = new Date() }) {
   const current = { name: "current", startDate: `${range}daysAgo`, endDate: "yesterday" };
   const previous = { name: "previous", startDate: `${range * 2}daysAgo`, endDate: `${range + 1}daysAgo` };
   const filter = segmentFilter(segment);
@@ -113,6 +132,8 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     clicksByPage: ask(["pagePath"], ["totalUsers"], { where: is("eventName", "cta_create_click"), limit: 200 }),
     clicksByButton: ask(["customEvent:placement", "pagePath", "date"], ["eventCount"], { where: is("eventName", "cta_create_click"), limit: 1000 }),
     startsBySource: ask(["sessionSource"], ["totalUsers"], { where: is("eventName", "create_start"), limit: 50 }),
+    offerPlaces: ask(["customEvent:variant", "eventName"], ["totalUsers"], { where: oneOf("eventName", OFFER.map(([id]) => id)), limit: 100 }),
+    buyers: ask(["orderCoupon"], ["totalUsers"], { dates: [current, previous], where: is("eventName", "purchase") }),
     search: () => searchReport(google, range, now),
   });
 
@@ -148,6 +169,15 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     users: id === "create_page" ? createUsers("current") : users("current", id),
     before: id === "create_page" ? createUsers("previous") : users("previous", id),
   }));
+
+  const placeRows = rowsOf("offerPlaces");
+  const places = placeRows && [...OFFER_PLACES, [NOT_SET, "Place not recorded"]].map(([id, label]) => {
+    const people = (event) => placeRows.find((r) => r["customEvent:variant"] === id && r.eventName === event)?.totalUsers || 0;
+    return { id, label, saw: people("exit_offer_shown"), took: people("exit_offer_claim"), closed: people("exit_offer_dismiss") };
+  }).filter((p) => p.id !== NOT_SET || p.saw || p.took || p.closed);
+  // "Paid" in the funnel is everyone who bought. These are the ones among them who bought with the exit offer.
+  const buyers = rowsOf("buyers");
+  const offerBuyers = (which) => period(buyers, which).filter((r) => r.orderCoupon?.startsWith(OFFER_COUPON)).reduce((n, r) => n + r.totalUsers, 0);
 
   const starts = rowsOf("startsBySource");
   const sources = rowsOf("sources") && Object.values(rowsOf("sources").reduce((byName, r) => {
@@ -201,6 +231,13 @@ export async function buildReport(google, { range, segment, orders = [], now = n
     buttons,
     search: out.search,
     orders: orderCounts(orders, from, addDays(today, -1), timeZone),
+    offer: {
+      ...offer,
+      people: events ? steps(OFFER) : null,
+      places,
+      buyers: buyers && { users: offerBuyers("current"), before: offerBuyers("previous") },
+      orders: offerOrders(orders, from, addDays(today, -1), timeZone),
+    },
   };
   return { ...report, insights: insights(report) };
 }
@@ -238,19 +275,30 @@ async function searchReport(google, range, now) {
   };
 }
 
+/** The orders of the period, without the team's early test orders. */
+const inPeriod = (orders, from, to, timeZone) => orders.filter((o) => {
+  const day = o?.createdAt && dayIn(timeZone, new Date(o.createdAt));
+  return day && day >= REAL_ORDERS_FROM && day >= from && day <= to;
+});
+
 /** Counts only: names, emails and stories in the orders never leave the server. */
 export function orderCounts(orders, from, to, timeZone) {
   if (!orders) return null;
   const count = { started: 0, paid: 0, free: 0, review: 0 };
-  for (const o of orders) {
-    const day = o?.createdAt && dayIn(timeZone, new Date(o.createdAt));
-    if (!day || day < REAL_ORDERS_FROM || day < from || day > to) continue;
+  for (const o of inPeriod(orders, from, to, timeZone)) {
     count.started++;
     if (o.paymentSource === "complimentary-email-exemption") count.free++;
     else if (o.status === "needs-review") count.review++;
     else if (o.status !== "awaiting-payment") count.paid++;
   }
   return count;
+}
+
+/** Orders that reached the checkout with the exit offer, and the ones paid with its discount. */
+export function offerOrders(orders, from, to, timeZone) {
+  if (!orders) return null;
+  const withOffer = inPeriod(orders, from, to, timeZone).filter((o) => o.offer);
+  return { started: withOffer.length, paid: withOffer.filter((o) => o.status === "paid" && o.discounted).length };
 }
 
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -313,7 +361,7 @@ export async function buildLive(google, now = new Date()) {
     today: () => google.report({ dateRanges: [{ startDate: "today", endDate: "today" }], metrics: ["sessions", "totalUsers", "engagedSessions"].map((name) => ({ name })) }),
   });
   const names = (rows, key) => rows?.map((r) => ({ name: r[key], users: r.activeUsers })) ?? null;
-  const labels = new Map([...ACTIONS, ...FUNNEL]);
+  const labels = new Map([...ACTIONS, ...FUNNEL, ...OFFER]);
   const today = out.today?.rows[0];
   return {
     builtAt: now.toISOString(),

@@ -21,10 +21,13 @@ export function fakeGoogle({ broken = [], calls = [] } = {}) {
       ? [{ pagePath: "/", totalUsers: 9 }, { pagePath: "/blog/christmas-trivia-questions/", totalUsers: 2 }]
       : [["hero", "/", "20261210", 5], ["hero", "/", "20261212", 4], ["article:christmas-trivia-questions:end", "/blog/christmas-trivia-questions/", "20261211", 3], ["(not set)", "/", "20261130", 2], ["(not set)", "/about/", "20261215", 1]]
         .map(([placement, pagePath, date, eventCount]) => ({ "customEvent:placement": placement, pagePath, date, eventCount }));
+    if (dims === "customEvent:variant+eventName") return [["site", 4, 1, 2], ["blog", 3, 1, 2], ["create", 1, 1, 0], ["checkout", 1, 0, 1]]
+      .flatMap(([place, saw, took, closed]) => [["exit_offer_shown", saw], ["exit_offer_claim", took], ["exit_offer_dismiss", closed]].filter(([, n]) => n).map(([eventName, totalUsers]) => ({ "customEvent:variant": place, eventName, totalUsers })));
+    if (dims === "orderCoupon") return both([{ orderCoupon: "exit-offer-25", totalUsers: 1 }, { orderCoupon: "(not set)", totalUsers: 1 }]);
     if (event === "create_start") return [{ sessionSource: "google", totalUsers: 6 }];
     if (dims === "" && body.metrics[0].name === "totalUsers") return both([{ totalUsers: 21 }]);
     if (dims === "" && body.dateRanges[0].startDate === "today") return [{ sessions: 12, totalUsers: 11, engagedSessions: 7 }];
-    if (dims === "") return both([{ ...visit(204, 120, 84), totalUsers: 190, newUsers: 171, screenPageViews: 412, purchaseRevenue: 0, ecommercePurchases: 0 }]);
+    if (dims === "") return both([{ ...visit(204, 120, 84), totalUsers: 190, newUsers: 171, screenPageViews: 412, purchaseRevenue: 173.25, ecommercePurchases: 2 }]);
     if (dims === "date+sessionDefaultChannelGroup") {
       const count = Number(body.dateRanges[0].startDate.match(/^\d+/)[0]);
       return Array.from({ length: count }, (_, i) => CHANNELS.filter(([c]) => allowed(c, body.dimensionFilter)).map(([c, n]) => {
@@ -38,7 +41,7 @@ export function fakeGoogle({ broken = [], calls = [] } = {}) {
     if (dims === "country") return [["United States", 123, 66, 69], ["United Kingdom", 24, 18, 92], ["Canada", 15, 10, 101], ["Australia", 11, 8, 130]].map(([country, ...v]) => ({ country, ...visit(...v) }));
     if (dims === "deviceCategory") return [["mobile", 116, 62, 71], ["desktop", 72, 48, 110], ["tablet", 16, 10, 65]].map(([deviceCategory, ...v]) => ({ deviceCategory, ...visit(...v) }));
     if (dims === "dayOfWeek+hour") return Array.from({ length: 168 }, (_, i) => ({ dayOfWeek: String(Math.floor(i / 24)), hour: String(i % 24).padStart(2, "0"), sessions: i % 24 < 7 ? 0 : (i * 7) % 6 }));
-    if (dims === "eventName") return both([["create_start", 14], ["create_reach_questions", 12], ["create_reach_juicy", 4], ["create_reach_photos", 5], ["create_reach_host", 3], ["create_reach_payment", 2], ["create_order_submit", 1], ["cta_create_click", 12], ["pricing_view", 10], ["demo_modal_open", 3]].map(([eventName, totalUsers]) => ({ eventName, totalUsers, eventCount: totalUsers + 2 })));
+    if (dims === "eventName") return both([["create_start", 14], ["create_reach_questions", 12], ["create_reach_juicy", 4], ["create_reach_photos", 5], ["create_reach_host", 3], ["create_reach_payment", 2], ["create_order_submit", 2], ["purchase", 2], ["cta_create_click", 12], ["pricing_view", 10], ["demo_modal_open", 3], ["exit_offer_shown", 9], ["exit_offer_claim", 3], ["exit_offer_dismiss", 5]].map(([eventName, totalUsers]) => ({ eventName, totalUsers, eventCount: totalUsers + 2 })));
     if (dims === "pagePath") return [["/", 40, 15], ["/blog/christmas-trivia-questions/", 60, 92], ["/blog/pass-the-parcel-tasks/", 30, 139], ["/blog/pass-the-parcel-tasks", 11, 139], ["/create/", 21, 40]].map(([pagePath, totalUsers, s]) => ({ pagePath, totalUsers, screenPageViews: totalUsers + 5, userEngagementDuration: totalUsers * s }));
     throw new Error(`No sample for ${dims}`);
   };

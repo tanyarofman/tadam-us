@@ -24,6 +24,12 @@ interface Report {
   buttons: { name: string; clicks: number }[] | null;
   search: ({ empty?: true; from: string; to: string; daily: SearchDay[]; current: SearchSum; previous: SearchSum; queries: SearchRow[]; pages: (SearchRow & { clicksBefore: number; positionBefore: number | null })[]; almost: SearchRow[] }) | null;
   orders: { started: number; paid: number; free: number; review: number } | null;
+  offer?: {
+    on: boolean; percent: number; people: Step[] | null;
+    places: { id: string; label: string; saw: number; took: number; closed: number }[] | null;
+    buyers: { users: number; before: number } | null;
+    orders: { started: number; paid: number } | null;
+  };
   insights: { tone: "good" | "bad" | "idea"; title: string; text: string }[];
 }
 interface Live {
@@ -236,7 +242,9 @@ function draw(r: Report) {
   sections.push(el("div", "grid2",
     el("div", "card span", el("h3", "", "How far people get in the game creator"),
       el("p", "sub", "People at each step. \"That's enough\" skips the juicy questions, so Photos can be higher. The steps are measured since December 22, 2026."),
-      r.funnel ? funnel(r.funnel) : missing()),
+      r.funnel ? funnel(r.funnel) : missing(),
+      r.funnel ? el("p", "sub", paidNote(r)) : null),
+    exitOffer(r, before),
     card("What people did", `Number of people. Before: ${before}`,
       r.actions ? table(["Action", "People", "Before"], [...r.actions].sort((a, b) => b.users - a.users).map((a) => ({ size: a.users, cells: [a.label, num(a.users), num(a.before)] })), { Before: `${before}, the ${r.range} days before this period` }) : missing()),
     el("div", "card",
@@ -279,7 +287,43 @@ function draw(r: Report) {
   redraw.forEach((paint) => paint());
 }
 
-function funnel(steps: Step[]) {
+/** The exit offer, from the pop-up to a paid order. People come from Google Analytics, orders from the site's own records. */
+function exitOffer(r: Report, before: string) {
+  const o = r.offer;
+  if (!o) return null;
+  const person = (id: string) => o.people?.find((s) => s.id === id);
+  const [saw, took, closed] = [person("exit_offer_shown"), person("exit_offer_claim"), person("exit_offer_dismiss")];
+  const rows: Step[] = [
+    ...(saw && took ? [saw, took] : []),
+    ...(o.orders ? [{ id: "offer_checkout", label: "Reached checkout", users: o.orders.started, before: 0 }, { id: "offer_paid", label: "Paid with it", users: o.orders.paid, before: 0 }] : []),
+  ];
+  const quiet = !rows.some((s) => s.users) && !closed?.users && !saw?.before && !took?.before;
+  const state = el("span", o.on ? "state on" : "state", o.on ? "On" : "Off");
+  const box = el("div", "card span", el("h3", "", "Exit offer ", state),
+    el("p", "sub", `The pop-up for people about to leave${o.percent ? `, with ${o.percent}% off` : ""}. People who saw and took it follow the traffic filter. Orders come from the site's own records and count all traffic.`));
+  if (!o.people && !o.orders) box.append(missing());
+  else if (quiet) box.append(el("p", "empty", o.on ? "Nobody has seen the offer in this period." : "The offer is off on the live site, so there is nothing to count yet."));
+  else {
+    // people (by the traffic filter) and orders (all traffic) are different counts: no share between them
+    box.append(funnel(rows, "offer_checkout"));
+    if (saw && took && closed) box.append(el("p", "sub", `Closed it without taking it: ${num(closed.users)}. Before (${before}): ${num(saw.before)} saw it, ${num(took.before)} took it.`));
+    if (!o.people) box.append(missing());
+    box.append(Object.assign(el("h3", "", "Where the pop-up showed"), { style: "margin-top:24px" }), el("p", "sub", "People, by the traffic filter. Recorded since December 28, 2026."),
+      o.places ? table(["Place", "Saw", "Took", "Closed"], o.places.map((p) => ({ size: p.saw, cells: [p.label, num(p.saw), num(p.took), num(p.closed)] }))) : missing());
+  }
+  return box;
+}
+/** The last step of the creator funnel is every buyer, at full price or with the exit offer. */
+function paidNote(r: Report) {
+  const paid = r.funnel?.find((s) => s.id === "purchase")?.users || 0;
+  const withOffer = Math.min(paid, r.offer?.buyers?.users || 0);
+  const all = '"Paid" counts everyone who bought, at full price or with the exit offer.';
+  if (!paid || !r.offer?.buyers) return all;
+  return `${all} Of ${num(paid)} ${paid === 1 ? "person" : "people"} who paid, ${num(withOffer)} used the offer and ${num(paid - withOffer)} paid full price.`;
+}
+
+/** `apart` names a step that is not a share of the one before it. */
+function funnel(steps: Step[], apart = "") {
   const most = Math.max(1, ...steps.map((s) => s.users));
   return el("ol", "funnel", ...steps.map((s, i) => {
     const bar = el("i");
@@ -287,7 +331,7 @@ function funnel(steps: Step[]) {
     const prev = steps[i - 1]?.users;
     const track = el("span", "track", bar);
     track.setAttribute("aria-hidden", "true");
-    return el("li", "", el("span", "", s.label), track, el("b", "", num(s.users)), el("span", "sub", i && prev && s.users <= prev ? `${share(s.users, prev)} of step before` : ""));
+    return el("li", "", el("span", "", s.label), track, el("b", "", num(s.users)), el("span", "sub", i && prev && s.users <= prev && s.id !== apart ? `${share(s.users, prev)} of step before` : ""));
   }));
 }
 function heatmap(heat: number[][]) {

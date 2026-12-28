@@ -2,7 +2,7 @@
 
 Ilan's idea, planned and built with Tanya on 2026-12-28. Plan (Hebrew): `plans/2026-12-28-exit-offer-plan.html`. Design mockup: `mockups/exit-offer.html`.
 
-**It is off.** Nothing shows and the server gives no discount until `PUBLIC_EXIT_OFFER=on` is set in Netlify (builds and functions) and the site is redeployed. To turn it off again, remove the variable and redeploy: the pop-up leaves the pages and passes already given out stop working.
+**It is on in production since 2026-12-28** (Tanya's decision, the day it was merged). The switch is `PUBLIC_EXIT_OFFER=on` in Netlify (builds and functions), set for the production and deploy-preview contexts; without it nothing shows and the server gives no discount. To turn it off, remove the production value and redeploy: the pop-up leaves the pages and passes already given out stop working.
 
 ## What a visitor sees
 
@@ -57,8 +57,13 @@ Order TD-7REVCRI70, Basic, paid by Tanya with Paddle's test card:
 - Pressing Pay again after closing the checkout works: the order is saved again on Netlify's real storage and a new transaction is added to it. Each press makes a new Paddle transaction (four for this order); the unpaid ones stay in Paddle as unfinished and can be ignored.
 - The webhook's `details.totals.discount` is the full 25% of the price shown ($24.75), the order is saved as paid with "24.75 USD (exit offer, 25% off)", and the team email has the Discount line. Paddle's own receipt says "$74.25 (inc. tax), $24.75 discount applied".
 
+## Checked on the live site (2026-12-28, right after it was turned on)
+
+In a test browser, with analytics blocked and no order sent: the pop-up opened on the homepage after 15 seconds when the mouse left through the top, with $74.25 instead of $99 and $111.75 instead of $149; "Create your game with 25% off" led to /create, the tag said until when the price is saved, and the first screen said "From $99 $74.25". `POST /api/offer` answers 200.
+
 ## Not checked yet
 
+- **A real payment with the discount on the live site.** The same live Paddle key already creates transactions for the paid game extras, but a transaction with the discount was paid only in the sandbox. If Paddle refuses it, the buyer sees an error on the payment screen and the function log says "the exit offer checkout could not be created". Watch the first one.
 - That Paddle.js reports `checkout.closed` when the overlay is closed. It matters on phones, where a closed checkout is what opens the pop-up. On a computer nothing visible depends on it once the offer was taken.
 - That the overlay fills in the email from `customer` (nobody looked at it during the test).
 - VIP with the offer ($111.75) was not paid in the sandbox, only Basic.

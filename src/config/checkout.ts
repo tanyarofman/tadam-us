@@ -44,3 +44,12 @@ export const CHECKOUT = {
  * and PUBLIC_GAME_PREVIEW=on, then redeploy. To turn it off again, remove PUBLIC_GAME_PREVIEW and redeploy.
  */
 export const GAME_PREVIEW = env.PUBLIC_GAME_PREVIEW === "on";
+
+/**
+ * The exit offer: a pop-up for a visitor who is about to leave, with a discount on one game that is held for a while
+ * (src/components/ExitOffer.astro, numbers in shared/exit-offer.mjs, server side in netlify/lib/exit-offer.mjs).
+ * Off unless PUBLIC_EXIT_OFFER is "on". To turn it on: Netlify > tadam-us > Environment variables, add
+ * PUBLIC_EXIT_OFFER=on for builds and functions, then redeploy. To turn it off, remove it and redeploy: the pop-up
+ * leaves the pages and the server stops honoring passes already given out.
+ */
+export const EXIT_OFFER_ON = env.PUBLIC_EXIT_OFFER === "on";

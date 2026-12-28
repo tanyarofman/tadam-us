@@ -18,6 +18,7 @@ const LABELS = {
   status: "Status",
   package: "Package",
   paid: "Paid",
+  discount: "Discount",
   transaction: "Paddle transaction",
   email: "Customer email",
   event: "Event",
@@ -34,7 +35,7 @@ export function orderEmailText(order) {
   const lines = Object.entries(LABELS).map(([k, label]) => `${label}: ${order[k] || "-"}`);
   const photos = (order.photos || []).length;
   return [
-    order.paymentSource === "complimentary-email-exemption" ? "A new complimentary Tadam! order. No payment was collected." : order.status === "paid" ? "A new paid Tadam! order." : "A Tadam! order needs a check: the payment didn't match a package.",
+    order.paymentSource === "complimentary-email-exemption" ? "A new complimentary Tadam! order. No payment was collected." : order.status === "paid" ? "A new paid Tadam! order." : "A Tadam! order needs a check: the payment didn't match a package, or it carries a discount we did not give.",
     "",
     ...lines,
     `Media: ${photos ? `${photos} files (attached or linked below)` : "none"}`,

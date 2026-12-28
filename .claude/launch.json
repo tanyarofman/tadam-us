@@ -28,7 +28,13 @@
     {
       "name": "mockups",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4330", "--bind", "127.0.0.1"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4330",
+        "--bind",
+        "127.0.0.1"
+      ],
       "port": 4330
     },
     {
@@ -39,6 +45,15 @@
         "set -a; [ -f .env ] && . ./.env; set +a; exec netlify dev --offline --functions netlify/functions --port 8888 --target-port 4323 --command 'npx astro dev --port 4323'"
       ],
       "port": 8888
+    },
+    {
+      "name": "tadam-offer",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "PUBLIC_EXIT_OFFER=on PADDLE_API_KEY=local-not-a-real-key PADDLE_WEBHOOK_SECRET=local-not-a-real-secret exec netlify dev --offline --functions netlify/functions --port 8889 --target-port 4324 --command 'npx astro dev --port 4324'"
+      ],
+      "port": 8889
     }
   ]
 }

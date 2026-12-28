@@ -50,6 +50,8 @@ const confetti = Array.from({ length: 18 }, (_, i) => i);
     try {
       order = JSON.parse(localStorage.getItem("tadam-order") || "{}");
       if (order.id) {
+        // a buyer is not shown the exit offer (src/lib/exit-offer.ts)
+        localStorage.setItem("tadam-exit-offer", JSON.stringify({ ...JSON.parse(localStorage.getItem("tadam-exit-offer") || "{}"), bought: true }));
         localStorage.removeItem("tadam-create-v1");
         const saved = JSON.parse(localStorage.getItem("tadam-create-saved-v1") || "null");
         if (saved?.orderId === order.id) localStorage.removeItem("tadam-create-saved-v1");

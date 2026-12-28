@@ -11,7 +11,8 @@
 import Base from "../../layouts/Base.astro";
 import { EVENTS, SHAPES, HOSTS, MATERIAL, CREATE as c, fill } from "../../content/create";
 import { PACKAGES, money } from "../../config/pricing";
-import { CHECKOUT, GAME_PREVIEW } from "../../config/checkout";
+import { CHECKOUT, EXIT_OFFER_ON, GAME_PREVIEW } from "../../config/checkout";
+import { EXIT_COPY } from "../../content/exit-offer";
 
 const packages = PACKAGES.map((p) => ({
   id: p.id,
@@ -20,7 +21,7 @@ const packages = PACKAGES.map((p) => ({
   specs: fill(c.order.packageSpecs, { questions: p.questions, participants: p.participants, edits: p.edits, linkDays: p.linkDays }),
 }));
 const logo = { src: "/brand/tadam-logo-en.webp", w: 1000, h: 394 };
-const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL, copy: c, packages, checkout: CHECKOUT, preview: GAME_PREVIEW };
+const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL, copy: c, packages, checkout: CHECKOUT, preview: GAME_PREVIEW, offer: EXIT_OFFER_ON };
 ---
 
 <Base title={c.meta.title} description={c.meta.description} noindex>
@@ -61,7 +62,9 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <!-- 1: event -->
     <section class="in-step" data-step="1" aria-labelledby="h1" hidden>
       <h2 class="display h-card" id="h1" tabindex="-1">{c.event.title}</h2>
-      <p class="in-from">{c.start.from} {packages[0].price} {c.start.priceNote}</p>
+      <p class="in-from">
+        {c.start.from}{" "}<s class="in-was in-was--text" data-from-was hidden><span class="sr-only">{EXIT_COPY.wasLabel} </span>{packages[0].price}</s>{" "}<span data-from-price>{packages[0].price}</span>{" "}{c.start.priceNote}
+      </p>
       <button class="in-resume" type="button" data-resume hidden>{c.start.resume}</button>
       <div class="in-tiles" role="radiogroup" aria-labelledby="h1">
         {
@@ -205,7 +208,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
                     {p.name}
                     {p.id === "vip" && <span class="in-pkg__badge">{c.order.vipBadge}</span>}
                   </span>
-                  <span class="in-pkg__price display">{p.price}</span>
+                  <span class="in-pkg__price display">
+                    <s class="in-was" data-pkg-was={p.id} hidden><span class="sr-only">{EXIT_COPY.wasLabel} </span>{p.price}</s>
+                    <span data-pkg-price={p.id}>{p.price}</span>
+                  </span>
                   <span class="in-pkg__specs">{p.specs}</span>
                   {p.id === "basic" && <span class="in-pkg__note" data-basic-requirements hidden></span>}
                   {p.id === "vip" && <span class="in-pkg__note">{c.order.vipExtra}</span>}
@@ -217,7 +223,15 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
         <div class="in-checkout__panel">
           <h3 class="in-checkout__h">{c.order.summaryTitle}</h3>
           <p class="in-checkout__line"><span data-order-item></span><span data-order-item-price></span></p>
-          <p class="in-checkout__total"><span>{c.order.priceLabel}</span><strong class="display" data-price></strong></p>
+          <p class="in-checkout__line in-checkout__offer" data-offer-line hidden><span>{EXIT_COPY.order.line}</span><span data-offer-saving></span></p>
+          <p class="in-checkout__total">
+            <span>{c.order.priceLabel}</span>
+            <span class="in-checkout__amount">
+              <s data-price-was hidden><span class="sr-only">{EXIT_COPY.wasLabel} </span><span data-price-was-amount></span></s>
+              <strong class="display" data-price></strong>
+            </span>
+          </p>
+          <p class="in-help in-checkout__held" role="status" data-offer-note hidden></p>
           <div class="in-field">
             <label for="o-email">{c.order.email}</label>
             <input id="o-email" class="in-input" type="email" autocomplete="email" maxlength="120" required placeholder={c.ui.emailPlaceholder} aria-describedby="o-email-hint" data-order="email" />
@@ -1127,6 +1141,36 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     padding-top: 10px;
     font-weight: 700;
     font-size: 1.2rem;
+  }
+  /* a list price the exit offer replaces: struck through, smaller, next to the new one */
+  .in-was {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 0.72em;
+    margin-inline-end: 0.3em;
+  }
+  .in-was--text {
+    font-size: inherit;
+    margin-inline-end: 0;
+  }
+  .in-was[hidden] {
+    display: none;
+  }
+  .in-checkout__offer {
+    color: var(--text);
+  }
+  .in-checkout__amount {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .in-checkout__amount s {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 1.2rem;
+  }
+  .in-checkout__amount s[hidden] {
+    display: none;
   }
   .in-checkout__total strong {
     color: var(--game-yellow);

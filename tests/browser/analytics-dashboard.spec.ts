@@ -64,3 +64,23 @@ test('the dashboard draws, filters, stays inside the screen and treats page name
   expect(await page.evaluate(() => 'gtag' in window)).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('"Before" always has its dates: next to each Before column, and in a line that stays in view', async ({ page }) => {
+  await serve(page);
+  await page.goto('/analytics/');
+  await page.getByRole('button', { name: '7 days' }).click();
+  const period = page.locator('[data-period]');
+  await expect(period).toHaveText(/Dec 15 to Dec 21\s*Before\s*Dec 8 to Dec 14/);
+  const actions = page.locator('.card', { has: page.getByRole('heading', { name: 'What people did' }) });
+  await expect(actions.locator('.sub').first()).toHaveText('Number of people. Before: Dec 8 to Dec 14');
+  await expect(actions.getByRole('columnheader', { name: 'Before' })).toHaveAttribute('title', /Dec 8 to Dec 14/);
+  await expect(page.locator('.card', { has: page.getByRole('heading', { name: 'Visits per day' }) }).locator('.sub').first()).toContainText('Dec 8 to Dec 14');
+  await expect(page.locator('.card', { has: page.getByRole('heading', { name: 'Top pages in Google' }) }).locator('.sub').first()).toHaveText(/^Before: \w+ \d+ to \w+ \d+$/);
+
+  await actions.scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 300));
+  await expect(period).toBeInViewport({ ratio: 1 });
+  const [bar, header] = await Promise.all([period.boundingBox(), page.locator('.top').boundingBox()]);
+  expect(bar!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

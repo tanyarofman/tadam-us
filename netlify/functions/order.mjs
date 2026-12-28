@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, PACKAGES, ordersStore } from "../lib/orders.mjs";
 import { MEDIA_EXT } from '../lib/media.mjs';
+import { attachOfferTransaction, offerCheckout, orderOffer, readOffer } from '../lib/exit-offer.mjs';
 
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
@@ -46,6 +47,11 @@ export default async (req, context) => {
   const token = field("token");
   if (!/^[A-Za-z0-9-]{20,64}$/.test(token)) return json(400, { error: "token" });
   const tokenHash = createHash("sha256").update(token).digest("hex");
+  // The exit offer: a pass from /api/offer. A pass that has ended is refused here, before anything is saved, so the
+  // customer sees the full price on the page and is never charged it by surprise.
+  const offerPass = field("offer");
+  const offer = offerPass ? readOffer(offerPass) : null;
+  if (offerPass && !offer) return json(409, { error: "offer-expired" });
   let brief;
   try {
     brief = JSON.parse(order["brief-json"]);
@@ -103,7 +109,8 @@ export default async (req, context) => {
 
   store ||= getStore({ name: ordersStore(context), consistency: "strong" });
   const id = order["order-id"];
-  const previous = await store.get(`${id}/order.json`, { type: "json" });
+  const saved = await store.getWithMetadata(`${id}/order.json`, { type: "json" });
+  const previous = saved?.data ?? null;
   // The same draft may be sent again (the customer closed the checkout and pressed again): allow it only from the
   // browser that made it (same secret token), and never change an order once Paddle reported a payment.
   if (previous && (previous.status !== "awaiting-payment" || previous.tokenHash !== tokenHash)) {
@@ -111,19 +118,41 @@ export default async (req, context) => {
   }
 
   const now = new Date().toISOString();
-  for (const old of previous?.photos ?? []) await store.delete(`${id}/${old.field}`);
-  for (const p of photos) {
-    if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
-  }
-  await store.setJSON(`${id}/order.json`, {
+  const record = {
     ...order,
     status: "awaiting-payment",
     tokenHash,
     photos: photos.map(({ field, name, type, asset, url }) => ({ field, name, type, ...(asset ? {asset,url} : {}) })),
+    // Discounted transactions already made for this draft stay known, each with the package it was made for.
+    ...(offer ? { offer: { ...orderOffer(offer), transactions: previous?.offer?.transactions ?? [] } } : {}),
     createdAt: previous?.createdAt ?? now,
     updatedAt: now,
-  });
-  console.log(`Order ${id} saved (${order.package}, ${photos.length} photos)`);
+  };
+  // Only onto the version read above: if a payment or another submission landed in between, nothing is overwritten.
+  // Without a version to compare, or without a clear answer from the store, nothing is assumed saved.
+  if (saved && !saved.etag) return json(503, { error: "storage" });
+  const written = await store.setJSON(`${id}/order.json`, record, saved ? { onlyIfMatch: saved.etag } : { onlyIfNew: true });
+  if (written?.modified !== true) return json(409, { error: "exists" });
+  // The files change only after the order itself was accepted, so a refused submission never touches the files of
+  // an order that was paid in the meantime.
+  for (const old of previous?.photos ?? []) await store.delete(`${id}/${old.field}`);
+  for (const p of photos) {
+    if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
+  }
+  console.log(`Order ${id} saved (${order.package}, ${photos.length} photos${offer ? ", exit offer" : ""})`);
+  if (offer) {
+    // The discounted checkout is a transaction made here, so the browser cannot choose the discount.
+    try {
+      const transactionId = await offerCheckout()({ orderId: id, pkg: order.package });
+      // Kept on the order: the webhook accepts the discount only on a transaction made here, for this package.
+      const kept = await attachOfferTransaction(store, `${id}/order.json`, { tokenHash, pkg: order.package, transactionId });
+      if (!kept) return json(409, { error: "exists" });
+      return json(200, { ok: true, orderId: id, transactionId });
+    } catch (error) {
+      console.error(`Order ${id}: the exit offer checkout could not be created`, error.status || 500, error.message);
+      return json(502, { error: "offer-checkout" });
+    }
+  }
   return json(200, { ok: true, orderId: id });
 };
 

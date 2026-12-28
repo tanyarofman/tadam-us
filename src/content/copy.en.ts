@@ -339,7 +339,7 @@ export const COPY = {
     legalName: "Tanya Rofman",
     updated: "November 24, 2026",
     /** The privacy policy changed on its own date (Google Analytics added; Anthropic added for the preview, 2026-12-15). */
-    privacyUpdated: "December 15, 2026",
+    privacyUpdated: "December 28, 2026",
   },
 
   /** Blog pages (index, article frame). The articles themselves are Markdown in src/content/blog-en/. */

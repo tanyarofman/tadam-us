@@ -1,0 +1,383 @@
+---
+/**
+ * The exit offer: a pop-up shown once to a visitor who is about to leave, with a discount on one game that is held
+ * for a while. Base.astro puts it on the page when the offer is on (src/config/checkout.ts) and the page allows it.
+ * When and how it opens: src/scripts/exit-offer.ts. Words: src/content/exit-offer.ts. Numbers: shared/exit-offer.mjs.
+ * Design: the ticket from docs/mockups/exit-offer.html, on the same native <dialog> as DemoModal.astro.
+ */
+import { EXIT_COPY } from "../content/exit-offer";
+import { EXIT_OFFER, offerPrice } from "../../shared/exit-offer.mjs";
+import { CREATE_URL, PACKAGES, money } from "../config/pricing";
+
+interface Props {
+  /** "site": the two prices. "blog": the percent only. "create": the wizard, where the script picks the words. */
+  variant: "site" | "blog" | "create";
+}
+const { variant } = Astro.props;
+const c = EXIT_COPY;
+const prices = PACKAGES.map((p) => ({ id: p.id, name: p.name, was: money(p.price), now: offerPrice(p.price) }));
+const data = { variant, copy: c, prices, rules: EXIT_OFFER, createUrl: CREATE_URL };
+---
+
+<dialog class="xo" id="exit-offer" aria-labelledby="xo-title" data-exit-offer>
+  <div class="xo-panel">
+    <button type="button" class="xo-close" aria-label={c.close} data-xo-close="x"><span aria-hidden="true">✕</span></button>
+    <h2 class="xo-title display" id="xo-title" tabindex="-1" data-xo-title></h2>
+    <p class="xo-sub" data-xo-sub></p>
+
+    <div class="xo-ticket">
+      <div class="xo-body">
+        {
+          prices.map((p) => (
+            <p class="xo-row" data-xo-row={p.id}>
+              <span class="xo-name">{p.name}</span>
+              <span class="xo-price">
+                <b>{p.now}</b>
+                <span class="sr-only"> {c.was} </span>
+                <s>{p.was}</s>
+              </span>
+            </p>
+          ))
+        }
+        <p class="xo-line" data-xo-line hidden>{c.blog.line}</p>
+      </div>
+      <p class="xo-stub">
+        <span class="xo-pct">{c.percent}</span>
+        <span class="xo-off">{c.off}</span>
+        <span class="xo-fine">{c.stub[0]}<span class="xo-sep"> · </span><br />{c.stub[1]}</span>
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-buzzer xo-cta" data-xo-claim><span class="btn-dot" aria-hidden="true"></span><span data-xo-cta></span></button>
+    <button type="button" class="xo-no" data-xo-close="no">{c.no}</button>
+    <p class="xo-small">{c.small}</p>
+  </div>
+</dialog>
+
+<a class="xo-chip" href={CREATE_URL} data-xo-chip hidden><i aria-hidden="true"></i><span data-xo-chip-text></span></a>
+
+<script id="exit-offer-data" type="application/json" set:html={JSON.stringify(data)} />
+<script>
+  import "../scripts/exit-offer";
+</script>
+
+<style>
+  .xo {
+    width: min(560px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-l);
+    background: transparent;
+    color: var(--text);
+    overflow: visible;
+  }
+  .xo::backdrop {
+    background: radial-gradient(70% 70% at 50% 40%, rgba(0, 22, 112, 0.8), rgba(3, 14, 63, 0.94));
+    backdrop-filter: blur(6px);
+  }
+  .xo[open] {
+    animation: xo-in 0.45s var(--ease-bounce);
+  }
+  @keyframes xo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(20px);
+    }
+  }
+  .xo-panel {
+    position: relative;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 34px 32px 22px;
+    border-radius: var(--radius-l);
+    background: var(--surface-solid);
+    box-shadow:
+      0 10px 0 var(--stage-navy),
+      0 30px 80px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+  .xo-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    color: var(--stage-navy);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .xo-title {
+    margin: 0 auto 8px;
+    padding-inline: 44px;
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    line-height: 1.04;
+    color: var(--text);
+    text-shadow: none;
+    text-wrap: balance;
+  }
+  .xo-title:focus {
+    outline: none;
+  }
+  .xo-sub {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  /* the ticket: a white body with the prices, a yellow stub with the offer */
+  .xo-ticket {
+    display: grid;
+    grid-template-columns: 1fr 172px;
+    margin: 0 4px 24px;
+    color: var(--ink);
+    text-align: start;
+    filter: drop-shadow(0 10px 18px rgba(0, 8, 60, 0.45));
+    transform: rotate(-1.2deg);
+  }
+  .xo-body {
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    padding: 16px 20px 18px;
+    border-radius: 18px 0 0 18px;
+    background: #fff;
+  }
+  .xo-row {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .xo-row[hidden],
+  .xo-line[hidden] {
+    display: none;
+  }
+  .xo-row:not([hidden]) ~ .xo-row:not([hidden]) {
+    border-top: 2px dotted rgba(0, 23, 106, 0.22);
+    padding-top: 10px;
+  }
+  .xo-name {
+    font-weight: 700;
+    font-size: 1.35rem;
+  }
+  .xo-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .xo-price b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .xo-price s {
+    font-size: 1.3rem;
+    color: #47568f;
+    text-decoration-thickness: 2px;
+  }
+  .xo-line {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .xo-stub {
+    position: relative;
+    margin: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 14px 12px 16px;
+    border-radius: 0 18px 18px 0;
+    border-inline-start: 3px dashed rgba(0, 23, 106, 0.45);
+    background: var(--game-yellow);
+    text-align: center;
+    font-family: var(--font-display);
+  }
+  /* the two punched holes where the stub tears off */
+  .xo-stub::before,
+  .xo-stub::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: -13px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-solid);
+  }
+  .xo-stub::before {
+    top: -11px;
+  }
+  .xo-stub::after {
+    bottom: -11px;
+  }
+  .xo-pct {
+    font-weight: 800;
+    font-size: 3.4rem;
+    line-height: 0.9;
+  }
+  .xo-off {
+    margin-bottom: 8px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .xo-fine {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .xo-sep {
+    display: none;
+  }
+
+  .xo-cta {
+    width: 100%;
+  }
+  .xo-no {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 10px 14px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+    cursor: pointer;
+  }
+  .xo-no:hover {
+    text-decoration-color: #fff;
+  }
+  .xo-small {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  /* the tag that stays on the site while the price is held */
+  .xo-chip {
+    position: fixed;
+    z-index: 900;
+    inset-inline-start: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 16px 8px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0, 10, 80, 0.45);
+  }
+  .xo-chip[hidden] {
+    display: none;
+  }
+  .xo-chip i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--game-yellow);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  /* phones: a sheet from the bottom, the stub under the prices */
+  @media (max-width: 560px) {
+    .xo {
+      width: 100%;
+      margin: auto 0 0;
+      border-radius: 28px 28px 0 0;
+    }
+    .xo[open] {
+      animation-name: xo-up;
+    }
+    .xo-panel {
+      padding: 30px 18px calc(18px + env(safe-area-inset-bottom));
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.5);
+    }
+    .xo-title {
+      padding-inline: 40px;
+    }
+    .xo-ticket {
+      grid-template-columns: 1fr;
+      margin-inline: 0;
+      transform: none;
+    }
+    .xo-body {
+      border-radius: 18px 18px 0 0;
+    }
+    .xo-stub {
+      grid-auto-flow: column;
+      gap: 10px;
+      align-items: baseline;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 0 0 18px 18px;
+      border-inline-start: 0;
+      border-top: 3px dashed rgba(0, 23, 106, 0.45);
+    }
+    .xo-stub::before,
+    .xo-stub::after {
+      top: -13px;
+      bottom: auto;
+    }
+    .xo-stub::before {
+      inset-inline-start: -11px;
+    }
+    .xo-stub::after {
+      inset-inline-start: auto;
+      inset-inline-end: -11px;
+    }
+    .xo-pct {
+      font-size: 2.4rem;
+    }
+    .xo-off {
+      margin: 0;
+    }
+    .xo-fine br {
+      display: none;
+    }
+    .xo-sep {
+      display: inline;
+    }
+    /* above the sticky Create button of blog articles */
+    .xo-chip {
+      bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+  }
+  @keyframes xo-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xo[open] {
+      animation: none;
+    }
+  }
+</style>

@@ -55,6 +55,11 @@ const num = (n: number) => n.toLocaleString("en-US");
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const share = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "0%");
 const dayName = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+/** The dates of the period a "Before" number counts: the same number of days, ending the day before `from`. */
+const beforeDates = (from: string, range: number) => {
+  const back = (n: number) => dayName(new Date(Date.parse(`${from}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10));
+  return `${back(range)} to ${back(1)}`;
+};
 const pageLink = (path: string) => {
   if (!path.startsWith("/")) return path;
   const a = el("a", "", path === "/" ? "Homepage" : path.replace(/^\/blog\/(?=.)/, "").replace(/\/$/, ""));
@@ -90,7 +95,7 @@ addEventListener("scroll", () => (tip.hidden = true), { passive: true });
 // ---------- charts and tables ----------
 type Series = { name: string; color: string; values: number[] };
 /** Stacked columns. `before` draws the previous period as a dashed line on the same scale. */
-function columns(box: HTMLElement, labels: string[], series: Series[], { before, height = 210, title = "", every }: { before?: number[]; height?: number; title?: string; every?: number } = {}) {
+function columns(box: HTMLElement, labels: string[], series: Series[], { before, beforeName = "the period before", height = 210, title = "", every }: { before?: number[]; beforeName?: string; height?: number; title?: string; every?: number } = {}) {
   const W = box.clientWidth || 600;
   const [L, B] = [40, 24];
   const totals = labels.map((_, i) => series.reduce((n, s) => n + s.values[i], 0));
@@ -120,7 +125,7 @@ function columns(box: HTMLElement, labels: string[], series: Series[], { before,
       g.append(svg("path", { d: `M${X},${bottom}V${bottom - h + r}Q${X},${bottom - h} ${X + r},${bottom - h}H${X + w - r}Q${X + w},${bottom - h} ${X + w},${bottom - h + r}V${bottom}Z`, fill: q.color }));
       sum += q.values[i];
     });
-    hint(g, label, [...series.map((q): [string, string, string] => [num(q.values[i]), q.name, q.color]), ...(before ? [[num(before[i]), "previous period"] as [string, string]] : [])]);
+    hint(g, label, [...series.map((q): [string, string, string] => [num(q.values[i]), q.name, q.color]), ...(before ? [[num(before[i]), beforeName] as [string, string]] : [])]);
     if (i % skip === 0) s.append(svg("text", { x: x + slot / 2, y: height - 6, "text-anchor": "middle" }, label));
     s.append(g);
   });
@@ -135,7 +140,7 @@ function legend(items: [string, string][]) {
   }));
 }
 /** The first column carries a bar behind its name, sized by `size`. */
-function table(head: string[], rows: { cells: (Node | string)[]; size?: number }[]) {
+function table(head: string[], rows: { cells: (Node | string)[]; size?: number }[], explain: Record<string, string> = {}) {
   if (!rows.length) return el("p", "empty", "Nothing in this period.");
   const biggest = Math.max(1, ...rows.map((r) => r.size || 0));
   const body = el("tbody", "", ...rows.map((r) => {
@@ -147,6 +152,7 @@ function table(head: string[], rows: { cells: (Node | string)[]; size?: number }
   const titles = head.map((h) => {
     const th = el("th", "", h);
     th.scope = "col";
+    if (explain[h]) th.title = explain[h];
     return th;
   });
   return el("div", "scroll", el("table", "", el("thead", "", el("tr", "", ...titles)), body));
@@ -180,7 +186,8 @@ function draw(r: Report) {
     return box;
   };
   const sections: Node[] = [];
-  $("[data-period]").textContent = `${dayName(r.from)} to ${dayName(r.to)}, compared with the ${r.range} days before`;
+  const before = beforeDates(r.from, r.range);
+  $("[data-period]").replaceChildren(el("b", "", `${dayName(r.from)} to ${dayName(r.to)}`), el("span", "", el("i", "", "Before"), before));
 
   if (r.totals) {
     const { current: c, previous: p } = r.totals;
@@ -207,9 +214,9 @@ function draw(r: Report) {
     const series = shown.map(([key, name]) => ({ name, color: `var(--${key})`, values: current.map((d) => d[key]) }));
     const labels = current.map((d) => dayName(d.day));
     const all = (d: Day) => d.search + d.social + d.other + d.direct;
-    sections.push(card("Visits per day", "The dashed line is the period before",
+    sections.push(card("Visits per day", `The dashed line is the ${r.range} days before: ${before}`,
       legend(shown.map(([key, name]) => [name, `var(--${key})`])),
-      chart((box) => columns(box, labels, series, { before: previous.map(all), title: "Visits per day" })),
+      chart((box) => columns(box, labels, series, { before: previous.map(all), beforeName: `same day, ${r.range} days before`, title: "Visits per day" })),
       el("details", "", el("summary", "", "Show as a table"), table(["Day", ...shown.map(([, name]) => name), "Engaged"], current.map((d) => ({ cells: [dayName(d.day), ...shown.map(([key]) => num(d[key])), num(d.engaged)] }))))));
   } else sections.push(el("div", "card", missing()));
 
@@ -230,8 +237,8 @@ function draw(r: Report) {
     el("div", "card span", el("h3", "", "How far people get in the game creator"),
       el("p", "sub", "People at each step. \"That's enough\" skips the juicy questions, so Photos can be higher. The steps are measured since December 22, 2026."),
       r.funnel ? funnel(r.funnel) : missing()),
-    card("What people did", "Number of people, and the period before",
-      r.actions ? table(["Action", "People", "Before"], [...r.actions].sort((a, b) => b.users - a.users).map((a) => ({ size: a.users, cells: [a.label, num(a.users), num(a.before)] }))) : missing()),
+    card("What people did", `Number of people. Before: ${before}`,
+      r.actions ? table(["Action", "People", "Before"], [...r.actions].sort((a, b) => b.users - a.users).map((a) => ({ size: a.users, cells: [a.label, num(a.users), num(a.before)] })), { Before: `${before}, the ${r.range} days before this period` }) : missing()),
     el("div", "card",
       el("h3", "", "Create buttons that work"), el("p", "sub", "Clicks by place on the site"),
       r.buttons ? table(["Button", "Clicks"], r.buttons.map((b) => ({ size: b.clicks, cells: [b.name, num(b.clicks)] }))) : missing(),
@@ -253,8 +260,9 @@ function draw(r: Report) {
   else {
     const labels = s.daily.map((d) => dayName(d.day));
     const link = (address: string) => pageLink(address.replace(/^https?:\/\/[^/]+/, "") || "/");
+    const searchBefore = beforeDates(s.from, r.range);
     sections.push(
-      el("p", "sub", `${dayName(s.from)} to ${dayName(s.to)}. Google reports search data two or three days late, and the traffic filter does not apply here.`),
+      el("p", "sub", `${dayName(s.from)} to ${dayName(s.to)}. Before: ${searchBefore}. Google reports search data two or three days late, so these dates are earlier than the rest of the page, and the traffic filter does not apply here.`),
       Object.assign(el("div", "card kpis",
         kpi("Clicks", num(s.current.clicks), delta(s.current.clicks, s.previous.clicks)),
         kpi("Times shown", num(s.current.impressions), delta(s.current.impressions, s.previous.impressions)),
@@ -264,7 +272,7 @@ function draw(r: Report) {
         card("Times shown per day", "", chart((box) => columns(box, labels, [{ name: "times shown", color: "var(--search)", values: s.daily.map((d) => d.impressions) }], { title: "Times shown in Google per day", height: 170 }))),
         card("Top searches", "", table(["Search", "Clicks", "Shown", "Position"], s.queries.map((q) => ({ size: q.clicks, cells: [q.name, num(q.clicks), num(q.impressions), q.position.toFixed(1)] })))),
         card("Close to the top", "Position 7 to 20: small improvements here bring visits", table(["Search", "Shown", "Position"], s.almost.map((q) => ({ size: q.impressions, cells: [q.name, num(q.impressions), q.position.toFixed(1)] })))),
-        Object.assign(card("Top pages in Google", "Before: the previous period", table(["Page", "Clicks", "Before", "Shown", "Position", "Before"], s.pages.map((p) => ({ size: p.clicks, cells: [link(p.name), num(p.clicks), num(p.clicksBefore), num(p.impressions), p.position.toFixed(1), p.positionBefore?.toFixed(1) ?? "new"] })))), { className: "card span" })),
+        Object.assign(card("Top pages in Google", `Before: ${searchBefore}`, table(["Page", "Clicks", "Before", "Shown", "Position", "Before"], s.pages.map((p) => ({ size: p.clicks, cells: [link(p.name), num(p.clicks), num(p.clicksBefore), num(p.impressions), p.position.toFixed(1), p.positionBefore?.toFixed(1) ?? "new"] })), { Before: `${searchBefore}, the ${r.range} days before this period` })), { className: "card span" })),
     );
   }
   root.replaceChildren(...sections);

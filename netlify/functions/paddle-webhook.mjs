@@ -13,6 +13,7 @@ import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, ordersStore, packageOfPrice } from "../lib/orders.mjs";
 import { sendCustomerEmail, sendOrderEmail, sendRevisionEmail } from "../lib/notify.mjs";
 import { acceptRevisionPayment } from "../lib/games.mjs";
+import { paidDiscount } from "../lib/exit-offer.mjs";
 
 const EVENTS = new Set(["transaction.completed", "transaction.paid"]);
 /** Paddle signs each delivery with a timestamp; refuse old ones so a captured request cannot be replayed. */
@@ -80,9 +81,13 @@ export default async (req, context) => {
   // Exactly one game: a quantity above 1 (if the checkout ever allows it) goes to a person to check.
   const ok = !!paidPackage && tx.items?.length === 1 && Number(tx.items[0].quantity ?? 1) === 1;
   if (!ok) console.error(`Paddle webhook: order ${id}, transaction ${tx.id}: unexpected items`, tx.items);
+  // A discount is expected only from the exit offer this site put on the order (netlify/lib/exit-offer.mjs).
+  const discount = paidDiscount(order, tx);
+  if (discount && !discount.known) console.error(`Paddle webhook: order ${id}, transaction ${tx.id}: unexpected discount`, tx.discount_id, totals.discount);
   const paid = {
     ...order,
-    status: ok ? "paid" : "needs-review",
+    status: ok && (!discount || discount.known) ? "paid" : "needs-review",
+    ...(discount ? { discount: discount.text } : {}),
     package: paidPackage || `unknown price ${priceId || "-"}`,
     paid: money(totals.grand_total, totals.currency_code || tx.currency_code),
     transaction: tx.id || "",

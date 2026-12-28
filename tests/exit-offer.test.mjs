@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EXIT_OFFER, offerCents, offerPrice, offerSaving } from '../shared/exit-offer.mjs';
-import { exitOfferEnabled, issueOffer, readOffer, orderOffer, offerCheckout, paidDiscount, withOfferTransaction } from '../netlify/lib/exit-offer.mjs';
+import { attachOfferTransaction, exitOfferEnabled, issueOffer, readOffer, orderOffer, offerCheckout, paidDiscount, withOfferTransaction } from '../netlify/lib/exit-offer.mjs';
 import { priceOfPackage, packageOfPrice } from '../netlify/lib/orders.mjs';
 import { orderEmailText } from '../netlify/lib/notify.mjs';
 import offerFunction from '../netlify/functions/offer.mjs';
@@ -103,12 +103,13 @@ test('the webhook accepts the discount only on a transaction this server made, i
   const ends = Date.UTC(2026, 11, 30, 12);
   const at = (ms) => new Date(ms).toISOString();
   const tx = { id: TXN, billed_at: at(ends - HOUR), custom_data: { offer: 'exit' }, details: { totals: { subtotal: '9900', discount: '2475', grand_total: '7425', currency_code: 'USD' } } };
-  const ours = { offer: withOfferTransaction({ kind: 'exit', percent: 25, expiresAt: at(ends) }, null, TXN) };
-  assert.deepEqual(ours.offer.transactions, [TXN]);
+  const ours = { package: 'basic', offer: withOfferTransaction({ kind: 'exit', percent: 25, expiresAt: at(ends) }, TXN, 'basic') };
+  assert.deepEqual(ours.offer.transactions, [{ id: TXN, package: 'basic' }]);
+  assert.equal(paidDiscount({ ...ours, package: 'vip' }, tx).known, false, 'made for Basic, and the order is VIP now');
   assert.deepEqual(paidDiscount(ours, tx), { known: true, text: '24.75 USD (exit offer, 25% off)' });
 
   assert.equal(paidDiscount({}, tx).known, false, 'the order never had the offer');
-  assert.equal(paidDiscount({ offer: { kind: 'exit', percent: 25, expiresAt: at(ends) } }, tx).known, false, 'no transaction was made for it');
+  assert.equal(paidDiscount({ package: 'basic', offer: { kind: 'exit', percent: 25, expiresAt: at(ends) } }, tx).known, false, 'no transaction was made for it');
   // custom_data can be set by a checkout opened from a browser, so it proves nothing
   assert.equal(paidDiscount(ours, { ...tx, id: 'txn_01aaaaaaaaaaaaaaaaaaaaaaaa' }).known, false, 'another transaction that only claims the offer');
   const bigger = paidDiscount(ours, { ...tx, details: { totals: { subtotal: '9900', discount: '4950', currency_code: 'USD' } } });
@@ -123,9 +124,58 @@ test('the webhook accepts the discount only on a transaction this server made, i
   assert.equal(paidDiscount({}, {}), null);
 });
 
-test('a second discounted checkout for the same order is remembered next to the first', () => {
-  const first = withOfferTransaction({ kind: 'exit', percent: 25 }, null, 'txn_a');
-  assert.deepEqual(withOfferTransaction({ kind: 'exit', percent: 25 }, { offer: first }, 'txn_b').transactions, ['txn_a', 'txn_b']);
+test('a second discounted checkout for the same order is remembered next to the first, with its package', () => {
+  const first = withOfferTransaction({ kind: 'exit', percent: 25 }, 'txn_a', 'basic');
+  assert.deepEqual(withOfferTransaction(first, 'txn_b', 'vip').transactions, [{ id: 'txn_a', package: 'basic' }, { id: 'txn_b', package: 'vip' }]);
+});
+
+/** A store with versions, like Netlify Blobs: a conditional write fails when the version moved on. */
+function fakeStore(order) {
+  let version = 1;
+  const store = {
+    value: order,
+    writes: 0,
+    beforeWrite: null,
+    async getWithMetadata() { return store.value ? { data: structuredClone(store.value), etag: `v${version}` } : null; },
+    async setJSON(_key, value, { onlyIfMatch } = {}) {
+      store.beforeWrite?.();
+      if (onlyIfMatch !== `v${version}`) return { modified: false };
+      store.value = value; version++; store.writes++;
+      return { modified: true, etag: `v${version}` };
+    },
+    touch(change) { store.value = { ...store.value, ...change }; version++; },
+  };
+  return store;
+}
+const draft = () => ({ status: 'awaiting-payment', tokenHash: 'h1', package: 'basic', offer: { kind: 'exit', percent: 25, transactions: [] } });
+const attach = (store, over = {}) => attachOfferTransaction(store, 'TD-TEST123/order.json', { tokenHash: 'h1', pkg: 'basic', transactionId: TXN, ...over });
+
+test('the transaction is written only onto the order as the request left it', async () => {
+  const store = fakeStore(draft());
+  assert.equal(await attach(store), true);
+  assert.deepEqual(store.value.offer.transactions, [{ id: TXN, package: 'basic' }]);
+
+  for (const [why, change] of [['paid meanwhile', { status: 'paid' }], ['another browser', { tokenHash: 'h2' }], ['package changed', { package: 'vip' }], ['offer dropped', { offer: undefined }]]) {
+    const moved = fakeStore({ ...draft(), ...change });
+    assert.equal(await attach(moved), false, why);
+    assert.equal(moved.writes, 0, why);
+  }
+  assert.equal(await attach(fakeStore(null)), false, 'no order');
+});
+
+test('a payment that lands between the read and the write is not overwritten', async () => {
+  const store = fakeStore(draft());
+  store.beforeWrite = () => { store.beforeWrite = null; store.touch({ status: 'paid' }); };
+  assert.equal(await attach(store), false);
+  assert.equal(store.value.status, 'paid');
+  assert.equal(store.writes, 0);
+
+  // an unrelated change in between is retried on the fresh version
+  const busy = fakeStore(draft());
+  busy.beforeWrite = () => { busy.beforeWrite = null; busy.touch({ updatedAt: 'later' }); };
+  assert.equal(await attach(busy), true);
+  assert.equal(busy.value.updatedAt, 'later');
+  assert.deepEqual(busy.value.offer.transactions, [{ id: TXN, package: 'basic' }]);
 });
 
 test('the team email shows the discount', () => {

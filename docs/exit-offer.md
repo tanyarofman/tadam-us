@@ -20,7 +20,7 @@ Ilan's idea, planned and built with Tanya on 2026-12-28. Plan (Hebrew): `plans/2
 2. The pass is kept in the browser (`localStorage["tadam-exit-offer"]`) and sent with the order.
 3. `/api/order` checks the pass. A pass that ended is refused before anything is saved (the page then shows the full price). A good one is written on the order (`offer`), and the server itself creates the Paddle transaction with the 25% discount and returns its id.
 4. The browser opens that transaction. The buyer cannot add, change or remove a discount there. There is no code to type or leak.
-5. The Paddle webhook writes the discount on the order and in the team email ("Discount: 24.75 USD (exit offer, 25% off)"). The order is marked "needs-review" when the discount is on a transaction this server did not make for the order (its id is kept on the order), when it is larger than 25%, or when it was paid more than two hours after the hold ended.
+5. The Paddle webhook writes the discount on the order and in the team email ("Discount: 24.75 USD (exit offer, 25% off)"). The order is marked "needs-review" when the discount is on a transaction this server did not make for the order and its current package (the id and package are kept on the order), when it is larger than 25%, or when it was paid more than two hours after the hold ended.
 
 | Part | File |
 |---|---|

@@ -68,11 +68,31 @@ export function offerCheckout(env = process.env, request = fetch) {
   };
 }
 
-/** What /api/order keeps after it made a discounted transaction: its id, so the webhook can tell it from any other. */
-export const withOfferTransaction = (offer, previous, transactionId) => ({
+/**
+ * What /api/order keeps after it made a discounted transaction: its id and the package it was made for, so the
+ * webhook can tell it from any other transaction, and from one made for a package the order no longer has.
+ */
+export const withOfferTransaction = (offer, transactionId, pkg) => ({
   ...offer,
-  transactions: [...(previous?.offer?.transactions ?? []), transactionId].slice(-10),
+  transactions: [...(offer?.transactions ?? []), { id: transactionId, package: pkg }].slice(-10),
 });
+
+/**
+ * Writes the new transaction on the saved order, but only onto the order as this request left it: still awaiting
+ * payment, from the same browser, same package, offer still on it. The write is conditional on the version just
+ * read, so a payment or another submission that lands in between is never overwritten.
+ * False means the order moved on and the transaction must not be handed to the browser.
+ */
+export async function attachOfferTransaction(store, key, { tokenHash, pkg, transactionId }) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const current = await store.getWithMetadata(key, { type: 'json' });
+    const order = current?.data;
+    if (!order || order.status !== 'awaiting-payment' || order.tokenHash !== tokenHash || order.package !== pkg || order.offer?.kind !== 'exit') return false;
+    const written = await store.setJSON(key, { ...order, offer: withOfferTransaction(order.offer, transactionId, pkg) }, { onlyIfMatch: current.etag });
+    if (written?.modified !== false) return true;
+  }
+  return false;
+}
 
 /** A payment may land a little after the hold ends (the checkout was already open); later than this it is checked by a person. */
 const LATE_MS = 2 * 3_600_000;
@@ -80,8 +100,8 @@ const LATE_MS = 2 * 3_600_000;
 /**
  * The discount Paddle reports on a paid transaction, for the order record and the team's email.
  * `known` is true only when all of this holds, and anything else goes to a person to check:
- *   - the transaction is one this server made for the order's exit offer (by its id, kept on the order;
- *     custom_data is not trusted, because a checkout opened from a browser can set it);
+ *   - the transaction is one this server made for the order's exit offer, for the package the order has now
+ *     (by its id, kept on the order; custom_data is not trusted, because a checkout opened from a browser can set it);
  *   - the discount is not larger than the offer;
  *   - it was paid before the hold ended, give or take LATE_MS.
  */
@@ -91,7 +111,7 @@ export function paidDiscount(order, tx, now = Date.now()) {
   if (!(minor > 0) && !tx?.discount_id) return null;
   const amount = `${(minor / 100).toFixed(2)} ${totals.currency_code || tx?.currency_code || ''}`.trim();
   const offer = order?.offer;
-  const ours = offer?.kind === 'exit' && Array.isArray(offer.transactions) && offer.transactions.includes(tx?.id);
+  const ours = offer?.kind === 'exit' && Array.isArray(offer.transactions) && offer.transactions.some((made) => made?.id === tx?.id && made.package === order.package);
   if (!ours) return { known: false, text: `${amount} (not a discount from this site: check it in Paddle)` };
   const before = Number(totals.subtotal || 0);
   if (before > 0 && minor / before > offer.percent / 100 + 0.01) return { known: false, text: `${amount} (larger than the exit offer of ${offer.percent}%: check it in Paddle)` };

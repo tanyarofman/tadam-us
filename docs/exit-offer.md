@@ -44,6 +44,8 @@ Ilan's idea, planned and built with Tanya on 2026-12-28. Plan (Hebrew): `plans/2
 
 The "tadam-offer" entry in `.claude/launch.json` starts the site on http://localhost:8889 with the offer on and placeholder keys. The pop-up, the tag and the order card work; paying does not (the keys are not real, so the page shows "We could not apply your 25% off just now").
 
+Sending the same order a second time fails locally with "storage": the local storage emulator gives no versions, and `/api/order` saves only onto a version it can compare. Netlify's real storage gives them (the complimentary order and the game editor rely on the same thing).
+
 Browser tests: `TEST_URL=http://localhost:8889 npx playwright test tests/browser/exit-offer.spec.ts`. They skip on a server without the offer.
 
 ## Not checked yet (needs the Paddle sandbox on a deploy preview)
@@ -51,6 +53,7 @@ Browser tests: `TEST_URL=http://localhost:8889 npx playwright test tests/browser
 - That Paddle accepts the discount sent with the transaction in this shape (`discount: { description, type: "percentage", amount: "25" }`).
 - That the overlay accepts `customer` (the email) together with `transactionId`.
 - That Paddle.js reports `checkout.closed` when the overlay is closed.
+- That pressing Pay a second time (after closing the checkout) saves the order again on the preview: the first real run of the conditional save.
 - That the webhook's `details.totals.discount` arrives as in the docs. The prices include tax (Tanya, 2026-12-28: the price shown is what the customer pays), so where Paddle takes tax out of the price, the discount amount in the team email may come out a little under $24.75. The customer's price is not affected.
 
 ## Measuring

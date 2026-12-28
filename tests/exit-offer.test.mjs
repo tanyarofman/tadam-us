@@ -161,6 +161,15 @@ test('the transaction is written only onto the order as the request left it', as
     assert.equal(moved.writes, 0, why);
   }
   assert.equal(await attach(fakeStore(null)), false, 'no order');
+
+  // a store that gives no version, or no clear answer to the write, is never taken as saved
+  const noVersion = fakeStore(draft());
+  noVersion.getWithMetadata = async () => ({ data: draft() });
+  assert.equal(await attach(noVersion), false);
+  assert.equal(noVersion.writes, 0);
+  const vague = fakeStore(draft());
+  vague.setJSON = async () => undefined;
+  assert.equal(await attach(vague), false);
 });
 
 test('a payment that lands between the read and the write is not overwritten', async () => {

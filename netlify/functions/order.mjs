@@ -118,10 +118,6 @@ export default async (req, context) => {
   }
 
   const now = new Date().toISOString();
-  for (const old of previous?.photos ?? []) await store.delete(`${id}/${old.field}`);
-  for (const p of photos) {
-    if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
-  }
   const record = {
     ...order,
     status: "awaiting-payment",
@@ -133,8 +129,16 @@ export default async (req, context) => {
     updatedAt: now,
   };
   // Only onto the version read above: if a payment or another submission landed in between, nothing is overwritten.
+  // Without a version to compare, or without a clear answer from the store, nothing is assumed saved.
+  if (saved && !saved.etag) return json(503, { error: "storage" });
   const written = await store.setJSON(`${id}/order.json`, record, saved ? { onlyIfMatch: saved.etag } : { onlyIfNew: true });
-  if (written?.modified === false) return json(409, { error: "exists" });
+  if (written?.modified !== true) return json(409, { error: "exists" });
+  // The files change only after the order itself was accepted, so a refused submission never touches the files of
+  // an order that was paid in the meantime.
+  for (const old of previous?.photos ?? []) await store.delete(`${id}/${old.field}`);
+  for (const p of photos) {
+    if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
+  }
   console.log(`Order ${id} saved (${order.package}, ${photos.length} photos${offer ? ", exit offer" : ""})`);
   if (offer) {
     // The discounted checkout is a transaction made here, so the browser cannot choose the discount.

@@ -87,9 +87,10 @@ export async function attachOfferTransaction(store, key, { tokenHash, pkg, trans
   for (let attempt = 0; attempt < 3; attempt++) {
     const current = await store.getWithMetadata(key, { type: 'json' });
     const order = current?.data;
+    if (!current?.etag) return false; // no version to compare: nothing is assumed
     if (!order || order.status !== 'awaiting-payment' || order.tokenHash !== tokenHash || order.package !== pkg || order.offer?.kind !== 'exit') return false;
     const written = await store.setJSON(key, { ...order, offer: withOfferTransaction(order.offer, transactionId, pkg) }, { onlyIfMatch: current.etag });
-    if (written?.modified !== false) return true;
+    if (written?.modified === true) return true;
   }
   return false;
 }

@@ -59,7 +59,11 @@ main.wrap { padding-block: 20px 56px; }
   @keyframes pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent); } to { box-shadow: 0 0 0 9px transparent; } }
 }
 
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 12px; }
+/* The period and the traffic filter stay under the header while the report scrolls, so "Before" always has its dates in view. */
+.filters { position: sticky; top: 61px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px -20px 2px; padding: 10px 20px; background: var(--page); }
+[data-period] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+[data-period] b { color: var(--ink); font-weight: 600; }
+[data-period] i { font-style: normal; margin-inline-end: 6px; padding: 2px 7px; border-radius: 5px; background: var(--wash); color: var(--ink); font-size: 12px; }
 .seg { display: flex; padding: 3px; gap: 2px; border: 1px solid var(--ring); border-radius: 10px; background: var(--card); }
 .seg button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 7px; background: none; font-size: 14px; white-space: nowrap; }
 .seg button:hover { background: var(--wash); }
@@ -131,6 +135,11 @@ main.wrap > footer { margin-top: 32px; display: grid; gap: 6px; max-width: 75ch;
   .quiet { padding-inline: 8px; }
   .live, .grid2, .ins { grid-template-columns: minmax(0, 1fr); }
   .seg { width: 100%; }
+  /* On a phone the two rows of buttons would fill the screen, so only the line with the dates stays in view. */
+  .filters { display: contents; }
+  .filters .seg { margin-top: 12px; }
+  .filters .seg:first-child { margin-top: 28px; }
+  [data-period] { position: sticky; top: 61px; z-index: 4; margin: 0 -16px; padding: 10px 16px; background: var(--page); }
   .seg button { flex: 1; padding-inline: 4px; font-size: 13px; min-height: 44px; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .kpi { border: 0; border-top: 1px solid var(--grid); }

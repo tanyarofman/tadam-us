@@ -20,12 +20,14 @@ For Tanya and Ilan only. In English, behind one shared password. Asked for by Ta
 
 ## Reading the numbers
 
+- "Before" always means the same number of days right before the chosen period. Its dates are written in the line next to the filters, which stays under the header while the page scrolls (on a phone only that line stays), and under the title of every card with a Before column. The Google search cards have their own, earlier dates, because Search Console is two or three days late (Tanya, 2026-12-28).
 - "Without Direct" is the default. In December 2026 most Direct visits lasted a few seconds and looked automated. Some are real people, so "All traffic" is one click away.
 - The steps inside /create are measured since 2026-12-22. Earlier periods show zeros for them.
 - Orders before 2026-12-04 were the team's tests and are not counted. GA4 purchase events up to 2026-12-03 were tests too.
 - Order counts carry no names, emails or stories.
 - "Before buttons had names (until Dec 7)": GA4 keeps a button's name only since `placement` was registered on 2026-12-06, and never fills in older clicks. The row leaves the 28-day view in early January 2027. "Unnamed button on /page/" means a button is missing `data-source`; a test checks that none is.
 - "Unknown (not recorded)" replaces GA4's "(not set)" for a source or first page that Google itself did not record. It cannot be recovered.
+- The exit offer (off until `PUBLIC_EXIT_OFFER=on`, see `docs/exit-offer.md`) sends three events: `exit_offer_shown`, `exit_offer_claim`, `exit_offer_dismiss`, each with `variant` (site, blog, create, checkout). A purchase made with it carries `coupon: exit-offer-25`, and `create_checkout_open` carries `offer: exit`. The dashboard does not show them yet; to see `variant` in GA4 it must be registered there as a custom dimension.
 - "Visits from AI assistants" counts clicks from an answer. Clicks from Google's AI answers count as google, and an assistant that hides where the visitor came from counts as Direct.
 
 ## Setup (once)

@@ -38,7 +38,11 @@ export type TrackEvent =
   | "create_checkout_open"
   | "create_checkout_error"
   | "create_paid"
-  | "create_complimentary";
+  | "create_complimentary"
+  /* the exit offer pop-up (src/scripts/exit-offer.ts): variant is site, blog, create or checkout */
+  | "exit_offer_shown"
+  | "exit_offer_claim"
+  | "exit_offer_dismiss";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -69,8 +73,9 @@ export function track(event: TrackEvent, props: Record<string, unknown> = {}) {
  * It fills GA4's revenue reports (Monetization, and revenue by channel in Traffic acquisition). GA4 counts
  * "purchase" as a key event by default. `id` (the Paddle transaction) stops GA4 counting a purchase twice.
  */
-export function trackPurchase(p: { id: string; value: number; currency: string; item: { id: string; name: string } }) {
+export function trackPurchase(p: { id: string; value: number; currency: string; item: { id: string; name: string }; coupon?: string }) {
   const params = {
+    ...(p.coupon ? { coupon: p.coupon } : {}),
     transaction_id: p.id,
     value: p.value,
     currency: p.currency.toUpperCase(),

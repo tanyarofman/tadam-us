@@ -8,6 +8,9 @@
 import { uploadMedia } from "./upload-media";
 import { bindHoldAction } from "../lib/hold-action";
 import { track, trackPurchase, type TrackEvent } from "../lib/analytics";
+import { CHECKOUT_CLOSED, OFFER_TAKEN, activeOffer, endedOffer, saveOffer, untilText } from "../lib/exit-offer";
+import { EXIT_COPY } from "../content/exit-offer";
+import { EXIT_OFFER, offerPrice, offerSaving } from "../../shared/exit-offer.mjs";
 import { orderSource } from "../lib/attribution";
 import { fill, MATERIAL, gameTitle, personalizePrompt, preserveRetiredAnswers } from "../content/create";
 import type { EventTile, Shape, ShapeConfig, Host, CREATE } from "../content/create";
@@ -28,6 +31,8 @@ interface Data {
   checkout: { env: "sandbox" | "production"; token: string; prices: Record<string, string> };
   /** The preview before payment is on for this deploy (src/config/checkout.ts). */
   preview: boolean;
+  /** The exit offer is on for this deploy (src/config/checkout.ts). */
+  offer: boolean;
 }
 /** One question of the preview before payment, as netlify/functions/game-preview.mjs returns it. */
 interface PreviewQuestion {
@@ -328,7 +333,21 @@ function init(root: HTMLElement, data: Data) {
   const bar = $<HTMLElement>("[data-bar]")!;
   const barNext = $<HTMLButtonElement>("[data-bar-next]")!;
   const pkg = () => data.packages.find((p) => p.id === state.pkg) || data.packages[0];
-  const orderLabel = () => fill(c.order.cta, { price: pkg().price });
+  /** The exit offer this browser took and can still use (src/lib/exit-offer.ts); the server checks it again. */
+  const offer = () => (data.offer ? activeOffer() : null);
+  const listPrice = () => Number(pkg().price.replace(/[^0-9.]/g, "")) || 0;
+  const orderLabel = () => fill(c.order.cta, { price: offer() ? offerPrice(listPrice()) : pkg().price });
+  /** Every price on the page outside the order card: the "From" line on the first screen and the two package cards. */
+  function renderPrices() {
+    const held = !!offer();
+    const now = (p: Data["packages"][number]) => (held ? offerPrice(Number(p.price.replace(/[^0-9.]/g, "")) || 0) : p.price);
+    $("[data-from-price]")!.textContent = now(data.packages[0]);
+    $<HTMLElement>("[data-from-was]")!.hidden = !held;
+    for (const p of data.packages) {
+      $(`[data-pkg-price="${p.id}"]`)!.textContent = now(p);
+      $<HTMLElement>(`[data-pkg-was="${p.id}"]`)!.hidden = !held;
+    }
+  }
   function renderBar(step: number) {
     bar.hidden = step === 0 || step === 6;
     root!.dataset.emptyEvent = String(step === 1 && !hasDraft());
@@ -966,9 +985,20 @@ function init(root: HTMLElement, data: Data) {
     const changes = [state.host === "custom" && state.customPhoto ? "select one of our hosts" : "", target() > 8 ? "reduce questions to 8" : ""].filter(Boolean).join(" and ");
     basicHint.hidden = !changes;
     basicHint.textContent = changes ? changes[0].toUpperCase() + changes.slice(1) + " to switch to Basic." : "";
-    $("[data-price]")!.textContent = pkg().price;
+    const held = offer();
+    renderPrices();
+    $("[data-price]")!.textContent = held ? offerPrice(listPrice()) : pkg().price;
     $("[data-order-item]")!.textContent = fill(c.order.item, { name: pkg().name });
     $("[data-order-item-price]")!.textContent = pkg().price;
+    // the exit offer: what it takes off, the old total struck through, and until when the price is held
+    $<HTMLElement>("[data-offer-line]")!.hidden = !held;
+    $("[data-offer-saving]")!.textContent = `-${offerSaving(listPrice())}`;
+    $<HTMLElement>("[data-price-was]")!.hidden = !held;
+    $("[data-price-was-amount]")!.textContent = pkg().price;
+    const note = $<HTMLElement>("[data-offer-note]")!;
+    const ended = !held && data.offer && endedOffer();
+    note.hidden = !held && !ended;
+    note.textContent = held ? fill(EXIT_COPY.order.held, { date: untilText(held.expiresAt) }) : ended ? fill(EXIT_COPY.order.ended, { price: pkg().price }) : "";
     if (state.step === 5 && !sending) setPay(orderLabel());
   }
   orderForm.addEventListener("input", (e) => {
@@ -1104,7 +1134,18 @@ function init(root: HTMLElement, data: Data) {
       }
       const totalBytes = [...fd.values()].reduce((n, v) => n + (v instanceof Blob ? v.size : new Blob([v]).size), 0);
       if (totalBytes > 4 * 1024 * 1024) throw new Error("Your uploads are too large together. Use a smaller host photo.");
+      const held = complimentary ? null : offer();
+      if (held) fd.append("offer", held.token);
       const res = await fetch("/api/order", { method: "POST", body: fd });
+      const reply: { error?: string; transactionId?: string } = await res.json().catch(() => ({}));
+      if (held && !res.ok && reply.error === "offer-expired") {
+        // The server says the price is no longer held: put the full price back on the page before anything is paid.
+        saveOffer({ expiresAt: Date.now() - 1 });
+        renderPkg();
+        throw new Error("offer-expired");
+      }
+      // No discounted checkout came back: stop here rather than charge the full price without a word.
+      if (held && (reply.error === "offer-checkout" || (res.ok && !reply.transactionId))) throw new Error("offer-checkout");
       if (!res.ok && !(complimentary && res.status === 409)) throw new Error(String(res.status));
       if (complimentary) {
         const completed = await fetch("/api/complimentary-order", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({orderId: state.orderId, token: state.token}) });
@@ -1124,7 +1165,7 @@ function init(root: HTMLElement, data: Data) {
       const priceId = data.checkout.prices[pkg().id];
       if (data.checkout.token && priceId) {
         try {
-          await openCheckout(priceId);
+          await openCheckout(priceId, held ? reply.transactionId : undefined);
         } catch (x) {
           track("create_checkout_error", { error: String(x) });
           orderErr.textContent = c.order.errPay;
@@ -1133,7 +1174,14 @@ function init(root: HTMLElement, data: Data) {
       } else show(6);
     } catch (x) {
       track("create_order_error", { error: String(x) });
-      orderErr.textContent = String(x).includes("uploads are too large") ? String(x).replace(/^Error: /, "") : c.order.errSend;
+      const why = String(x);
+      orderErr.textContent = why.includes("uploads are too large")
+        ? why.replace(/^Error: /, "")
+        : why.includes("offer-expired")
+          ? fill(EXIT_COPY.order.ended, { price: pkg().price })
+          : why.includes("offer-checkout")
+            ? EXIT_COPY.order.errOffer
+            : c.order.errSend;
       orderErr.hidden = false;
     } finally {
       sending = false;
@@ -1153,6 +1201,9 @@ function init(root: HTMLElement, data: Data) {
 
   // ---------- Paddle checkout (overlay on this page) ----------
   let paddleReady: Promise<any> | null = null;
+  /** The open checkout was made by the server with the exit offer on it. */
+  let offerCheckoutOpen = false;
+  let paidHere = false;
   function loadPaddle(): Promise<any> {
     paddleReady ||= new Promise((resolve, reject) => {
       const s = document.createElement("script");
@@ -1164,11 +1215,19 @@ function init(root: HTMLElement, data: Data) {
         P.Initialize({
           token: data.checkout.token,
           eventCallback: (ev: { name?: string; data?: PaddleCheckoutData }) => {
+            if (ev?.name === "checkout.closed" && !paidHere) {
+              // Closed without paying: the exit offer may open (src/scripts/exit-offer.ts).
+              window.dispatchEvent(new CustomEvent(CHECKOUT_CLOSED, { detail: { pkg: pkg().id } }));
+              return;
+            }
             if (ev?.name !== "checkout.completed") return;
+            paidHere = true;
+            saveOffer({ bought: true });
             track("create_paid", { order: state.orderId, package: pkg().id });
             // GA4 revenue: what Paddle charged (in the buyer's currency), else the list price in dollars.
             const p = pkg();
-            const list = Number(p.price.replace(/[^0-9.]/g, "")) || 0;
+            const full = Number(p.price.replace(/[^0-9.]/g, "")) || 0;
+            const list = offerCheckoutOpen ? Number(offerPrice(full).slice(1)) : full;
             const total = Number(ev.data?.totals?.total);
             const paid = Number.isFinite(total) && total > 0;
             trackPurchase({
@@ -1176,6 +1235,7 @@ function init(root: HTMLElement, data: Data) {
               value: paid ? total : list,
               currency: (paid && ev.data?.currency_code) || "USD",
               item: { id: p.id, name: `Tadam! ${p.name}` },
+              coupon: offerCheckoutOpen ? `exit-offer-${EXIT_OFFER.percent}` : undefined,
             });
           },
         });
@@ -1189,21 +1249,27 @@ function init(root: HTMLElement, data: Data) {
     });
     return paddleReady;
   }
-  async function openCheckout(priceId: string) {
+  /** `transactionId`: a transaction /api/order made with the exit offer on it; the buyer cannot change its discount. */
+  async function openCheckout(priceId: string, transactionId?: string) {
     const P = await loadPaddle();
-    track("create_checkout_open", { package: pkg().id });
-    P.Checkout.open({
-      items: [{ priceId, quantity: 1 }],
-      customer: { email: state.email.trim() },
-      customData: { orderId: state.orderId, package: pkg().id },
-      settings: {
-        displayMode: "overlay",
-        theme: "dark",
-        locale: "en",
-        successUrl: `${location.origin}/create/thanks/?order=${encodeURIComponent(state.orderId)}`,
-      },
-    });
+    offerCheckoutOpen = !!transactionId;
+    track("create_checkout_open", { package: pkg().id, offer: transactionId ? "exit" : undefined });
+    const settings = {
+      displayMode: "overlay",
+      theme: "dark",
+      locale: "en",
+      successUrl: `${location.origin}/create/thanks/?order=${encodeURIComponent(state.orderId)}`,
+    };
+    const customer = { email: state.email.trim() };
+    if (transactionId) P.Checkout.open({ transactionId, customer, settings: { ...settings, allowDiscountRemoval: false, showAddDiscounts: false } });
+    else P.Checkout.open({ items: [{ priceId, quantity: 1 }], customer, customData: { orderId: state.orderId, package: pkg().id }, settings });
   }
+  // The visitor took the exit offer on this page: show the new price, and after a closed checkout open it again.
+  window.addEventListener(OFFER_TAKEN, (e) => {
+    renderPkg();
+    if ((e as CustomEvent<{ pay?: boolean }>).detail?.pay && state.step === 5 && !sending) void submitOrder();
+  });
+  renderPrices();
 
   // ---------- global clicks ----------
   root.addEventListener("click", (e) => {

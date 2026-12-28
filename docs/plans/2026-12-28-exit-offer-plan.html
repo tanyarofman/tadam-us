@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>תוכנית: Exit pop-up עם הנחה ב-tadamevents.com</title>
+<style>
+  :root { --ink:#1c1b1f; --soft:#5d5a66; --line:#e4e1ea; --wash:#f6f4fa; --accent:#5b3fd6; --warn:#8a5a00; --warnbg:#fff6e0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; line-height:1.25; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 24px 0 6px; }
+  p, li { color: var(--ink); }
+  .sub { color: var(--soft); margin: 0 0 22px; }
+  code, .en { direction:ltr; unicode-bidi:isolate; font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+  .en { font-family: inherit; background:none; padding:0; }
+  table { width:100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: right; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--wash); font-weight: 600; }
+  .box { background: var(--wash); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  .warn { background: var(--warnbg); border-inline-start: 4px solid var(--warn); }
+  .pick { color: var(--accent); font-weight: 600; }
+  ol.flow > li { margin-bottom: 10px; }
+  /* sketch of the pop-up: structure only, not the design */
+  .sketch { direction:ltr; text-align:left; background:#2a2832; padding: 34px 16px; border-radius: 12px; margin: 14px 0; }
+  .dialog { position:relative; max-width: 400px; margin: 0 auto; background:#fff; border-radius: 14px; padding: 26px 24px 20px; font-family: inherit; }
+  .dialog .x { position:absolute; top:10px; right:12px; width:28px; height:28px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--soft); }
+  .dialog h4 { font-size: 22px; line-height:1.2; margin: 0 0 10px; }
+  .dialog .prices { display:flex; gap:10px; margin: 12px 0; }
+  .dialog .prices div { flex:1; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:14px; }
+  .dialog s { color: var(--soft); }
+  .dialog b.big { display:block; font-size:20px; }
+  .dialog .btn { display:block; text-align:center; background:var(--accent); color:#fff; border-radius: 10px; padding: 12px; font-weight:600; margin-top: 14px; }
+  .dialog .no { display:block; text-align:center; color:var(--soft); margin-top:10px; text-decoration: underline; font-size: 14px; }
+  .dialog small { display:block; color:var(--soft); font-size: 12.5px; margin-top: 12px; }
+  .cap { color: var(--soft); font-size: 14px; text-align:center; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Exit pop-up עם הנחה: התוכנית</h1>
+<p class="sub">tadamevents.com · הרעיון של אילן · נכתב ב-28 בדצמבר 2026 · טיוטה לאישור, שום דבר עוד לא נבנה</p>
+
+<div class="box">
+  <strong>בשורה אחת:</strong> מי שעומד לעזוב את האתר רואה פעם אחת הצעה של 25% הנחה על המשחק. לחיצה שומרת לו את המחיר ל-48 שעות, והוא משלם אותו ב-Paddle בלי להקליד קוד. בונים את זה בעצמנו, בלי שירות בתשלום.
+</div>
+
+<h2>1. מה מצאתי באתר היום</h2>
+<ul>
+  <li>התשלום נפתח מהדפדפן עם המחיר המלא בלבד (<code>src/scripts/create.ts</code>, <code>Paddle.Checkout.open</code>). אין היום שום טיפול בהנחות במשחק עצמו.</li>
+  <li>ה-webhook קובע את החבילה לפי המחיר ש-Paddle מדווח ורושם כמה שולם, אבל לא בודק אם הופעלה הנחה. צריך להוסיף את הבדיקה.</li>
+  <li>לתוספות בתשלום ($19 ו-$9) כבר יש מסלול שבו השרת יוצר את העסקה ופותח checkout נעול. זה בדיוק המנגנון שצריך להנחה, אז אפשר להישען עליו.</li>
+  <li>התוספות דוחות היום כל תשלום עם הנחה (<code>netlify/lib/games.mjs</code>). ההנחה החדשה תוגבל לשני מחירי המשחק, כדי שלא תחול עליהן.</li>
+  <li>כבר יש באתר חלון <code>&lt;dialog&gt;</code> נגיש (הדמו). הפופ-אפ ייבנה באותה שיטה.</li>
+</ul>
+
+<h2>2. הפלואו המלא</h2>
+<ol class="flow">
+  <li><strong>הגולש גולש כרגיל.</strong> סקריפט קטן בודק שלושה תנאים: עברו לפחות 15 שניות באתר, העמוד לא ברשימת החריגים, והדפדפן הזה לא ראה את ההצעה ב-30 הימים האחרונים ולא קנה.</li>
+  <li><strong>טריגר א׳, במחשב:</strong> העכבר יוצא מהעמוד דרך הקצה העליון, לכיוון הטאבים או כפתור הסגירה. זה ה-exit intent שאילן תיאר.</li>
+  <li><strong>טריגר ב׳, בכל מכשיר:</strong> הגולש פתח את התשלום של Paddle וסגר אותו בלי לשלם. זה הרגע היקר ביותר, והוא עובד גם בטלפון.</li>
+  <li><strong>הפופ-אפ נפתח</strong> עם ההצעה ושני כפתורים. הנוסח משתנה לפי המקום (ראו סעיף 4).</li>
+  <li><strong>סגירה:</strong> איקס, Esc, לחיצה מחוץ לחלון או "No thanks". החלון נסגר ולא חוזר 30 יום. אין פופ-אפ שני.</li>
+  <li><strong>לחיצה על ההצעה:</strong> השרת מנפיק לדפדפן אישור חתום שתקף 48 שעות. מעמוד רגיל הגולש עובר ל-<code>/create</code>; בתוך <code>/create</code> הוא נשאר במקום; אחרי סגירת התשלום, התשלום נפתח מחדש עם ההנחה.</li>
+  <li><strong>במשך 48 השעות</strong> האתר מציג את ההנחה: תגית קטנה "25% off saved until…" ומחיר מחוק לצד המחיר החדש בכרטיס ההזמנה.</li>
+  <li><strong>תשלום:</strong> ההזמנה נשלחת עם האישור. השרת בודק חתימה ותוקף, יוצר עסקה ב-Paddle עם ההנחה, וה-checkout נפתח עם שורת ההנחה. הלקוח לא יכול להסיר אותה או להקליד קוד אחר.</li>
+  <li><strong>אחרי התשלום:</strong> ה-webhook מוודא שזו ההנחה שלנו, רושם אותה על ההזמנה, והמייל לצוות מציג כמה שולם. GA4 מקבל את הסכום האמיתי.</li>
+  <li><strong>אחרי 48 שעות</strong> המחיר חוזר ל-$99, ואותו דפדפן לא מקבל הצעה חדשה 30 יום. כך הדדליין אמיתי.</li>
+</ol>
+
+<h2>3. איך זה נראה (סקיצה של המבנה, לא העיצוב)</h2>
+<div class="sketch">
+  <div class="dialog">
+    <span class="x">×</span>
+    <h4>Get 25% off your game</h4>
+    <div>We'll hold this price for you for 48 hours.</div>
+    <div class="prices">
+      <div>Basic<b class="big">$74.25</b><s>$99</s></div>
+      <div>VIP<b class="big">$111.75</b><s>$149</s></div>
+    </div>
+    <span class="btn">Create your game with 25% off</span>
+    <span class="no">No thanks</span>
+    <small>One game. One-time payment. Full refund within 14 days.</small>
+  </div>
+</div>
+<p class="cap">הנוסח באנגלית הוא טיוטה לאישור שלך. העיצוב עצמו יגיע במוקאפ נפרד, בצבעים ובפונטים של האתר.</p>
+
+<h2>4. איפה זה מופיע ומה כתוב</h2>
+<table>
+  <tr><th>מקום</th><th>מה הגולש רואה</th><th>הכפתור</th></tr>
+  <tr><td>עמוד הבית, עמודי אירוע, עמודי השוואה</td><td>ההצעה עם שני המחירים</td><td class="en">Create your game with 25% off</td></tr>
+  <tr><td>מאמרי בלוג</td><td>אותה הצעה, אחוז בלבד בלי סכומים, כי בבלוג לא כותבים מחירים</td><td class="en">Create your game with 25% off</td></tr>
+  <tr><td><code>/create</code>, שלבים 1 עד 5</td><td class="en">Your game is saved. Finish it for 25% off.</td><td class="en">Keep going with 25% off</td></tr>
+  <tr><td>אחרי סגירת התשלום בלי לשלם</td><td class="en">Not ready yet? Take 25% off your game.</td><td class="en">Pay $74.25 instead of $99</td></tr>
+</table>
+<p><strong>לא מופיע בכלל:</strong> עמוד התודה, עורך המשחק, המשחק עצמו, הדשבורד, העמודים המשפטיים, מי שכבר קנה, וכשחלון אחר פתוח (הדמו או התשלום).</p>
+
+<h3>טלפון</h3>
+<p>בטלפון אין עכבר, ולכן אין exit intent אמין. הטריקים המקובלים (חסימת כפתור "חזרה", זיהוי גלילה מהירה למעלה) מעצבנים ולא מדויקים, וגוגל מוריד בדירוג עמודים עם חלונות פרסומיים שמכסים את התוכן. לכן בשלב 1 הטלפון מקבל רק את טריגר ב׳ (סגירת התשלום). בשלב 2 אפשר להוסיף פס קטן בתחתית המסך למי שחוזר לטאב אחרי שיצא ממנו.</p>
+
+<h2>5. Paddle: איך ההנחה עובדת</h2>
+<p>שקלתי שלוש דרכים:</p>
+<table>
+  <tr><th>דרך</th><th>יתרון</th><th>חיסרון</th></tr>
+  <tr><td>א. קוד הנחה שנשלח מהדפדפן</td><td>שינוי של שורה אחת</td><td>הקוד גלוי בקוד העמוד ויגיע לאתרי קופונים. כל אחד יוכל לשלם את המחיר המוזל תמיד, וה-48 שעות לא נאכפות.</td></tr>
+  <tr><td class="pick">ב. השרת יוצר את העסקה עם ההנחה (ההמלצה שלי)</td><td>אין קוד שאפשר להקליד או להדליף. הדדליין נאכף בשרת. ה-webhook יודע לאמת.</td><td>יותר עבודה: פונקציה חדשה ושינוי בשליחת ההזמנה.</td></tr>
+  <tr><td>ג. מחיר נפרד ב-Paddle (המחיר המוזל)</td><td>פשוט להבנה</td><td>צריך לתחזק מחירים כפולים, והחשבונית לא מציגה "הנחה".</td></tr>
+</table>
+<h3>מה מגדירים ב-Paddle</h3>
+<p><strong>עדכון מהבנייה (28.12):</strong> לא צריך להגדיר כלום בדשבורד של Paddle. השרת שולח את ההנחה (25%, אחוז) יחד עם העסקה שהוא יוצר, כך שאין קוד ואין הנחה בקטלוג. אם נרצה בעתיד הנחה שמופיעה בדוחות של Paddle בשם קבוע, אפשר ליצור אותה שם ולשמור את המזהה שלה ב-Netlify (<code>PADDLE_EXIT_DISCOUNT_ID</code>), והשרת ישתמש בה במקום. הרשימה למטה מתארת את האפשרות הזאת.</p>
+<ul>
+  <li>Discount מסוג <code>percentage</code>, <code>amount: 25</code>. אחוז ולא סכום קבוע, כי הנחה בסכום קבוע חייבת להתאים למטבע העסקה, ו-Paddle ממיר מטבע לקונים מחוץ לארה״ב.</li>
+  <li><code>restrict_to</code>: שני מזהי המחיר של Basic ו-VIP בלבד. מזהי מחיר ולא מוצר, כי התוספות מחויבות תחת אותם מוצרים.</li>
+  <li><code>enabled_for_checkout: false</code> ובלי <code>code</code>, כך שאי אפשר להקליד אותה ב-checkout.</li>
+  <li>המזהה (<code>dsc_…</code>) נשמר כמשתנה סביבה ב-Netlify. מפתח ה-API החי של התוספות כבר קיים ויוצר עסקאות.</li>
+</ul>
+<h3>מגבלות של Paddle שכדאי לדעת</h3>
+<ul>
+  <li>אין ב-Paddle הגבלה של "פעם אחת ללקוח", רק תקרה כוללת (<code>usage_limit</code>). את ה"פעם אחת" אוכפים אצלנו, לפי דפדפן.</li>
+  <li>מי שיפתח חלון גלישה בסתר יקבל הצעה חדשה. זה נכון לכל exit pop-up, ואין דרך למנוע את זה בלי הרשמה.</li>
+  <li>המחירים באתר נשארים $99 ו-$149, כך שהאתר ממשיך להתאים למה ש-Paddle אישר. החשבונית של Paddle מציגה את ההנחה בשורה נפרדת.</li>
+  <li>החזר כספי מחזיר את הסכום ששולם בפועל. מדיניות ההחזרים לא משתנה.</li>
+</ul>
+
+<h2>6. מה צריך לבנות</h2>
+<table>
+  <tr><th>#</th><th>משימה</th><th>מי</th></tr>
+  <tr><td>1</td><td>להדליק את המתג <code>PUBLIC_EXIT_OFFER=on</code> ב-Netlify (אין צורך ליצור הנחה ב-Paddle, ראי סעיף 5)</td><td>את, או אני באישור שלך</td></tr>
+  <tr><td>2</td><td>פונקציה <code>/api/offer</code> שמנפיקה אישור חתום ל-48 שעות</td><td>אני</td></tr>
+  <tr><td>3</td><td>שליחת ההזמנה: לאמת את האישור וליצור עסקה עם ההנחה בשרת</td><td>אני</td></tr>
+  <tr><td>4</td><td>webhook: לרשום את ההנחה על ההזמנה, לסמן needs-review אם זו הנחה לא מוכרת, ולהציג במייל לצוות</td><td>אני</td></tr>
+  <tr><td>5</td><td>הפופ-אפ עצמו: רכיב, טריגרים, שמירה בדפדפן, ארבע גרסאות הנוסח</td><td>אני, אחרי שתאשרי מוקאפ</td></tr>
+  <tr><td>6</td><td>הצגת ההנחה באתר: תגית, מחיר מחוק בכרטיס ההזמנה, הודעה כשהתוקף נגמר</td><td>אני</td></tr>
+  <tr><td>7</td><td>מדידה ב-GA4: <code>exit_offer_shown</code>, <code>exit_offer_claim</code>, <code>exit_offer_dismiss</code>, וסימון ההצעה על אירוע הרכישה</td><td>אני</td></tr>
+  <tr><td>8</td><td>שורה בתנאי השימוש על מבצעים ושורה במדיניות הפרטיות על השמירה בדפדפן</td><td>אני מנסחת, את מאשרת</td></tr>
+  <tr><td>9</td><td>מתג כיבוי ב-Netlify (כמו של התצוגה המקדימה), כדי לכבות בלי שינוי קוד</td><td>אני</td></tr>
+  <tr><td>10</td><td>בדיקות: יחידה, דפדפן (מופיע פעם אחת, נסגר ב-Esc, המחיר מתעדכן), ותשלום sandbox מלא ב-deploy preview</td><td>אני, ואז אילן בודק ב-preview</td></tr>
+</table>
+<p>סדר העבודה: מוקאפ לאישור, בנייה מקומית, PR עם preview ותשלום ניסיון, ומיזוג רק כשאת אומרת.</p>
+
+<h2>7. מקרי קצה</h2>
+<ul>
+  <li><strong>התוקף נגמר באמצע בניית המשחק:</strong> כרטיס ההזמנה חוזר למחיר המלא עם הסבר, לפני הלחיצה על תשלום. אין הפתעה בתוך ה-checkout.</li>
+  <li><strong>השרת לא מצליח להחיל את ההנחה:</strong> מציגים שגיאה ולא מחייבים מחיר מלא בשקט.</li>
+  <li><strong>הגולש עובר טאב כדי להביא תמונות:</strong> ב-<code>/create</code> זה יפעיל את הטריגר. לכן הנוסח שם פותח ב-"Your game is saved", שמועיל גם למי שלא עוזב.</li>
+  <li><strong>הזמנות חינם (complimentary):</strong> לא מושפעות.</li>
+  <li><strong>באנר העוגיות עדיין פתוח:</strong> הפופ-אפ מחכה.</li>
+</ul>
+
+<h2>8. סיכונים, בלי לייפות</h2>
+<div class="box warn">
+  <strong>זה סותר כלל שלך.</strong> בבדיקת האמינות הקבועה שלך (Stanford) מופיע "restrained promotion, no pop-ups". אם מאשרים את הפיצ׳ר, הסעיף הזה יסומן מעכשיו כחריגה מאושרת, ולא כעובר.
+</div>
+<ul>
+  <li><strong>הנתונים לא מבטיחים הרבה.</strong> במדגם של Popupsmart (10,768 קמפיינים) exit intent המיר 1.10% מול 0.78% בלי, והם עצמם כותבים שההפרש יכול להיות מקרי. Wisepops מדווחת 2.81% בממוצע. שני המקורות מוכרים כלי פופ-אפ, והמספרים מודדים השארת מייל, לא רכישה ב-$69.</li>
+  <li><strong>גודל ההנחה לא הוכח כמשפיע.</strong> באותו מדגם, 10% הנחה ו-25% עד 30% הנחה המירו בערך אותו דבר (המדגם של ההנחות הגדולות קטן).</li>
+  <li><strong>אין מספיק תנועה למבחן A/B.</strong> נמדוד ספירות: כמה ראו, כמה לחצו, כמה שילמו. אחרי 4 שבועות מחליטים אם להשאיר, לשנות אחוז או לכבות.</li>
+  <li><strong>שעון ספירה לאחור מזויף הוא בעיה חוקית.</strong> ה-FTC מונה אותו כ-dark pattern, ובבריטניה ה-CMA פתחה ב-2025 חקירות על מבצעים עם שעון. לכן אין שעון רץ: כותבים "48 hours" ומכבדים את זה באמת.</li>
+  <li><strong>אם רוב המכירות יהיו בהנחה</strong>, המחיר $99 מפסיק להיות המחיר האמיתי, וגם זה נחשב מטעה. נעקוב אחרי שיעור המכירות בהנחה.</li>
+</ul>
+
+<h2>9. מי עושה את זה טוב, ומה לקחתי</h2>
+<table>
+  <tr><th>דוגמה</th><th>מה לוקחים ממנה</th></tr>
+  <tr><td><a href="https://mobbin.com/screens/428daa59-cfc0-4cba-99fd-50bae6eeca13">Proton, הצעה בעמוד המחירים</a></td><td>הצעה אחת, כפתור אחד, וקישור פשוט להמשיך בלי ההצעה</td></tr>
+  <tr><td><a href="https://mobbin.com/screens/edd32239-17ee-4f4b-ba65-88d4fbe0f8a2">Dropbox, הצעה בתוך התשלום</a></td><td>הטריגר של "סגר את התשלום", וכפתור "Dismiss" רגיל</td></tr>
+  <tr><td><a href="https://mobbin.com/screens/2e3cd109-0b4f-4e42-b5c9-530eb95d0a4d">Savee</a></td><td>הכותרת אומרת את ההצעה, מתחתיה המחיר הסופי, וההנחה מוחלת אוטומטית</td></tr>
+  <tr><td><a href="https://mobbin.com/screens/165ede79-21ff-4a81-adda-68a942c39c21">Uxcel</a></td><td>מחיר מחוק לצד המחיר החדש. את השעון הרץ לא לוקחים.</td></tr>
+  <tr><td><a href="https://mobbin.com/screens/44ea37f6-b8f8-4145-8b3d-4b995ddba5f2">Higgsfield, דוגמה למה לא לעשות</a></td><td>"אתה בין 5% שקיבלו", 54% הנחה ושעון של 10 דקות: בדיוק הלחץ המזויף שנמנעים ממנו</td></tr>
+</table>
+<p>רוב הדוגמאות במובין הן הצעות בזמן ביטול מנוי, לא exit pop-up לגולש חדש, כי את אלה קשה לצלם. המבנה זהה.</p>
+<h3>מקורות</h3>
+<ul>
+  <li><a href="https://www.nngroup.com/articles/exit-intent-good-ux/">NN/g, exit-intent popups</a>: הנחה מיידית היא אחד השימושים המוצדקים, במיוחד במקום לשלוח אנשים לחפש קוד קופון. להימנע מכותרות כמו "Before you go!" ומנוסח שמבייש את מי שמסרב.</li>
+  <li><a href="https://www.nngroup.com/articles/popups/">NN/g, popups</a>: לא להציג לפני שהגולש קיבל ערך מהעמוד, לא לערום חלונות, לא לכסות מאמר.</li>
+  <li><a href="https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials">Google, intrusive interstitials</a>: חלון פרסומי שמכסה תוכן פוגע בדירוג. העמוד לא מתייחס במפורש לחלון שמופיע רק ביציאה.</li>
+  <li><a href="https://popupsmart.com/our-data">Popupsmart, נתוני 28,674 קמפיינים</a> ו-<a href="https://www.crazyegg.com/blog/exit-intent-popup/">Crazy Egg</a> (מצטט את Wisepops ו-Omnisend).</li>
+  <li><a href="https://developer.paddle.com/build/products/offer-discounts-promotions-coupons/">Paddle, יצירת הנחות</a>, <a href="https://developer.paddle.com/api-reference/discounts/create-discount/">שדות ההנחה</a>, <a href="https://developer.paddle.com/paddle-js/methods/paddle-checkout-open/">Paddle.Checkout.open</a>.</li>
+  <li><a href="https://www.ashurst.com/en/insights/mind-the-nudge-the-dmccs-crackdown-on-manipulative-online-design/">Ashurst על ה-DMCC הבריטי</a> ו-<a href="https://gowlingwlg.com/en/insights-resources/articles/2026/misleading-sales-practices-dont-sleep-on-the-cma">Gowling על אכיפת ה-CMA</a>.</li>
+  <li>21st.dev: <a href="https://21st.dev/@admin-pstzxid/components/pop-up-deal">Pop Up Deal</a> ו-<a href="https://21st.dev/@originui/components/dialog">Origin UI Dialog</a>, כהשראה חזותית בלבד. האתר לא ב-React, ולכן בונים על ה-<code>&lt;dialog&gt;</code> הקיים.</li>
+</ul>
+<p>את הסבב החזותי המלא (לוחות הפינטרסט שלך, cta.gallery והגלריות האחרות) אעשה בשלב המוקאפ.</p>
+
+<h2>10. מה צריך להחליט</h2>
+<table>
+  <tr><th>החלטה</th><th>ההמלצה שלי</th></tr>
+  <tr><td>אחוז ההנחה</td><td>25%, החלטה של טניה ב-28.12 (אילן הציע 30%), לחודש הראשון, ואז בדיקה. הנתונים לא מראים שהנחה גדולה יותר עדיפה על 20%, אבל כשעוד אין מכירות, הנחה גדולה גם בודקת אם המחיר הוא החסם.</td></tr>
+  <tr><td>על אילו חבילות</td><td>Basic ו-VIP</td></tr>
+  <tr><td>בלוג</td><td>כן, עם אחוז בלבד ובלי סכומים</td></tr>
+  <tr><td>תוקף ותדירות</td><td>48 שעות, ופעם ב-30 יום לדפדפן</td></tr>
+  <tr><td>טלפון</td><td>שלב 1: רק אחרי סגירת התשלום. פס תחתון בשלב 2.</td></tr>
+  <tr><td>איסוף מייל בפופ-אפ</td><td>לא עכשיו. זה מוסיף חיכוך ומחייב שינויים בפרטיות.</td></tr>
+  <tr><td>החריגה מכלל "no pop-ups"</td><td>שלך ושל אילן להחליט</td></tr>
+</table>
+
+</main>
+</body>
+</html>

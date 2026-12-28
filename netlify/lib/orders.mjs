@@ -31,6 +31,13 @@ export const ordersStore = (context) => (context?.deploy?.context === "productio
  * production environment variables. An unknown price id is never treated as a paid package.
  */
 const SANDBOX_PRICES = { pri_01m8bgmwct32162zqxk7q9s3bv: "basic", pri_01m8bgkrvfe70qyd87hvg93cf8: "vip" };
+/** Package id → Paddle price id, for a transaction the server creates. Production never falls back to sandbox ids. */
+export function priceOfPackage(pkg, env = process.env) {
+  const live = { basic: env.PUBLIC_PADDLE_PRICE_BASIC, vip: env.PUBLIC_PADDLE_PRICE_VIP }[pkg];
+  if (live) return live;
+  if (env.PUBLIC_PADDLE_ENV === "production") return "";
+  return Object.keys(SANDBOX_PRICES).find((id) => SANDBOX_PRICES[id] === pkg) || "";
+}
 export function packageOfPrice(priceId) {
   if (!priceId) return "";
   if (priceId === process.env.PUBLIC_PADDLE_PRICE_BASIC) return "basic";

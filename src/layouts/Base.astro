@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import Analytics from "../components/Analytics.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import ExitOffer from "../components/ExitOffer.astro";
+import { EXIT_OFFER_ON } from "../config/checkout";
 import { useCopy } from "../content/copy";
 const { copy: COPY, lang, dir, ogLocale } = useCopy(Astro.url);
 
@@ -15,6 +17,16 @@ interface Props {
 }
 const { title = COPY.meta.title, description = COPY.meta.description, noindex = false, ogType = "website", socialImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The exit offer never shows on the legal pages, the thanks page, the dashboard or an error page.
+const path = Astro.url.pathname;
+const exitOffer =
+  !EXIT_OFFER_ON || /^\/(terms|privacy|refunds|analytics|404|create\/thanks)(\/|$)/.test(path)
+    ? null
+    : path.startsWith("/blog")
+      ? "blog"
+      : path.startsWith("/create")
+        ? "create"
+        : "site";
 const ogImage = new URL(socialImage?.path ?? "/brand/og-image-en-v1.jpg", Astro.site);
 ---
 
@@ -88,5 +100,6 @@ const ogImage = new URL(socialImage?.path ?? "/brand/og-image-en-v1.jpg", Astro.
   <body>
     <slot />
     <ConsentBanner />
+    {exitOffer && <ExitOffer variant={exitOffer} />}
   </body>
 </html>

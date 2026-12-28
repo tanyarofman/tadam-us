@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { EXIT_OFFER, offerCents, offerPrice, offerSaving } from '../shared/exit-offer.mjs';
+import { exitOfferEnabled, issueOffer, readOffer, orderOffer, offerCheckout, paidDiscount } from '../netlify/lib/exit-offer.mjs';
+import { priceOfPackage, packageOfPrice } from '../netlify/lib/orders.mjs';
+import { orderEmailText } from '../netlify/lib/notify.mjs';
+import offerFunction from '../netlify/functions/offer.mjs';
+import order from '../netlify/functions/order.mjs';
+import { EXIT_COPY } from '../src/content/exit-offer.ts';
+
+const ON = { PUBLIC_EXIT_OFFER: 'on', PADDLE_API_KEY: 'pdl_test_key', PADDLE_WEBHOOK_SECRET: 'whsec_test' };
+const HOUR = 3_600_000;
+const TXN = 'txn_01hv8wptq8987qeep44cyrewp9';
+
+test('the offer price is 25% off the list price, to the cent', () => {
+  assert.equal(EXIT_OFFER.percent, 25);
+  assert.equal(offerCents(99), 7425);
+  assert.equal(offerPrice(99), '$74.25');
+  assert.equal(offerPrice(149), '$111.75');
+  assert.equal(offerSaving(99), '$24.75');
+  assert.equal(offerPrice(100), '$75');
+});
+
+test('the offer is off unless the switch and both Paddle keys are set', () => {
+  assert.equal(exitOfferEnabled(ON), true);
+  for (const missing of Object.keys(ON)) assert.equal(exitOfferEnabled({ ...ON, [missing]: '' }), false, missing);
+  assert.equal(exitOfferEnabled({ ...ON, PUBLIC_EXIT_OFFER: 'true' }), false);
+  assert.equal(issueOffer({ ...ON, PUBLIC_EXIT_OFFER: '' }), null);
+});
+
+test('a pass holds for 48 hours and then stops working', () => {
+  const now = Date.UTC(2026, 11, 28, 12);
+  const pass = issueOffer(ON, now);
+  assert.equal(pass.percent, 25);
+  assert.equal(pass.expiresAt, now + 48 * HOUR);
+  assert.deepEqual(readOffer(pass.token, ON, now + 47 * HOUR), { expiresAt: pass.expiresAt });
+  assert.equal(readOffer(pass.token, ON, now + 48 * HOUR), null);
+  assert.equal(orderOffer(pass).expiresAt, '2026-12-30T12:00:00.000Z');
+});
+
+test('a changed, foreign or switched-off pass is refused', () => {
+  const now = Date.now();
+  const pass = issueOffer(ON, now);
+  const [v, exp, id, sig] = pass.token.split('.');
+  const later = (now + 9999 * HOUR).toString(36);
+  assert.equal(readOffer([v, later, id, sig].join('.'), ON, now), null, 'a longer hold with the old signature');
+  assert.equal(readOffer([v, exp, id, sig.slice(0, -2) + 'AA'].join('.'), ON, now), null, 'a changed signature');
+  assert.equal(readOffer(pass.token, { ...ON, PADDLE_WEBHOOK_SECRET: 'another-site' }, now), null, 'signed with another key');
+  assert.equal(readOffer(pass.token, { ...ON, PUBLIC_EXIT_OFFER: '' }, now), null, 'the offer was turned off');
+  for (const junk of ['', 'x1', 'x1.a.b', 'x2.' + [exp, id, sig].join('.'), null, undefined]) assert.equal(readOffer(junk, ON, now), null);
+  assert.notEqual(issueOffer(ON, now).token, pass.token, 'every pass is different');
+});
+
+test('/api/offer answers only POST, and 503 while the offer is off', async () => {
+  assert.equal((await offerFunction(new Request('http://localhost/api/offer'))).status, 405);
+  const res = await offerFunction(new Request('http://localhost/api/offer', { method: 'POST' }));
+  assert.equal(res.status, 503);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+});
+
+test('/api/order refuses a pass that is not good before saving anything', async () => {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries({ 'order-id': 'TD-TEST123', email: 'test@example.com', package: 'basic', token: 'a-valid-test-token-123456789', 'brief-json': JSON.stringify({ questionCount: 8, host: 'ido' }), offer: 'x1.zzz.abc.def' })) fd.set(k, v);
+  const res = await order(new Request('http://localhost/api/order', { method: 'POST', body: fd }), {});
+  assert.equal(res.status, 409);
+  assert.equal((await res.json()).error, 'offer-expired');
+});
+
+test('the discounted checkout is one game at its catalog price with 25% off, made by the server', async () => {
+  const calls = [];
+  const request = async (url, init) => { calls.push({ url, body: JSON.parse(init.body), auth: init.headers.Authorization }); return new Response(JSON.stringify({ data: { id: TXN } })); };
+  const id = await offerCheckout(ON, request)({ orderId: 'TD-TEST123', pkg: 'vip' });
+  assert.equal(id, TXN);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://sandbox-api.paddle.com/transactions');
+  assert.equal(calls[0].auth, 'Bearer pdl_test_key');
+  assert.deepEqual(calls[0].body, {
+    items: [{ price_id: priceOfPackage('vip', ON), quantity: 1 }],
+    collection_mode: 'automatic',
+    custom_data: { orderId: 'TD-TEST123', package: 'vip', offer: 'exit' },
+    discount: { description: 'Exit offer: 25% off one game', type: 'percentage', amount: '25' },
+  });
+  assert.equal(packageOfPrice(calls[0].body.items[0].price_id), 'vip', 'the webhook reads the same price back as VIP');
+});
+
+test('a discount saved in Paddle is used by its id, and production never uses sandbox prices', async () => {
+  let body;
+  const request = async (_url, init) => { body = JSON.parse(init.body); return new Response(JSON.stringify({ data: { id: TXN } })); };
+  const live = { ...ON, PUBLIC_PADDLE_ENV: 'production', PUBLIC_PADDLE_PRICE_BASIC: 'pri_01livebasic0000000000000000', PADDLE_EXIT_DISCOUNT_ID: 'dsc_01hv8wptq8987qeep44cyrewp9' };
+  await offerCheckout(live, request)({ orderId: 'TD-TEST123', pkg: 'basic' });
+  assert.equal(body.discount_id, live.PADDLE_EXIT_DISCOUNT_ID);
+  assert.equal(body.discount, undefined);
+  assert.equal(body.items[0].price_id, 'pri_01livebasic0000000000000000');
+  await assert.rejects(offerCheckout(live, request)({ orderId: 'TD-TEST123', pkg: 'vip' }), { status: 503 });
+});
+
+test('a Paddle error or an odd answer fails loudly instead of opening a full-price checkout', async () => {
+  await assert.rejects(offerCheckout(ON, async () => new Response('{}', { status: 400 }))({ orderId: 'TD-TEST123', pkg: 'basic' }), { status: 502 });
+  await assert.rejects(offerCheckout(ON, async () => new Response(JSON.stringify({ data: { id: 'nope' } })))({ orderId: 'TD-TEST123', pkg: 'basic' }), { status: 502 });
+});
+
+test('the webhook records our discount and flags any other', () => {
+  const tx = { custom_data: { offer: 'exit' }, details: { totals: { discount: '2475', grand_total: '7425', currency_code: 'USD' } } };
+  const ours = { offer: { kind: 'exit', percent: 25 } };
+  assert.deepEqual(paidDiscount(ours, tx), { known: true, text: '24.75 USD (exit offer, 25% off)' });
+  assert.equal(paidDiscount({}, tx).known, false, 'the order never had the offer');
+  assert.equal(paidDiscount(ours, { ...tx, custom_data: {} }).known, false, 'the transaction was not made for the offer');
+  assert.equal(paidDiscount(ours, { discount_id: 'dsc_x', details: { totals: { discount: '0' } } }).known, false);
+  assert.equal(paidDiscount(ours, { details: { totals: { discount: '0', grand_total: '9900' } } }), null, 'full price: nothing to record');
+  assert.equal(paidDiscount({}, {}), null);
+});
+
+test('the team email shows the discount', () => {
+  const text = orderEmailText({ 'order-id': 'TD-TEST123', status: 'paid', package: 'basic', paid: '74.25 USD', discount: '24.75 USD (exit offer, 25% off)' });
+  assert.match(text, /Paid: 74\.25 USD\nDiscount: 24\.75 USD \(exit offer, 25% off\)/);
+});
+
+test('the copy follows the numbers, with no dashes and no price in the blog version', () => {
+  const words = JSON.stringify(EXIT_COPY);
+  assert.doesNotMatch(words, /[–—]/);
+  assert.match(EXIT_COPY.site.title, /25% off/);
+  assert.match(EXIT_COPY.site.sub, /48 hours/);
+  assert.doesNotMatch(JSON.stringify(EXIT_COPY.blog), /\$/);
+  assert.doesNotMatch(words, /tax/i, 'the prices include tax, so the offer never says "before tax"');
+});

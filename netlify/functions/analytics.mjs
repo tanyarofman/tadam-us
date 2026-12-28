@@ -9,6 +9,8 @@ import { allowAttempt, COOKIE, makeSession, readCookie, samePassword, sessionCoo
 import { buildLive, buildReport, RANGES, SEGMENTS } from "../lib/analytics-report.mjs";
 import { createGoogle, readCredentials } from "../lib/google-data.mjs";
 import { ORDER_ID, ordersStore } from "../lib/orders.mjs";
+import { exitOfferEnabled } from "../lib/exit-offer.mjs";
+import { EXIT_OFFER } from "../../shared/exit-offer.mjs";
 
 const PROPERTY_ID = "565812876";
 const SEARCH_SITE = "sc-domain:tadamevents.com";
@@ -26,7 +28,7 @@ async function readOrders(context) {
   for (let i = 0; i < ids.length; i += 20) {
     orders.push(...(await Promise.all(ids.slice(i, i + 20).map((id) => store.get(`${id}/order.json`, { type: "json" })))));
   }
-  return orders.filter(Boolean).map(({ createdAt, status, paymentSource }) => ({ createdAt, status, paymentSource }));
+  return orders.filter(Boolean).map(({ createdAt, status, paymentSource, offer, discount }) => ({ createdAt, status, paymentSource, offer: offer?.kind === "exit", discounted: Boolean(discount) }));
 }
 
 /** A fresh copy when there is one. If Google fails, the last good copy with `stale: true`. */
@@ -75,12 +77,12 @@ export default async (req, context) => {
     const range = Number(url.searchParams.get("range") || 28);
     const segment = url.searchParams.get("segment") || "people";
     if (!RANGES.includes(range) || !SEGMENTS.includes(segment)) return json(400, { error: "filter" });
-    return json(200, await cached(store, `report-v2/${range}-${segment}`, 600, async () => {
+    return json(200, await cached(store, `report-v3/${range}-${segment}`, 600, async () => {
       const orders = await readOrders(context).catch((error) => {
         console.error("Analytics orders:", error.message);
         return null;
       });
-      return buildReport(google, { range, segment, orders });
+      return buildReport(google, { range, segment, orders, offer: { on: exitOfferEnabled(), percent: EXIT_OFFER.percent } });
     }));
   }
   return json(404, { error: "not-found" });

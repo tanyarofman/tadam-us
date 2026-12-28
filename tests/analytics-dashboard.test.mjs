@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { allowAttempt, makeSession, MAX_PER_ADDRESS, MAX_TOTAL, readCookie, samePassword, sessionCookie, validSession } from "../netlify/lib/analytics-auth.mjs";
-import { buildLive, buildReport, orderCounts, segmentFilter } from "../netlify/lib/analytics-report.mjs";
+import { buildLive, buildReport, offerOrders, orderCounts, segmentFilter } from "../netlify/lib/analytics-report.mjs";
 import { createGoogle, readCredentials, SCOPES } from "../netlify/lib/google-data.mjs";
 import { approve } from "../tools/connect-analytics.mjs";
 import { fakeGoogle, NOW } from "./helpers/analytics-google.mjs";
@@ -122,6 +122,36 @@ test("orders are counted without test orders or personal details", () => {
     {},
   ];
   assert.deepEqual(orderCounts(orders, "2026-11-24", "2026-12-21", "America/New_York"), { started: 3, paid: 1, free: 1, review: 0 });
+});
+
+test("the exit offer is counted from the pop-up to the paid order", async () => {
+  const at = (day) => `2026-${day}T15:00:00Z`;
+  const orders = [
+    { createdAt: at("12-10"), status: "awaiting-payment", offer: true, discounted: false },
+    { createdAt: at("12-11"), status: "paid", offer: true, discounted: true },
+    { createdAt: at("12-12"), status: "needs-review", offer: true, discounted: true },
+    { createdAt: at("12-13"), status: "paid", offer: false, discounted: false },
+    { createdAt: at("12-22"), status: "paid", offer: true, discounted: true },
+  ];
+  assert.deepEqual(offerOrders(orders, "2026-11-24", "2026-12-21", "America/New_York"), { started: 3, paid: 1 });
+  assert.equal(offerOrders(null, "2026-11-24", "2026-12-21", "America/New_York"), null);
+
+  const r = await buildReport(fakeGoogle(), { range: 28, segment: "people", orders, offer: { on: true, percent: 25 }, now: NOW });
+  assert.deepEqual(r.offer.people.map((s) => [s.label, s.users, s.before]), [["Saw the offer", 9, 6], ["Took the offer", 3, 2], ["Closed it", 5, 4]]);
+  assert.deepEqual([r.offer.on, r.offer.percent, r.offer.orders], [true, 25, { started: 3, paid: 1 }]);
+  assert.ok(!r.funnel.some((s) => /offer/i.test(s.label)) && !r.actions.some((s) => /offer/i.test(s.label)), "the offer has its own card");
+  assert.deepEqual(r.offer.places.map((p) => [p.label, p.saw, p.took, p.closed]), [["Site pages", 4, 1, 2], ["Blog articles", 3, 1, 2], ["Game creator", 1, 1, 0], ["After closing the checkout", 1, 0, 1]]);
+  assert.deepEqual([r.funnel.at(-1).label, r.funnel.at(-1).users, r.offer.buyers], ["Paid", 2, { users: 1, before: 1 }], "Paid is every buyer; the offer's buyers are among them");
+
+  const quiet = console.error;
+  console.error = () => {};
+  const partly = await buildReport(fakeGoogle({ broken: ["customEvent:variant+eventName", "orderCoupon"] }), { range: 28, segment: "people", orders, offer: { on: true, percent: 25 }, now: NOW });
+  console.error = quiet;
+  assert.deepEqual(partly.failed.sort(), ["buyers", "offerPlaces"]);
+  assert.deepEqual([partly.offer.places, partly.offer.buyers, partly.offer.people[0].users, partly.funnel.at(-1).users], [null, null, 9, 2], "the rest of the card still shows");
+
+  const off = await buildReport(fakeGoogle(), { range: 28, segment: "people", orders: [], now: NOW });
+  assert.deepEqual([off.offer.on, off.offer.orders], [false, { started: 0, paid: 0 }]);
 });
 
 test("the live view has 30 minutes, oldest first", async () => {

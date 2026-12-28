@@ -4,7 +4,7 @@ import { fakeGoogle, NOW } from '../helpers/analytics-google.mjs';
 // @ts-ignore
 import { buildLive, buildReport } from '../../netlify/lib/analytics-report.mjs';
 
-async function serve(page: Page, { signedIn = true } = {}) {
+async function serve(page: Page, { signedIn = true, offer = { on: true, percent: 25 } } = {}) {
   let session = signedIn;
   const asked: string[] = [];
   await page.route('**/api/analytics/**', async (route) => {
@@ -19,7 +19,7 @@ async function serve(page: Page, { signedIn = true } = {}) {
     if (!session) return route.fulfill({ status: 401, json: { error: 'signed-out' } });
     const google = fakeGoogle();
     if (action === 'live') return route.fulfill({ json: await buildLive(google, NOW) });
-    const report = await buildReport(google, { range: Number(url.searchParams.get('range')), segment: url.searchParams.get('segment'), orders: [], now: NOW });
+    const report = await buildReport(google, { range: Number(url.searchParams.get('range')), segment: url.searchParams.get('segment'), orders: [{ createdAt: '2026-12-18T15:00:00Z', status: 'paid', offer: true, discounted: true }, { createdAt: '2026-12-19T15:00:00Z', status: 'awaiting-payment', offer: true, discounted: false }], offer, now: NOW });
     return route.fulfill({ json: report });
   });
   return asked;
@@ -82,5 +82,30 @@ test('"Before" always has its dates: next to each Before column, and in a line t
   await expect(period).toBeInViewport({ ratio: 1 });
   const [bar, header] = await Promise.all([period.boundingBox(), page.locator('.top').boundingBox()]);
   expect(bar!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('the exit offer has its own card after the creator funnel, from the pop-up to the paid order', async ({ page }) => {
+  await serve(page);
+  await page.goto('/analytics/');
+  await page.getByRole('button', { name: '7 days' }).click();
+  const card = page.locator('.card', { has: page.getByRole('heading', { name: /^Exit offer/ }) });
+  await expect(card.locator('.state')).toHaveText('On');
+  await expect(card.locator('.funnel li')).toHaveCount(4);
+  await expect(card.locator('.funnel li').nth(0)).toContainText(/Saw the offer\s*9/);
+  await expect(card.locator('.funnel li').nth(1)).toContainText(/Took the offer\s*3\s*33% of step before/);
+  await expect(card.locator('.funnel li').nth(2)).toHaveText(/^Reached checkout\s*2\s*$/);
+  await expect(card.locator('.funnel li').nth(3)).toContainText(/Paid with it\s*1\s*50% of step before/);
+  await expect(card.getByText('Closed it without taking it: 5. Before (Dec 8 to Dec 14): 6 saw it, 2 took it.')).toBeVisible();
+  const places = card.getByRole('row');
+  await expect(places).toHaveCount(5);
+  await expect(places.nth(1)).toHaveText(/Site pages\s*4\s*1\s*2/);
+  await expect(places.nth(4)).toHaveText(/After closing the checkout\s*1\s*0\s*1/);
+  const creator = page.locator('.card', { has: page.getByRole('heading', { name: 'How far people get in the game creator' }) });
+  await expect(creator.locator('.funnel li').last()).toContainText(/Paid\s*2/);
+  await expect(creator.locator('.sub').last()).toHaveText('"Paid" counts everyone who bought, at full price or with the exit offer. Of 2 people who paid, 1 used the offer and 1 paid full price.');
+  const cards = page.locator('[data-report] .grid2').nth(1).locator('> .card');
+  await expect(cards.nth(0)).toContainText('How far people get in the game creator');
+  await expect(cards.nth(1)).toContainText('Exit offer');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

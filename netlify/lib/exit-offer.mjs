@@ -4,7 +4,8 @@
 //   1. /api/offer hands the browser a signed pass that ends after EXIT_OFFER.holdHours.
 //   2. /api/order checks the pass and, when it is good, creates the Paddle transaction itself with the discount on it.
 //      The browser only opens that transaction, with adding and removing discounts turned off.
-//   3. The Paddle webhook records the discount on the order, and flags any discount this site did not give.
+//   3. The Paddle webhook records the discount on the order, and flags any discount this site did not give,
+//      one larger than the offer, and one paid well after the hold ended.
 //
 // On: PUBLIC_EXIT_OFFER=on in Netlify (it also puts the pop-up in the pages at build time), plus the keys the site
 // already has: PADDLE_API_KEY (creates transactions for the paid game extras) and PADDLE_WEBHOOK_SECRET.
@@ -67,15 +68,34 @@ export function offerCheckout(env = process.env, request = fetch) {
   };
 }
 
+/** What /api/order keeps after it made a discounted transaction: its id, so the webhook can tell it from any other. */
+export const withOfferTransaction = (offer, previous, transactionId) => ({
+  ...offer,
+  transactions: [...(previous?.offer?.transactions ?? []), transactionId].slice(-10),
+});
+
+/** A payment may land a little after the hold ends (the checkout was already open); later than this it is checked by a person. */
+const LATE_MS = 2 * 3_600_000;
+
 /**
  * The discount Paddle reports on a paid transaction, for the order record and the team's email.
- * `known` is true only for the exit offer this site put on the order; anything else goes to a person to check.
+ * `known` is true only when all of this holds, and anything else goes to a person to check:
+ *   - the transaction is one this server made for the order's exit offer (by its id, kept on the order;
+ *     custom_data is not trusted, because a checkout opened from a browser can set it);
+ *   - the discount is not larger than the offer;
+ *   - it was paid before the hold ended, give or take LATE_MS.
  */
-export function paidDiscount(order, tx) {
+export function paidDiscount(order, tx, now = Date.now()) {
   const totals = tx?.details?.totals || {};
   const minor = Number(totals.discount || 0);
   if (!(minor > 0) && !tx?.discount_id) return null;
-  const known = order?.offer?.kind === 'exit' && tx?.custom_data?.offer === 'exit';
   const amount = `${(minor / 100).toFixed(2)} ${totals.currency_code || tx?.currency_code || ''}`.trim();
-  return { known, text: known ? `${amount} (exit offer, ${order.offer.percent}% off)` : `${amount} (not a discount from this site: check it in Paddle)` };
+  const offer = order?.offer;
+  const ours = offer?.kind === 'exit' && Array.isArray(offer.transactions) && offer.transactions.includes(tx?.id);
+  if (!ours) return { known: false, text: `${amount} (not a discount from this site: check it in Paddle)` };
+  const before = Number(totals.subtotal || 0);
+  if (before > 0 && minor / before > offer.percent / 100 + 0.01) return { known: false, text: `${amount} (larger than the exit offer of ${offer.percent}%: check it in Paddle)` };
+  const paidAt = Date.parse(tx.billed_at || tx.updated_at || '') || now;
+  if (paidAt > Date.parse(offer.expiresAt) + LATE_MS) return { known: false, text: `${amount} (exit offer, ${offer.percent}% off, paid after the hold ended)` };
+  return { known: true, text: `${amount} (exit offer, ${offer.percent}% off)` };
 }

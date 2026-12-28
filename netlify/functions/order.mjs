@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { ORDER_FIELDS, ORDER_ID, PACKAGES, ordersStore } from "../lib/orders.mjs";
 import { MEDIA_EXT } from '../lib/media.mjs';
-import { offerCheckout, orderOffer, readOffer } from '../lib/exit-offer.mjs';
+import { offerCheckout, orderOffer, readOffer, withOfferTransaction } from '../lib/exit-offer.mjs';
 
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
@@ -121,7 +121,7 @@ export default async (req, context) => {
   for (const p of photos) {
     if (p.bytes) await store.set(`${id}/${p.field}`, p.bytes, { metadata: { name: p.name, type: p.type } });
   }
-  await store.setJSON(`${id}/order.json`, {
+  const record = {
     ...order,
     status: "awaiting-payment",
     tokenHash,
@@ -129,12 +129,16 @@ export default async (req, context) => {
     ...(offer ? { offer: orderOffer(offer) } : {}),
     createdAt: previous?.createdAt ?? now,
     updatedAt: now,
-  });
+  };
+  await store.setJSON(`${id}/order.json`, record);
   console.log(`Order ${id} saved (${order.package}, ${photos.length} photos${offer ? ", exit offer" : ""})`);
   if (offer) {
     // The discounted checkout is a transaction made here, so the browser cannot choose the discount.
     try {
-      return json(200, { ok: true, orderId: id, transactionId: await offerCheckout()({ orderId: id, pkg: order.package }) });
+      const transactionId = await offerCheckout()({ orderId: id, pkg: order.package });
+      // Kept on the order: the webhook accepts the discount only on a transaction made here.
+      await store.setJSON(`${id}/order.json`, { ...record, offer: withOfferTransaction(record.offer, previous, transactionId) });
+      return json(200, { ok: true, orderId: id, transactionId });
     } catch (error) {
       console.error(`Order ${id}: the exit offer checkout could not be created`, error.status || 500, error.message);
       return json(502, { error: "offer-checkout" });

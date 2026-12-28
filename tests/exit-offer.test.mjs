@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EXIT_OFFER, offerCents, offerPrice, offerSaving } from '../shared/exit-offer.mjs';
-import { exitOfferEnabled, issueOffer, readOffer, orderOffer, offerCheckout, paidDiscount } from '../netlify/lib/exit-offer.mjs';
+import { exitOfferEnabled, issueOffer, readOffer, orderOffer, offerCheckout, paidDiscount, withOfferTransaction } from '../netlify/lib/exit-offer.mjs';
 import { priceOfPackage, packageOfPrice } from '../netlify/lib/orders.mjs';
 import { orderEmailText } from '../netlify/lib/notify.mjs';
 import offerFunction from '../netlify/functions/offer.mjs';
@@ -99,15 +99,33 @@ test('a Paddle error or an odd answer fails loudly instead of opening a full-pri
   await assert.rejects(offerCheckout(ON, async () => new Response(JSON.stringify({ data: { id: 'nope' } })))({ orderId: 'TD-TEST123', pkg: 'basic' }), { status: 502 });
 });
 
-test('the webhook records our discount and flags any other', () => {
-  const tx = { custom_data: { offer: 'exit' }, details: { totals: { discount: '2475', grand_total: '7425', currency_code: 'USD' } } };
-  const ours = { offer: { kind: 'exit', percent: 25 } };
+test('the webhook accepts the discount only on a transaction this server made, in time and no larger than the offer', () => {
+  const ends = Date.UTC(2026, 11, 30, 12);
+  const at = (ms) => new Date(ms).toISOString();
+  const tx = { id: TXN, billed_at: at(ends - HOUR), custom_data: { offer: 'exit' }, details: { totals: { subtotal: '9900', discount: '2475', grand_total: '7425', currency_code: 'USD' } } };
+  const ours = { offer: withOfferTransaction({ kind: 'exit', percent: 25, expiresAt: at(ends) }, null, TXN) };
+  assert.deepEqual(ours.offer.transactions, [TXN]);
   assert.deepEqual(paidDiscount(ours, tx), { known: true, text: '24.75 USD (exit offer, 25% off)' });
+
   assert.equal(paidDiscount({}, tx).known, false, 'the order never had the offer');
-  assert.equal(paidDiscount(ours, { ...tx, custom_data: {} }).known, false, 'the transaction was not made for the offer');
+  assert.equal(paidDiscount({ offer: { kind: 'exit', percent: 25, expiresAt: at(ends) } }, tx).known, false, 'no transaction was made for it');
+  // custom_data can be set by a checkout opened from a browser, so it proves nothing
+  assert.equal(paidDiscount(ours, { ...tx, id: 'txn_01aaaaaaaaaaaaaaaaaaaaaaaa' }).known, false, 'another transaction that only claims the offer');
+  const bigger = paidDiscount(ours, { ...tx, details: { totals: { subtotal: '9900', discount: '4950', currency_code: 'USD' } } });
+  assert.deepEqual(bigger, { known: false, text: '49.50 USD (larger than the exit offer of 25%: check it in Paddle)' });
+
+  assert.equal(paidDiscount(ours, { ...tx, billed_at: at(ends + HOUR) }).known, true, 'the checkout was already open when the hold ended');
+  assert.deepEqual(paidDiscount(ours, { ...tx, billed_at: at(ends + 3 * HOUR) }), { known: false, text: '24.75 USD (exit offer, 25% off, paid after the hold ended)' });
+  assert.equal(paidDiscount(ours, { ...tx, billed_at: undefined }, ends + 3 * HOUR).known, false, 'no payment time: the time the webhook arrived counts');
+
   assert.equal(paidDiscount(ours, { discount_id: 'dsc_x', details: { totals: { discount: '0' } } }).known, false);
   assert.equal(paidDiscount(ours, { details: { totals: { discount: '0', grand_total: '9900' } } }), null, 'full price: nothing to record');
   assert.equal(paidDiscount({}, {}), null);
+});
+
+test('a second discounted checkout for the same order is remembered next to the first', () => {
+  const first = withOfferTransaction({ kind: 'exit', percent: 25 }, null, 'txn_a');
+  assert.deepEqual(withOfferTransaction({ kind: 'exit', percent: 25 }, { offer: first }, 'txn_b').transactions, ['txn_a', 'txn_b']);
 });
 
 test('the team email shows the discount', () => {

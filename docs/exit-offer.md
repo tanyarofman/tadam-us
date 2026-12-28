@@ -48,13 +48,26 @@ Sending the same order a second time fails locally with "storage": the local sto
 
 Browser tests: `TEST_URL=http://localhost:8889 npx playwright test tests/browser/exit-offer.spec.ts`. They skip on a server without the offer.
 
-## Not checked yet (needs the Paddle sandbox on a deploy preview)
+## Checked with a sandbox payment (2026-12-28, deploy preview 157)
 
-- That Paddle accepts the discount sent with the transaction in this shape (`discount: { description, type: "percentage", amount: "25" }`).
-- That the overlay accepts `customer` (the email) together with `transactionId`.
-- That Paddle.js reports `checkout.closed` when the overlay is closed.
-- That pressing Pay a second time (after closing the checkout) saves the order again on the preview: the first real run of the conditional save.
-- That the webhook's `details.totals.discount` arrives as in the docs. The prices include tax (Tanya, 2026-12-28: the price shown is what the customer pays), so where Paddle takes tax out of the price, the discount amount in the team email may come out a little under $24.75. The customer's price is not affected.
+Order TD-7REVCRI70, Basic, paid by Tanya with Paddle's test card:
+
+- Paddle accepts the discount sent with the transaction (`discount: { description, type: "percentage", amount: "25" }`) and charges $74.25 for Basic.
+- The overlay opens the transaction the server made, and the payment completes.
+- Pressing Pay again after closing the checkout works: the order is saved again on Netlify's real storage and a new transaction is added to it. Each press makes a new Paddle transaction (four for this order); the unpaid ones stay in Paddle as unfinished and can be ignored.
+- The webhook's `details.totals.discount` is the full 25% of the price shown ($24.75), the order is saved as paid with "24.75 USD (exit offer, 25% off)", and the team email has the Discount line. Paddle's own receipt says "$74.25 (inc. tax), $24.75 discount applied".
+
+## Not checked yet
+
+- That Paddle.js reports `checkout.closed` when the overlay is closed. It matters on phones, where a closed checkout is what opens the pop-up. On a computer nothing visible depends on it once the offer was taken.
+- That the overlay fills in the email from `customer` (nobody looked at it during the test).
+- VIP with the offer ($111.75) was not paid in the sandbox, only Basic.
+
+## Testing a PR's webhook in the sandbox
+
+Paddle's sandbox has one notification destination, and it points at one deploy preview by address (since 2026-12-28: `deploy-preview-157`). A payment made on another preview is handled by the webhook code of the preview the destination points at. Before testing a webhook change, edit that destination's URL in the Paddle sandbox (Developer tools > Notifications) to the new preview's `/api/paddle-webhook`. Edit it, do not make a new one, so the secret in Netlify stays valid. To see which preview handled a payment: `netlify logs --deploy-id <id> --source functions --function paddle-webhook`.
+
+Sandbox receipts from Paddle go only to addresses on the sandbox account's own domain; any other address is forwarded to the account's main address. In live they go to the customer.
 
 ## Measuring
 

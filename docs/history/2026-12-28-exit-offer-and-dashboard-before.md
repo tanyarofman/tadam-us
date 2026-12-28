@@ -16,5 +16,5 @@ Branch `claude/before-column-clarification-229b35`. Nothing committed, merged or
 ## Open
 - Tanya to approve the new English copy and the new lines in /terms (promotional discounts) and /privacy (the browser storage row).
 - One PR for both changes, when Tanya asks.
-- On the deploy preview, with `PUBLIC_EXIT_OFFER=on` for previews: a sandbox payment, to confirm the four Paddle points listed in `../exit-offer.md`.
+- Done 2026-12-28: two sandbox payments by Tanya on the deploy preview (PR 157). The first (TD-7QENZBBEA) was handled by the old webhook of preview 102, because the sandbox destination pointed there; the destination now points at preview 157, and the second (TD-7REVCRI70) confirmed the discount, the repeated Pay and the new webhook. Details and what is still unchecked: `../exit-offer.md`.
 - Then decide when to turn it on in production, and review after a month.

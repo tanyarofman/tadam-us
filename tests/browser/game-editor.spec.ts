@@ -44,7 +44,7 @@ test('canceling the itemized quote restores editing; all four question types and
 });
 test('create gallery accepts videos, retains descriptions on reload and uses media labels',async({page})=>{
  await page.addInitScript(()=>{if(!localStorage.getItem('tadam-create-v1'))localStorage.setItem('tadam-create-v1',JSON.stringify({v:1,questionCount:8,step:3,sub:6,eventId:'shower',name:'Alex',photos:{}}));});
- await page.goto('/create/');await expect(page.getByText('Add photos/video to your game',{exact:true})).toBeVisible();await expect(page.getByText('Add media',{exact:true})).toBeVisible();await expect(page.locator('[data-story-title]')).toContainText('family and pregnancy pictures/videos');
+ await page.goto('/create/');await expect(page.getByText('Add photos/video to your game (optional)',{exact:true})).toBeVisible();await expect(page.getByText('Add media',{exact:true})).toBeVisible();await expect(page.locator('[data-story-title]')).toContainText('family and pregnancy pictures/videos');
  const video=Buffer.from([0,0,0,24,...Buffer.from('ftypisom'),0,0,0,0]);await page.locator('[data-gallery-input]').setInputFiles({name:'memory.mp4',mimeType:'video/mp4',buffer:video});await expect(page.locator('[data-gallery] video')).toHaveCount(1);await page.getByLabel('Details for media 1',{exact:true}).fill('The family finding out the news.');await page.reload();await expect(page.locator('[data-gallery] video')).toHaveCount(1);await expect(page.getByLabel('Details for media 1',{exact:true})).toHaveValue('The family finding out the news.');
 });
 test('launch without paid extras keeps edits recoverable and included updates usable',async({page})=>{

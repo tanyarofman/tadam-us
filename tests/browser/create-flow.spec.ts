@@ -241,24 +241,42 @@ test('speech stays in the answer box without changing its size and survives relo
   await expect(status).toBeHidden();
 });
 
-test('no game without material for 8 questions; chips and a shortcut help get there', async ({page}) => {
+test('no payment without material for 8 questions, but every screen can be seen first; chips and a shortcut help get there', async ({page}) => {
   await start(page);
   await next(page);
   await expect(page.locator('.in-textarea')).toHaveCount(3);
-  await expect(page.locator('[data-meter-text]')).toHaveText('0 of the 8 questions we need');
+  await expect(page.locator('[data-meter-text]')).toHaveText('Your stories become the questions');
+  await expect(page.locator('[data-meter-lights] .is-on')).toHaveCount(0);
   await expect(page.locator('[data-enough]')).toBeHidden();
   await page.getByRole('button',{name:'+ Hobby'}).click();
   await expect(page.locator('#pt-b-about')).toHaveValue('Hobby: ');
-  await expect(page.locator('[data-meter-text]')).toHaveText('0 of the 8 questions we need');
+  await expect(page.locator('[data-meter-text]')).toHaveText('Your stories become the questions');
+  await expect(page.locator('[data-meter-lights] .is-on')).toHaveCount(0);
   await next(page); await next(page);
-  await expect(page.locator('[data-more-need-text]')).toContainText('at least 8 questions');
-  await expect(page.locator('[data-bar-next]')).toHaveAttribute('aria-disabled','true');
-  await page.goto('/create/#s5-0');
-  await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
-  await page.locator('[data-first-empty]').click();
+  await expect(page.locator('[data-more-need-text]')).toContainText('any time before you pay');
+  await expect(page.locator('[data-bar-next]')).toHaveAttribute('aria-disabled','false');
+  // no stories and no photos: the hosts and the price can still be seen
+  let orders=0; await page.route('**/api/order',r=>{orders++; return r.abort();});
+  await next(page);
+  await expect(page.locator('section[data-step="4"]')).toBeVisible();
+  await next(page);
+  // with the preview on for this build there is one more screen, asking for a story
+  if(await page.locator('section[data-step="4"]').isVisible()) await next(page);
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 6 of 6');
+  await expect(page.locator('[data-order-need-text]')).toContainText('at least 8 questions, and we have enough for 0');
+  const pay=page.locator('[data-order-pay]:visible, [data-bar-next]:visible').first();
+  await expect(pay).toHaveText('Add more stories');
+  await page.locator('#o-email').fill('test@example.com');
+  await pay.click();
+  await expect(page.locator('[data-step-count]')).toHaveText('Step 2 of 6');
+  expect(orders).toBe(0);
   await fillAll(page,'Painting, basketball, postcards, pancakes, hiking, sushi, karaoke.');
-  await expect(page.locator('[data-nudge="b-about"]')).toHaveText('🔥 Good for 3 questions');
+  await expect(page.locator('[data-nudge="b-about"]')).toContainText('+3 questions');
+  await expect(page.locator('[data-meter-text]')).toHaveText('9 questions covered. You have a game!');
+  await expect(page.locator('[data-meter-lights] .is-on')).toHaveCount(9);
   await page.locator('[data-enough]').click();
   await expect(page.locator('[data-step-count]')).toHaveText('Step 4 of 6');
-  await expect(page.locator('[data-bar-next]')).toHaveAttribute('aria-disabled','false');
+  await page.goto('/create/#s5-0'); await page.reload();
+  await expect(page.locator('[data-order-need]')).toBeHidden();
+  await expect(pay).toHaveText(/^Pay \$/);
 });

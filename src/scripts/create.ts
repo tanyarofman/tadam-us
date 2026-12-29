@@ -297,10 +297,6 @@ function init(root: HTMLElement, data: Data) {
     step = Math.max(1, Math.min(MAX_STEP, step));
     if (step >= 2 && !state.eventId) step = 1;
     if (step === 6 && !state.orderId) step = 5;
-    if ((step === 4 || step === 5) && tooLittle()) {
-      step = 3;
-      sub = subCount(3) - 1;
-    }
     sub = Math.max(0, Math.min(subCount(step) - 1, sub));
     const advanced = push && (step > state.step || (step === state.step && sub > state.sub));
     state.step = step;
@@ -327,6 +323,11 @@ function init(root: HTMLElement, data: Data) {
     if (state.sub < subCount(state.step) - 1) return show(state.step, state.sub + 1);
     show(state.step + 1);
   }
+  /** The story screen with the first empty question, or the first one that can still take more details. */
+  function showOpenQuestions() {
+    const open = shape().prompts.find((p) => !isDone(p.id)) || shape().prompts.find((p) => points(p.id) < data.material.maxPerPrompt);
+    show(3, open ? pageOf(open) : 0);
+  }
   const backward = () => (state.sub > 0 ? show(state.step, state.sub - 1) : show(state.step - 1, subCount(state.step - 1) - 1));
 
   // The bottom bar is one element for every step, so "back" and the main button never move.
@@ -336,7 +337,8 @@ function init(root: HTMLElement, data: Data) {
   /** The exit offer this browser took and can still use (src/lib/exit-offer.ts); the server checks it again. */
   const offer = () => (data.offer ? activeOffer() : null);
   const listPrice = () => Number(pkg().price.replace(/[^0-9.]/g, "")) || 0;
-  const orderLabel = () => fill(c.order.cta, { price: offer() ? offerPrice(listPrice()) : pkg().price });
+  /** Below the minimum the pay buttons lead back to the questions instead of the checkout (submitOrder checks again). */
+  const orderLabel = () => tooLittle() ? c.order.needCta : fill(c.order.cta, { price: offer() ? offerPrice(listPrice()) : pkg().price });
   /** Every price on the page outside the order card: the "From" line on the first screen and the two package cards. */
   function renderPrices() {
     const held = !!offer();
@@ -695,16 +697,21 @@ function init(root: HTMLElement, data: Data) {
     const m = data.material;
     const n = material();
     const media = state.sub === MEDIA;
-    const vars = { n, min: m.minQuestions, max: m.maxQuestions, total: target() };
-    $("[data-meter-text]")!.textContent = fill(n < m.minQuestions ? c.stories.meterShort : n < m.maxQuestions ? c.stories.meterReady : c.stories.meterFull, vars);
+    const vars = { n, min: m.minQuestions, max: m.maxQuestions, total: target(), left: m.minQuestions - n };
+    const [head, sub] = c.stories.meter[n === 0 ? "empty" : n < m.minQuestions ? "short" : n < m.maxQuestions ? "ready" : "full"];
+    $("[data-meter-text]")!.textContent = fill(head, vars);
+    $("[data-meter-sub]")!.textContent = fill(sub, vars);
+    [...$<HTMLElement>("[data-meter-lights]")!.children].forEach((light, i) => light.classList.toggle("is-on", i < n));
     $<HTMLElement>("[data-enough]")!.hidden = media || tooLittle();
-    promptsEl.querySelectorAll<HTMLElement>("[data-nudge]").forEach((el) => (el.textContent = c.stories.nudge[points(el.dataset.nudge!)]));
-    barNext.setAttribute("aria-disabled", String(media && tooLittle()));
+    promptsEl.querySelectorAll<HTMLElement>("[data-nudge]").forEach((el) => {
+      const worth = points(el.dataset.nudge!);
+      el.textContent = c.stories.nudge[worth];
+      el.toggleAttribute("data-on", worth > 0);
+    });
     barSkip.hidden = true;
-    // the photos screen says what is missing: below the minimum it blocks, below the chosen count it only advises
+    // the photos screen says what is missing and never blocks: the minimum is asked for on the review screen, before payment
     const need = $<HTMLElement>("[data-more-need]")!;
     need.hidden = !media || n >= target();
-    need.dataset.blocking = String(tooLittle());
     if (!need.hidden) $("[data-more-need-text]")!.textContent = fill(tooLittle() ? c.stories.needMore : c.stories.needFull, vars);
   }
   $<HTMLElement>("[data-enough]")!.addEventListener("click", () => show(3, MEDIA));
@@ -926,9 +933,7 @@ function init(root: HTMLElement, data: Data) {
       return;
     }
     if (t.closest("[data-pv-edit]")) {
-      // to the first story still empty, or to the first story when all are filled in
-      const empty = shape().prompts.findIndex((p) => !isDone(p.id));
-      return show(3, Math.max(0, empty));
+      return showOpenQuestions();
     }
     if (t.closest("[data-pv-skip]")) forward();
   });
@@ -969,6 +974,8 @@ function init(root: HTMLElement, data: Data) {
       fill(c.order.meta, { event: event()?.label || "", host: hostName(), n: questionsReady() }) +
       (photoFiles.size === 1 ? c.order.metaPhoto : photoFiles.size ? fill(c.order.metaPhotos, { n: photoFiles.size }) : "");
     $<HTMLElement>("[data-photos-missing]")!.hidden = missingPhotos() === 0;
+    $<HTMLElement>("[data-order-need]")!.hidden = !tooLittle();
+    $("[data-order-need-text]")!.textContent = fill(c.order.need, { n: material(), min: data.material.minQuestions });
     // the agreement asks about photos only when photos travel with the order
     $("[data-consent-text]")!.textContent = photoFiles.size ? c.order.consent : c.order.consentNoPhotos;
     emailIn.value = state.email;
@@ -1085,6 +1092,8 @@ function init(root: HTMLElement, data: Data) {
   orderForm.addEventListener("submit", (e) => { e.preventDefault(); void submitOrder(); });
   async function submitOrder(complimentary = false) {
     if (sending) return;
+    // no game is paid for without material for the minimum number of questions
+    if (tooLittle()) return showOpenQuestions();
     if (Object.keys(state.photos).length > data.material.maxPhotos) { show(3, MEDIA); return; }
     if (state.host === "custom" && !customPhotoFile) { orderErr.textContent = "Please choose your host photo again before paying."; orderErr.hidden = false; return; }
     const badEmail = !emailIn.value.trim() || !emailIn.validity.valid;
@@ -1317,8 +1326,7 @@ function init(root: HTMLElement, data: Data) {
       return;
     }
     if (t.closest("[data-first-empty]")) {
-      const open = shape().prompts.find((p) => !isDone(p.id)) || shape().prompts.find((p) => points(p.id) < data.material.maxPerPrompt);
-      show(3, open ? pageOf(open) : 0);
+      showOpenQuestions();
       return;
     }
     if (t.closest("[data-restart]")) {

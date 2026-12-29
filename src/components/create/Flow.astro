@@ -104,7 +104,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
       <div class="in-prompts" data-prompts></div>
       <div data-media-step hidden>
         <div class="in-media-panel">
-          <div class="in-media-panel__heading"><h3>Add photos/video to your game</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/{MATERIAL.maxPhotos}</span></div>
+          <div class="in-media-panel__heading"><h3>Add photos/video to your game (optional)</h3><span class="in-gallery-count" data-gallery-count aria-live="polite">0/{MATERIAL.maxPhotos}</span></div>
           <div class="in-gallery-grid">
             <div class="in-gallery" data-gallery></div>
             <label class="in-gallery-add" data-gallery-add><span aria-hidden="true">＋</span><strong>Add media</strong><input class="sr-only" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,.mov,.mp4,.webm" multiple data-gallery-input /></label>
@@ -196,6 +196,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
 
           <h2 class="in-checkout__game display" id="h5" tabindex="-1" data-ticket-title></h2>
           <span data-ticket-meta hidden></span>
+          <p class="in-err" data-order-need hidden><span data-order-need-text></span></p>
           <p class="in-err" data-photos-missing hidden>{c.order.photosMissing}</p>
           <fieldset class="in-pkgs">
             <legend class="in-pkgs__legend">{c.order.packageLegend}</legend>
@@ -263,8 +264,20 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     <!-- One bottom bar for every step: "back" and the main button always sit in the same place. -->
     <footer class="in-bar" data-bar hidden>
       <div class="in-meter" role="status" aria-live="polite" data-bar-meter hidden>
-        <p class="in-meter__text"><span>{c.stories.meterLabel}</span> <strong data-meter-text></strong></p>
+        <div class="in-meter__copy">
+          <p class="in-meter__text display" data-meter-text></p>
+          <p class="in-meter__sub" data-meter-sub></p>
+        </div>
         <button class="in-meter__enough" type="button" data-enough hidden>{c.stories.enough}</button>
+        <div class="in-meter__lights" data-meter-lights aria-hidden="true">
+          {Array.from({ length: MATERIAL.maxQuestions }, (_, i) => (
+            <span class:list={["in-meter__light", i >= MATERIAL.minQuestions && "in-meter__light--extra"]}>
+              <i>{i + 1}</i>
+              {i + 1 === MATERIAL.minQuestions && <b>{c.stories.meter.min}</b>}
+              {i + 1 === MATERIAL.maxQuestions && <b>{c.stories.meter.max}</b>}
+            </span>
+          ))}
+        </div>
       </div>
       <div class="in-bar__row">
         <span class="in-save in-bar__save" data-save role="status" aria-live="polite"></span>
@@ -330,8 +343,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     color: var(--text-muted);
     min-height: 1.5em;
   }
-  .in-progress,
-  .in-meter__bar {
+  .in-progress {
     height: 6px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.2);
@@ -340,8 +352,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-progress {
     margin-top: 14px;
   }
-  .in-progress i,
-  .in-meter__bar i {
+  .in-progress i {
     display: block;
     height: 100%;
     width: 0;
@@ -706,8 +717,77 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     display: grid;
     gap: 10px;
   }
-  .in-meter__text strong {
+  /* The question meter: one light per question. The first 8 are the minimum, the dashed ones are a longer VIP game. */
+  .in-meter__text {
+    margin: 0;
     color: var(--game-yellow);
+    font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem);
+    line-height: 1.15;
+  }
+  .in-meter__sub {
+    margin: 2px 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    color: #fff;
+  }
+  .in-meter__lights {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(3px, 0.6vw, 8px);
+  }
+  .in-meter__light {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* the word under a light must not widen it */
+    justify-items: center;
+    align-content: start;
+    gap: 2px;
+  }
+  .in-meter__light i {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 26px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .in-meter__light--extra i {
+    border-style: dashed;
+  }
+  .in-meter__light.is-on i {
+    background: var(--game-yellow);
+    border-color: var(--game-yellow);
+    border-style: solid;
+    color: var(--stage-navy);
+  }
+  .in-meter__light b {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  /* room under the questions for the taller bar */
+  .intake:has([data-bar-meter]:not([hidden])) {
+    padding-bottom: calc(260px + env(safe-area-inset-bottom));
+  }
+  /* a box that gets the focus scrolls clear of the bar, never behind it */
+  html:has([data-bar-meter]:not([hidden])) {
+    scroll-padding-bottom: 260px;
+  }
+  /* a phone on its side: only the count stays */
+  @media (max-height: 520px) {
+    .in-meter__lights,
+    .in-meter__sub {
+      display: none;
+    }
+    html:has([data-bar-meter]:not([hidden])) {
+      scroll-padding-bottom: 140px;
+    }
   }
   .in-bar .in-meter {
     display: flex;
@@ -731,7 +811,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  .in-need[data-blocking="false"] {
+  .in-need[data-more-need] {
     color: var(--text-muted);
   }
   .in-meter__enough[hidden] {
@@ -808,6 +888,10 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     font-size: var(--fs-small);
     color: var(--text-muted);
   }
+  .in-nudge[data-on] {
+    color: var(--game-yellow);
+    font-weight: 700;
+  }
   .in-nav {
     display: flex;
     align-items: center;
@@ -863,14 +947,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   .in-bar__next[aria-busy="true"] {
     opacity: 0.7;
     pointer-events: none;
-  }
-  .in-bar .in-meter__text {
-    margin: 0 0 6px;
-    font-size: var(--fs-small);
-  }
-  .in-meter__help {
-    color: var(--text-muted);
-    margin-inline-start: 8px;
   }
   /* one thing per screen: a narrow centered column */
   .in-one {
@@ -972,12 +1048,6 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     aspect-ratio: 1 / 0.82;
     object-fit: cover;
     object-position: 50% 12%;
-  }
-  .in-bar .in-meter__bar {
-    display: none;
-  }
-  .in-bar .in-meter__text {
-    margin: 0;
   }
   /* 5: review and pay. Stacked on phones (packages, then the order summary); two columns from 1024px. */
   .in-pay {
@@ -2491,7 +2561,7 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
   }
   @media (prefers-reduced-motion: reduce) {
     .in-progress i,
-    .in-meter__bar i,
+    .in-meter__light i,
     .in-tile,
     .in-tile__icon,
     .in-step:not([hidden]) > * {
@@ -2706,6 +2776,8 @@ const data = { events: EVENTS, shapes: SHAPES, hosts: HOSTS, material: MATERIAL,
     .intake .in-bar__skip { margin-inline-start: 0; padding-inline: 4px; }
     .in-bar__save { width: 64px; font-size: .8rem; line-height: 1.2; }
   }
+  /* narrow phones: "Add more stories" needs the room that "Saved" takes on the payment step */
+  @media(max-width: 389px) { .in-bar[data-step="5"] .in-bar__save { display: none; } }
   @media(max-width: 699px) {
     .intake { padding-top: 18px; padding-bottom: calc(100px + env(safe-area-inset-bottom)); row-gap: 10px; }
     .intake[data-empty-event="true"] { padding-bottom: 24px; }

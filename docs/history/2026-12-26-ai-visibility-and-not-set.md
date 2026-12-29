@@ -30,7 +30,8 @@ Branch `claude/modest-keller-8yzmbv`. Tanya asked why the dashboard shows "(not 
 
 ## Open (Tanya)
 - AlternativeTo: submitted 2026-12-26 with Tanya's approval, free queue, status "Waiting for review". Future page: https://alternativeto.net/software/tadam-2/ (visible only to Tanya until approved, don't share or submit again). Alternatives added: Kahoot! and The Jackbox Party Pack. Listed price $99 to $149, release date 2026-11-26. The site says most apps in the free queue wait a very long time; paid review is $25 or $35 and was declined. Status check: scheduled task on 2027-01-26, 10:00.
-- The rest of the kit in `../seo/offsite/` (SaaSHub, community answers) is not posted as far as the records show.
+- SaaSHub: submitted by Tanya 2026-12-29 as "Tadam Events" ("Tadam" was taken), Free queue, 1 to 12 weeks. Competitors: Kahoot!, Crowdpurr, AhaSlides, Quizizz, Mentimeter, Sli.do. Categories: Polls And Quizzes, Realtime Feedback, Interactive Presentations, Games, Event Management, Quiz Maker. Still open: an account to claim and verify the listing, then logo and pricing. SaaSHub asks that people, not AI agents, submit products.
+- The rest of the kit in `../seo/offsite/` (community answers, partners, press) is not posted as far as the records show.
 - Google indexing for `/compare/kahoot-alternative/`: requested 2026-12-26 in Search Console, added to the priority crawl queue.
 - Bing Site Explorer: scheduled task on 2027-01-09, 09:30.
 - Repeat the same questions in about a month.

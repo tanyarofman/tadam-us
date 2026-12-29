@@ -65,7 +65,7 @@ export interface Host {
 export const MATERIAL = {
   /** An answer shorter than this does not count as answered. */
   minChars: 8,
-  /** No game without material for this many questions (Tanya, 2026-12-17), and the most one game holds. */
+  /** No game is paid for without material for this many questions (Tanya, 2026-12-17; asked before payment since 2026-12-29), and the most one game holds. */
   minQuestions: 8,
   maxQuestions: 12,
   /** Characters of story that make one question. */
@@ -384,14 +384,22 @@ export const CREATE = {
     answer: "Answer",
     correctShort: "Correct",
     counter: "{n} of {total} questions",
-    meterLabel: "We have material for",
-    needMore: "A game needs material for at least {min} questions. We have enough for {n} so far. Add a few more details or a photo.",
+    needMore: "No photos? No problem. You can also add more stories, now or any time before you pay.",
     needFull: "We have enough for {n} of your {total} questions. A few more details will fill the rest.",
-    meterShort: "{n} of the {min} questions we need",
-    meterReady: "{n} questions. Add more details for up to {max}.",
-    meterFull: "all {max} questions",
+    /**
+     * The question meter in the bottom bar (Tanya, 2026-12-29): a headline that counts, and a line that says what is
+     * still missing. {left} is what is missing to the minimum. More than the minimum needs VIP (pricing.ts).
+     */
+    meter: {
+      empty: ["Your stories become the questions", "We need enough for at least {min}. The first story gets you started."],
+      short: ["{n} of {min} questions covered", "We need more material. Add enough for {left} more to reach the minimum."],
+      ready: ["{n} questions covered. You have a game!", "Want a longer show? Keep going, up to {max} with VIP."],
+      full: ["All {max} questions covered!", "That's enough for our longest show, the VIP game."],
+      min: "Minimum",
+      max: "VIP",
+    },
     enough: "That's enough, add photos",
-    nudge: ["", "Good for 1 question", "Good for 2 questions", "🔥 Good for 3 questions"],
+    nudge: ["Worth up to 3 questions", "+1 question. More details can make it 3.", "+2 questions. A few more details make it 3.", "🔥 +3 questions. That's the most from one answer."],
     backToQuestions: "Back to the questions",
     mic: "Record your answer",
     toolsHint: "Talk or add a photo",
@@ -451,6 +459,9 @@ export const CREATE = {
     consent: "The facts are right, and I'm allowed to use these photos.",
     consentNoPhotos: "The names and facts are right.",
     cta: "Pay {price}",
+    /** Shown instead of paying while there is not enough material for MATERIAL.minQuestions (Tanya, 2026-12-29). */
+    need: "A game needs at least {min} questions, and we have enough for {n} so far. Add a few more stories, then come back to pay. Everything is saved.",
+    needCta: "Add more stories",
     sending: "Sending the order...",
     payNote: "Secure checkout by Paddle",
     terms: "Terms",
